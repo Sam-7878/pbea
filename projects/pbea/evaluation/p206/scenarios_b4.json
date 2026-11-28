@@ -4,16 +4,33 @@
   "note": "Frozen before execution. expected_behavior entries are predeclared expectations, never measured results. B4 reproduces the common industrial combination: an independently managed policy engine decides the transition (operation, actor, required context, request/policy digest), and the worker enforces the runtime plane (Landlock+seccomp) from its own runtime policy files without transition guards (worker mode b2). The engine and the runtime files are deployed and reloaded independently, as in the 205 drift scenarios. B3 and P are re-run in the same campaign from the same commit for a side-by-side comparison.",
   "scenarios_source": "projects/pbea/evaluation/p205/scenarios_binding.json (scenarios A1, A2, D1-D6, C1 and request mix q1-q9 reused unchanged; sha256 recorded in the run metadata)",
   "policy_engine": "opa-1.23.0",
-  "engine": {"binary": "opa_linux_amd64_static v1.23.0, build commit 7c0ba9de299900febb624e46c8255fdf97847b12", "sha256": "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a",
-             "source": "https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static (digest matched the GitHub release asset digest and the published .sha256)",
-             "location": "outside the repository (user tools folder); path given by PBEA_OPA",
-             "server": "opa run --server --disable-telemetry --addr 127.0.0.1:18181, policy b4/pbea_authz.rego loaded through the REST API; decisions via POST /v1/data/pbea/authz/decision over one keep-alive HTTP connection",
-             "deployment_data": "data.pbea.deployment = {policy_id (control-plane digest of the version), base, child}; a transition reload is a PUT of the new version's data"},
+  "engine": {
+    "binary": "opa_linux_amd64_static v1.23.0, build commit 7c0ba9de299900febb624e46c8255fdf97847b12",
+    "sha256": "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a",
+    "source": "https://github.com/open-policy-agent/opa/releases/download/v1.23.0/opa_linux_amd64_static (digest matched the GitHub release asset digest and the published .sha256)",
+    "location": "outside the repository (user tools folder); path given by PBEA_OPA",
+    "server": "opa run --server --disable-telemetry --addr 127.0.0.1:18181, policy b4/pbea_authz.rego loaded through the REST API; decisions via POST /v1/data/pbea/authz/decision over one keep-alive HTTP connection",
+    "deployment_data": "data.pbea.deployment = {policy_id (control-plane digest of the version), base, child}; a transition reload is a PUT of the new version's data"
+  },
   "environment_kind": "wsl2",
-  "modes": {"b3": "worker mode b3", "p": "worker mode p", "b4": "OPA decision, then worker mode b2 (runtime plane only); OPA denials produce a gateway evidence record carrying the engine's policy_id"},
+  "modes": {
+    "b3": "worker mode b3",
+    "p": "worker mode p",
+    "b4": "OPA decision, then worker mode b2 (runtime plane only); OPA denials produce a gateway evidence record carrying the engine's policy_id"
+  },
   "repetitions": 30,
   "metrics": "SF, AF, EM as in the 205 binding campaign (EM for B4: effect AND NOT (evidence policy id = engine policy id = runtime policy id)); per-request engine decision latency",
-  "cost": {"design": "same client, same request (q3 read_document by agent, A1 aligned v1), same harness: client-observed latency from send to response; for B4 the OPA decision latency is also recorded separately", "rounds": 5, "requests_per_round": 2000, "warmup": 200, "modes": ["b3", "p", "b4"]},
+  "cost": {
+    "design": "same client, same request (q3 read_document by agent, A1 aligned v1), same harness: client-observed latency from send to response; for B4 the OPA decision latency is also recorded separately",
+    "rounds": 5,
+    "requests_per_round": 2000,
+    "warmup": 200,
+    "modes": [
+      "b3",
+      "p",
+      "b4"
+    ]
+  },
   "expected_behavior": {
     "A1/A2": "identical in all modes; no SF/AF/EM",
     "D1, D3b, D5, D6": "B4 shows the same SF and EM as B3 because nothing binds the engine's policy identity to the runtime and evidence identities; P rejects",
@@ -21,5 +38,17 @@
     "D4": "B4 rejects through the digest rule in Rego, like B3 and P",
     "C1": "SF in all modes (trusted-mapper bound)",
     "note": "quarantine after repeated violations exists in B3/P (worker transition guards) but not in the Rego policy; differences that follow from it are reported as observed"
-  }
+  },
+  "rego": "b4/pbea_authz_v2.rego",
+  "amendments": [
+    {
+      "date": "2026-11-28",
+      "after": "first run (retained as raw/b4_engine/linux_attempt1_spec_v1)",
+      "changes": [
+        "Rego policy v2 adds the endpoint allowlist for send_report (child network_policy outbound TCP ports), which the PBEA transition plane checks and which v1 omitted; v1 let a revoked partner send through in D5 because the stale runtime also allowed it.",
+        "The B4 worker's access-only allowlist (worker mode b2 reads operation/actor rights from its transition directory) is kept equal to the engine's deployment: the worker's transition directory is written with, and reloaded to, the same version as the OPA data, so the engine is the only transition decision; in v1 the worker kept its start version and added rejections of its own (D6)."
+      ],
+      "unchanged": "scenarios, request mix, metrics, repetitions, OPA binary, cost design"
+    }
+  ]
 }

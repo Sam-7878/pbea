@@ -24,7 +24,7 @@ import common as c  # noqa: E402
 
 SPEC = HERE / "scenarios_b4.json"
 BINDING = HERE.parent / "p205/scenarios_binding.json"
-REGO = HERE / "b4/pbea_authz.rego"
+REGO = HERE / json.loads((HERE / "scenarios_b4.json").read_text()).get("rego", "b4/pbea_authz.rego")
 OPA_ADDR = ("127.0.0.1", 18181)
 
 
@@ -95,6 +95,8 @@ def run_trial(bspec, sc, mode, it, ids, policies, data, work, receivers, opa, ou
                         opa.deploy(policies, ids, step["version"])
                         engine_version = step["version"]
                         reloads.append({"engine_reload": step["version"]})
+                        # keep the b2 worker's access-only allowlist equal to the engine deployment
+                        reloads.append(w.send({"admin": "reload", "layer": "transition", "files": c.plane_files(policies, step["version"])}))
                     else:
                         reloads.append(w.send({"admin": "reload", "layer": "transition", "files": c.plane_files(policies, step["version"])}))
                 else:

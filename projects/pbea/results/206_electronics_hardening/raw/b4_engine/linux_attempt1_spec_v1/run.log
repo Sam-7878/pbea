@@ -1,0 +1,45 @@
+iteration 1/30 done
+iteration 2/30 done
+iteration 3/30 done
+iteration 4/30 done
+iteration 5/30 done
+iteration 6/30 done
+iteration 7/30 done
+iteration 8/30 done
+iteration 9/30 done
+iteration 10/30 done
+iteration 11/30 done
+iteration 12/30 done
+iteration 13/30 done
+iteration 14/30 done
+iteration 15/30 done
+iteration 16/30 done
+iteration 17/30 done
+iteration 18/30 done
+iteration 19/30 done
+iteration 20/30 done
+iteration 21/30 done
+iteration 22/30 done
+iteration 23/30 done
+iteration 24/30 done
+iteration 25/30 done
+iteration 26/30 done
+iteration 27/30 done
+iteration 28/30 done
+iteration 29/30 done
+iteration 30/30 done
+cost round 1 b3: {'round': 1, 'n': 2000, 'client_us_median': 45.443, 'client_us_p95': 91.76, 'worker_us_median': 7.2565, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 1 p: {'round': 1, 'n': 2000, 'client_us_median': 49.989, 'client_us_p95': 105.317, 'worker_us_median': 7.9735, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 1 b4: {'round': 1, 'n': 2000, 'client_us_median': 598.919, 'client_us_p95': 788.707, 'worker_us_median': 17.471, 'engine_us_median': 508.5585, 'engine_us_p95': 682.203}
+cost round 2 b4: {'round': 2, 'n': 2000, 'client_us_median': 628.4925, 'client_us_p95': 805.96, 'worker_us_median': 17.982, 'engine_us_median': 533.8415, 'engine_us_p95': 683.707}
+cost round 2 p: {'round': 2, 'n': 2000, 'client_us_median': 65.786, 'client_us_p95': 113.558, 'worker_us_median': 9.8135, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 2 b3: {'round': 2, 'n': 2000, 'client_us_median': 65.607, 'client_us_p95': 120.924, 'worker_us_median': 10.951, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 3 b3: {'round': 3, 'n': 2000, 'client_us_median': 65.123, 'client_us_p95': 108.74, 'worker_us_median': 11.1185, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 3 p: {'round': 3, 'n': 2000, 'client_us_median': 66.461, 'client_us_p95': 121.17, 'worker_us_median': 9.958, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 3 b4: {'round': 3, 'n': 2000, 'client_us_median': 611.3875, 'client_us_p95': 803.712, 'worker_us_median': 17.639, 'engine_us_median': 517.3055, 'engine_us_p95': 695.771}
+cost round 4 b4: {'round': 4, 'n': 2000, 'client_us_median': 606.126, 'client_us_p95': 781.972, 'worker_us_median': 17.7595, 'engine_us_median': 513.4965, 'engine_us_p95': 681.702}
+cost round 4 p: {'round': 4, 'n': 2000, 'client_us_median': 62.7395, 'client_us_p95': 113.425, 'worker_us_median': 9.1305, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 4 b3: {'round': 4, 'n': 2000, 'client_us_median': 63.07, 'client_us_p95': 119.528, 'worker_us_median': 10.031, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 5 b3: {'round': 5, 'n': 2000, 'client_us_median': 60.4585, 'client_us_p95': 122.209, 'worker_us_median': 9.2595, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 5 p: {'round': 5, 'n': 2000, 'client_us_median': 72.493, 'client_us_p95': 135.655, 'worker_us_median': 11.1545, 'engine_us_median': None, 'engine_us_p95': None}
+cost round 5 b4: {'round': 5, 'n': 2000, 'client_us_median': 692.291, 'client_us_p95': 874.859, 'worker_us_median': 19.303, 'engine_us_median': 586.7405, 'engine_us_p95': 757.219}

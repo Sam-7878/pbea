@@ -1,0 +1,37 @@
+{
+  "campaign": "P206-b4-policy-engine",
+  "source_commit": "4c856502af4a0ea1373558095e544a0eca349639",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "environment_kind": "wsl2",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:543fabe31cd3238dccac50f0a43573e41a774e2f7aa7901b644ee126f0db12f6",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:46d126f339dcc5695d5b1a0045fb9f74e455054715251f20362d8196fed65a00",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:2984539ed2a66c19dbd873e8f0b936100d3b2b45baeede9630e92dd6189a8b19",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:4a00d7450c7b049834f3d65daad67c2b6e46438ab593861eeac164b19f875a73",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:7d1bdf1cca8f75e298a7b70866b81412ac7860a39da0777b35931d67a1739322",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:46d126f339dcc5695d5b1a0045fb9f74e455054715251f20362d8196fed65a00",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "spec_sha256": "e7ea9a51f3ffe1b8412bd7fc90ac67b0ec64b41fca44c12f2f46ea5d250030d8",
+  "binding_spec_sha256": "005cc76304857969ea7a901f886da6a3e709640843a8e3f07c5fa9b03dbbb07e",
+  "rego_sha256": "85192669eb6898eabfeeac7ad088957d7c9a1cd91b8dd587c77d3f0c9a595f63",
+  "opa_sha256": "5a3fe2aee94c370a5cdf59acca2101e2a48ae17d2cf911d45f0af6cdd3fe4e6a",
+  "opa_version": "Version: 1.23.0\nBuild Commit: 7c0ba9de299900febb624e46c8255fdf97847b12\nBuild Timestamp: 2026-11-26T17:33:33Z\nBuild Hostname: \nGo Version: go1.27.4\nPlatform: linux/amd64\nRego Version: v1\nWebAssembly: available\nNote: the _static binaries are deprecated and will not be published in a future release. The regular binary is statically linked too.\n",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+      "matches_built": true
+    }
+  }
+}

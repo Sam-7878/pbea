@@ -96,7 +96,7 @@ def validate_b4(rows, meta):
         e.append("b4: spec hash differs from the committed scenarios_b4.json")
     if meta.get("opa_sha256") != SPEC_B4["engine"]["sha256"]:
         e.append("b4: OPA binary hash differs from the frozen hash")
-    if meta.get("rego_sha256") != sha(HERE / "b4/pbea_authz.rego"):
+    if meta.get("rego_sha256") != sha(HERE / SPEC_B4.get("rego", "b4/pbea_authz.rego")):
         e.append("b4: Rego policy hash differs from the committed policy")
     exp = Counter()
     for sc in SPEC_BIND["scenarios"]:
