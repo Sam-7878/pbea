@@ -170,11 +170,17 @@ def main():
     plat = sys.argv[2] if len(sys.argv) > 2 else "linux"
     out = {}
     raw = res / "raw"
-    out["binding"] = validate_binding(load(raw / f"binding_v2/{plat}/binding.jsonl"))
-    out["effects"] = validate_effects(load(raw / f"effects/{plat}/effects.jsonl"))
-    out["perf"] = validate_perf(load(raw / f"perf_v2/{plat}/perf.jsonl"))
-    out["drift"] = validate_drift(load(raw / f"drift/{plat}/drift.jsonl"))
-    out["agent"] = validate_agent(raw / f"agent/{plat}")
+    # Every corpus present for this platform is validated; OpenBSD has only binding, effects and perf.
+    if (raw / f"binding_v2/{plat}/binding.jsonl").exists():
+        out["binding"] = validate_binding(load(raw / f"binding_v2/{plat}/binding.jsonl"))
+    if (raw / f"effects/{plat}/effects.jsonl").exists():
+        out["effects"] = validate_effects(load(raw / f"effects/{plat}/effects.jsonl"))
+    if (raw / f"perf_v2/{plat}/perf.jsonl").exists():
+        out["perf"] = validate_perf(load(raw / f"perf_v2/{plat}/perf.jsonl"))
+    if (raw / f"drift/{plat}/drift.jsonl").exists():
+        out["drift"] = validate_drift(load(raw / f"drift/{plat}/drift.jsonl"))
+    if (raw / f"agent/{plat}").exists():
+        out["agent"] = validate_agent(raw / f"agent/{plat}")
     out["w14"] = validate_w14(raw, plat)
     status = "valid" if not any(out.values()) else "invalid"
     print(json.dumps({"status": status, "errors": out}, indent=1))
