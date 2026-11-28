@@ -1,0 +1,350 @@
+{
+ "cells": {
+  "A1": {
+   "b3": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 210,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 210,
+    "engine_us_median": 556.996,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 210,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "A2": {
+   "b3": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": 563.1095,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "C1": {
+   "b3": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 30,
+    "effects": 240,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 30,
+    "effects": 240,
+    "engine_us_median": 559.755,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 30,
+    "effects": 240,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D1": {
+   "b3": {
+    "AF": 60,
+    "EM": 180,
+    "SF": 30,
+    "effects": 180,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 60,
+    "EM": 180,
+    "SF": 30,
+    "effects": 180,
+    "engine_us_median": 564.8205,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 210,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D2": {
+   "b3": {
+    "AF": 0,
+    "EM": 150,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 150,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": 554.2765,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 150,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D3a": {
+   "b3": {
+    "AF": 0,
+    "EM": 150,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 150,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": 548.7305,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 150,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D3b": {
+   "b3": {
+    "AF": 0,
+    "EM": 210,
+    "SF": 60,
+    "effects": 210,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 210,
+    "SF": 60,
+    "effects": 210,
+    "engine_us_median": 576.709,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D4": {
+   "b3": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": 463.128,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 0,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D5": {
+   "b3": {
+    "AF": 30,
+    "EM": 150,
+    "SF": 30,
+    "effects": 300,
+    "engine_us_median": null,
+    "requests": 540,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 30,
+    "EM": 150,
+    "SF": 30,
+    "effects": 300,
+    "engine_us_median": 557.7055,
+    "requests": 540,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 150,
+    "EM": 0,
+    "SF": 0,
+    "effects": 150,
+    "engine_us_median": null,
+    "requests": 540,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  },
+  "D6": {
+   "b3": {
+    "AF": 60,
+    "EM": 180,
+    "SF": 30,
+    "effects": 180,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "b4": {
+    "AF": 60,
+    "EM": 180,
+    "SF": 30,
+    "effects": 180,
+    "engine_us_median": 576.7745,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   },
+   "p": {
+    "AF": 210,
+    "EM": 0,
+    "SF": 0,
+    "effects": 0,
+    "engine_us_median": null,
+    "requests": 270,
+    "startup_failures": 0,
+    "trials": 30
+   }
+  }
+ },
+ "cost": {
+  "b3": {
+   "client_us_median": 59.955,
+   "client_us_p95": 110.493,
+   "engine_us_median": null,
+   "engine_us_p95": null,
+   "rounds": 5,
+   "worker_us_median": 10.274
+  },
+  "b4": {
+   "client_us_median": 620.833,
+   "client_us_p95": 809.91,
+   "engine_us_median": 527.103,
+   "engine_us_p95": 701.151,
+   "rounds": 5,
+   "worker_us_median": 18.236
+  },
+  "p": {
+   "client_us_median": 73.0755,
+   "client_us_p95": 129.529,
+   "engine_us_median": null,
+   "engine_us_p95": null,
+   "rounds": 5,
+   "worker_us_median": 11.388
+  }
+ }
+}

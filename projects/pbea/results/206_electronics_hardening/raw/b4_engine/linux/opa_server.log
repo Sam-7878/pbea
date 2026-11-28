@@ -1,0 +1,1 @@
+Flag --disable-telemetry has been deprecated, "disable-telemetry" is deprecated. Use "skip-version-check" instead
