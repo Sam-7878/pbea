@@ -17,16 +17,16 @@
  ],
  "keywords_ok": true,
  "internal_terms_found": [],
- "author_todo_count": 9,
+ "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
   "\\bnot\\b": 72,
-  "\\bno\\b": 19,
+  "\\bno\\b": 21,
   "\\bdoes not\\b": 16,
-  "\\bcannot\\b": 5,
+  "\\bcannot\\b": 7,
   "\\bnever\\b": 4
  },
- "hedges_new_per_1000_words": 14.6,
+ "hedges_new_per_1000_words": 14.1,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,11 +35,11 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 7930,
+ "words_body_new": 8526,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 3,
-  "evidence not tamper-evident": 3,
+  "evidence not tamper-evident": 1,
   "single serial worker": 3,
   "trusted mapper": 3,
   "no external rollback": 3
@@ -77,6 +77,10 @@
   {
    "value": "2",
    "context": "he new campaigns ran on Linux under WSL~2; the OpenBSD results are"
+  },
+  {
+   "value": "512",
+   "context": "ansion rules. Six property-based tests (512 generated cases each, fi"
   },
   {
    "value": "5",
@@ -233,6 +237,18 @@
   {
    "value": "50",
    "context": "ve which planes are active; it reserved 50 units for the injected b"
+  },
+  {
+   "value": "200",
+   "context": " in Python checked   untampered logs of 200 records each and then si"
+  },
+  {
+   "value": "100",
+   "context": "ared ledger (median over   repetitions; 100 requests per worker, cap"
+  },
+  {
+   "value": "50",
+   "context": "ions; 100 requests per worker, capacity 50 per worker).}  \\centerin"
   }
  ],
  "build": {
@@ -252,10 +268,10 @@
     0
    ],
    "built": true,
-   "pages": 25
+   "pages": 26
   },
   "mdpi_electronics": {
-   "overfull_hbox": 1,
+   "overfull_hbox": 0,
    "underfull_hbox": 2,
    "undefined_references": 0,
    "undefined_citations": 0,
@@ -270,7 +286,7 @@
     0
    ],
    "built": true,
-   "pages": 24
+   "pages": 26
   }
  }
 }

@@ -24,6 +24,7 @@ REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 HIST = REPO / "projects/pbea/results/204_Astra_review/generated"
+LOCAL = REPO / "local_storage/205_preprint_electronics"
 FORBIDDEN = ("local_security", ".ssh", "id_ed25519", ".gguf", "open_bsd_connection")
 
 
@@ -70,7 +71,7 @@ def preprint_zip():
     log = (stage / "main.log").read_text(errors="replace")
     check = {"builds_standalone": ok, "undefined": len(re.findall(r"undefined", log)),
              "overfull": len(re.findall(r"Overfull \\hbox", log))}
-    shutil.copy(stage / "main.pdf", RES / "packages/preprints_v1_build_check.pdf") if ok else None
+    shutil.copy(stage / "main.pdf", LOCAL / "output/preprints_v1_build_check.pdf") if ok else None
     for f in stage.glob("main.*"):
         if f.suffix != ".tex":
             f.unlink()
@@ -127,7 +128,8 @@ def isolated_check(stage: pathlib.Path):
     before["metrics.json"] = sha(r / "generated/metrics.json")
     ev = root / "projects/pbea/evaluation"
     cmds = [[sys.executable, ev / "p205/validate_p205.py", r], [sys.executable, ev / "p205/analyze_drift.py", r],
-            [sys.executable, ev / "agent_case/analyze_agent.py", r], [sys.executable, ev / "p205/analyze_p205.py", r],
+            [sys.executable, ev / "agent_case/analyze_agent.py", r], [sys.executable, ev / "p205/analyze_w14.py", r],
+            [sys.executable, ev / "p205/analyze_p205.py", r],
             [sys.executable, ev / "p205/make_numbers.py", r]]
     logs = []
     for c in cmds:
@@ -152,6 +154,7 @@ R=projects/pbea/results/205_preprint_electronics
 python3 projects/pbea/evaluation/p205/validate_p205.py $R
 python3 projects/pbea/evaluation/p205/analyze_drift.py $R
 python3 projects/pbea/evaluation/agent_case/analyze_agent.py $R
+python3 projects/pbea/evaluation/p205/analyze_w14.py $R
 python3 projects/pbea/evaluation/p205/analyze_p205.py $R
 python3 projects/pbea/evaluation/p205/make_numbers.py $R
 python3 -m unittest projects/pbea/evaluation/p205/test_validate_p205.py

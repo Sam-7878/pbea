@@ -130,6 +130,34 @@ def main():
             for k, val in x.items():
                 if isinstance(val, (int, float)) and not isinstance(val, bool):
                     v[f"drift.{sc}.{mode}.{k}"] = fmt(val, 1 if isinstance(val, float) else None)
+    # W14
+    w14p = res / "generated/w14_metrics.json"
+    if w14p.exists():
+        w = json.loads(w14p.read_text())
+        for k, x in w.get("chain_tamper", {}).items():
+            v[f"w14.chain.{k}.only"] = fmt(x["chain_only_detected"])
+            v[f"w14.chain.{k}.anchor"] = fmt(x["anchor_detected"])
+            v[f"w14.chain.{k}.trials"] = fmt(x["trials"])
+        o = w.get("chain_overhead", {})
+        if o:
+            v["w14.chain.off.us"] = fmt(o["chain_off"]["median_us"])
+            v["w14.chain.on.us"] = fmt(o["chain_on"]["median_us"])
+            v["w14.chain.delta.us"] = fmt(o["delta_us"])
+            v["w14.chain.off.ci"] = fmt(o["chain_off"]["ci95_us"][0]) + "--" + fmt(o["chain_off"]["ci95_us"][1])
+            v["w14.chain.on.ci"] = fmt(o["chain_on"]["ci95_us"][0]) + "--" + fmt(o["chain_on"]["ci95_us"][1])
+            v["w14.chain.blocks"] = fmt(o["chain_on"]["blocks"])
+        for k, x in w.get("race", {}).items():
+            n, mode = k.split("|")
+            for f in ("lost_total", "invariant_held", "reps", "committed_median", "ledger_median", "capacity", "requests"):
+                val = x[f]
+                if isinstance(val, float):
+                    v[f"w14.race.{n}.{mode}.{f}"] = fmt(int(val)) if val.is_integer() else fmt(val, 1)
+                else:
+                    v[f"w14.race.{n}.{mode}.{f}"] = fmt(val)
+        for k, x in w.get("rollout", {}).items():
+            mode, wk = k.split("|")
+            for f, val in x.items():
+                v[f"w14.roll.{mode}.{wk}.{f}"] = fmt(val)
     # agent
     ag = m.get("agent", {})
     for k, val in ag.get("numbers", {}).items():

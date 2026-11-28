@@ -132,6 +132,39 @@ def validate_agent(d: pathlib.Path):
     return e
 
 
+def validate_w14(raw: pathlib.Path, plat: str):
+    e = []
+    ch = raw / f"chain/{plat}/chain_tamper.jsonl"
+    if ch.exists():
+        rows = load(ch)
+        provenance(rows, "chain", e)
+        spec = json.loads((HERE / "scenarios_chain.json").read_text())
+        exp = Counter({c["id"]: spec["trials_per_case"] for c in spec["tamper_cases"]})
+        if Counter(r["case"] for r in rows) != exp:
+            e.append("chain: case counts differ from spec")
+        ov = load(raw / f"chain/{plat}/chain_overhead.jsonl")
+        if Counter(r["setting"] for r in ov) != Counter({s: spec["overhead"]["blocks_per_setting"] for s in spec["overhead"]["settings"]}):
+            e.append("chain: overhead block counts differ from spec")
+        if any(len(r["samples_ns"]) != spec["overhead"]["requests_per_block"] for r in ov):
+            e.append("chain: overhead sample counts differ")
+    cc = raw / f"concurrency/{plat}/concurrency.jsonl"
+    if cc.exists():
+        rows = load(cc)
+        provenance(rows, "concurrency", e)
+        spec = json.loads((HERE / "scenarios_concurrency.json").read_text())
+        R = spec["race"]
+        exp = Counter({(k, m): R["repetitions"] for k in R["workers"] for m in R["modes"]})
+        if Counter((r["workers"], r["mode"]) for r in rows if r["part"] == "race") != exp:
+            e.append("concurrency: race cell counts differ from spec")
+        if any(not r["ready"] for r in rows if r["part"] == "race"):
+            e.append("concurrency: a race trial had a worker that was not ready")
+        Ro = spec["rollout"]
+        n_roll = sum(1 for r in rows if r["part"] == "rollout")
+        if n_roll != Ro["repetitions"] * len(Ro["modes"]) * 4 * Ro["rounds_per_worker"] * 9:
+            e.append(f"concurrency: rollout rows {n_roll} differ from spec")
+    return e
+
+
 def main():
     res = pathlib.Path(sys.argv[1])
     plat = sys.argv[2] if len(sys.argv) > 2 else "linux"
@@ -142,6 +175,7 @@ def main():
     out["perf"] = validate_perf(load(raw / f"perf_v2/{plat}/perf.jsonl"))
     out["drift"] = validate_drift(load(raw / f"drift/{plat}/drift.jsonl"))
     out["agent"] = validate_agent(raw / f"agent/{plat}")
+    out["w14"] = validate_w14(raw, plat)
     status = "valid" if not any(out.values()) else "invalid"
     print(json.dumps({"status": status, "errors": out}, indent=1))
     sys.exit(0 if status == "valid" else 1)

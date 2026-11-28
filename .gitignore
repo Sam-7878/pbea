@@ -90,3 +90,9 @@ projects/uir_law/evaluation/law200/data/
 projects/uir_law/evaluation/law200/results/
 projects/*/results/*/human_labels_private*
 projects/*/results/*/adjudication_private*
+
+# Paper images and rendered manuscripts stay in local storage only (2026-11-28 request).
+projects/*/results/**/*.png
+projects/*/results/**/*.jpg
+projects/*/results/**/qa/**/page-*
+projects/*/results/**/output/

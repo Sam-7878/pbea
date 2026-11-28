@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  28 NOV 2026 14:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  28 NOV 2026 14:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1486,13 +1486,13 @@ Package epstopdf Info: Source file: <Definitions/logo-mdpi.eps>
 converted-to.pdf Definitions/logo-mdpi.eps>
 (epstopdf)             \includegraphics on input line 41.
 Package epstopdf Info: Output file is already uptodate.
-<Definitions/logo-mdpi-eps-converted-to.pdf, id=200, 73.33397pt x 48.37071pt>
+<Definitions/logo-mdpi-eps-converted-to.pdf, id=204, 73.33397pt x 48.37071pt>
 File: Definitions/logo-mdpi-eps-converted-to.pdf Graphic file (type pdf)
 <use Definitions/logo-mdpi-eps-converted-to.pdf>
 Package pdftex.def Info: Definitions/logo-mdpi-eps-converted-to.pdf  used on in
 put line 41.
 (pdftex.def)             Requested size: 43.13797pt x 28.45274pt.
-<Definitions/logo-orcid.pdf, id=202, 102.3825pt x 102.3825pt>
+<Definitions/logo-orcid.pdf, id=206, 102.3825pt x 102.3825pt>
 File: Definitions/logo-orcid.pdf Graphic file (type pdf)
 <use Definitions/logo-orcid.pdf>
 Package pdftex.def Info: Definitions/logo-orcid.pdf  used on input line 41.
@@ -1580,7 +1580,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[8]) (../shared/sections/method.tex
+[8]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1588,7 +1588,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[9]
+[9]) (../shared/sections/method.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1632,13 +1632,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
 [13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
-<../shared/figures/fig_ops_timeline.pdf, id=516, 505.89pt x 158.99399pt>
-File: ../shared/figures/fig_ops_timeline.pdf Graphic file (type pdf)
-<use ../shared/figures/fig_ops_timeline.pdf>
-Package pdftex.def Info: ../shared/figures/fig_ops_timeline.pdf  used on input 
-line 39.
-(pdftex.def)             Requested size: 394.35522pt x 123.94202pt.
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1647,6 +1640,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
 [14]
+<../shared/figures/fig_ops_timeline.pdf, id=526, 505.89pt x 158.99399pt>
+File: ../shared/figures/fig_ops_timeline.pdf Graphic file (type pdf)
+<use ../shared/figures/fig_ops_timeline.pdf>
+Package pdftex.def Info: ../shared/figures/fig_ops_timeline.pdf  used on input 
+line 39.
+(pdftex.def)             Requested size: 394.35522pt x 123.94202pt.
+
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
@@ -1660,7 +1660,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
 (../shared/sections/results_agent.tex
-(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1668,8 +1667,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[16] (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)
-)) (../shared/sections/discussion.tex
+[16] (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
+(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
+(../shared/sections/results_w14.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1677,7 +1677,26 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[17]
+[17] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
+(../shared/sections/discussion.tex
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[18]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[19]
 Package hyperref Info: bookmark level for unknown listing defaults to 0 on inpu
 t line 29.
  (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
@@ -1688,7 +1707,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[18]) (../shared/sections/conclusion.tex
+[20]) (../shared/sections/conclusion.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1696,7 +1715,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[19])) (./main.bbl
+[21])) (./main.bbl
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1704,23 +1723,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[20]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[21]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[22])
+[22]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1736,7 +1739,23 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[24] 
+[24]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[25])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[26] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux)
  ***********
@@ -1744,14 +1763,14 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9E28407C5338A7D56F5AB176E18A19F8;8673.
+(rerunfilecheck)             Checksum: 4C278A23BCDB2969C15BC1FE3AA5528D;8947.
  ) 
 Here is how much of TeX's memory you used:
- 39800 strings out of 469438
- 767807 string characters out of 5468411
- 1312333 words of memory out of 5000000
- 66974 multiletter control sequences out of 15000+600000
- 715016 words of font info for 512 fonts, out of 8000000 for 9000
+ 39972 strings out of 469438
+ 772760 string characters out of 5468411
+ 1312927 words of memory out of 5000000
+ 67119 multiletter control sequences out of 15000+600000
+ 715186 words of font info for 516 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  127i,13n,124p,1973b,1494s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0800.525pk
@@ -1766,10 +1785,10 @@ fonts/type1/public/mathpazo/fplmri.pfb></usr/share/texlive/texmf-dist/fonts/typ
 e1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palat
 ino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.
 pfb>
-Output written on main.pdf (24 pages, 300642 bytes).
+Output written on main.pdf (26 pages, 306615 bytes).
 PDF statistics:
- 934 PDF objects out of 1000 (max. 8388607)
- 708 compressed objects within 8 object streams
- 202 named destinations out of 1000 (max. 500000)
- 105364 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 962 PDF objects out of 1000 (max. 8388607)
+ 732 compressed objects within 8 object streams
+ 211 named destinations out of 1000 (max. 500000)
+ 105372 words of extra memory for PDF output out of 106986 (max. 10000000)
 

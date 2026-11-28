@@ -1,0 +1,16 @@
+{
+  "campaign": "P205-evidence-chain",
+  "source_commit": "c835ab26b0857d78df3cf8c262fbe93f5853e404",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "spec_sha256": "1ff954a07e49fa9f01d2e681eba6d10edf0405a6606bb453ee75a796f8234df2",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "7c3778d287a401fd27eb03aadffb51ca0dd5a53bd1757268fc402e37a038db8c",
+      "matches_built": true
+    },
+    "p205_bench": {
+      "sha256": "0dbda12e6ee8d431275e7f157155825f8d741bc8d043f4746b3b2ea3b6d8bab7",
+      "matches_built": true
+    }
+  }
+}

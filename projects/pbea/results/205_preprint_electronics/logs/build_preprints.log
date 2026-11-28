@@ -1,18 +1,5 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-kz.code.tex
-
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
-.code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
-zlibrarytopaths.code.tex)))
-(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
-(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
-(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
-(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
-(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
-Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+reatly improved `algorithmic' style
 )
 Document Style - pseudocode environments for use with the `algorithmicx' style
 ) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
@@ -405,6 +392,9 @@ Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
 n input line 19.
 
 
+LaTeX Warning: Reference `sec:res-w14' on page 4 undefined on input line 19.
+
+
 Package natbib Warning: Citation `greshake2023indirect' on page 4 undefined on 
 input line 22.
 
@@ -548,7 +538,7 @@ LaTeX Warning: Reference `tab:mapping' on page 8 undefined on input line 7.
 
 LaTeX Warning: Reference `alg:execution' on page 8 undefined on input line 27.
 
-) (../shared/sections/method.tex [8]
+[8]) (../shared/sections/method.tex
 
 LaTeX Warning: Reference `eq:identity' on page 9 undefined on input line 7.
 
@@ -583,10 +573,10 @@ LaTeX Warning: Reference `tab:hist' on page 12 undefined on input line 11.
 LaTeX Warning: Reference `tab:binding' on page 12 undefined on input line 19.
 
 (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
-
-LaTeX Warning: Reference `sec:design' on page 12 undefined on input line 28.
-
 [12]
+
+LaTeX Warning: Reference `sec:design' on page 13 undefined on input line 28.
+
 
 LaTeX Warning: Reference `tab:ops' on page 13 undefined on input line 31.
 
@@ -597,23 +587,23 @@ LaTeX Warning: Reference `tab:profiles' on page 13 undefined on input line 44.
 
 LaTeX Warning: Reference `tab:stages' on page 13 undefined on input line 44.
 
-[13 <../shared/figures/fig_ops_timeline.pdf>]
+[13] [14 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
-LaTeX Warning: Reference `tab:workloads' on page 14 undefined on input line 56.
+LaTeX Warning: Reference `tab:workloads' on page 15 undefined on input line 56.
 
 
 
-LaTeX Warning: Reference `tab:startup' on page 14 undefined on input line 56.
+LaTeX Warning: Reference `tab:startup' on page 15 undefined on input line 56.
 
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
 
-LaTeX Warning: Reference `sec:limitations' on page 14 undefined on input line 6
+LaTeX Warning: Reference `sec:limitations' on page 15 undefined on input line 6
 8.
 
-[14] [15] (../shared/sections/results_agent.tex
+[15] (../shared/sections/results_agent.tex
 
 LaTeX Warning: Reference `tab:agent' on page 16 undefined on input line 2.
 
@@ -629,41 +619,57 @@ Package natbib Warning: Citation `shi2025progent' on page 16 undefined on input
 Package natbib Warning: Citation `wang2026mcppep' on page 16 undefined on input
  line 9.
 
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)))
-(../shared/sections/discussion.tex [16]
+(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
+(../shared/sections/results_w14.tex
 
-LaTeX Warning: Reference `tab:compliance' on page 17 undefined on input line 7.
+LaTeX Warning: Reference `tab:chain' on page 16 undefined on input line 4.
+
+[16] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+
+LaTeX Warning: Reference `tab:race' on page 17 undefined on input line 11.
+
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+
+LaTeX Warning: Reference `tab:rollconc' on page 17 undefined on input line 18.
+
+(../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
+(../shared/sections/discussion.tex [17]
+
+LaTeX Warning: Reference `tab:compliance' on page 18 undefined on input line 7.
 
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 17 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 18 undefined on in
 put line 7.
 
 
-LaTeX Warning: Reference `lst:evidence' on page 17 undefined on input line 7.
+LaTeX Warning: Reference `lst:evidence' on page 18 undefined on input line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 17 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 18 undefined on inpu
 t line 25.
 
 
-LaTeX Warning: Reference `lst:evidence' on page 17 undefined on input line 25.
+LaTeX Warning: Reference `lst:evidence' on page 18 undefined on input line 25.
+
+
+LaTeX Warning: Reference `tab:chain' on page 18 undefined on input line 25.
 
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[17]
+[18] [19]
 
-LaTeX Warning: Reference `tab:mapping' on page 18 undefined on input line 41.
+LaTeX Warning: Reference `tab:mapping' on page 20 undefined on input line 41.
 
-) (../shared/sections/conclusion.tex [18]))
+) (../shared/sections/conclusion.tex)) [20]
 
-LaTeX Warning: Reference `sec:method' on page 19 undefined on input line 55.
+LaTeX Warning: Reference `sec:method' on page 21 undefined on input line 55.
 
 No file main.bbl.
-[19]
+[21]
 
 Package natbib Warning: There were undefined citations.
 
-[20] (./main.aux)
+[22] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -685,7 +691,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (20 pages, 192691 bytes).
+Output written on main.pdf (22 pages, 197623 bytes).
 Transcript written on main.log.
 
 
@@ -699,13 +705,7 @@ Database file #1: ../references_205.bib
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-ic/pgf/basiclayer/pgfcorequick.code.tex
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
-ex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
-.code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+asiclayer/pgfcorearrows.code.te
 x)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 )
@@ -1201,8 +1201,8 @@ Package natbib Warning: Citation `rundgren2020jcs' on page 5 undefined on input
  line 31.
 
 [5]) (../shared/sections/design.tex (../shared/figures/architecture.tex)
-[6]) (../shared/sections/implementation.tex [7]) (../shared/sections/method.tex
- [8] [9]
+[6]) (../shared/sections/implementation.tex [7] [8])
+(../shared/sections/method.tex [9]
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 []|\T1/ptm/m/n/10 (+20) two work-ers; W2 hot-
 
@@ -1213,12 +1213,12 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 (../../results/204_Astra_review/generated/historical_security.tex)
 (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
 [12] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
-[13 <../shared/figures/fig_ops_timeline.pdf>]
+[13] [14 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
-[14] [15] (../shared/sections/results_agent.tex
+[15] (../shared/sections/results_agent.tex
 (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
 
 Package natbib Warning: Citation `shi2025progent' on page 16 undefined on input
@@ -1228,18 +1228,22 @@ Package natbib Warning: Citation `shi2025progent' on page 16 undefined on input
 Package natbib Warning: Citation `wang2026mcppep' on page 16 undefined on input
  line 9.
 
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)))
-(../shared/sections/discussion.tex [16]
+(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
+(../shared/sections/results_w14.tex [16]
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
+(../shared/sections/discussion.tex [17]
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 17 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 18 undefined on in
 put line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 17 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 18 undefined on inpu
 t line 25.
 
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[17]) (../shared/sections/conclusion.tex [18])) (./main.bbl [19] [20]
+[18] [19]) (../shared/sections/conclusion.tex)) [20] (./main.bbl [21] [22]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1251,7 +1255,7 @@ Underfull \hbox (badness 1762) in paragraph at lines 134--139
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-[21]
+[23]
 Underfull \hbox (badness 7522) in paragraph at lines 281--286
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1263,7 +1267,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 281--286
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[22]
+[24]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1283,11 +1287,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 395--401
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[23])
+[25])
 
 Package natbib Warning: There were undefined citations.
 
-[24] (./main.aux
+[26] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1302,7 +1306,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (24 pages, 221608 bytes).
+Output written on main.pdf (26 pages, 226697 bytes).
 Transcript written on main.log.
 
 
@@ -1539,10 +1543,14 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
 [15] (../shared/sections/results_agent.tex
 (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)))
-(../shared/sections/discussion.tex [16]
+(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
+(../shared/sections/results_w14.tex [16]
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
+(../shared/sections/discussion.tex [17]
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[17] [18]) (../shared/sections/conclusion.tex)) [19] (./main.bbl [20]
+[18] [19]) (../shared/sections/conclusion.tex)) [20] (./main.bbl [21] [22]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1550,11 +1558,11 @@ Underfull \hbox (badness 1448) in paragraph at lines 134--139
 Underfull \hbox (badness 1762) in paragraph at lines 134--139
 \T1/ptm/m/n/10.95 (+20) Prac-ti-cal Ca-pa-bil-i-ties for UNIX.  In \T1/ptm/m/it
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
-[21]
+
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-[22]
+[23]
 Underfull \hbox (badness 7522) in paragraph at lines 281--286
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1566,7 +1574,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 281--286
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[23]
+[24]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1586,7 +1594,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 395--401
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[24]) [25] (./main.aux)
+[25]) [26] (./main.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -1600,7 +1608,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (25 pages, 227230 bytes).
+Output written on main.pdf (26 pages, 232112 bytes).
 Transcript written on main.log.
 
 

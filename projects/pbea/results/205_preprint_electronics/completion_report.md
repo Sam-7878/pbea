@@ -13,7 +13,7 @@
 - **F2 (계약이 probe에만 있음)**: 바인딩 검사를 요청 경로(`Verifier`와 205 worker)에 넣었다. 계층별 정책 파일, 운영자 reload, 2-worker 부분 rollout으로 실제 drift를 만들었다. B3에서 실제 잘못된 효과가 SF 150건, 증거 오귀속이 EM 1,020건 관측됐다. P는 둘 다 0건이고, 대가는 AF 870건이다.
 - **F3 (요청마다 schema 재컴파일)**: 확인됐다. legacy 경로 시간의 93%가 schema 단계였다. 최적화 후 bound 경로는 81.3 → 2.69 µs(30.2배 감소)이고, 바인딩 검사 비용은 측정 해상도 이하다.
 
-원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 25쪽, MDPI 24쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
+원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 26쪽, MDPI 26쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
 
 ## 2. 항목별 처리 결과
 
@@ -33,7 +33,7 @@
 | W11 | 완료 | `validate_p205.py`(결과 무관 검증) + 음성 fixture 11개, `metrics.json` → `numbers.tex`, claim–evidence matrix, 재현 패키지와 격리 재생성 검증 |
 | W12 | 준비 완료, 저자 게이트 남음 | `packages/preprints_v1.zip`(단독 빌드 확인), 전 페이지 QA, `submission/preprints_checklist.md` |
 | W13 | 초안 | MDPI판 빌드, cover letter 초안, 특별호 사전 문의 250단어 요약 초안, 적합성 리뷰(`docs/work_reports/pbea/205/205_electronics_fit_review.md`) |
-| W14 | 미수행 (P2) | 동시 다중 worker, proptest, hash-chain evidence는 future work로 원고에 기재 |
+| W14 | 완료 (사용자 요청으로 추가 수행) | (a) proptest 6종 × 512 case(seed 205) 통과. (b) hash-chain evidence + Python 독립 검증기: 수정·삭제·순서변경 30/30 탐지, 꼬리 절단·재계산은 외부 anchor가 있을 때만 30/30, 요청당 +6.0 µs. (c) 공유 ledger 동시 commit(2/4/8 worker × 10회): B3/P 유실 0, 잠금 없는 B0는 8 worker에서 commit 800 중 128.5만 잔존. 동시 부분 rollout: B3 stale worker SF 200건씩, P SF 0 |
 
 ## 3. 핵심 결과 (Linux)
 
@@ -60,7 +60,7 @@
 
 ## 5. 남은 게이트 (저자 수행)
 
-1. 저자 선언 9건(`\AuthorTODO`): 교신저자·ORCID, CRediT, funding, conflicts, 이전 개발에 쓴 GenAI 도구, 아티팩트 공개 위치, preprint 버전·날짜, MDPI판의 preprint DOI. `build_papers.py --final`은 이 항목들이 남아 있으면 실패한다.
+1. 저자 정보는 TDS R320 기록에 준해 적용했다(`projects/pbea/submission/author_records/205/`). 차이점 목록(`differences_from_tds_320.md`)을 저자가 검토한다: 김기형 교수 소속 변경, 라이선스(Preprints.org는 CC BY 4.0만 가능), 연구비 적용 범위, 이전 개발에 쓴 AI 도구. 남은 `\AuthorTODO`는 MDPI판의 preprint DOI 1건뿐이며 preprint판은 `--final` 빌드가 통과한다. 최종 파일 해시 승인(`exact_file_approval_205.md`)과 서명은 미완료.
 2. 아티팩트 공개(GitHub release + Zenodo DOI)와 Data Availability 문구.
 3. Preprints.org 게시(zip + 체크리스트), 게시 후 DOI 기록.
 4. 제목 선택(권장안은 적합성 리뷰 §5).
@@ -69,7 +69,6 @@
 ## 6. 하지 못한 것과 이유
 
 - **OpenBSD 재측정**: VM(192.168.1.103)은 네트워크로 닿지만 SSH 키가 passphrase로 보호되어 있고 ssh-agent가 없었다. 러너는 OpenBSD에서도 그대로 동작하도록 만들었다(정책 생성 시 `os_backend=openbsd`). 저자가 `ssh-agent -a ~/.ssh/agent/pbea205.sock`과 `ssh-add`를 실행하면 binding/effects/perf를 OpenBSD에서 다시 실행할 수 있다. 원고는 OpenBSD 수치를 204 보관 corpus 재분석으로만 제시하고, 이 한계를 Limitations에 적었다.
-- **W14** (P2): 미수행.
 - 특별호 페이지는 에이전트의 자동 접근이 차단되어(403), 사용자가 첨부한 페이지 PDF로 확인했다.
 
 ## 7. 참고 사항

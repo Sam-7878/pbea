@@ -21,6 +21,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
+# Rendered manuscripts stay in git-ignored local storage (not pushed to GitHub).
+LOCAL = REPO / "local_storage/205_preprint_electronics"
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics"}
 
 
@@ -57,7 +59,7 @@ def main():
     ap.add_argument("--only")
     a = ap.parse_args()
     (RES / "logs").mkdir(parents=True, exist_ok=True)
-    (RES / "output").mkdir(parents=True, exist_ok=True)
+    (LOCAL / "output").mkdir(parents=True, exist_ok=True)
     summary = {}
     for ed, pdfname in EDITIONS.items():
         if a.only and a.only != ed:
@@ -78,7 +80,7 @@ def main():
         ok = all(x == 0 for x in (codes[0], codes[2], codes[3])) and (cwd / f"{job}.pdf").exists()
         c["built"] = ok
         if ok:
-            shutil.copyfile(cwd / f"{job}.pdf", RES / "output" / f"{pdfname}.pdf")
+            shutil.copyfile(cwd / f"{job}.pdf", LOCAL / "output" / f"{pdfname}.pdf")
             pages = subprocess.run(["pdfinfo", str(cwd / f"{job}.pdf")], capture_output=True, text=True).stdout
             m = re.search(r"Pages:\s+(\d+)", pages)
             c["pages"] = int(m.group(1)) if m else None
