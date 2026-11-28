@@ -96,3 +96,6 @@ projects/*/results/**/*.png
 projects/*/results/**/*.jpg
 projects/*/results/**/qa/**/page-*
 projects/*/results/**/output/
+
+# Reproduction tarballs contain manuscript figures; keep them local.
+projects/*/results/**/*.tar.gz

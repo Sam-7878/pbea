@@ -114,7 +114,8 @@ def repro_package():
         if any(x in str(f) for x in FORBIDDEN):
             raise SystemExit(f"forbidden content in package: {f}")
     (stage / "README.md").write_text(README.format(head=head))
-    out = RES / "packages/pbea-205-reproduction.tar.gz"
+    (LOCAL / "packages").mkdir(parents=True, exist_ok=True)
+    out = LOCAL / "packages/pbea-205-reproduction.tar.gz"
     with tarfile.open(out, "w:gz") as t:
         t.add(stage, arcname="pbea-205-artifact")
     return {"path": str(out.relative_to(REPO)), "sha256": sha(out), "source_commit": head}, stage
