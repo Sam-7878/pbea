@@ -65,6 +65,8 @@ def main():
     ap.add_argument("--cpu", default="6")
     ap.add_argument("--parts", default="A,B,C,D,E")
     ap.add_argument("--allow-dirty", action="store_true")
+    ap.add_argument("--skip-workloads", default="", help="comma-separated payment workloads to omit (e.g. net-io)")
+    ap.add_argument("--cell-timeout", type=float, default=300.0, help="seconds before a block process is recorded as timed out")
     a = ap.parse_args()
     dirty = c.git_dirty()
     if dirty and not a.allow_dirty:
@@ -82,9 +84,10 @@ def main():
               " && printf '{\"synthetic\":true}' > /tmp/pbea-eval/allowed/input.json"
               " && for i in $(jot 256 0); do mkdir -p $(printf '/tmp/pbea205-startup/u%04d' $i); done")
     staged = c.stage_binaries()
-    plan = cells(set(a.parts.split(",")))
+    skip = {w for w in a.skip_workloads.split(",") if w}
+    plan = [x for x in cells(set(a.parts.split(","))) if not (x[1][0] == "payment" and x[1][3] in skip)]
     meta = {"campaign": "P205-perf-v2", "source_commit": source, "platform": plat, "blocks": a.blocks,
-            "cpu_pin": a.cpu if not c.REMOTE else "none (OpenBSD: no affinity tool)", "remote": c.REMOTE, "cells": len(plan), "bench_sha256": staged["p205_bench"]["sha256"], "staged": staged, "remote_host_cpu": c.host_cpu(),
+            "cpu_pin": a.cpu if not c.REMOTE else "none (OpenBSD: no affinity tool)", "remote": c.REMOTE, "cells": len(plan), "skipped_workloads": sorted(skip), "cell_timeout_s": a.cell_timeout, "bench_sha256": staged["p205_bench"]["sha256"], "staged": staged, "remote_host_cpu": c.host_cpu(),
             "cpu_model": next((l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), None)
             if os.path.exists("/proc/cpuinfo") else None,
             "nproc": os.cpu_count(), "cpu_mhz_start": cpu_mhz(), "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
@@ -97,10 +100,16 @@ def main():
                 extra = [str(sroot)] if argv[0] == "startup" else []
                 cmd = c.cpu_pin_prefix(a.cpu) + [str(BENCH)] + argv + extra
                 t0 = time.perf_counter_ns()
-                if c.REMOTE:
-                    r = subprocess.run(c.SSH + [f"cd {c.STAGE} && " + " ".join(cmd)], capture_output=True, text=True)
-                else:
-                    r = subprocess.run(cmd, cwd=c.STAGE, capture_output=True, text=True)
+                try:
+                    if c.REMOTE:
+                        r = subprocess.run(c.SSH + [f"cd {c.STAGE} && " + " ".join(cmd)], capture_output=True, text=True,
+                                           timeout=a.cell_timeout)
+                    else:
+                        r = subprocess.run(cmd, cwd=c.STAGE, capture_output=True, text=True, timeout=a.cell_timeout)
+                except subprocess.TimeoutExpired:
+                    if c.REMOTE:
+                        c.rsh("for p in $(pgrep -x p205_bench); do kill $p; done", check=False)
+                    r = subprocess.CompletedProcess(cmd, 124, "", f"timeout after {a.cell_timeout} s")
                 wall = time.perf_counter_ns() - t0
                 row = {"campaign": "P205-perf-v2", "source_commit": source, "platform": plat, "part": part,
                        "block": block, "argv": argv, "process_wall_ns": wall, "exit": r.returncode}
