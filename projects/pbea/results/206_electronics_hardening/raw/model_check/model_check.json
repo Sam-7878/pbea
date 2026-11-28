@@ -1,0 +1,195 @@
+{
+ "spec_sha256": "3acbeaaa78570eb4f069561507877eb792c00d70c8c726ead2716eb4a15c02fa",
+ "tla2tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+ "constants": {
+  "Slots": "{\"s1\", \"s2\"}",
+  "MaxOps": "2",
+  "MaxAttempts": "3"
+ },
+ "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+ "tlc_version": "2.19 of 08 August 2024 (rev: 5a47802)",
+ "runs": [
+  {
+   "outcome": "violated:NoCurrentSF",
+   "states_generated": 8373,
+   "distinct_states": 7144,
+   "depth": 2,
+   "mode": "B3",
+   "check": "sf",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF"
+   ],
+   "properties": [],
+   "expected": "violated:NoCurrentSF",
+   "matches_expected": true,
+   "seconds": 0.9
+  },
+  {
+   "outcome": "violated:NoEMWhole",
+   "states_generated": 7259,
+   "distinct_states": 6838,
+   "depth": 2,
+   "mode": "B3",
+   "check": "em",
+   "invariants": [
+    "TypeOK",
+    "NoEMWhole"
+   ],
+   "properties": [],
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "seconds": 0.8
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 557685,
+   "distinct_states": 19683,
+   "depth": 3,
+   "mode": "P",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMWhole",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 1.3
+  },
+  {
+   "outcome": "violated:Converges",
+   "states_generated": 557685,
+   "distinct_states": 19683,
+   "mode": "P",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "seconds": 2.4
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 8204877,
+   "distinct_states": 325827,
+   "depth": 11,
+   "mode": "PHEAL",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMWhole",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 5.5
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 8204877,
+   "distinct_states": 325827,
+   "depth": 11,
+   "mode": "PHEAL",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 29.5
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 730977,
+   "distinct_states": 29082,
+   "depth": 4,
+   "mode": "PPLAN",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMPlan",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 1.7
+  },
+  {
+   "outcome": "violated:NoEMWhole",
+   "states_generated": 9431,
+   "distinct_states": 7410,
+   "depth": 2,
+   "mode": "PPLAN",
+   "check": "em_whole",
+   "invariants": [
+    "TypeOK",
+    "NoEMWhole"
+   ],
+   "properties": [],
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "seconds": 0.9
+  },
+  {
+   "outcome": "violated:Converges",
+   "states_generated": 730977,
+   "distinct_states": 29082,
+   "mode": "PPLAN",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "seconds": 3.4
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 9472953,
+   "distinct_states": 429018,
+   "depth": 12,
+   "mode": "PPLANHEAL",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMPlan",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 6.4
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 9472953,
+   "distinct_states": 429018,
+   "depth": 12,
+   "mode": "PPLANHEAL",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 36.3
+  }
+ ]
+}

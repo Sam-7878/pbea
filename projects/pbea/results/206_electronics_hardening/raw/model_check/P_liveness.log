@@ -1,0 +1,69 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 111 and seed 4548935271468425429 with 4 workers on 32 cores with 5461MB heap and 64MB offheap memory [pid: 203771] (Linux 6.18.33.2-microsoft-standard-WSL2 amd64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/pbea206-tlc/P_liveness/PBEABinding.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PBEABinding
+Starting... (2026-11-28 20:04:36)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Finished computing initial states: 6561 distinct states generated at 2026-11-28 20:04:36.
+Progress(3) at 2026-11-28 20:04:37: 557,685 states generated, 19,683 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 19683 total distinct states at (2026-11-28 20:04:37)
+Error: Temporal properties were violated.
+
+Error: The following behavior constitutes a counter-example:
+
+State 1: <Initial predicate>
+/\ declared = "v1"
+/\ ops = 0
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0] ]
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+State 2: <Op line 71, col 23 to line 72, col 59 of module PBEABinding>
+/\ declared = "v1"
+/\ ops = 1
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1p", r |-> "v1p", e |-> "v1p", st |-> "serving", att |-> 0] ]
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+State 3: <Op line 73, col 26 to line 73, col 89 of module PBEABinding>
+/\ declared = "v1"
+/\ ops = 2
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1p", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1p", r |-> "v1p", e |-> "v1p", st |-> "serving", att |-> 0] ]
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+State 4: Stuttering
+Finished checking temporal properties in 00s at 2026-11-28 20:04:37
+557685 states generated, 19683 distinct states found, 0 states left on queue.
+Finished in 02s at (2026-11-28 20:04:37)
