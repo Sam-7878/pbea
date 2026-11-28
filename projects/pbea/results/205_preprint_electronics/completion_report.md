@@ -13,7 +13,7 @@
 - **F2 (계약이 probe에만 있음)**: 바인딩 검사를 요청 경로(`Verifier`와 205 worker)에 넣었다. 계층별 정책 파일, 운영자 reload, 2-worker 부분 rollout으로 실제 drift를 만들었다. B3에서 실제 잘못된 효과가 SF 150건, 증거 오귀속이 EM 1,020건 관측됐다. P는 둘 다 0건이고, 대가는 AF 870건이다.
 - **F3 (요청마다 schema 재컴파일)**: 확인됐다. legacy 경로 시간의 93%가 schema 단계였다. 최적화 후 bound 경로는 81.3 → 2.69 µs(30.2배 감소)이고, 바인딩 검사 비용은 측정 해상도 이하다.
 
-원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 26쪽, MDPI 26쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
+원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 26쪽, MDPI 26쪽, 한국어 읽기본 26쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
 
 ## 2. 항목별 처리 결과
 
@@ -76,3 +76,13 @@
 - `.gitignore`의 `projects/*/paper/` 추가는 작업 시작 전부터 있던 미커밋 변경이어서 그대로 두었다. 205 원고 소스는 204처럼 `git add -f`로 추가했다.
 - MDPI class 빌드에는 `soul.sty`가 필요하다. 공식 Ubuntu `texlive-plain-generic`을 root 권한 없이 `/tmp/pbea-tex-tree`에 풀어 `TEXINPUTS`로만 사용했다. 재부팅 후에는 `apt-get download texlive-plain-generic && dpkg-deb -x … /tmp/pbea-tex-tree`로 복원한다.
 - 로컬 모델 저장소(`~/.local/share/uir_qwen/models/m20`)는 읽기 전용으로 사용했다(별도 포트 11437, `OLLAMA_NOPRUNE=1`). 기본 Ollama 서버(11434)와 그 설정은 건드리지 않았다.
+
+## 8. 추가 작업 (사용자 요청, 2026-11-28 오후)
+
+- **저자 정보**: TDS R320 기록에 준해 적용(`projects/pbea/submission/author_records/205/`). 차이점은 `differences_from_tds_320.md`. 최종 파일 해시는 `exact_file_approval_205.md`(서명 대기).
+- **제목**: 권장안 "Policy-Bound Execution: Fail-Closed Composition of State-Transition Integrity and Runtime Confinement for Post-Authorization Security"로 확정.
+- **W14**: §2 표 참조. 원고에 7.6절(Evidence integrity and concurrent workers), compliance 표 AU-9 행, 구현 절의 property test, 한계·결론을 반영.
+- **한국어 읽기본**: `projects/pbea/papers/korean/`(LuaLaTeX, luatexko, 나눔명조·나눔고딕). 본문만 번역하고 그림·표·캡션·알고리즘은 영문 그대로 두며, 수치는 영문판과 같은 `\V{}` 매크로를 쓴다. 빌드: `build_papers.py`가 세 판본을 함께 빌드한다.
+- **논문 이미지·PDF 비공개**: QA 페이지 이미지와 빌드 PDF(204·205)를 git 추적에서 빼고 `projects/pbea/papers/build/`(git-ignored)로 옮겼다. `.gitignore`에 결과 폴더 이미지·출력 규칙을 추가했다. 이후 빌드·QA·패키징 출력도 이 폴더에 쓴다. 단, push되지 않은 이전 로컬 커밋들(c9572b2 등)에는 205 QA 이미지가 남아 있고, 204 이미지는 이미 GitHub에 push된 이력에 있다.
+- **브랜치**: 사용자 지시에 따라 `task-205-preprint-electronics`를 `main`에 fast-forward했다. 병합 전 `main` 작업 트리의 미커밋 변경(줄바꿈만 바뀐 `.gitignore`·아키텍처 문서, W14 진행분)은 `git stash`의 `stash@{0}`에 보존했다. W14 파일은 그 stash에서 복원했으며, stash는 지우지 않았다.
+- **OpenBSD**: ssh-agent를 sudo로 띄워 소켓이 root 소유가 되었다. root agent(PID 106978)를 종료하고 소켓을 지운 뒤 sudo 없이 다시 실행해야 한다. 이번에는 재측정하지 못했다.
