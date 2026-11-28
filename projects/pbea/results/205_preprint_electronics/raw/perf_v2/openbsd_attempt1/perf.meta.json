@@ -1,0 +1,44 @@
+{
+  "campaign": "P205-perf-v2",
+  "source_commit": "50819f5901eb8d6632ea9a1c3b7cfecf4b4e2f0a",
+  "platform": "openbsd-7.9",
+  "blocks": 20,
+  "cpu_pin": "none (OpenBSD: no affinity tool)",
+  "remote": "sam@192.168.1.103",
+  "cells": 73,
+  "bench_sha256": "e28d4a560a981732bd23fa7fd44172ca63edb4ce04664fd5c58ec4f203859484",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "f3fb5951c5c4f93d7a27ce6160d39eef64bfe9b579e0f14b6b07a9aa81b81406",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea205-9674e33"
+    },
+    "p205_bench": {
+      "sha256": "e28d4a560a981732bd23fa7fd44172ca63edb4ce04664fd5c58ec4f203859484",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea205-9674e33"
+    }
+  },
+  "remote_host_cpu": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "nproc": 16,
+    "physmem": 3206479872,
+    "host": "sam@192.168.1.103"
+  },
+  "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+  "nproc": 32,
+  "cpu_mhz_start": {
+    "min": 2419.21,
+    "max": 2419.21,
+    "mean": 2419.21
+  },
+  "started": "2026-11-28T14:57:51+0900",
+  "cpu_mhz_end": {
+    "min": 2419.21,
+    "max": 2419.21,
+    "mean": 2419.21
+  },
+  "finished": "2026-11-28T14:58:05+0900"
+}

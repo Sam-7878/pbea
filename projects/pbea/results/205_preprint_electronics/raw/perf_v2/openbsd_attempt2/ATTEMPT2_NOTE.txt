@@ -1,0 +1,1 @@
+attempt2: stalled in the first block at cell 'payment access-only optimized net-io' (rapid loopback reconnects to port 7878 stall in TIME_WAIT on the OpenBSD guest; ktrace showed a blocked connect). Driver stopped by PID after 38 min; retained. The rerun skips the net-io workload on OpenBSD and adds a per-cell timeout.

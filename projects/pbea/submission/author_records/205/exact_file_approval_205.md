@@ -6,13 +6,13 @@ Format follows `dlg_gnn/projects/tds/submission/author_records/320/exact_file_ap
 
 | Venue | Artifact | SHA-256 | Bytes |
 |---|---|---|---|
-| preprints | `PBEA_preprint.pdf` | `b4e299b571e21c1a0c107c97e10bc0352825f1148b95e27c1a6b9e63408d0986` | 232,133 |
-| preprints | `preprints_v1.zip` | `a42da3808910c5fc593236e979dfa6914747776e3eb7b1075022ffedafed7445` | 142,765 |
-| electronics | `PBEA_electronics.pdf` | `71ee5e024ef5147da788593c2ca24215026dbb5d7108a67ca675a54bf154345e` | 306,654 |
-| korean (reading copy) | `PBEA_preprint_ko.pdf` | `bb3bb576d84337cbbfc2c7cee0ed91330a8429d07ac7f7018bb2f056ba46f230` | 573,486 |
-| reproduction | `pbea-205-reproduction.tar.gz` | `ec45a138288106fadec0c1cce98111c5d04243551d2feab899d799f29c3c6e65` | 19,653,508 |
+| preprints | `PBEA_preprint.pdf` | `1979465935a296c3e70dc52d40813e9e236aed333c33da8f7535eff744693772` | 236,915 |
+| preprints | `preprints_v1.zip` | `a3a2d5e29a4c6a9a2963f8b28601f270a413c89642786b8a363dc89d93011187` | 152,028 |
+| electronics | `PBEA_electronics.pdf` | `8dd3c4f8389e92df5f6715bbb9558a27f0190e65c24736ad249863712c471c3b` | 313,131 |
+| korean (reading copy) | `PBEA_preprint_ko.pdf` | `9517d831bacf8a3a8c8c3796c04ba9b2bce36e6c8f76593786504ed12545680e` | 582,878 |
+| reproduction | `pbea-205-reproduction.tar.gz` | `0b41916bd2e95b11aad573c7d24f726bab6ad0b5fd7ca5fc1ed5748861108e75` | 22,026,325 |
 
-Source commit of the reproduction package: `c1c8ac9aae918e96af9e87e0119e9c392b89815a`; isolated regeneration identical: True.
+Source commit of the reproduction package: `0632595`; isolated regeneration identical: True (24 generated files).
 
 Author Signoff Status:
 - Seong-Su Park (First Author): **PENDING_MEETING_SIGNOFF**

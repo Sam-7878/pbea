@@ -1,21 +1,5 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
-(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
-(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
-(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
-(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
-(../shared/macros.tex
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
-code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
-zlibrarypositioning.code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
-zlibrarycalc.code.tex)
-(../../results/205_preprint_electronics/generated/tex/numbers.tex)
-(../../results/205_preprint_electronics/generated/tex/agent_numbers.tex))
-(../korean/frontmatter_ko.tex) (../korean/backmatter_ko.tex)
-No file main.aux.
-*geometry* driver: auto-detecting
+ng
 *geometry* detected driver: luatex
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -543,108 +527,140 @@ LaTeX Warning: Reference `tab:mapping' on page 12 undefined on input line 4.
 
 (../../results/205_preprint_electronics/generated/tex/effects_linux.tex)
 
-LaTeX Warning: Reference `tab:hist' on page 12 undefined on input line 10.
-
-(../../results/204_Astra_review/generated/historical_security.tex)
-
-LaTeX Warning: Reference `tab:binding' on page 12 undefined on input line 17.
-
-[12] (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
-
-LaTeX Warning: Reference `sec:design' on page 13 undefined on input line 25.
+LaTeX Warning: Reference `tab:effects-obsd' on page 12 undefined on input line 
+10.
 
 
-LaTeX Warning: Reference `tab:ops' on page 13 undefined on input line 28.
+LaTeX Warning: Reference `tab:mapping' on page 12 undefined on input line 10.
 
-[13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
 
-LaTeX Warning: Reference `tab:profiles' on page 14 undefined on input line 39.
+LaTeX Warning: Reference `tab:hist' on page 12 undefined on input line 16.
+
+[12] (../../results/204_Astra_review/generated/historical_security.tex)
+
+LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 23.
+
+(../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+
+LaTeX Warning: Reference `sec:design' on page 13 undefined on input line 31.
+
+[13]
+
+LaTeX Warning: Reference `tab:binding-obsd' on page 14 undefined on input line 
+33.
 
 
-LaTeX Warning: Reference `tab:stages' on page 14 undefined on input line 39.
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 36.
+
+
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 36.
+
+(../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
+
+LaTeX Warning: Reference `tab:ops' on page 14 undefined on input line 40.
+
+(../../results/205_preprint_electronics/generated/tex/drift_linux.tex) [14]
+
+LaTeX Warning: Reference `tab:profiles' on page 15 undefined on input line 51.
+
+
+LaTeX Warning: Reference `tab:stages' on page 15 undefined on input line 51.
 
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
-LaTeX Warning: Reference `tab:workloads' on page 14 undefined on input line 49.
+LaTeX Warning: Reference `tab:workloads' on page 15 undefined on input line 61.
 
 
 
-LaTeX Warning: Reference `tab:startup' on page 14 undefined on input line 49.
+LaTeX Warning: Reference `tab:startup' on page 15 undefined on input line 61.
 
-[14<../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
  (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
 
-LaTeX Warning: Reference `sec:limitations' on page 15 undefined on input line 5
-9.
-
-(../korean/sections/results_agent.tex
-
-LaTeX Warning: Reference `tab:agent' on page 15 undefined on input line 2.
-
-[15] (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
-
-LaTeX Warning: Reference `tab:agent2' on page 16 undefined on input line 8.
+LaTeX Warning: Reference `tab:profiles-obsd' on page 15 undefined on input line
+ 71.
 
 
-Package natbib Warning: Citation `shi2025progent' on page 16 undefined on input
+LaTeX Warning: Reference `tab:startup-obsd' on page 15 undefined on input line 
+71.
+
+
+Package natbib Warning: Citation `openbsd79unveil' on page 15 undefined on inpu
+t line 71.
+
+[15<../shared/figures/fig_ops_timeline.pdf>] [16]
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
+ (../korean/sections/results_agent.tex
+
+LaTeX Warning: Reference `tab:agent' on page 17 undefined on input line 2.
+
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex) [17]
+
+LaTeX Warning: Reference `tab:agent2' on page 18 undefined on input line 8.
+
+
+Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
  line 8.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 16 undefined on input
+Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
  line 8.
 
 (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
 (../korean/sections/results_w14.tex
 
-LaTeX Warning: Reference `tab:chain' on page 16 undefined on input line 4.
+LaTeX Warning: Reference `tab:chain' on page 18 undefined on input line 4.
 
-[16] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
 
-LaTeX Warning: Reference `tab:race' on page 17 undefined on input line 10.
+LaTeX Warning: Reference `tab:race' on page 18 undefined on input line 10.
 
 (../../results/205_preprint_electronics/generated/tex/race_linux.tex)
 
-LaTeX Warning: Reference `tab:rollconc' on page 17 undefined on input line 16.
+LaTeX Warning: Reference `tab:rollconc' on page 18 undefined on input line 16.
 
+[18]
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
- (../korean/sections/discussion.tex [17]
+ (../korean/sections/discussion.tex [19]
 
-LaTeX Warning: Reference `tab:compliance' on page 18 undefined on input line 7.
+LaTeX Warning: Reference `tab:compliance' on page 20 undefined on input line 7.
 
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 18 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 20 undefined on in
 put line 7.
 
 
-LaTeX Warning: Reference `lst:evidence' on page 18 undefined on input line 7.
+LaTeX Warning: Reference `lst:evidence' on page 20 undefined on input line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 18 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 20 undefined on inpu
 t line 25.
 
 
-LaTeX Warning: Reference `lst:evidence' on page 18 undefined on input line 25.
+LaTeX Warning: Reference `lst:evidence' on page 20 undefined on input line 25.
 
 
-LaTeX Warning: Reference `tab:chain' on page 18 undefined on input line 25.
+LaTeX Warning: Reference `tab:chain' on page 20 undefined on input line 25.
 
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[18] [19]
+[20]
 
-LaTeX Warning: Reference `tab:mapping' on page 20 undefined on input line 39.
+LaTeX Warning: Reference `tab:mapping' on page 21 undefined on input line 39.
 
-) (../korean/sections/conclusion.tex)) [20]
+) (../korean/sections/conclusion.tex [21]))
 
-LaTeX Warning: Reference `sec:method' on page 21 undefined on input line 61.
+LaTeX Warning: Reference `sec:method' on page 22 undefined on input line 61.
 
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
 
-[21] (./main.aux)
+[22] [23] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -661,11 +677,11 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 )
 (see the transcript file for additional information)
- 687 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 64 attribute, 58 glue_spe
-c, 33 attribute_list, 2 write nodes
-   avail lists: 1:2,2:23230,3:2496,4:87,5:6853,6:163,7:11108,8:46,9:11636,10:37
-,11:597
+ 681 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 62 attribute, 58 glue_spe
+c, 32 attribute_list, 2 write nodes
+   avail lists: 1:1,2:18203,3:2496,4:87,5:6854,6:161,7:9921,8:46,9:11641,10:37,
+11:617
 </usr/share/texmf/fonts/opentype/public/lm/lmmono8-regular.otf></usr/share/texm
 f/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentyp
 e/public/lm/lmmono9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmro
@@ -692,7 +708,7 @@ st/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts
 /amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 msy9.pfb>
-Output written on main.pdf (21 pages, 524445 bytes).
+Output written on main.pdf (23 pages, 534138 bytes).
 Transcript written on main.log.
 
 
@@ -706,14 +722,7 @@ Database file #1: ../references_205.bib
 
 exit=0
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-seudocode environments for use with the `algorithmicx' style
-) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
-(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
-==> First Aid for listings.sty no longer applied!
-    Expected:
-        2024/09/23 1.10c (Carsten Heinz)
+ten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
@@ -1179,45 +1188,55 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][]
 [10] [11]) (../korean/sections/results.tex
 (../../results/205_preprint_electronics/generated/tex/effects_linux.tex)
-(../../results/204_Astra_review/generated/historical_security.tex) [12]
+(../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
+[12] (../../results/204_Astra_review/generated/historical_security.tex)
 (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
-[13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[13] (../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
+ (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[14]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
-[14<../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
  (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
-(../korean/sections/results_agent.tex [15]
-(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
 
-Package natbib Warning: Citation `shi2025progent' on page 16 undefined on input
+Package natbib Warning: Citation `openbsd79unveil' on page 15 undefined on inpu
+t line 71.
+
+[15<../shared/figures/fig_ops_timeline.pdf>] [16]
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
+ (../korean/sections/results_agent.tex
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex) [17]
+
+Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
  line 8.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 16 undefined on input
+Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
  line 8.
 
 (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../korean/sections/results_w14.tex [16]
+(../korean/sections/results_w14.tex
 (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
-(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex) [18]
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
- (../korean/sections/discussion.tex [17]
+ (../korean/sections/discussion.tex [19]
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 18 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 20 undefined on in
 put line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 18 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 20 undefined on inpu
 t line 25.
 
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[18] [19]) (../korean/sections/conclusion.tex)) [20] (./main.bbl [21]
+[20]) (../korean/sections/conclusion.tex [21])) (./main.bbl [22] [23]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[22]
+
 Underfull \hbox (badness 6141) in paragraph at lines 194--200
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
@@ -1229,7 +1248,7 @@ Underfull \hbox (badness 1953) in paragraph at lines 194--200
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-[23] [24]
+[24] [25]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
@@ -1253,11 +1272,11 @@ TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \TU/lmr/m/n/10.95 URL []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/1
 3th-[]usenix-[]security-[]symposium/
-[25])
+[26])
 
 Package natbib Warning: There were undefined citations.
 
-[26] (./main.aux
+[27] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1271,8 +1290,8 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1161 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 188 attribute, 58 glue_sp
 ec, 95 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:2,2:23024,3:2531,4:87,5:6854,6:147,7:11184,8:123,9:11637,10:3
-7,11:597
+   avail lists: 1:2,2:18009,3:2530,4:87,5:6855,6:148,7:9921,8:123,9:11642,10:37
+,11:618
 </usr/share/texmf/fonts/opentype/public/lm/lmmono8-regular.otf></usr/share/texm
 f/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentyp
 e/public/lm/lmmono9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmro
@@ -1299,7 +1318,7 @@ st/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts
 /amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 msy9.pfb>
-Output written on main.pdf (26 pages, 569493 bytes).
+Output written on main.pdf (27 pages, 578773 bytes).
 Transcript written on main.log.
 
 
@@ -1537,29 +1556,35 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][]
 [10] [11]) (../korean/sections/results.tex
 (../../results/205_preprint_electronics/generated/tex/effects_linux.tex)
-(../../results/204_Astra_review/generated/historical_security.tex) [12]
+(../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
+[12] (../../results/204_Astra_review/generated/historical_security.tex)
 (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
-[13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[13] (../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
+ (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[14]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
-[14<../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
  (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
-(../korean/sections/results_agent.tex [15]
-(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
+[15<../shared/figures/fig_ops_timeline.pdf>] [16]
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
+ (../korean/sections/results_agent.tex
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex) [17]
 (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../korean/sections/results_w14.tex [16]
+(../korean/sections/results_w14.tex
 (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
-(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/race_linux.tex) [18]
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
- (../korean/sections/discussion.tex [17]
+ (../korean/sections/discussion.tex [19]
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[18] [19]) (../korean/sections/conclusion.tex)) [20] (./main.bbl [21]
+[20]) (../korean/sections/conclusion.tex [21])) (./main.bbl [22] [23]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[22]
+
 Underfull \hbox (badness 6141) in paragraph at lines 194--200
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
@@ -1571,7 +1596,7 @@ Underfull \hbox (badness 1953) in paragraph at lines 194--200
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-[23] [24]
+[24] [25]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
@@ -1595,7 +1620,7 @@ TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \TU/lmr/m/n/10.95 URL []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/1
 3th-[]usenix-[]security-[]symposium/
-[25]) [26] (./main.aux)
+[26]) [27] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -1604,8 +1629,8 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1161 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 188 attribute, 58 glue_sp
 ec, 95 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:3,2:23044,3:2531,4:88,5:6854,6:163,7:11184,8:123,9:11637,10:3
-7,11:597
+   avail lists: 1:2,2:18018,3:2530,4:87,5:6855,6:162,7:9916,8:123,9:11642,10:37
+,11:618
 </usr/share/texmf/fonts/opentype/public/lm/lmmono8-regular.otf></usr/share/texm
 f/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentyp
 e/public/lm/lmmono9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmro
@@ -1632,7 +1657,7 @@ st/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts
 /amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 msy9.pfb>
-Output written on main.pdf (26 pages, 573486 bytes).
+Output written on main.pdf (27 pages, 582878 bytes).
 Transcript written on main.log.
 
 

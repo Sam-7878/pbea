@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  28 NOV 2026 14:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  28 NOV 2026 15:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -992,34 +992,41 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 
 [10]) (../shared/sections/results.tex [11]
 (../../results/205_preprint_electronics/generated/tex/effects_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
 (../../results/204_Astra_review/generated/historical_security.tex)
 (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
-[12] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
-<../shared/figures/fig_ops_timeline.pdf, id=480, 505.89pt x 158.99399pt>
+[12] [13]
+(../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
+(../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+<../shared/figures/fig_ops_timeline.pdf, id=491, 505.89pt x 158.99399pt>
 File: ../shared/figures/fig_ops_timeline.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_timeline.pdf>
 Package pdftex.def Info: ../shared/figures/fig_ops_timeline.pdf  used on input 
-line 39.
+line 53.
 (pdftex.def)             Requested size: 460.935pt x 144.86913pt.
-
-[13] [14 <../shared/figures/fig_ops_timeline.pdf>]
+ [14]
+[15 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
-[15] (../shared/sections/results_agent.tex
+[16]
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
+(../shared/sections/results_agent.tex [17]
 (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
 (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex [16]
+(../shared/sections/results_w14.tex [18]
 (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/race_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
-(../shared/sections/discussion.tex [17]
+(../shared/sections/discussion.tex [19]
 Package hyperref Info: bookmark level for unknown listing defaults to 0 on inpu
 t line 29.
 
 (../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
-[18] [19]) (../shared/sections/conclusion.tex)) [20] (./main.bbl [21] [22]
+[20] [21]) (../shared/sections/conclusion.tex)) [22] (./main.bbl [23]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1031,13 +1038,13 @@ Underfull \hbox (badness 1762) in paragraph at lines 134--139
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
  []
 
-
+[24]
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
  []
 
-[23]
+[25]
 Underfull \hbox (badness 7522) in paragraph at lines 281--286
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1055,7 +1062,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 281--286
 x-[]security-[]symposium /
  []
 
-[24]
+[26]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1085,7 +1092,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 395--401
 y-[]symposium /
  []
 
-[25]) [26] (./main.aux)
+[27]) [28] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1098,11 +1105,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3996287640CB2D7E7759649046485686;8900.
  ) 
 Here is how much of TeX's memory you used:
- 30562 strings out of 469438
- 591031 string characters out of 5468411
- 1068761 words of memory out of 5000000
- 58021 multiletter control sequences out of 15000+600000
- 729404 words of font info for 430 fonts, out of 8000000 for 9000
+ 31758 strings out of 469438
+ 641417 string characters out of 5468411
+ 1073279 words of memory out of 5000000
+ 59208 multiletter control sequences out of 15000+600000
+ 729014 words of font info for 424 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,12n,97p,1973b,1364s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
@@ -1113,10 +1120,10 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (26 pages, 232133 bytes).
+Output written on main.pdf (28 pages, 236915 bytes).
 PDF statistics:
- 762 PDF objects out of 1000 (max. 8388607)
- 670 compressed objects within 7 object streams
- 203 named destinations out of 1000 (max. 500000)
+ 782 PDF objects out of 1000 (max. 8388607)
+ 687 compressed objects within 7 object streams
+ 209 named destinations out of 1000 (max. 500000)
  97162 words of extra memory for PDF output out of 106986 (max. 10000000)
 

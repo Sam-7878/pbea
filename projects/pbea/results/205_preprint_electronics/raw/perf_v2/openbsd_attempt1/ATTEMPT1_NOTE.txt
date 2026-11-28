@@ -1,0 +1,1 @@
+attempt1: every block failed with 'ksh: taskset: not found' (CPU-pin prefix chosen from the driver host). Retained; superseded by the rerun without pinning.

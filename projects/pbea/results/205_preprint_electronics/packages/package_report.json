@@ -1,16 +1,16 @@
 {
  "preprints_zip": {
   "path": "projects/pbea/results/205_preprint_electronics/packages/preprints_v1.zip",
-  "sha256": "a42da3808910c5fc593236e979dfa6914747776e3eb7b1075022ffedafed7445",
-  "files": 42,
+  "sha256": "a3a2d5e29a4c6a9a2963f8b28601f270a413c89642786b8a363dc89d93011187",
+  "files": 48,
   "builds_standalone": true,
   "undefined": 0,
   "overfull": 0
  },
  "reproduction": {
-  "path": "projects/pbea/results/205_preprint_electronics/packages/pbea-205-reproduction.tar.gz",
-  "sha256": "ec45a138288106fadec0c1cce98111c5d04243551d2feab899d799f29c3c6e65",
-  "source_commit": "c1c8ac9aae918e96af9e87e0119e9c392b89815a"
+  "path": "projects/pbea/papers/build/205_preprint_electronics/packages/pbea-205-reproduction.tar.gz",
+  "sha256": "0b41916bd2e95b11aad573c7d24f726bab6ad0b5fd7ca5fc1ed5748861108e75",
+  "source_commit": "0632595823f5397f509c92acdde5dc316183f20e"
  },
  "isolated_regeneration": {
   "commands": [
@@ -39,9 +39,9 @@
     "exit": 0
    }
   ],
-  "files_compared": 18,
+  "files_compared": 24,
   "differences": [],
   "identical": true
  },
- "manifest_files": 981
+ "manifest_files": 1000
 }

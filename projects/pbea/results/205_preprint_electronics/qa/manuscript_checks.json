@@ -1,8 +1,8 @@
 {
- "abstract_words": 192,
+ "abstract_words": 194,
  "abstract_limit": 200,
  "abstract_ok": true,
- "abstract_text": "Authorization decides whether a request may enter a service, not what the admitted execution may change. The business-rule checks, kernel confinement, and audit that govern those effects are configured separately and drift apart during rollouts and reloads. The Policy-Bound Execution Architecture (PBEA) composes candidate-state integrity checks with operating-system confinement and makes the effective policy identity part of the execution contract: a worker dispatches a request only if the request, transition, runtime, and evidence identities agree. We implement PBEA in Rust with OpenBSD pledge/unveil and Linux Landlock/seccomp backends. In seven file-based drift scenarios, unbound composition produced 150 security failures, such as reads of revoked data through a stale runtime, and 1 , 020 misattributed evidence records; the binding produced neither, at the cost of 870 rejected benign requests. Removing per-request schema compilation reduced the bound path from 81.3 to 2.69 s; the identity check was below measurement resolution. In a local-LLM agent case study with indirect prompt injection, 40 of 40 policy-violating tool calls took effect under direct execution and 0 of 32 under PBEA. The evidence maps to NIST SP 800-53 controls as supporting artifacts; identity checks do not attest kernel configuration.",
+ "abstract_text": "Authorization decides whether a request may enter a service, not what the admitted execution may change. The business-rule checks, kernel confinement, and audit that govern those effects are configured separately and drift apart during rollouts and reloads. The Policy-Bound Execution Architecture (PBEA) composes candidate-state integrity checks with operating-system confinement and makes the effective policy identity part of the execution contract: a worker dispatches a request only if the request, transition, runtime, and evidence identities agree. We implement PBEA in Rust with OpenBSD pledge/unveil and Linux Landlock/seccomp backends. In seven file-based drift scenarios on Linux, unbound composition produced 150 security failures, such as reads of revoked data through a stale runtime, and 1 , 020 misattributed evidence records; the binding produced neither, at the cost of 870 rejected benign requests. Removing per-request schema compilation reduced the bound path from 81.3 to 2.69 s; the identity check was below measurement resolution. In a local-LLM agent case study with indirect prompt injection, 40 of 40 policy-violating tool calls took effect under direct execution and 0 of 32 under PBEA. The evidence maps to NIST SP 800-53 controls as supporting artifacts; identity checks do not attest kernel configuration.",
  "keywords": [
   "cyber resilience",
   "compliance",
@@ -20,13 +20,13 @@
  "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 72,
-  "\\bno\\b": 21,
+  "\\bnot\\b": 73,
+  "\\bno\\b": 24,
   "\\bdoes not\\b": 16,
   "\\bcannot\\b": 7,
   "\\bnever\\b": 4
  },
- "hedges_new_per_1000_words": 14.1,
+ "hedges_new_per_1000_words": 14.0,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 8531,
+ "words_body_new": 8834,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 3,
@@ -76,7 +76,11 @@
   },
   {
    "value": "2",
-   "context": "he new campaigns ran on Linux under WSL~2; the OpenBSD results are"
+   "context": "t cost were measured on both Linux (WSL~2) and an OpenBSD~7.9 gues"
+  },
+  {
+   "value": "7.9",
+   "context": "ed on both Linux (WSL~2) and an OpenBSD~7.9 guest; the time-based op"
   },
   {
    "value": "512",
@@ -116,7 +120,11 @@
   },
   {
    "value": "7.9",
-   "context": "he earlier evaluation ran on an OpenBSD~7.9 virtual machine and is r"
+   "context": "e campaigns were repeated on an OpenBSD~7.9 Hyper-V guest on the sam"
+  },
+  {
+   "value": "7.9",
+   "context": "e earlier evaluation, also from OpenBSD~7.9, is reanalyzed, not merg"
   },
   {
    "value": "30",
@@ -188,6 +196,10 @@
   },
   {
    "value": "7.9",
+   "context": "    \\caption{Effect families on OpenBSD~7.9 (pledge/unveil backend),"
+  },
+  {
+   "value": "7.9",
    "context": "es differ.    \\caption{Archived OpenBSD~7.9 effect families (earlier"
   },
   {
@@ -197,6 +209,14 @@
   {
    "value": "30",
    "context": "from stale clients (Stale), summed over 30 trials.}  \\centering\\inp"
+  },
+  {
+   "value": "7.9",
+   "context": "   \\caption{Deployment drift on OpenBSD~7.9, summed over 30 trials ("
+  },
+  {
+   "value": "30",
+   "context": "yment drift on OpenBSD~7.9, summed over 30 trials (columns as in Ta"
   },
   {
    "value": "500",
@@ -235,6 +255,18 @@
    "context": "allation cost by policy size (median of 20 process blocks).}  \\cent"
   },
   {
+   "value": "7.9",
+   "context": "\\caption{Per-request latency on OpenBSD~7.9 by mode and implementati"
+  },
+  {
+   "value": "7.9",
+   "context": "allation cost by policy size on OpenBSD~7.9 (median of 20 process bl"
+  },
+  {
+   "value": "20",
+   "context": "y policy size on OpenBSD~7.9 (median of 20 process blocks).}  \\cent"
+  },
+  {
    "value": "50",
    "context": "ve which planes are active; it reserved 50 units for the injected b"
   },
@@ -268,7 +300,7 @@
     0
    ],
    "built": true,
-   "pages": 26
+   "pages": 28
   },
   "mdpi_electronics": {
    "overfull_hbox": 0,
@@ -286,7 +318,7 @@
     0
    ],
    "built": true,
-   "pages": 26
+   "pages": 27
   },
   "korean": {
    "overfull_hbox": 0,
@@ -304,7 +336,7 @@
     0
    ],
    "built": true,
-   "pages": 26
+   "pages": 27
   }
  }
 }

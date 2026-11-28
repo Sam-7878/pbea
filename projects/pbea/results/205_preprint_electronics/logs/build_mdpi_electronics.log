@@ -1,57 +1,4 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-fined on input
- line 7.
-
-
-Package natbib Warning: Citation `erlingsson2000sasi' on page 3 undefined on in
-put line 7.
-
-
-Package natbib Warning: Citation `leucker2009rv' on page 3 undefined on input l
-ine 7.
-
-
-Package natbib Warning: Citation `janulevicius2026zoa' on page 3 undefined on i
-nput line 7.
-
-
-Package natbib Warning: Citation `saltzer1975protection' on page 3 undefined on
- input line 10.
-
-
-Package natbib Warning: Citation `lampson1974protection' on page 3 undefined on
- input line 10.
-
-
-Package natbib Warning: Citation `provos2003privsep' on page 3 undefined on inp
-ut line 10.
-
-
-Package natbib Warning: Citation `watson2010capsicum' on page 3 undefined on in
-put line 10.
-
-
-Package natbib Warning: Citation `openbsd79pledge' on page 3 undefined on input
- line 10.
-
-
-Package natbib Warning: Citation `openbsd79unveil' on page 3 undefined on input
- line 10.
-
-
-Package natbib Warning: Citation `seccomp2026docs' on page 3 undefined on input
- line 10.
-
-
-Package natbib Warning: Citation `landlock2026docs' on page 3 undefined on inpu
-t line 10.
-
-
-Package natbib Warning: Citation `ghavamnia2020temporal' on page 3 undefined on
- input line 10.
-
-
-Package natbib Warning: Citation `demarinis2020sysfilter' on page 3 undefined o
 n input line 10.
 
 
@@ -380,7 +327,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--30
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
 
-LaTeX Warning: Reference `LastPage' on page 11 undefined on input line 42.
+LaTeX Warning: Reference `LastPage' on page 11 undefined on input line 39.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -409,13 +356,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [12]
 
-LaTeX Warning: Reference `tab:hist' on page 13 undefined on input line 11.
+LaTeX Warning: Reference `tab:effects-obsd' on page 13 undefined on input line 
+11.
+
+
+LaTeX Warning: Reference `tab:mapping' on page 13 undefined on input line 11.
+
+(../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
+
+LaTeX Warning: Reference `tab:hist' on page 13 undefined on input line 18.
 
 (../../results/204_Astra_review/generated/historical_security.tex)
-
-LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 19.
-
-(../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
 
 LaTeX Warning: Reference `LastPage' on page 13 undefined on input line 25.
 
@@ -428,14 +379,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [13]
 
-LaTeX Warning: Reference `sec:design' on page 14 undefined on input line 28.
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 26.
+
+(../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+
+LaTeX Warning: Reference `sec:design' on page 14 undefined on input line 35.
 
 
-LaTeX Warning: Reference `tab:ops' on page 14 undefined on input line 31.
+LaTeX Warning: Reference `tab:binding-obsd' on page 14 undefined on input line 
+37.
 
-(../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
 
-LaTeX Warning: Reference `LastPage' on page 14 undefined on input line 37.
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 40.
+
+(../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
+
+LaTeX Warning: Reference `LastPage' on page 14 undefined on input line 43.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -446,15 +405,37 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [14]
 
-LaTeX Warning: Reference `tab:profiles' on page 15 undefined on input line 44.
+LaTeX Warning: Reference `tab:ops' on page 15 undefined on input line 45.
+
+(../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+
+LaTeX Warning: Reference `LastPage' on page 15 undefined on input line 56.
 
 
-LaTeX Warning: Reference `tab:stages' on page 15 undefined on input line 44.
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[15]
+
+LaTeX Warning: Reference `tab:profiles' on page 16 undefined on input line 58.
+
+
+LaTeX Warning: Reference `tab:stages' on page 16 undefined on input line 58.
 
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
-LaTeX Warning: Reference `LastPage' on page 15 undefined on input line 55.
+LaTeX Warning: Reference `tab:workloads' on page 16 undefined on input line 70.
+
+
+
+LaTeX Warning: Reference `tab:startup' on page 16 undefined on input line 70.
+
+
+LaTeX Warning: Reference `LastPage' on page 16 undefined on input line 71.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -463,26 +444,54 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[15 <../shared/figures/fig_ops_timeline.pdf>]
-
-LaTeX Warning: Reference `tab:workloads' on page 16 undefined on input line 56.
-
-
-
-LaTeX Warning: Reference `tab:startup' on page 16 undefined on input line 56.
-
+[16 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
 
-LaTeX Warning: Reference `sec:limitations' on page 16 undefined on input line 6
-8.
+LaTeX Warning: Reference `tab:profiles-obsd' on page 17 undefined on input line
+ 82.
 
+
+LaTeX Warning: Reference `tab:startup-obsd' on page 17 undefined on input line 
+82.
+
+
+Package natbib Warning: Citation `openbsd79unveil' on page 17 undefined on inpu
+t line 82.
+
+
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+
+LaTeX Warning: Reference `LastPage' on page 17 undefined on input line 88.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[17]
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
 (../shared/sections/results_agent.tex
 
-LaTeX Warning: Reference `tab:agent' on page 16 undefined on input line 2.
+LaTeX Warning: Reference `tab:agent' on page 18 undefined on input line 2.
+
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
+
+LaTeX Warning: Reference `tab:agent2' on page 18 undefined on input line 9.
 
 
-LaTeX Warning: Reference `LastPage' on page 16 undefined on input line 3.
+Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
+ line 9.
+
+
+Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
+ line 9.
+
+
+LaTeX Warning: Reference `LastPage' on page 18 undefined on input line 10.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -491,25 +500,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[16] (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
+[18] (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)
+) (../shared/sections/results_w14.tex
 
-LaTeX Warning: Reference `tab:agent2' on page 17 undefined on input line 9.
+LaTeX Warning: Reference `tab:chain' on page 19 undefined on input line 4.
 
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
 
-Package natbib Warning: Citation `shi2025progent' on page 17 undefined on input
- line 9.
-
-
-Package natbib Warning: Citation `wang2026mcppep' on page 17 undefined on input
- line 9.
-
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex
-
-LaTeX Warning: Reference `tab:chain' on page 17 undefined on input line 4.
+LaTeX Warning: Reference `tab:race' on page 19 undefined on input line 11.
 
 
-LaTeX Warning: Reference `LastPage' on page 17 undefined on input line 5.
+LaTeX Warning: Reference `LastPage' on page 19 undefined on input line 12.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -518,62 +519,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[17] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
+[19] (../../results/205_preprint_electronics/generated/tex/race_linux.tex)
 
-LaTeX Warning: Reference `tab:race' on page 18 undefined on input line 11.
-
-(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
-
-LaTeX Warning: Reference `tab:rollconc' on page 18 undefined on input line 18.
+LaTeX Warning: Reference `tab:rollconc' on page 20 undefined on input line 18.
 
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
 (../shared/sections/discussion.tex
 
-LaTeX Warning: Reference `LastPage' on page 18 undefined on input line 1.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[18]
-
-LaTeX Warning: Reference `tab:compliance' on page 19 undefined on input line 7.
-
-
-
-Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
-put line 7.
-
-
-LaTeX Warning: Reference `lst:evidence' on page 19 undefined on input line 7.
-
-
-Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
-t line 25.
-
-
-LaTeX Warning: Reference `lst:evidence' on page 19 undefined on input line 25.
-
-
-LaTeX Warning: Reference `tab:chain' on page 19 undefined on input line 25.
-
-
-LaTeX Warning: Reference `LastPage' on page 19 undefined on input line 27.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[19] (../../results/205_preprint_electronics/generated/tex/evidence_example.tex
-)
-
-LaTeX Warning: Reference `LastPage' on page 20 undefined on input line 32.
+LaTeX Warning: Reference `LastPage' on page 20 undefined on input line 5.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -584,11 +537,29 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [20]
 
-LaTeX Warning: Reference `tab:mapping' on page 21 undefined on input line 41.
+LaTeX Warning: Reference `tab:compliance' on page 21 undefined on input line 7.
 
-) (../shared/sections/conclusion.tex
 
-LaTeX Warning: Reference `LastPage' on page 21 undefined on input line 1.
+
+Package natbib Warning: Citation `nist2020sp80053r5' on page 21 undefined on in
+put line 7.
+
+
+LaTeX Warning: Reference `lst:evidence' on page 21 undefined on input line 7.
+
+
+Package natbib Warning: Citation `kent2006sp80092' on page 21 undefined on inpu
+t line 25.
+
+
+LaTeX Warning: Reference `lst:evidence' on page 21 undefined on input line 25.
+
+
+LaTeX Warning: Reference `tab:chain' on page 21 undefined on input line 25.
+
+(../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
+
+LaTeX Warning: Reference `LastPage' on page 21 undefined on input line 32.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -597,13 +568,27 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[21]))
+[21]
+
+LaTeX Warning: Reference `tab:mapping' on page 22 undefined on input line 41.
+
+
+LaTeX Warning: Reference `LastPage' on page 22 undefined on input line 44.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[22]) (../shared/sections/conclusion.tex))
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
 
 
-LaTeX Warning: Reference `LastPage' on page 22 undefined on input line 55.
+LaTeX Warning: Reference `LastPage' on page 23 undefined on input line 55.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -612,7 +597,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[22] 
+[23] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux)
 
@@ -642,7 +627,7 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (22 pages, 275368 bytes).
+Output written on main.pdf (23 pages, 282057 bytes).
 Transcript written on main.log.
 
 
@@ -656,35 +641,7 @@ Database file #1: ../references_205.bib
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-texmf-
-dist/fonts/enc/dvips/base/8r.enc} <./Definitions/logo-mdpi-eps-converted-to.pdf
-> <./Definitions/logo-orcid.pdf>]
-
-Package natbib Warning: Citation `openbsd79pledge' on page 2 undefined on input
- line 4.
-
-
-Package natbib Warning: Citation `openbsd79unveil' on page 2 undefined on input
- line 4.
-
-
-Package natbib Warning: Citation `landlock2026docs' on page 2 undefined on inpu
-t line 4.
-
-
-Package natbib Warning: Citation `seccomp2026docs' on page 2 undefined on input
- line 4.
-
-
-Package natbib Warning: Citation `saltzer1975protection' on page 2 undefined on
- input line 4.
-
-
-Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
-ne 6.
-
-
-Package natbib Warning: Citation `jana2011txbox' on page 2 undefined on input l
+ned on input l
 ine 6.
 
 
@@ -1098,8 +1055,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[12] (../../results/204_Astra_review/generated/historical_security.tex)
-(../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+[12] (../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
+(../../results/204_Astra_review/generated/historical_security.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1107,7 +1064,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[13] (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1115,7 +1073,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[14]
+[14] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[15]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
@@ -1125,10 +1091,35 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[15 <../shared/figures/fig_ops_timeline.pdf>]
+[16 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
+
+Package natbib Warning: Citation `openbsd79unveil' on page 17 undefined on inpu
+t line 82.
+
+
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[17]
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
 (../shared/sections/results_agent.tex
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
+
+Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
+ line 9.
+
+
+Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
+ line 9.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1136,17 +1127,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[16] (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
-
-Package natbib Warning: Citation `shi2025progent' on page 17 undefined on input
- line 9.
-
-
-Package natbib Warning: Citation `wang2026mcppep' on page 17 undefined on input
- line 9.
-
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex
+[18] (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)
+) (../shared/sections/results_w14.tex
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1154,8 +1137,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[17] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
-(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+[19] (../../results/205_preprint_electronics/generated/tex/race_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
 (../shared/sections/discussion.tex
 
@@ -1165,15 +1147,16 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[18]
+[20]
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 21 undefined on in
 put line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 21 undefined on inpu
 t line 25.
 
+(../../results/205_preprint_electronics/generated/tex/evidence_example.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1181,8 +1164,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[19] (../../results/205_preprint_electronics/generated/tex/evidence_example.tex
-)
+[21]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1190,23 +1172,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[20]) (../shared/sections/conclusion.tex
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[21])) (./main.bbl
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[22]
+[22]) (../shared/sections/conclusion.tex)) (./main.bbl
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1230,7 +1196,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[25])
+[25]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[26])
 
 Package natbib Warning: There were undefined citations.
 
@@ -1241,7 +1215,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[26] 
+[27] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux
 
@@ -1270,29 +1244,13 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (26 pages, 301205 bytes).
+Output written on main.pdf (27 pages, 308035 bytes).
 Transcript written on main.log.
 
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-pgf/basiclayer/pgfcoregraphicstate.c
-ode.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
-s.code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
-ex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
-.code.tex)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
-x)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
-)
-(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
 tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
 x)
@@ -1536,8 +1494,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[12] (../../results/204_Astra_review/generated/historical_security.tex)
-(../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+[12] (../../results/205_preprint_electronics/generated/tex/effects_openbsd.tex)
+(../../results/204_Astra_review/generated/historical_security.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1545,7 +1503,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[13] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+[13] (../../results/205_preprint_electronics/generated/tex/binding_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/binding_openbsd.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1553,7 +1512,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[14]
+[14] (../../results/205_preprint_electronics/generated/tex/drift_linux.tex)
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[15]
 (../../results/205_preprint_electronics/generated/tex/perf_profiles_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_stages_linux.tex)
 
@@ -1563,10 +1530,22 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[15 <../shared/figures/fig_ops_timeline.pdf>]
+[16 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/205_preprint_electronics/generated/tex/perf_workloads_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/perf_startup_linux.tex)
+(../../results/205_preprint_electronics/generated/tex/perf_profiles_openbsd.tex
+)
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[17]
+(../../results/205_preprint_electronics/generated/tex/perf_startup_openbsd.tex)
 (../shared/sections/results_agent.tex
+(../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1574,9 +1553,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[16] (../../results/205_preprint_electronics/generated/tex/agent_q4b.tex)
-(../../results/205_preprint_electronics/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex
+[18] (../../results/205_preprint_electronics/generated/tex/agent_secondary.tex)
+) (../shared/sections/results_w14.tex
+(../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1584,8 +1563,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[17] (../../results/205_preprint_electronics/generated/tex/chain_linux.tex)
-(../../results/205_preprint_electronics/generated/tex/race_linux.tex)
+[19] (../../results/205_preprint_electronics/generated/tex/race_linux.tex)
 (../../results/205_preprint_electronics/generated/tex/rollout_conc_linux.tex)))
 (../shared/sections/discussion.tex
 
@@ -1595,15 +1573,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[18]
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[19] (../../results/205_preprint_electronics/generated/tex/evidence_example.tex
+[20] (../../results/205_preprint_electronics/generated/tex/evidence_example.tex
 )
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1612,7 +1582,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[20]) (../shared/sections/conclusion.tex
+[21]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1620,15 +1590,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[21])) (./main.bbl
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 24.18796pt, for example:
-(fancyhdr)                \setlength{\headheight}{24.18796pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
-
-[22]
+[22]) (../shared/sections/conclusion.tex)) (./main.bbl
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1652,7 +1614,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[25])
+[25]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1660,7 +1622,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[26] 
+[26])
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 24.18796pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.18796pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
+
+[27] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./main.aux) )
 (see the transcript file for additional information) </home/sam/.texlive2025/te
@@ -1675,7 +1645,7 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (26 pages, 306654 bytes).
+Output written on main.pdf (27 pages, 313131 bytes).
 Transcript written on main.log.
 
 

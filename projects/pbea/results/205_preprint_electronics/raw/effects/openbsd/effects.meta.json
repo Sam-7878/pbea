@@ -1,0 +1,41 @@
+{
+  "campaign": "P205-effects-linux",
+  "source_commit": "a791f66d8eedee4ba2548ae48cbf0d64b1eb0e79",
+  "platform": "openbsd-7.9",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:7d5a989e2ece31295fb3543ff4347d0a688548b34fc28fa3cc15debdab88d4be",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:a68bb0d6ca33921e02055e1af9652efe91c47ebd96a37f8fedc10384ebcd8945",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:90ffdf729d3a611c8048f81f4becc3f29c00ff296512e6c00cf816dbfd3ac393",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:567bac68308748e84858273ae8438634e6799181e546bfd8db73e97cbebceeb0",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:cfe53b3794d747ae646b36a60bfa6380f330f2fc02e83572c195d5a83a882146",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:a68bb0d6ca33921e02055e1af9652efe91c47ebd96a37f8fedc10384ebcd8945",
+      "backend": "openbsd-pledge-unveil-v1"
+    }
+  },
+  "spec_sha256": "54ebd443f60f5171df3d903e6e5fdd490a25f015fb9b0911860ad7dc3e8f588a",
+  "worker_sha256": "f3fb5951c5c4f93d7a27ce6160d39eef64bfe9b579e0f14b6b07a9aa81b81406",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "f3fb5951c5c4f93d7a27ce6160d39eef64bfe9b579e0f14b6b07a9aa81b81406",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea205-9674e33"
+    },
+    "p205_bench": {
+      "sha256": "e28d4a560a981732bd23fa7fd44172ca63edb4ce04664fd5c58ec4f203859484",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea205-9674e33"
+    }
+  }
+}

@@ -13,7 +13,7 @@
 - **F2 (계약이 probe에만 있음)**: 바인딩 검사를 요청 경로(`Verifier`와 205 worker)에 넣었다. 계층별 정책 파일, 운영자 reload, 2-worker 부분 rollout으로 실제 drift를 만들었다. B3에서 실제 잘못된 효과가 SF 150건, 증거 오귀속이 EM 1,020건 관측됐다. P는 둘 다 0건이고, 대가는 AF 870건이다.
 - **F3 (요청마다 schema 재컴파일)**: 확인됐다. legacy 경로 시간의 93%가 schema 단계였다. 최적화 후 bound 경로는 81.3 → 2.69 µs(30.2배 감소)이고, 바인딩 검사 비용은 측정 해상도 이하다.
 
-원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 26쪽, MDPI 26쪽, 한국어 읽기본 26쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
+원고는 shared 본문 하나에서 preprint판(중립 `article`)과 MDPI판(공식 class 무수정)을 함께 빌드한다(preprint 28쪽, MDPI 27쪽, 한국어 읽기본 27쪽, overfull 0, 미정의 참조 0, BibTeX 경고 0). 본문의 모든 결과 수치는 raw에서 생성한 매크로다.
 
 ## 2. 항목별 처리 결과
 
@@ -22,9 +22,9 @@
 | W00 | 완료 | `logs/start_state.txt`. 아키텍처 문서의 RFC 8785 표현 정정, Linux backend·바인딩 계약·모드 갱신(v1.1.0). 문서 이동(`docs/architecture/pbea/`)은 삭제본과 내용이 같아 의도된 이동으로 보고 커밋함 |
 | W01 | 완료 | `papers/shared/`(sections, figures, macros), `papers/preprints/main.tex`, `papers/mdpi_electronics/main.tex`. `evaluation/p205/build_papers.py`로 한 번에 빌드. `qa/source_split_diff.txt`에 의도된 차이 목록과 PDF 비교 |
 | W02 | 완료 | 기여 C1–C3을 실측과 연결, 특별호 연결(서론 1문단 + Discussion 1소절), 초록 192단어, 부정형 한정 밀도 29.2 → 14.3(1,000단어당), 같은 한계 표현은 각 3회 이하, 내부 작업 용어 0건 (`qa/manuscript_checks.json`) |
-| W03 | 완료 (Linux) | 요청 경로 바인딩, 계층별 정책 파일, D1–D6 + C1 + 정렬 A1/A2 × {B3, P} × 30. 동결 명세 `evaluation/p205/scenarios_binding.json`. identity 불일치는 actor 위반으로 세지 않도록 설계 변경(개발 중 발견) |
-| W04 | 완료 (Linux) | 프로파일 3종(legacy-204, compile-once, optimized), 단계 분해, 상태 1–8,192, 파일 I/O, loopback 전송, throughput, RSS, startup(경로 규칙 1–256, TCP 규칙 1–256). 블록 20개, 코어 고정 |
-| W05 | 완료 (Linux) / OpenBSD 미실행 | Landlock(경로·TCP 포트) + seccomp backend, 커널 self-test, 매핑표(의미 차이 포함). S0–S8, BT1, BT2 × 5모드 × 30 |
+| W03 | 완료 (Linux, OpenBSD) | 요청 경로 바인딩, 계층별 정책 파일, D1–D6 + C1 + 정렬 A1/A2 × {B3, P} × 30. 동결 명세 `evaluation/p205/scenarios_binding.json`. identity 불일치는 actor 위반으로 세지 않도록 설계 변경(개발 중 발견) |
+| W04 | 완료 (Linux, OpenBSD) | 프로파일 3종(legacy-204, compile-once, optimized), 단계 분해, 상태 1–8,192, 파일 I/O, loopback 전송, throughput, RSS, startup(경로 규칙 1–256, TCP 규칙 1–256). 블록 20개, 코어 고정 |
+| W05 | 완료 (Linux + OpenBSD 재측정) | Landlock(경로·TCP 포트) + seccomp backend, 커널 self-test, 매핑표(의미 차이 포함). S0–S8, BT1, BT2 × 5모드 × 30 |
 | W06 | 완료 (Linux) | O1–O7 × {B3, P} × 20. hot reload의 SF 창 ↔ AF 창 교환, restart-only 회수의 한계, 잘못된 배포의 startup 실패 |
 | W07 | 완료 | Qwen3-4B(10 시드), Ministral 3 14B(10 시드), Qwen3.8-27B(2 시드) × 5 episode × 5 모드. transcript 원문 보존. attempt1(Ministral 텍스트 tool call 미파싱) 보존 |
 | W08 | 완료 | `compliance_mapping.md`: NIST SP 800-53 Rev.5 통제 16개(OSCAL 5.2.0 원문) → 메커니즘 → 증거 필드 → 실험 → 공백. 원고 Table "compliance" |
@@ -42,6 +42,13 @@
 - 운영: hot reload(O2/O3) 동안 B3는 약 525 ms SF 창(시도당 32–33건), P는 같은 길이의 AF 창(시도당 97–98건). restart-only 회수(O4)는 둘 다 SF 창이 같다. O5–O7은 교체 worker가 ready 이전에 실패했고 기존 worker가 계속 서비스했다. 교체 비용은 약 26 ms, 누락된 evidence 0건.
 - 비용: legacy 81.3 µs → optimized 2.69 µs. P−B3 = −0.078 µs(구간 겹침). loopback 전송에서만 P가 23 µs 느렸고 bootstrap 구간이 겹치지 않아 원고에 그대로 보고했다. install 비용은 경로 규칙 1개 91 µs → 256개 1.11 ms.
 - agent: §4 참조.
+
+### OpenBSD 재측정 결과 (같은 worker, OpenBSD 7.9 게스트)
+
+- 효과군: Linux와 같은 역할 분담. 차이는 S4 B2(커널 endpoint 규칙 없음, 30/30 전송 성공)와 S3(helper 경로가 unveil 밖이라 ENOENT, pledge exec 제한까지 가지 않음).
+- drift: B3 SF 150건, EM 1,080건, P SF·EM 0건, AF 870건. D1 B3 AF는 30건(Linux 60건)으로, 파트너 endpoint가 OpenBSD에서는 계속 열려 있었기 때문이다.
+- 비용: legacy 215.5 µs(204 보관값 215–223 µs와 일치) → optimized 11.8 µs(18.2배), 스키마 비중 91%, P−B3 0.2 µs(블록 범위 안). unveil 64개 설치 3.9 ms. 256개는 20/20 블록에서 E2BIG(프로세스당 unveil 경로 제한)로 시작 실패(fail-closed).
+- loopback 전송(net-io)은 OpenBSD 게스트에서 빠른 재연결이 TIME_WAIT 속에서 멈춰 측정하지 못했다(`openbsd_attempt2` 보존). OpenBSD 게스트는 CPU 고정 없음.
 
 ## 4. LLM agent case study
 
@@ -68,7 +75,6 @@
 
 ## 6. 하지 못한 것과 이유
 
-- **OpenBSD 재측정**: VM(192.168.1.103)은 네트워크로 닿지만 SSH 키가 passphrase로 보호되어 있고 ssh-agent가 없었다. 러너는 OpenBSD에서도 그대로 동작하도록 만들었다(정책 생성 시 `os_backend=openbsd`). 저자가 `ssh-agent -a ~/.ssh/agent/pbea205.sock`과 `ssh-add`를 실행하면 binding/effects/perf를 OpenBSD에서 다시 실행할 수 있다. 원고는 OpenBSD 수치를 204 보관 corpus 재분석으로만 제시하고, 이 한계를 Limitations에 적었다.
 - 특별호 페이지는 에이전트의 자동 접근이 차단되어(403), 사용자가 첨부한 페이지 PDF로 확인했다.
 
 ## 7. 참고 사항
@@ -85,4 +91,4 @@
 - **한국어 읽기본**: `projects/pbea/papers/korean/`(LuaLaTeX, luatexko, 나눔명조·나눔고딕). 본문만 번역하고 그림·표·캡션·알고리즘은 영문 그대로 두며, 수치는 영문판과 같은 `\V{}` 매크로를 쓴다. 빌드: `build_papers.py`가 세 판본을 함께 빌드한다.
 - **논문 이미지·PDF 비공개**: QA 페이지 이미지와 빌드 PDF(204·205)를 git 추적에서 빼고 `projects/pbea/papers/build/`(git-ignored)로 옮겼다. `.gitignore`에 결과 폴더 이미지·출력 규칙을 추가했다. 이후 빌드·QA·패키징 출력도 이 폴더에 쓴다. 단, push되지 않은 이전 로컬 커밋들(c9572b2 등)에는 205 QA 이미지가 남아 있고, 204 이미지는 이미 GitHub에 push된 이력에 있다.
 - **브랜치**: 사용자 지시에 따라 `task-205-preprint-electronics`를 `main`에 fast-forward했다. 병합 전 `main` 작업 트리의 미커밋 변경(줄바꿈만 바뀐 `.gitignore`·아키텍처 문서, W14 진행분)은 `git stash`의 `stash@{0}`에 보존했다. W14 파일은 그 stash에서 복원했으며, stash는 지우지 않았다.
-- **OpenBSD**: ssh-agent를 sudo로 띄워 소켓이 root 소유가 되었다. root agent(PID 106978)를 종료하고 소켓을 지운 뒤 sudo 없이 다시 실행해야 한다. 이번에는 재측정하지 못했다.
+- **OpenBSD 재측정 (완료)**: 사용자가 ssh-agent를 다시 띄운 뒤 수행했다. 커밋 9674e33의 소스(Rust·protocol은 이후 커밋과 동일)를 VM에서 빌드했고(rustc 1.94.1), VM에서 `cargo test --workspace` 90개가 통과했다(`logs/openbsd_tests.log`). VM에 Python과 git이 없어 하네스는 Linux에서 SSH로 원격 구동했다(`PBEA_REMOTE`). 결과는 `raw/{effects,binding_v2,perf_v2}/openbsd/`에 있으며, 첫 perf 시도(`openbsd_attempt1`, taskset 미존재로 전 블록 실패)는 보존했다. 시간축 운영 시나리오, agent, W14는 Linux에서만 수행했다.
