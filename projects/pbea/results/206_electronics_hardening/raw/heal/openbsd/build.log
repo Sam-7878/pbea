@@ -1,99 +1,99 @@
    Compiling proc-macro2 v1.0.107
    Compiling quote v1.0.47
    Compiling unicode-ident v1.0.24
-   Compiling autocfg v1.5.1
    Compiling stable_deref_trait v1.2.1
+   Compiling autocfg v1.5.1
    Compiling serde_core v1.0.229
    Compiling version_check v0.9.5
    Compiling libc v0.2.189
    Compiling cfg-if v1.0.4
    Compiling serde v1.0.229
-   Compiling smallvec v1.15.2
-   Compiling memchr v2.8.3
    Compiling litemap v0.8.3
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.15.2
    Compiling num-traits v0.2.19
    Compiling writeable v0.6.4
    Compiling generic-array v0.14.7
-   Compiling icu_properties_data v2.3.0
-   Compiling icu_normalizer_data v2.3.0
    Compiling utf8_iter v1.0.4
-   Compiling getrandom v0.3.4
+   Compiling icu_normalizer_data v2.3.0
+   Compiling icu_properties_data v2.3.0
+   Compiling getrandom v0.4.3
    Compiling parking_lot_core v0.9.12
    Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.56
+   Compiling getrandom v0.3.4
    Compiling typenum v1.20.1
    Compiling ref-cast v1.0.27
-   Compiling getrandom v0.4.3
-   Compiling zerocopy v0.8.56
    Compiling syn v3.0.4
    Compiling syn v2.0.119
    Compiling num-integer v0.1.47
    Compiling aho-corasick v1.1.5
-   Compiling num-bigint v0.4.8
    Compiling ahash v0.8.12
    Compiling regex-syntax v0.8.11
-   Compiling scopeguard v1.2.0
+   Compiling num-bigint v0.4.8
    Compiling serde_json v1.0.151
+   Compiling scopeguard v1.2.0
    Compiling lock_api v0.4.14
    Compiling num-iter v0.1.46
-   Compiling num-rational v0.4.2
    Compiling num-complex v0.4.6
    Compiling synstructure v0.13.2
+   Compiling num-rational v0.4.2
    Compiling zerovec-derive v0.11.6
    Compiling displaydoc v0.2.7
-   Compiling serde_derive v1.0.229
    Compiling zerofrom-derive v0.1.7
    Compiling yoke-derive v0.8.2
-   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive v1.0.229
    Compiling zerofrom v0.1.8
+   Compiling ref-cast-impl v1.0.27
    Compiling regex-automata v0.4.18
-   Compiling once_cell v1.21.4
-   Compiling bit-vec v0.8.0
    Compiling yoke v0.8.3
+   Compiling bit-vec v0.8.0
    Compiling itoa v1.0.18
    Compiling zerovec v0.11.8
    Compiling zerotrie v0.2.5
+   Compiling once_cell v1.21.4
    Compiling borrow-or-share v0.2.4
    Compiling bit-set v0.8.0
-   Compiling uuid v1.26.0
    Compiling num v0.4.3
    Compiling parking_lot v0.12.5
    Compiling tinystr v0.8.4
-   Compiling icu_locale_core v2.3.0
    Compiling potential_utf v0.1.6
-   Compiling crypto-common v0.1.7
-   Compiling block-buffer v0.10.4
    Compiling icu_collections v2.3.0
+   Compiling icu_locale_core v2.3.0
+   Compiling uuid v1.26.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling icu_provider v2.3.1
    Compiling vsimd v0.8.0
    Compiling percent-encoding v2.3.2
-   Compiling thiserror v2.0.20
-   Compiling icu_provider v2.3.1
-   Compiling fluent-uri v0.3.2
-   Compiling outref v0.5.2
    Compiling lazy_static v1.5.0
-   Compiling fraction v0.15.4
-   Compiling uuid-simd v0.8.0
-   Compiling icu_normalizer v2.3.0
+   Compiling outref v0.5.2
+   Compiling thiserror v2.0.20
    Compiling icu_properties v2.3.0
-   Compiling referencing v0.33.0
+   Compiling icu_normalizer v2.3.0
+   Compiling uuid-simd v0.8.0
+   Compiling fluent-uri v0.3.2
    Compiling email_address v0.2.9
-   Compiling fancy-regex v0.16.2
+   Compiling fraction v0.15.4
    Compiling regex v1.13.1
+   Compiling referencing v0.33.0
+   Compiling fancy-regex v0.16.2
    Compiling digest v0.10.7
+   Compiling idna_adapter v1.2.2
    Compiling thiserror-impl v2.0.20
    Compiling cpufeatures v0.2.17
-   Compiling base64 v0.22.1
-   Compiling idna_adapter v1.2.2
    Compiling idna v1.1.0
+   Compiling base64 v0.22.1
    Compiling num-cmp v0.1.0
    Compiling bytecount v0.6.9
    Compiling sha2 v0.10.9
-   Compiling anyhow v1.0.104
+   Compiling iana-time-zone v0.1.65
    Compiling jsonschema v0.33.0
    Compiling hex v0.4.3
-   Compiling iana-time-zone v0.1.65
+   Compiling anyhow v1.0.104
    Compiling chrono v0.4.45
-   Compiling poa-protocol v0.1.0 (/home/sam/pbea206-a4b156f/crates/poa-protocol)
-   Compiling poa-core v0.1.0 (/home/sam/pbea206-a4b156f/crates/poa-core)
-   Compiling poa-sandbox v0.1.0 (/home/sam/pbea206-a4b156f/crates/poa-sandbox)
-   Compiling poa-verifier-example v0.1.0 (/home/sam/pbea206-a4b156f/crates/poa-verifier-example)
-    Finished `release` profile [optimized] target(s) in 55.49s
+   Compiling poa-protocol v0.1.0 (/home/sam/pbea206-8788bb4/crates/poa-protocol)
+   Compiling poa-core v0.1.0 (/home/sam/pbea206-8788bb4/crates/poa-core)
+   Compiling poa-sandbox v0.1.0 (/home/sam/pbea206-8788bb4/crates/poa-sandbox)
+   Compiling poa-verifier-example v0.1.0 (/home/sam/pbea206-8788bb4/crates/poa-verifier-example)
+    Finished `release` profile [optimized] target(s) in 52.32s
