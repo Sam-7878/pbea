@@ -25,6 +25,10 @@ RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint
 # Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
 LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics", "korean": "PBEA_preprint_ko"}
+# Task 206: Supplementary Materials (cross-referenced with xr) are built before
+# and again after the editions when the folder exists.
+if (PAPER / "supplement/main.tex").exists():
+    EDITIONS = {"supplement": "PBEA_supplement", **EDITIONS}
 # PBEA_EDITIONS="dir:pdfname,..." builds other edition folders (e.g. frozen snapshots) instead.
 if os.environ.get("PBEA_EDITIONS"):
     EDITIONS = dict(x.split(":", 1) for x in os.environ["PBEA_EDITIONS"].split(","))
@@ -83,7 +87,10 @@ def main():
     (RES / "logs").mkdir(parents=True, exist_ok=True)
     (LOCAL / "output").mkdir(parents=True, exist_ok=True)
     summary = {}
-    for ed, pdfname in EDITIONS.items():
+    order = list(EDITIONS.items())
+    if "supplement" in EDITIONS and not a.only:
+        order.append(("supplement", EDITIONS["supplement"]))
+    for ed, pdfname in order:
         if a.only and a.only != ed:
             continue
         cwd = PAPER / ed
