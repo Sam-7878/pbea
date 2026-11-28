@@ -348,6 +348,8 @@ def sync(path: pathlib.Path) -> None:
 
 
 def cpu_pin_prefix(core: str) -> list[str]:
+    if os.environ.get("PBEA_REMOTE"):  # worker host is remote (OpenBSD: no affinity tool)
+        return []
     return ["taskset", "-c", core] if shutil.which("taskset") else []
 
 
