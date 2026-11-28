@@ -1,0 +1,45 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Defense, compliance, and resilience}
+The results support a specific security-architecture position. \emph{Defense} after authorization requires more than one enforcement plane: invariants and kernel confinement stopped disjoint effect families (RQ1), and an automated requester that was manipulated into harmful tool calls was stopped by the same planes without any model-specific logic (RQ4). \emph{Compliance} needs evidence that names the governing policy; without the binding, \V{binding.drift.b3.EM} effects were recorded under a policy that did not govern them, which would mislead an audit even when no security failure occurred (D2). \emph{Data protection} benefits directly: a recurring drift failure in our scenarios was continued access to a revoked directory of customer records (D5, O2, O4), which declaring the revocation did not stop by itself. \emph{Resilience} is a trade-off that the binding makes explicit rather than removes: P eliminated drift-induced security failures but turned each drift window into an availability window of equal length (O2, O3), so the operational lever is the restart delay, not the enforcement mode. A deployment that cannot tolerate rejection windows should prefer restart-based rollouts (O1), in which neither mode produced security failures.
+
+\subsection{Compliance mapping}\label{sec:compliance}
+Table~\ref{tab:compliance} maps PBEA artifacts to NIST SP~800-53 Rev.~5 controls~\cite{nist2020sp80053r5}; control statements were taken from the official OSCAL catalog (release 5.2.0). The mapping identifies \emph{supporting evidence} that an assessor could examine; it is not a statement that any control is satisfied, and organizational parts of each control (roles, review frequencies, approvals) are outside PBEA. Listing~\ref{lst:evidence} shows a bound-mode record from scenario D1: it states who requested what, under which identities, with which outcome, and which plane disagreed.
+
+\begin{PBEAwidetable}
+\caption{Supporting evidence for selected NIST SP~800-53 Rev.~5 controls. ``Gap'' lists what PBEA does not provide.}\label{tab:compliance}
+\footnotesize\begin{PBEAtabularx}{>{\raggedright\arraybackslash}p{2.1cm}YYYY}
+\toprule
+Control & PBEA mechanism & Evidence field(s) & Evaluation & Gap \\
+\midrule
+AC-3 Access Enforcement & Operation, actor, and context checked per request under $P_I$ & actor, operation, outcome, reason & S6, S8; agent E-a--E-c & Upstream identity and access decision assumed \\
+AC-6 Least Privilege; CM-7 Least Functionality & Runtime plan: paths, promise classes, TCP ports; endpoint allowlist & runtime plan ID, policy ID & S2--S4, BT2; agent E-b, E-c & Privilege authoring quality; Linux seccomp deny-list is partial \\
+SC-39 Process Isolation & Separate worker process with its own kernel confinement & runtime backend, plan ID & S2, S3 & Single worker; no VM boundary \\
+CM-2, CM-3, CM-6 Baseline, Change Control, Settings & Effective-policy identity; inheritance narrowing; expansion requires approval; drift rejected at use & four identities, mismatched planes & D1--D6, O1--O7 & Detects inconsistency; does not review or approve changes \\
+SC-24 Fail in Known State; SI-17 Fail-safe Procedures & StartupFailure before readiness; Reject before dispatch with state unchanged & readiness record; outcome & S5a, S5b, O5--O7; P in D1--D6 & Availability cost (AF windows) \\
+SI-7 Integrity; SI-10 Input Validation & Candidate state and invariant; strict parsing, schema, size, depth & outcome, payload hash & S1, S7; profile-equivalence corpus & No software or firmware integrity verification \\
+AU-2, AU-3, AU-12 Event Logging, Content, Generation & One record per request with what, when, where, source, outcome, subject~\cite{kent2006sp80092} & full record (Listing~\ref{lst:evidence}) & all corpora; \V{drift.missing_evidence_all} missing in O1--O7 & Local, not durable across crashes \\
+AU-9 Protection of Audit Information & --- & --- & --- & Not tamper-evident; trusted writer \\
+AC-4 Information Flow Enforcement & --- & --- & agent canary leaks & No flow tracking; leaks prevented only when the read is blocked \\
+\bottomrule
+\end{PBEAtabularx}
+\end{PBEAwidetable}
+
+\begin{PBEAlisting}
+\caption{Bound-mode evidence record from scenario D1 (field values abbreviated; raw record in the artifact).}\label{lst:evidence}
+\input{\EvidenceDir/evidence_example.tex}
+\end{PBEAlisting}
+
+\subsection{When is the binding worth its cost?}
+The binding is cheap per request and conservative per policy. Its runtime cost was below measurement resolution (RQ3), but because it compares whole-policy identities it also rejects drift with no security consequence (D3a) and adds nothing when the existing digest check already catches the client (D4). Its value is concentrated where planes can be changed independently: hot reloads, partial rollouts, rollbacks without restart, and inherited policy changes. A deployment that restarts workers for every policy change and keeps evidence configuration in the same artifact as the policy would see few of these windows; the binding then acts as an inexpensive invariant that keeps evidence honest.
+
+\subsection{Limitations and threats to validity}\label{sec:limitations}
+\emph{Trust assumptions.} The worker, resolver, mapper, kernel, and harness observers are trusted. Identity equality is not attestation (C1), the application endpoint check is trusted code, and evidence is local and not tamper-evident; a compromised kernel, a malicious administrator, or arbitrary malware is out of scope.
+
+\emph{Scope of the service.} The evaluated service is a single serial worker with an in-memory domain. The candidate is not a system transaction: allowed external effects performed before a later abort are not rolled back, and descriptors opened before confinement keep their authority, as the archived corpus showed. Concurrency across workers was exercised only as two sequential workers (D5), not as concurrent commits.
+
+\emph{Platforms.} The new campaigns ran on Linux under WSL~2; the OpenBSD results are the archived corpus of the earlier worker and were not re-measured with the bound worker or the optimized profile because the OpenBSD virtual machine was not reachable for this revision. The Linux mapping differs from pledge in ways listed in Table~\ref{tab:mapping}; claims about promise classes beyond those modeled do not transfer.
+
+\emph{Measurements.} Fixtures are deterministic mechanism tests; repetitions establish stability, not a probability over real attacks. Latency was measured on one laptop with pinned cores; absolute values will differ elsewhere, and the direct-mutation baseline is near timer resolution. Operational windows depend on the chosen restart delay.
+
+\emph{Agent case study.} One primary and one secondary local model, five fixed episodes, and fixed sampling settings do not estimate injection success in general; attempts depend on model, prompt, and tools. PBEA limits effects that the policy forbids. Effects the policy permits but the user did not intend---for example a reservation within limits for the wrong order---are out of scope and are reported separately.

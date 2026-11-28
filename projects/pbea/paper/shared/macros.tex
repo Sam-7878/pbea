@@ -1,0 +1,10 @@
+% Shared macros. Each edition defines \EvidenceDir, \HistoricalDir, \FigDir,
+% \SectionDir and the float environments PBEAtable, PBEAwidetable,
+% PBEAfigure, PBEAalgorithm, PBEAlisting and PBEAtabularx before loading this.
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\input{\EvidenceDir/numbers.tex}
+\input{\EvidenceDir/agent_numbers.tex}
+\newif\ifPBEAfinal
+\newcommand{\AuthorTODO}[1]{\ifPBEAfinal\errmessage{Unresolved author item: #1}\else\textcolor{red}{[AUTHOR TO CONFIRM: #1]}\fi}
+\lstset{columns=fullflexible,keepspaces=true,showstringspaces=false}

@@ -1,0 +1,30 @@
+\section{Implementation}\label{sec:implementation}
+
+\subsection{Code structure}
+The Rust workspace keeps four crates: a domain-blind core with typed transition outcomes and the candidate pipeline, a protocol crate with strict policy types, inheritance resolution, and normalization, a sandbox crate with the kernel backends, and an example crate with domain hooks, the bound worker, and the evaluation binaries. The evaluated service is a serial in-memory inventory (total ten units, conservation invariant $available+\sum reserved=total$) with document reads, report writes, and report sends to loopback endpoints. Strict parsing rejects duplicate JSON members before deserialization; tests cover nested duplicates, trailing input, ordered-array preservation, and inheritance narrowing and expansion rules.
+
+\subsection{Kernel backends}
+The OpenBSD backend calls \texttt{unveil} for each normalized path, locks the table, and calls \texttt{pledge} with the sorted promise string; an empty path set first masks the root, because locking alone would leave the filesystem visible. The Linux backend requires Landlock ABI~5 as a hard requirement and fails startup otherwise. It installs a filesystem ruleset whose handled rights are all filesystem rights, with per-path rules derived from the unveil permissions intersected with the promised classes (\texttt{rpath}, \texttt{wpath}, \texttt{cpath}, \texttt{exec}); a second ruleset restricts TCP \texttt{connect} and \texttt{bind} to the ports of the policy's outbound and inbound rules; and a seccomp-BPF filter returns \texttt{EPERM} for system calls of promise classes that are absent (\texttt{inet}, \texttt{unix}, \texttt{exec}, and \texttt{fork}/\texttt{vfork} for \texttt{proc}). A child-process self-test verifies each rule class against the real kernel. Table~\ref{tab:mapping} lists the correspondence and the differences that limit cross-platform claims.
+
+\begin{PBEAwidetable}
+\caption{Runtime-plan mapping on the two kernels. Differences are reported, not hidden.}\label{tab:mapping}
+\footnotesize\begin{PBEAtabularx}{>{\raggedright\arraybackslash}p{2.3cm}YYY}
+\toprule
+Policy element & OpenBSD 7.9 & Linux (Landlock ABI 5, seccomp) & Consequence \\
+\midrule
+Path rights \texttt{r/w/x/c} & \texttt{unveil} rights on path and descendants & Landlock read, write/truncate/ioctl, execute, make/remove/refer rights beneath path; file-only rights for regular files & Comparable pathname semantics; Landlock checks the resolved file, so symlinks out of an allowed tree are denied on both \\
+Promise classes & \texttt{pledge} allow-list of classes & Path rights intersected with \texttt{rpath}, \texttt{wpath}, \texttt{cpath}, \texttt{exec}; seccomp deny-list for \texttt{inet}, \texttt{unix}, \texttt{exec}, \texttt{fork}/\texttt{vfork} & Linux allows unmodeled system calls; \texttt{clone}/\texttt{clone3} are not filtered \\
+Network endpoints & No kernel endpoint rule; application predicate & TCP connect/bind restricted by port; address checked by the application & Linux adds kernel enforcement of ports; UDP and raw sockets only removed without \texttt{inet} \\
+Violation & \texttt{SIGABRT} (pledge) or \texttt{ENOENT}/\texttt{EACCES} (unveil) & \texttt{EACCES} (Landlock), \texttt{EPERM} (seccomp) & Linux violations are recoverable errors, OpenBSD pledge violations terminate \\
+Lock & \texttt{unveil(NULL,NULL)}; pledge irreversible & Rulesets and filters are irreversible; \texttt{no\_new\_privs} set & Equivalent monotonicity \\
+Scope & Process-wide & Calling thread and future children & Installed while single-threaded \\
+Plan identifier & Hash of pledge, unveil plan, network policy, lock & Hash of the Landlock and seccomp call plan & Platform-specific plan IDs for one policy \\
+\bottomrule
+\end{PBEAtabularx}
+\end{PBEAwidetable}
+
+\subsection{Request path and implementation cost}
+The bound worker implements Algorithm~\ref{alg:execution}. The earlier PBEA implementation compiled the JSON Schema validator for every request and parsed request bytes four times (twice for logging fields, once for validation, once for the evidence identifier). We kept that behavior as an explicit \emph{legacy} profile and added a \emph{compile-once} profile (validator compiled at startup) and an \emph{optimized} profile (compile once and parse once). A test replays a corpus of benign, malformed, oversized, deeply nested, wrong-digest, fault-injected, and repeated-violation requests through all profiles, bound and unbound, and requires identical outcomes, audit fields, domain state, and trust state. Instrumented builds record per-stage durations in a run separate from the latency benchmark.
+
+\subsection{Deployment and operator interface}
+The worker reads \texttt{transition/}, \texttt{runtime/}, and \texttt{evidence/} directories, each with its own base and active policy files, so that drift is produced by real file rollouts and real inheritance resolution rather than by editing identifiers in memory. An operator channel can reload the transition or evidence configuration; a runtime reload is refused because the kernel plan cannot be widened. A control-plane mode prints the identities and plan of a deployment without installing it, which the evaluation uses as the source of policy identifiers.

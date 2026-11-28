@@ -102,6 +102,19 @@ def main():
     meta = pf.get("meta", {})
     v["perf.blocks"] = fmt(meta.get("blocks", 0))
     v["perf.cpu"] = meta.get("cpu_model", "unknown").replace("(R)", "").replace("(TM)", "")
+    # archived OpenBSD corpus (Task 204 canonical metrics; reanalyzed, not merged)
+    h204 = res.parent / "204_Astra_review/generated"
+    hm = json.loads((h204 / "historical_metrics.json").read_text())
+    nm = json.loads((h204 / "metrics.json").read_text())
+    v["hist.records"] = fmt(sum(hm[m]["effect_families"]["benign_preservation"]["S0_BRSR"]["denominator"] * 9 for m in hm))
+    v["hist.native_records"] = fmt(nm["security_records"])
+    cc = hm["full-pbea"]["effect_families"]["runtime_capability_containment"]["aggregate_CCR"]
+    v["hist.P.contained"] = fmt(cc["numerator"])
+    v["hist.P.contained_of"] = fmt(cc["denominator"])
+    guarded = [nm["timing_us"]["state1"][m]["p50"] for m in ("transition-only", "full-pbea", "unbound-composition")]
+    if guarded:
+        v["hist.guarded.p50.min"] = fmt(min(guarded), 0)
+        v["hist.guarded.p50.max"] = fmt(max(guarded), 0)
     # platform / spec metadata
     bplat = P.get("binding", {}).get("platform", "linux-unknown")
     v["meta.linux.kernel"] = bplat.split("-", 1)[1].split("-microsoft")[0] if "-" in bplat else bplat

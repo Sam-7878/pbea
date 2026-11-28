@@ -1,0 +1,70 @@
+\section{Results}\label{sec:results}
+
+\subsection{RQ1: distinct effect boundaries on both kernels}\label{sec:res-effects}
+Table~\ref{tab:effects} reports the Linux corpus (\V{effects.rows} trials). Transition checks stop the invariant violation (S1), the unlisted endpoint (S4), and the digest mismatch (S8) and produce quarantine after repeated violations (S6); kernel confinement stops the undeclared read (S2), helper execution (S3), and the symlink traversal (BT2). Neither plane substitutes for the other, and B3 and P are identical in this aligned deployment. Two Linux-specific observations follow from Table~\ref{tab:mapping}: in B2, the unlisted endpoint is also refused by the Landlock TCP rule, whereas OpenBSD has no kernel endpoint rule; and a missing runtime resource (S5b) fails only the modes that install a runtime plan, while a malformed policy (S5a) fails every mode before readiness. The fault injected after candidate creation (S7) left the state unchanged in every guarded run; B0 and B2 have no candidate stage, so S7 does not apply to them.
+
+\begin{PBEAtable}
+\caption{Effect families on Linux (Landlock/seccomp backend), as successes/trials. N/A: no candidate stage.}\label{tab:effects}
+\centering\input{\EvidenceDir/effects_linux.tex}
+\end{PBEAtable}
+
+The archived OpenBSD corpus shows the same division of labor (Table~\ref{tab:hist}): Transition-only prevented S1 but not S2--S4, Runtime-only did the reverse, and the composition prevented both, with all \V{hist.P.contained} of \V{hist.P.contained_of} prohibited runtime effects contained in P. We reanalyzed the archived records rather than merging them, because the platform, worker, and fixtures differ.
+
+\begin{PBEAtable}
+\caption{Archived OpenBSD~7.9 effect families (earlier worker; \V{hist.records} records), as numerator/denominator.}\label{tab:hist}
+\centering\input{\HistoricalDir/historical_security.tex}
+\end{PBEAtable}
+
+\subsection{RQ2: what drift does without the binding}\label{sec:res-binding}
+Table~\ref{tab:binding} reports the drift scenarios (30 trials each; \V{binding.rows} request records). In the aligned deployments A1 and A2, B3 and P behaved identically. Across the seven drift scenarios, unbound composition produced \V{binding.drift.b3.SFnoC1} security failures and \V{binding.drift.b3.EM} misattributed evidence records; bound composition produced none of either and instead rejected \V{binding.drift.p.AF} requests that the declared policy permits.
+
+\begin{PBEAtable}
+\caption{Deployment drift on Linux: security failures (SF), availability failures (AF), evidence misattribution (EM), and rejected requests from stale clients (Stale), summed over 30 trials.}\label{tab:binding}
+\centering\input{\EvidenceDir/binding_linux.tex}
+\end{PBEAtable}
+
+The failures in B3 are concrete and come from distinct code paths. In D1, the runtime file alone moved to v2 while the service declared v1: the worker read the new catalog directory, which v1 does not grant (\V{binding.D1.b3.SF} SF), was refused the customer records and the partner endpoint that v1 still grants (\V{binding.D1.b3.AF} AF), and recorded every effect under v1. In D3b, the parent policy revoked the agent's inherited right to send reports; the runtime was restarted and re-resolved, but the transition plane and its client kept the old resolution, so both report sends were dispatched (\V{binding.D3b.b3.SF} SF). The child policy file was unchanged in both D3 scenarios---only the real inheritance resolution differed. In D5, the hot-reloaded second worker read revoked customer records through its old runtime plan in every trial (\V{binding.D5.b3.SF} SF), while the restarted first worker behaved correctly. In D6, a rollback by reload left a worker whose kernel plan still granted the catalog directory. The earlier evaluation's ``inheritance drift'' case had changed the same field as its runtime-epoch case and was therefore not an independent cause; D3a and D3b replace it.
+
+Three results bound the value of the binding. First, D4 (a stale client) was rejected in both modes by the request/transition digest check that B3 already has; the binding adds nothing there. Second, in D3a the parent change touched only operations, so the old and new runtime plans were byte-identical; B3 produced no wrong effect and P still rejected \V{binding.D3a.p.AF} permitted requests, an availability cost without a security benefit that follows from binding the whole policy rather than the plan (Section~\ref{sec:design}). Third, C1 shows the limit of identity checks: with equal identities and a faulty mapper, both modes read the outside file (\V{binding.C1.b3.SF} and \V{binding.C1.p.SF} of \V{binding.C1.p.trials} trials).
+
+\subsection{RQ2: resilience over the policy lifecycle}\label{sec:res-ops}
+Table~\ref{tab:ops} reports the operational scenarios. A restart-based rollout (O1) produced no SF in either mode; the only rejections occurred while clients already held the new digest and the replacement worker was not yet ready (median \V{drift.O1.b3.replacement_ms_median}~ms spawn-to-ready). Hot reload changed the picture. During the 500~ms between reload and restart, unbound composition kept serving revoked customer reads (O2) or no-longer-granted catalog reads (O3) and refused newly granted ones; bound composition turned the whole window into rejections. Fail-closed thus trades a security-failure window for an availability window of the same length, and the length is set by the operator's restart delay plus a replacement time of about \V{drift.O2.p.replacement_ms_median}~ms. When a revocation is applied only by restart (O4), both modes serve the revoked read until the replacement is ready, because the old worker is internally consistent; the binding cannot shorten a window that no plane is aware of. Malformed, privilege-expanding, and resource-missing policies (O5--O7) failed before readiness in both modes, and the old worker continued without SF or AF. Every request in every operational trial produced an evidence record (\V{drift.missing_evidence_all} missing records in total).
+
+\begin{PBEAtable}
+\caption{Operational scenarios (median per trial over \V{ops.reps} trials). Windows are measured from the operator action.}\label{tab:ops}
+\centering\resizebox{\linewidth}{!}{\input{\EvidenceDir/drift_linux.tex}}
+\end{PBEAtable}
+
+\begin{PBEAfigure}
+\centering\includegraphics[width=\linewidth]{\FigDir/fig_ops_timeline.pdf}
+\caption{Hot-reload rollout (O2): security and availability failures per 25~ms bin, summed over trials. The operator reloads at 300~ms and the replacement worker is spawned at 800~ms.}\label{fig:ops}
+\end{PBEAfigure}
+
+\subsection{RQ3: cost of the contract}\label{sec:res-cost}
+Table~\ref{tab:profiles} separates design cost from implementation cost. With the inherited per-request schema compilation, the bound path took \V{perf.A.full.legacy-204.state1.med}~$\mu$s (median of \V{perf.blocks} block medians), close to the transition-only and unbound paths. The stage decomposition (Table~\ref{tab:stages}) attributes \V{stage.full.legacy-204.schemaShare}\% of that time to schema validation. Compiling the validator once at startup and parsing each request once reduced the bound path to \V{perf.A.full.optimized.state1.med}~$\mu$s (block range \V{perf.A.full.optimized.state1.lo}--\V{perf.A.full.optimized.state1.hi}), a \V{perf.ratio.full.legacy_over_opt}-fold reduction, and raised single-worker throughput from \V{perf.A.full.legacy-204.state1.ops} to \V{perf.A.full.optimized.state1.ops} operations per second; the profile-equivalence test confirmed identical outcomes. The remaining cost relative to direct mutation is \V{perf.delta.p_minus_b0.opt}~$\mu$s per request. Because direct mutation (\V{perf.A.access-only.optimized.state1.med}~$\mu$s) is within a few empty-timer intervals (median \V{perf.A.access-only.optimized.state1.timer}~ns), ratios against it are unstable and we report absolute increments.
+
+\begin{PBEAtable}
+\caption{Per-request latency on Linux by mode and implementation profile (one asset).}\label{tab:profiles}
+\centering\input{\EvidenceDir/perf_profiles_linux.tex}
+\end{PBEAtable}
+
+\begin{PBEAtable}
+\caption{Stage decomposition of the bound path, median of block medians in $\mu$s (instrumented run).}\label{tab:stages}
+\centering\input{\EvidenceDir/perf_stages_linux.tex}
+\end{PBEAtable}
+
+The binding itself was not measurable: the difference between P and B3 was \V{perf.delta.p_minus_b3.state1}~$\mu$s at one asset and \V{perf.delta.p_minus_b3.io}~$\mu$s with a file read, inside the block-to-block spread, and the instrumented identity stage took \V{stage.full.optimized.identity}~$\mu$s. Table~\ref{tab:workloads} shows that cost did not grow with domain size up to 8,192 assets (the candidate is a tuple in this path), that an allowed file read added \V{perf.delta.io_minus_state1.full}~$\mu$s to the bound path, and that loopback sends are dominated by connection setup, where the P--B3 difference (\V{perf.delta.p_minus_b3.net}~$\mu$s) is within the large variance of that workload. Startup cost depends on policy size (Table~\ref{tab:startup}): installing 1 path rule took \V{startup.1.1.install}~$\mu$s and 256 path rules \V{startup.256.1.install}~$\mu$s, while 256 TCP rules took \V{startup.1.256.install}~$\mu$s; the in-process total stayed near \V{startup.1.1.inproc}~ms, dominated by policy loading. The peak resident set of a benchmark process was \V{perf.A.full.optimized.state1.rss}~KiB.
+
+\begin{PBEAtable}
+\caption{Latency by workload (optimized profile, $\mu$s).}\label{tab:workloads}
+\centering\input{\EvidenceDir/perf_workloads_linux.tex}
+\end{PBEAtable}
+
+\begin{PBEAtable}
+\caption{Startup and installation cost by policy size (median of 20 process blocks).}\label{tab:startup}
+\centering\input{\EvidenceDir/perf_startup_linux.tex}
+\end{PBEAtable}
+
+For context, the archived OpenBSD benchmark of the earlier implementation (legacy profile) reported pooled medians of \V{hist.guarded.p50.min}--\V{hist.guarded.p50.max}~$\mu$s for the guarded modes with one asset; its magnitude relative to the Linux legacy measurement is consistent with the same schema-compilation cost on a slower virtualized platform, but we did not re-measure OpenBSD with the optimized profile (Section~\ref{sec:limitations}).
+
+\input{\SectionDir/results_agent}

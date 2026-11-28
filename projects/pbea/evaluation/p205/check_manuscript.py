@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""W02/W11 manuscript checks for both editions.
+
+usage: check_manuscript.py   -> writes results/.../qa/manuscript_checks.json
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+
+HERE = pathlib.Path(__file__).resolve().parent
+REPO = HERE.parents[3]
+PAPER = REPO / "projects/pbea/paper"
+RES = REPO / "projects/pbea/results/205_preprint_electronics"
+OLD = PAPER / "mdpi_revision/main.tex"
+
+INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "work order", "W03", "W04", "afe94eb"]
+HEDGES = [r"\bnot\b", r"\bno\b", r"\bdoes not\b", r"\bcannot\b", r"\bnever\b"]
+LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not attest|not attestation",
+                 "evidence not tamper-evident": r"not tamper-evident",
+                 "single serial worker": r"single serial worker|serial in-memory|single worker",
+                 "trusted mapper": r"trusted mapper|faulty (?:trusted )?mapper",
+                 "no external rollback": r"not rolled back|not a system transaction"}
+
+
+def macros():
+    vals = {}
+    for f in ("numbers.tex", "agent_numbers.tex"):
+        p = RES / "generated/tex" / f
+        if p.exists():
+            for k, v in re.findall(r"\\csname pbea@([^\\]+)\\endcsname\{(.*)\}$", p.read_text(), re.M):
+                vals[k] = v
+            m = re.search(r"\\providecommand\{\\AgentAbstractSentence\}\{(.*)\}$", p.read_text(), re.M)
+            if m:
+                vals["__agent_sentence"] = m.group(1)
+    return vals
+
+
+def plain(tex: str, vals) -> str:
+    tex = tex.replace(r"\AgentAbstractSentence{}", vals.get("__agent_sentence", ""))
+    tex = re.sub(r"\\V\{([^}]+)\}", lambda m: vals.get(m.group(1), "??"), tex)
+    tex = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", " ", tex)
+    tex = re.sub(r"[{}$~\\]", " ", tex)
+    return re.sub(r"\s+", " ", tex).strip()
+
+
+def body_text(files):
+    out = []
+    for f in files:
+        t = f.read_text()
+        t = re.sub(r"(?m)%.*$", "", t)
+        out.append(t)
+    return "\n".join(out)
+
+
+def main():
+    vals = macros()
+    front = (PAPER / "shared/frontmatter.tex").read_text()
+    abstract = re.search(r"\\newcommand\{\\PBEAAbstract\}\{(.*)\}\s*$", front, re.M).group(1)
+    abs_plain = plain(abstract, vals)
+    keywords = re.search(r"\\newcommand\{\\PBEAKeywords\}\{(.*)\}", front).group(1).split(";")
+    secs = sorted((PAPER / "shared/sections").glob("*.tex"))
+    body = body_text(secs)
+    shared_all = body + front + (PAPER / "shared/backmatter.tex").read_text()
+    stripped = re.sub(r"\\V\{[^}]+\}|\\(?:ref|label|cite|eqref)\{[^}]+\}|\\begin\{[^}]+\}(\{[^}]*\})?|\\end\{[^}]+\}", " ", body)
+    literals = []
+    for m in re.finditer(r"(?<![\w.\-])\d[\d,{}]*(?:\.\d+)?", stripped):
+        ctx = stripped[max(0, m.start() - 40): m.end() + 25].replace("\n", " ")
+        literals.append({"value": m.group(0), "context": ctx})
+    old = OLD.read_text() if OLD.exists() else ""
+    old_body = old[old.find(r"\begin{document}"):]
+    hedge = lambda t: {h: len(re.findall(h, plain(t, vals), re.I)) for h in HEDGES}
+    rep = {k: len(re.findall(p, plain(body, vals), re.I)) for k, p in LIMIT_PHRASES.items()}
+    build = json.loads((RES / "logs/build_summary.json").read_text()) if (RES / "logs/build_summary.json").exists() else {}
+    words_new, words_old = len(plain(body, vals).split()), len(plain(old_body, {}).split())
+    hn, ho = hedge(body), hedge(old_body)
+    res = {
+        "abstract_words": len(abs_plain.split()), "abstract_limit": 200, "abstract_ok": len(abs_plain.split()) <= 200,
+        "abstract_text": abs_plain,
+        "keywords": [k.strip() for k in keywords], "keywords_ok": 3 <= len(keywords) <= 10,
+        "internal_terms_found": [t for t in INTERNAL if t.lower() in shared_all.lower()],
+        "author_todo_count": len(re.findall(r"\\AuthorTODO\{", shared_all + (PAPER / "preprints/main.tex").read_text()
+                                            + (PAPER / "mdpi_electronics/main.tex").read_text() + (PAPER / "shared/edition_flags.tex").read_text())),
+        "missing_value_macros": sorted({k for k in re.findall(r"\\V\{([^}]+)\}", shared_all) if k not in vals}),
+        "hedges_new": hn, "hedges_new_per_1000_words": round(1000 * sum(hn.values()) / max(words_new, 1), 1),
+        "hedges_204": ho, "hedges_204_per_1000_words": round(1000 * sum(ho.values()) / max(words_old, 1), 1),
+        "words_body_new": words_new, "words_body_204": words_old,
+        "limitation_phrase_repeats": rep, "limitation_repeats_ok": all(v <= 3 for v in rep.values()),
+        "numeric_literals_for_review": literals,
+        "build": build,
+    }
+    (RES / "qa").mkdir(parents=True, exist_ok=True)
+    (RES / "qa/manuscript_checks.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k not in ("numeric_literals_for_review", "build", "abstract_text")}, indent=1))
+    print("numeric literals to review:", len(literals))
+
+
+if __name__ == "__main__":
+    main()

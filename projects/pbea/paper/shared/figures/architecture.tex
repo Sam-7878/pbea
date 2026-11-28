@@ -1,0 +1,33 @@
+% Shared TikZ figure: policy lifecycle and request-path binding (Task 205).
+\begin{tikzpicture}[
+  font=\footnotesize, every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  plane/.style={draw,rounded corners,align=center,text width=3.05cm,minimum height=9mm,thick},
+  stp/.style={draw,rounded corners,align=center,text width=3.05cm,minimum height=8mm},
+  arr/.style={-{Latex[length=1.8mm]},thick},
+  darr/.style={-{Latex[length=1.8mm]},thick,dashed},
+  node distance=4mm and 5mm]
+% sources
+\node[stp,fill=gray!12] (tsrc) {transition/ base + active};
+\node[stp,fill=gray!12,right=of tsrc] (rsrc) {runtime/ base + active};
+\node[stp,fill=gray!12,right=of rsrc] (esrc) {evidence/ active};
+% resolve
+\node[plane,fill=blue!7,below=of tsrc] (tres) {strict parse, schema,\\resolve inheritance\\$\Rightarrow P_I,\ h_{P_I}$};
+\node[plane,fill=green!8,below=of rsrc] (rres) {resolve $\Rightarrow P_R,\ h_{P_R}$\\backend plan, plan ID};
+\node[plane,fill=orange!10,below=of esrc] (eres) {evidence identity $h_e$};
+\node[stp,fill=green!8,below=of rres] (inst) {prepare resources; listener;\\install plan (fixed for\\worker lifetime)};
+\node[stp,fill=green!8,below=of inst] (ready) {ready only if install\\succeeds; else StartupFailure};
+% request path
+\node[plane,fill=yellow!15,below=8mm of ready,text width=9.8cm] (bind) {request $q$ with $h_q$:\quad digest check $h_q=h_{P_I}$\quad\textbf{and (P only)}\quad $h_{P_I}=h_{P_R}=h_e$\\[1pt] mismatch $\Rightarrow$ Reject before dispatch, planes named, trust state unchanged};
+\node[stp,fill=blue!7,below=of bind,xshift=-3.4cm] (cand) {authorize; snapshot;\\candidate; invariant;\\install candidate};
+\node[stp,fill=green!8,below=of bind] (eff) {file / network effects\\inside kernel plan of $P_R$};
+\node[stp,fill=orange!10,below=of bind,xshift=3.4cm] (ev) {evidence record\\(outcome, $h_e$, identities)};
+\draw[arr] (tsrc)--(tres); \draw[arr] (rsrc)--(rres); \draw[arr] (esrc)--(eres);
+\draw[arr] (rres)--(inst); \draw[arr] (inst)--(ready); \draw[arr] (ready)--(bind);
+\draw[arr] (tres.south) -- ++(0,-1.0) -| ([xshift=-3.4cm]bind.north);
+\draw[arr] (eres.south) -- ++(0,-1.0) -| ([xshift=3.4cm]bind.north);
+\draw[arr] ([xshift=-3.4cm]bind.south)--(cand); \draw[arr] (bind)--(eff); \draw[arr] ([xshift=3.4cm]bind.south)--(ev);
+% operator reloads
+\node[font=\scriptsize,align=center,text=red!70!black] (op) at ($(tsrc)!0.5!(esrc)+(0,0.95)$) {operator reload (transition, evidence only) --- source of drift};
+\draw[darr,red!70!black] (op.west) -| (tsrc.north);
+\draw[darr,red!70!black] (op.east) -| (esrc.north);
+\end{tikzpicture}

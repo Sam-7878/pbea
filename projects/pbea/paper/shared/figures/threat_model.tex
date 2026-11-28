@@ -1,0 +1,19 @@
+% Shared TikZ figure: trust boundaries (Task 205).
+\begin{tikzpicture}[font=\footnotesize, every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  tcb/.style={draw,rounded corners,fill=gray!18,align=center,minimum height=8mm,text width=2.5cm},
+  adv/.style={draw,rounded corners,dashed,thick,fill=red!6,align=center,minimum height=8mm,text width=2.5cm},
+  arr/.style={-{Latex[length=1.8mm]},thick}, node distance=4mm and 6mm]
+\node[adv] (doc) {untrusted data\\(documents, tickets)};
+\node[adv,below=of doc] (agent) {requester: user or\\LLM agent};
+\node[adv,below=of agent] (drift) {deployment drift\\(rollout, reload, parent)};
+\node[tcb,right=12mm of agent,text width=3.1cm,minimum height=26mm] (worker) {PBEA worker\\[2pt]parser, resolver,\\binding check,\\candidate + invariant,\\evidence writer};
+\node[tcb,right=of worker,text width=2.6cm] (mapper) {runtime mapper};
+\node[tcb,below=of mapper,text width=2.6cm] (kernel) {kernel: pledge/unveil\\or Landlock/seccomp};
+\node[tcb,above=of mapper,text width=2.6cm] (obs) {harness observers\\(evaluation only)};
+\draw[arr] (doc)--(agent);
+\draw[arr] (agent)--node[above,font=\scriptsize]{requests}(worker);
+\draw[arr,dashed] (drift.east) -- ++(4mm,0) |- ([yshift=-8mm]worker.west);
+\draw[arr] (worker)--(mapper); \draw[arr] (mapper)--(kernel);
+\draw[arr,densely dotted] (worker.north east) -- (obs.west);
+\node[font=\scriptsize,align=left,anchor=north west] at ([yshift=-3mm]drift.south west) {dashed red: adversary-controlled or uncontrolled;\quad grey: trusted (TCB)};
+\end{tikzpicture}

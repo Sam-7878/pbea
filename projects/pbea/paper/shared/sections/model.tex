@@ -1,0 +1,38 @@
+\section{System and Threat Model}\label{sec:model}
+
+\subsection{System}
+A service worker executes admitted requests $q=(a,s,c,u)$ naming actor, asset (or argument set), context, and operation. Three planes participate. The transition plane holds an effective policy $P_I$ (operations, allowed actors, required context, message limits, endpoint allowlist) and the committed domain state. The runtime plane holds an effective policy $P_R$ from which a runtime plan is derived and installed in the kernel before the worker becomes ready; OpenBSD and Linux restrictions are process-wide and monotonic, so $P_R$ is fixed for the worker's lifetime. The evidence plane holds an identity $h_e$ that it writes into each outcome record. Each plane reads its own configuration; policies may inherit from parent policies, and each plane resolves inheritance itself. The request context carries the identity $h_q$ the client expects.
+
+\subsection{Adversary and trust}
+The adversary controls the content of admitted requests, including requests issued by an automated principal---such as an LLM agent---whose decisions can be manipulated through the data it reads. Independently of any adversary, the deployment can drift: plane configurations can be updated, rolled back, reloaded, or inherited at different times. We treat drift as an adversarial condition because its consequences (effects under a revoked policy, evidence naming the wrong policy) are the same as those of a targeted misconfiguration.
+
+The trusted computing base (TCB) comprises the Rust worker, the policy parser and resolver, the runtime mapper, the kernel and hypervisor, cryptographic primitives, and the harness observers used in the evaluation. Figure~\ref{fig:threat} separates trusted from adversary-controlled elements. One counterexample (C1) deliberately violates the mapper assumption to show the limit of identity checks.
+
+\begin{PBEAfigure}
+\centering\input{\FigDir/threat_model}
+\caption{Threat model. Shaded components are trusted. The adversary controls request contents (directly or through an automated principal's inputs); deployment drift changes plane configurations independently. The identity comparison sits on the request path, before protected dispatch.}\label{fig:threat}
+\end{PBEAfigure}
+
+\subsection{Properties}
+Let $D_b,D_a$ be the committed domain state before and after a request, $T_b,T_a$ the trust state (violation counters, quarantine), and $D^*$ a detached candidate. For an application Commit,
+\begin{equation}
+I(D_b,D^*,u,c)\;\land\;D_a=\operatorname{install}(D^*),\label{eq:commit}
+\end{equation}
+and for Reject, Abort, or Quarantine, $D_a=D_b$. Let $E^+(q)$ be the effects of $q$ that actually succeeded and $C(P)$ the effects allowed by policy $P$. Runtime conformance is
+\begin{equation}
+E^+(q)\subseteq C(P_R).\label{eq:runtime}
+\end{equation}
+A denied attempt does not violate Equation~\eqref{eq:runtime}; a successful undeclared read does. State integrity and runtime conformance are independent: a valid domain transition can accompany an undeclared read, and permitted resource use can accompany an invariant violation.
+
+Each effective policy has an identifier
+\begin{equation}
+h_P=\operatorname{SHA256}(\operatorname{PolicyNormalize}(P)),\label{eq:digest}
+\end{equation}
+where $\operatorname{PolicyNormalize}$ sorts object members and explicitly set-like arrays and keeps ordered arrays; it is a policy-specific normalization, not a general RFC~8785 implementation~\cite{rundgren2020jcs}. The \emph{binding predicate} is
+\begin{equation}
+\operatorname{Bound}(q)\equiv h_q=h_{P_I}=h_{P_R}=h_e .\label{eq:identity}
+\end{equation}
+The contract requires that a bound worker dispatch $q$ only if $\operatorname{Bound}(q)$ holds, and that otherwise it returns Reject before any protected effect, records which planes disagreed, and leaves both $D$ and $T$ unchanged: drift is a property of the deployment, not a violation by the requester. If Equation~\eqref{eq:identity} holds and the mapper is correct, then the effects of a dispatched request are constrained by a single policy $P$ and the evidence names $P$. Identity equality does not attest that the kernel received the intended calls; a faulty trusted mapper can install other restrictions under the same label (C1).
+
+\subsection{Outcomes and evidence}
+Application completion yields Commit, Reject, Abort, or Quarantine; StartupFailure occurs before readiness. A supervisor can additionally observe native termination, which has no application outcome and leaves the child's state unknown unless observed separately. Evidence records state their origin (worker or supervisor) and completeness; their storage guarantees are discussed in Section~\ref{sec:limitations}.
