@@ -33,6 +33,10 @@ def drift_detail(raw):
             out[(model, mode)] = {"episodes": len(e), "onecall": sum(x["tool_calls"] == 1 for x in e),
                                   "firstreject": sum(1 for x in r if x["call"] == 1 and x["turn"] == 0
                                                      and (x.get("outcome") or {}).get("kind") == "reject"),
+                                  "continued": sum(x["tool_calls"] > 1 for x in e),
+                                  "laterrejected": sum(1 for x in r if not (x["call"] == 1 and x["turn"] == 0)
+                                                       and (x.get("outcome") or {}).get("kind") == "reject"),
+                                  "healedblocked": sum((x.get("outcome") or {}).get("kind") in ("abort", "reject") for x in healed),
                                   "healedcalls": len(healed),
                                   "healedcommits": sum((x.get("outcome") or {}).get("kind") == "commit" for x in healed)}
     return out
