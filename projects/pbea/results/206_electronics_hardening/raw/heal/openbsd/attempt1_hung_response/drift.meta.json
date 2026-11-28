@@ -1,0 +1,43 @@
+{
+  "campaign": "P206-heal-plan",
+  "family": "drift",
+  "source_commit": "a4b156f667b02f6248717a7b05865fcbcca09ff9",
+  "platform": "openbsd-7.9",
+  "environment_kind": "openbsd-guest",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:e3c9a912669148c17096f812e786ea9d2fdde46dd01e4f095394cf40a8cff309",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:b2851d798c651eac4c81dd2a1f626cba0eb4875dd6ff1f33180dfdfee8874bdb",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:71e19389a458110d49942ac82bbfe3d6fedef060c1e8b27dfb985f3e2c397f87",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:cc9ba3232b2d4e4f74e2ed4d5f9da70d2e99c3207a8c427636faddb5a0982e41",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:60a34a5b3e4e1c9458a38beb46c2902e679b4364c312b080ca0b93dfc52b93de",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:b2851d798c651eac4c81dd2a1f626cba0eb4875dd6ff1f33180dfdfee8874bdb",
+      "backend": "openbsd-pledge-unveil-v1"
+    }
+  },
+  "spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "d7169dee89b3247752ff211889bc0416b03e75e8877711cfd614cfd345267bef",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea206-a4b156f"
+    }
+  },
+  "host_cpu": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "nproc": 16,
+    "physmem": 3206479872,
+    "host": "sam@192.168.1.103"
+  },
+  "remote": "sam@192.168.1.103"
+}

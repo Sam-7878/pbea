@@ -11,6 +11,7 @@ thread), so the request stream continues while a replacement starts.
 from __future__ import annotations
 
 import json
+import queue
 import os
 import subprocess
 import threading
@@ -19,6 +20,13 @@ import time
 
 def now_ns() -> int:
     return time.perf_counter_ns()
+
+
+RESPONSE_TIMEOUT_S = 10.0
+
+
+class ResponseTimeout(RuntimeError):
+    """A worker did not answer a request within RESPONSE_TIMEOUT_S (harness fault, not a worker outcome)."""
 
 
 class AsyncWorker:
@@ -31,6 +39,7 @@ class AsyncWorker:
         self.t_ready = None
         self.ready_rec = None
         self.done = threading.Event()
+        self.lines = queue.Queue()
         threading.Thread(target=self._start, daemon=True).start()
 
     def _start(self):
@@ -40,10 +49,17 @@ class AsyncWorker:
             line = self.proc.stdout.readline()
             self.t_ready = now_ns()
             self.ready_rec = json.loads(line) if line.strip() else {"ready": False, "startup_failure": "no_output"}
+            if line.strip():
+                threading.Thread(target=self._pump, daemon=True).start()
         except Exception as e:  # noqa: BLE001
             self.t_ready = now_ns()
             self.ready_rec = {"ready": False, "startup_failure": f"spawn: {e}"}
         self.done.set()
+
+    def _pump(self):
+        for line in self.proc.stdout:
+            self.lines.put(line)
+        self.lines.put("")
 
     @property
     def ready(self) -> bool:
@@ -59,7 +75,10 @@ class AsyncWorker:
     def send(self, obj: dict) -> dict:
         self.proc.stdin.write(json.dumps(obj) + "\n")
         self.proc.stdin.flush()
-        line = self.proc.stdout.readline()
+        try:
+            line = self.lines.get(timeout=RESPONSE_TIMEOUT_S)
+        except queue.Empty:
+            raise ResponseTimeout(f"worker {self.label}: no response within {RESPONSE_TIMEOUT_S} s") from None
         if not line.strip():
             raise RuntimeError(f"worker {self.label} closed its output")
         return json.loads(line)

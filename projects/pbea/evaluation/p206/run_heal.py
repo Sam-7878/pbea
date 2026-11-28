@@ -22,9 +22,16 @@ sys.path.insert(0, str(HERE.parent / "p205"))
 sys.path.insert(0, str(HERE))
 import common as c  # noqa: E402
 from run_drift import bad_deploy  # noqa: E402
-from supervisor import AsyncWorker, Slot, Supervisor, now_ns  # noqa: E402
+from supervisor import AsyncWorker, ResponseTimeout, Slot, Supervisor, now_ns  # noqa: E402
 
 SPEC = HERE / "scenarios_heal.json"
+
+
+MAX_TRIAL_RETRIES = 2
+
+
+class TrialAborted(Exception):
+    """A harness fault (lost stdio response) aborted a trial before any row was written."""
 
 
 def worker_cmd(mode: str, deploy: pathlib.Path, data: pathlib.Path, extra: list[str], env: dict):
@@ -201,6 +208,13 @@ def trial(spec, fam, sc, mode, it, ctx, out, source, plat):
         if slot.worker.ready:
             try:
                 resp = slot.worker.send(req)
+            except ResponseTimeout:
+                sup.close()
+                if op_new is not None:
+                    op_new.close()
+                c.clear_reports(data)
+                raise TrialAborted({"scenario": sc["id"], "mode": mode, "iteration": it, "k": k, "rid": rid,
+                                    "slot": slot.name, "requests_before": len(rows)})
             except Exception as e:  # noqa: BLE001
                 err = str(e)
         ev = (resp or {}).get("evidence")
@@ -288,6 +302,9 @@ def main():
          "staged": staged, "host_cpu": c.host_cpu(), "remote": c.REMOTE}, indent=2) + "\n")
     reps = a.reps or fam["repetitions"][os_]
     t_start = time.time()
+    faults = a.output.with_name(a.output.name.replace(".jsonl", "") + ".harness_faults.jsonl")
+    if faults.exists():
+        faults.unlink()
     with a.output.open("w") as out:
         for it in range(1, reps + 1):
             for sc in scen:
@@ -295,7 +312,19 @@ def main():
                 if a.modes:
                     modes = [x for x in modes if x in a.modes.split(",")]
                 for mode in (modes if it % 2 else list(reversed(modes))):
-                    trial(spec, fam, sc, mode, it, ctx, out, source, plat)
+                    for attempt in range(MAX_TRIAL_RETRIES + 1):
+                        try:
+                            trial(spec, fam, sc, mode, it, ctx, out, source, plat)
+                            break
+                        except TrialAborted as e:
+                            ctx["obs"].collect()  # drain receivers so the retry starts clean
+                            with faults.open("a") as f:
+                                f.write(json.dumps({"type": "harness_fault", "kind": "response_timeout",
+                                                    "attempt": attempt + 1, "source_commit": source,
+                                                    "t_unix": time.time(), **e.args[0]}) + "\n")
+                            print(f"harness fault {e.args[0]['rid']} (attempt {attempt + 1}); retrying trial", flush=True)
+                    else:
+                        sys.exit(f"trial {sc['id']}/{mode}/{it} aborted {MAX_TRIAL_RETRIES + 1} times; stopping")
             out.flush()
             print(f"iteration {it}/{reps} done ({time.time() - t_start:.0f} s)", flush=True)
     ctx["obs"].close()
