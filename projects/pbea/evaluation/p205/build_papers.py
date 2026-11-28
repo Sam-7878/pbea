@@ -20,9 +20,10 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
-RES = REPO / "projects/pbea/results/205_preprint_electronics"
+# PBEA_TASK selects the results/build folder (default 205; later tasks reuse these tools).
+RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 # Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
-LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
+LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics", "korean": "PBEA_preprint_ko"}
 
 

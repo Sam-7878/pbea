@@ -1,0 +1,23 @@
+# Task 206 start state
+recorded_at: 2026-11-28T18:57:24+09:00
+HEAD: b8a0cf38538f9b14f69f1f6eb38c54ec5d783277 branch: main
+?? projects/pbea/results/206_electronics_hardening/
+origin/main: b8a0cf38538f9b14f69f1f6eb38c54ec5d783277
+stash@{0}: On main: pre-merge WIP 2026-11-28 (user EOL changes + W14 proptest)
+* main
+  task-205-preprint-electronics
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+Python 3.14.4
+torch 2.14.1+cu130
+landlock ABI: 7
+6.18.33.2-microsoft-standard-WSL2
+NVIDIA GeForce RTX 4070 Laptop GPU, GPU-d85076de-b5c8-b1c8-f901-421545b321fd, 8188 MiB, 684 MiB
+NVIDIA GeForce RTX 3090, GPU-ab53069a-3217-ee09-80f8-748b5fdbd156, 24576 MiB, 0 MiB
+ollama version is 0.33.3
+OpenBSD: OpenBSD 7.9
+java: /bin/bash: line 7: java: command not found
+opa: 
+cedar: 

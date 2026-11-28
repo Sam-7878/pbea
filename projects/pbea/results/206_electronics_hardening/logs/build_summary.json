@@ -1,0 +1,56 @@
+{
+ "preprints": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 13,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 0,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 28
+ },
+ "mdpi_electronics": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 2,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 0,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 28
+ },
+ "korean": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 15,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 0,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 28
+ }
+}

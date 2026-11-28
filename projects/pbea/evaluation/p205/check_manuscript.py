@@ -5,6 +5,7 @@ usage: check_manuscript.py   -> writes results/.../qa/manuscript_checks.json
 """
 from __future__ import annotations
 
+import os
 import json
 import pathlib
 import re
@@ -12,7 +13,8 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
-RES = REPO / "projects/pbea/results/205_preprint_electronics"
+# PBEA_TASK selects the results/build folder (default 205; later tasks reuse these tools).
+RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 OLD = PAPER / "mdpi_revision/main.tex"
 
 INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "work order", "W03", "W04", "afe94eb"]

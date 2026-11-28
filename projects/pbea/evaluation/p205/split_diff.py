@@ -6,14 +6,16 @@ usage: split_diff.py
 """
 from __future__ import annotations
 
+import os
 import difflib
 import pathlib
 import re
 import subprocess
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-RES = REPO / "projects/pbea/results/205_preprint_electronics"
-LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
+# PBEA_TASK selects the results/build folder (default 205; later tasks reuse these tools).
+RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
+LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 INTENDED = [
     "MDPI edition only: sentence citing the Preprints.org version (\\PreprintNoteMDPI), filled after posting.",
     "Front matter and back-matter headings are typeset by each template (MDPI \\abstract/\\keyword/\\authorcontributions vs. article sections).",
