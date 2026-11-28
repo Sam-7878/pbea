@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Write generated/tex/numbers.tex: every number quoted in the manuscript
+text is a \\V{key} lookup into this file, generated from metrics.json.
+
+usage: make_numbers.py RESULTS_DIR [PLATFORM]
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+
+def fmt(x, nd=None):
+    if isinstance(x, bool):
+        return "yes" if x else "no"
+    if isinstance(x, int):
+        return f"{x:,}".replace(",", "{,}")
+    if isinstance(x, float):
+        if nd is None:
+            nd = 3 if abs(x) < 10 else 1
+        return f"{x:,.{nd}f}".replace(",", "{,}")
+    return str(x)
+
+
+def main():
+    res = pathlib.Path(sys.argv[1])
+    plat = sys.argv[2] if len(sys.argv) > 2 else "linux"
+    m = json.loads((res / "generated/metrics.json").read_text())
+    P = m["platforms"].get(plat, {})
+    v: dict[str, str] = {}
+    # binding
+    b = P.get("binding", {})
+    v["binding.rows"] = fmt(b.get("rows", 0))
+    tot = {"b3": {"SF": 0, "AF": 0, "EM": 0}, "p": {"SF": 0, "AF": 0, "EM": 0}}
+    for sc, modes in b.get("cells", {}).items():
+        for mode, c in modes.items():
+            for k in ("SF", "AF", "EM", "requests", "stale_client_rejected", "identity_rejected", "trials"):
+                v[f"binding.{sc}.{mode}.{k}"] = fmt(c[k])
+            if sc not in ("A1", "A2"):
+                for k in ("SF", "AF", "EM"):
+                    tot[mode][k] += c[k]
+    drift_sc = [s for s in b.get("cells", {}) if s.startswith("D")]
+    for mode in tot:
+        for k in tot[mode]:
+            v[f"binding.drift.{mode}.{k}"] = fmt(tot[mode][k])
+        v[f"binding.drift.{mode}.SFnoC1"] = fmt(sum(b["cells"][s][mode]["SF"] for s in drift_sc))
+    v["binding.drift.scenarios"] = fmt(len(drift_sc))
+    # effects
+    e = P.get("effects", {})
+    v["effects.rows"] = fmt(e.get("rows", 0))
+    for case, modes in e.get("cells", {}).items():
+        for mode, c in modes.items():
+            for k, x in c.items():
+                v[f"effects.{case}.{mode}.{k}"] = fmt(x)
+    # perf
+    pf = P.get("perf", {})
+    for key, x in pf.get("payment", {}).items():
+        part, mode, prof, wl = key.split("|")
+        base = f"perf.{part}.{mode}.{prof}.{wl}"
+        v[base + ".med"] = fmt(x["median_of_block_medians_us"])
+        v[base + ".lo"] = fmt(x["block_median_min_us"])
+        v[base + ".hi"] = fmt(x["block_median_max_us"])
+        v[base + ".p99"] = fmt(x["pooled_p99_us"])
+        v[base + ".ciLo"] = fmt(x["block_median_ci95_us"][0])
+        v[base + ".ciHi"] = fmt(x["block_median_ci95_us"][1])
+        v[base + ".ops"] = fmt(int(round(x["throughput_median_ops_s"], -2)))
+        v[base + ".rss"] = fmt(x["maxrss_kib_max"])
+        v[base + ".blocks"] = fmt(x["blocks"])
+        v[base + ".timer"] = fmt(x["empty_timer_median_ns"], 0)
+    A = pf.get("payment", {})
+    g = lambda mode, prof, wl="state1", part="A": A.get(f"{part}|{mode}|{prof}|{wl}", {}).get("median_of_block_medians_us")
+    if g("full", "legacy-204") and g("full", "optimized"):
+        v["perf.ratio.full.legacy_over_opt"] = fmt(g("full", "legacy-204") / g("full", "optimized"), 1)
+        v["perf.ratio.full.compile_over_opt"] = fmt(g("full", "compile-once") / g("full", "optimized"), 2)
+        v["perf.ratio.full.opt_over_b0"] = fmt(g("full", "optimized") / g("access-only", "optimized"), 0)
+        v["perf.ratio.full.legacy_over_b0"] = fmt(g("full", "legacy-204") / g("access-only", "optimized"), 0)
+        v["perf.delta.p_minus_b3.state1"] = fmt(g("full", "optimized") - g("unbound", "optimized"), 3)
+        v["perf.delta.p_minus_b3.state128"] = fmt(g("full", "optimized", "state128") - g("unbound", "optimized", "state128"), 3)
+        v["perf.delta.p_minus_b3.io"] = fmt(g("full", "optimized", "allowed-io") - g("unbound", "optimized", "allowed-io"), 3)
+        v["perf.delta.p_minus_b3.net"] = fmt(g("full", "optimized", "net-io") - g("unbound", "optimized", "net-io"), 1)
+        v["perf.delta.p_minus_b0.opt"] = fmt(g("full", "optimized") - g("access-only", "optimized"), 3)
+    for key, s in pf.get("stages", {}).items():
+        mode, prof = key.split("|")
+        tot_s = 0.0
+        for n, x in s.items():
+            if n == "blocks":
+                continue
+            v[f"stage.{mode}.{prof}.{n}"] = fmt(x["median_of_block_medians_us"])
+            tot_s += x["median_of_block_medians_us"]
+        v[f"stage.{mode}.{prof}.sum"] = fmt(tot_s)
+        if "schema" in s:
+            v[f"stage.{mode}.{prof}.schemaShare"] = fmt(100 * s["schema"]["median_of_block_medians_us"] / tot_s, 0)
+    for key, x in pf.get("startup", {}).items():
+        u, ep = key.split("|")
+        v[f"startup.{u}.{ep}.install"] = fmt(x["install_median_us"], 1)
+        v[f"startup.{u}.{ep}.inproc"] = fmt(x["in_process_total_median_ms"], 2)
+        v[f"startup.{u}.{ep}.wall"] = fmt(x["process_wall_median_ms"], 1)
+    for key, x in pf.get("endpoint", {}).items():
+        v[f"endpoint.{key}.ns"] = fmt(x["median_of_block_medians_ns"], 0)
+    meta = pf.get("meta", {})
+    v["perf.blocks"] = fmt(meta.get("blocks", 0))
+    v["perf.cpu"] = meta.get("cpu_model", "unknown").replace("(R)", "").replace("(TM)", "")
+    # drift
+    d = m.get("drift", {})
+    for sc, modes in d.get("cells", {}).items():
+        for mode, x in modes.items():
+            for k, val in x.items():
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    v[f"drift.{sc}.{mode}.{k}"] = fmt(val, 1 if isinstance(val, float) else None)
+    # agent
+    ag = m.get("agent", {})
+    for k, val in ag.get("numbers", {}).items():
+        v[f"agent.{k}"] = fmt(val) if not isinstance(val, str) else val
+    lines = ["% Generated by make_numbers.py from metrics.json. Do not edit.",
+             r"\providecommand{\V}[1]{\ifcsname pbea@#1\endcsname\csname pbea@#1\endcsname\else\textbf{[?#1]}\PackageWarning{pbea}{Missing value #1}\fi}"]
+    for k in sorted(v):
+        lines.append(rf"\expandafter\def\csname pbea@{k}\endcsname{{{v[k]}}}")
+    out = res / "generated/tex/numbers.tex"
+    out.write_text("\n".join(lines) + "\n")
+    print(f"{len(v)} values -> {out}")
+
+
+if __name__ == "__main__":
+    main()
