@@ -80,6 +80,7 @@ def main():
         v["perf.delta.p_minus_b3.io"] = fmt(g("full", "optimized", "allowed-io") - g("unbound", "optimized", "allowed-io"), 3)
         v["perf.delta.p_minus_b3.net"] = fmt(g("full", "optimized", "net-io") - g("unbound", "optimized", "net-io"), 1)
         v["perf.delta.p_minus_b0.opt"] = fmt(g("full", "optimized") - g("access-only", "optimized"), 3)
+        v["perf.delta.io_minus_state1.full"] = fmt(g("full", "optimized", "allowed-io") - g("full", "optimized"), 2)
     for key, s in pf.get("stages", {}).items():
         mode, prof = key.split("|")
         tot_s = 0.0
@@ -101,8 +102,16 @@ def main():
     meta = pf.get("meta", {})
     v["perf.blocks"] = fmt(meta.get("blocks", 0))
     v["perf.cpu"] = meta.get("cpu_model", "unknown").replace("(R)", "").replace("(TM)", "")
+    # platform / spec metadata
+    bplat = P.get("binding", {}).get("platform", "linux-unknown")
+    v["meta.linux.kernel"] = bplat.split("-", 1)[1].split("-microsoft")[0] if "-" in bplat else bplat
+    spec_dir = pathlib.Path(__file__).parent
+    ds = json.loads((spec_dir / "scenarios_drift.json").read_text())
+    v["ops.interval"] = fmt(ds["interval_ms"])
+    v["ops.reps"] = fmt(ds["repetitions"])
     # drift
     d = m.get("drift", {})
+    v["drift.missing_evidence_all"] = fmt(sum(x.get("missing_evidence_total", 0) for modes in d.get("cells", {}).values() for x in modes.values()))
     for sc, modes in d.get("cells", {}).items():
         for mode, x in modes.items():
             for k, val in x.items():

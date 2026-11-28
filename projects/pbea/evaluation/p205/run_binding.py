@@ -75,6 +75,7 @@ def run_trial(spec, sc, mode, it, ids, policies, data, work, receivers, out, sou
                 "worker_identities_after_reload": state_ids, "reloads": reloads,
                 "network_kernel_enforced": w.ready.get("network_kernel_enforced"),
                 "outcome": ev["outcome"] if ev else None, "effect_record": ev["effect"] if ev else None,
+                "evidence": ev,
                 "evidence_policy_id": ev["policy_id"] if ev else None, "binding": ev.get("binding") if ev else None,
                 "effect_observed": effect, "elapsed_ns": r["resp"]["elapsed_ns"] if r["resp"] else None,
                 "final_state": final["state"] if final else None,

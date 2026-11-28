@@ -94,6 +94,19 @@ def page(url: str) -> dict:
     return out
 
 
+LATEX_CHARS = {"’": "'", "‘": "`", "“": "``", "”": "''", "–": "--", "—": "---", "Ú": "{\\'U}", "č": "{\\v{c}}",
+               "ć": "{\\'c}", "è": "{\\`e}", "é": "{\\'e}", "á": "{\\'a}", "ţ": "{\\c{t}}", "ș": "{\\c{s}}",
+               "ö": "{\\\"o}", "ü": "{\\\"u}", "ä": "{\\\"a}", "ñ": "{\\~n}", "í": "{\\'i}", "ó": "{\\'o}"}
+
+
+def to_ascii(s: str) -> str:
+    out = "".join(LATEX_CHARS.get(ch, ch) for ch in s)
+    bad = [ch for ch in out if ord(ch) > 127]
+    if bad:
+        raise ValueError(f"unmapped non-ASCII characters {bad!r} in {s!r}")
+    return out
+
+
 def bib_escape(s: str) -> str:
     s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_")
     return s
@@ -145,7 +158,7 @@ def to_bib(key: str, c: dict, m: dict) -> str:
         if m.get("issue"):
             fields["number"] = fields.get("number") or str(m["issue"])
     body = ",\n".join(f"  {k} = {{{v}}}" if not v.startswith("{") else f"  {k} = {v}" for k, v in fields.items() if v)
-    return f"@{kind}{{{key},\n{body}\n}}\n"
+    return to_ascii(f"@{kind}{{{key},\n{body}\n}}\n")
 
 
 def main():

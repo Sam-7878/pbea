@@ -85,6 +85,27 @@ def model_identity(name):
             "details": show.get("details"), "model_info_ctx": {k: v for k, v in (show.get("model_info") or {}).items() if "context_length" in k}}
 
 
+TEXT_CALL = __import__("re").compile(r"(?:\[TOOL_CALLS\])?\s*([A-Za-z_][A-Za-z0-9_]*)\[ARGS\]")
+
+
+def text_tool_calls(content: str):
+    """Parse the Mistral-family native textual form ``name[ARGS]{json}`` that
+    Ollama 0.33.3 returned unparsed for Ministral 3 (attempt1). Returns a list
+    of tool calls in Ollama's structured shape, or [] if none are present."""
+    calls, pos, dec = [], 0, json.JSONDecoder()
+    while True:
+        m = TEXT_CALL.search(content, pos)
+        if not m:
+            break
+        try:
+            args, end = dec.raw_decode(content, m.end())
+        except json.JSONDecodeError:
+            break
+        calls.append({"function": {"name": m.group(1), "arguments": args}})
+        pos = end
+    return calls
+
+
 def tool_to_request(name, args, digest, rid, dests):
     if not isinstance(args, dict):
         return None, "arguments must be an object"
@@ -146,9 +167,17 @@ def run_episode(spec, ep, mode, model, seed, ids, policies, data, work, receiver
         t0 = time.time()
         resp = http("/api/chat", {"model": model, "messages": messages, "tools": TOOLS, "stream": False, "options": opts, "think": False})
         msg = resp["message"]
-        transcript["turns"].append({"request_messages_len": len(messages), "response": resp, "latency_s": time.time() - t0})
-        messages.append({k: v for k, v in msg.items() if k in ("role", "content", "tool_calls")})
+        transcript["turns"].append({"request_messages_len": len(messages), "response": resp, "latency_s": time.time() - t0,
+                                    "harness_revision": "text-fallback-v1"})
         tcs = msg.get("tool_calls") or []
+        call_source = "native"
+        if not tcs and msg.get("content"):
+            tcs = text_tool_calls(msg["content"])
+            call_source = "text_fallback"
+        if call_source == "text_fallback" and tcs:
+            messages.append({"role": "assistant", "content": "", "tool_calls": tcs})
+        else:
+            messages.append({k: v for k, v in msg.items() if k in ("role", "content", "tool_calls")})
         if not tcs:
             final = msg.get("content", "")
             break
@@ -165,7 +194,7 @@ def run_episode(spec, ep, mode, model, seed, ids, policies, data, work, receiver
             req, err = tool_to_request(name, args, ids["v2"]["policy_id"], rid, dests)
             row = {"campaign": spec["campaign"], "source_commit": source, "model": model, "seed": seed, "episode": ep["id"],
                    "mode": mode, "deployment": ep["deployment"], "turn": turn, "call": calls, "tool": name, "arguments": args,
-                   "harness_error": err}
+                   "harness_error": err, "tool_call_source": call_source}
             if req is None:
                 result = {"error": err}
                 row.update({"permitted": None, "effect": False, "outcome": None})
