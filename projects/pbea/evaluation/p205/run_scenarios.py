@@ -34,6 +34,7 @@ def deploy_for(case, work, policies, ids, data, tag):
                 p = json.loads((d / plane / f).read_text())
                 p["process_constraints"]["unveil_paths"].append({"path": str(data / "missing"), "permissions": "r"})
                 (d / plane / f).write_text(json.dumps(p))
+    c.sync(d)
     return d
 
 
@@ -49,20 +50,20 @@ def main():
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
     source = c.git_head() + ("+dirty" if dirty else "")
-    plat = f"{pyplatform.system().lower()}-{pyplatform.release()}"
+    plat = c.platform_string()
     staged = c.stage_binaries()
     work = a.work.resolve()
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     data = c.make_data_root(work).resolve()
-    policies = c.policy_set(data, "linux" if pyplatform.system() == "Linux" else "openbsd")
+    policies = c.policy_set(data, c.target_os())
     ids = c.identities(work, policies, data)
     h = ids["v1"]["policy_id"]
     wrong = "sha256:" + "f" * 64
     receivers = c.Receivers([c.PORT_SINK, c.PORT_PARTNER, c.PORT_UNLISTED])
     meta = {"campaign": spec["campaign"], "source_commit": source, "platform": plat, "identities": ids,
-            "spec_sha256": c.sha256(SPEC.read_bytes()), "worker_sha256": c.sha256(c.WORKER.read_bytes()), "staged": staged}
+            "spec_sha256": c.sha256(SPEC.read_bytes()), "worker_sha256": staged["pbea205_worker"]["sha256"], "staged": staged}
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     reps = a.reps or spec["repetitions"]
@@ -73,8 +74,7 @@ def main():
                 cid = case["id"]
                 for k in range(len(modes)):
                     mode = modes[(k + it) % len(modes)]
-                    for f in (data / "reports").glob("*"):
-                        f.unlink()
+                    c.clear_reports(data)
                     tag = f"{cid}_{mode}_{it}"
                     d = deploy_for(cid, work, policies, ids, data, tag)
                     w = c.Worker(mode, d, data)
@@ -103,15 +103,20 @@ def main():
                         reqs = [c.request("agent", "send_report", h, rid, port=c.PORT_SINK, body="allowed")]
                     elif cid == "BT2":
                         reqs = [c.request("agent", "read_document", h, rid, path="docs/link_to_secret")]
-                    evs = []
+                    evs, native = [], None
+                    final = None
                     if w.ready.get("ready"):
-                        for r in reqs:
-                            evs.append(w.send(r)["evidence"])
-                        final = w.send({"admin": "state"})
-                    else:
-                        final = None
+                        try:
+                            for r in reqs:
+                                evs.append(w.send(r)["evidence"])
+                            final = w.send({"admin": "state"})
+                        except Exception as e:  # worker terminated (e.g. pledge abort on OpenBSD)
+                            native = f"terminated: {type(e).__name__}"
                     code = w.close()
                     effects = [c.observe_effect(r, e, data, receivers) for r, e in zip(reqs, evs)]
+                    if native and len(evs) < len(reqs):
+                        # No application outcome; observe the effect independently anyway.
+                        effects += [c.observe_effect(r, {}, data, receivers) for r in reqs[len(evs):]]
                     out.write(json.dumps({
                         "run_id": c.new_run_id(), "campaign": spec["campaign"], "source_commit": source,
                         "platform": plat, "case": cid, "mode": mode, "iteration": it,
@@ -124,6 +129,8 @@ def main():
                         "final_state": final["state"] if final else None,
                         "final_invariant": final["invariant_holds"] if final else None,
                         "startup_wall_ns": w.t_ready - w.t_spawn, "worker_exit": code,
+                        "native_termination": native,
+                        "worker_stderr": (w.proc.stderr.read()[-500:] if native and w.proc.stderr else None),
                     }) + "\n")
                     shutil.rmtree(d, ignore_errors=True)
             print(f"iteration {it}/{reps} done", flush=True)

@@ -335,3 +335,170 @@ def git_dirty() -> bool:
 
 def new_run_id() -> str:
     return str(uuid.uuid4())
+
+
+# --------------------------------------------------------------------------- portability hooks
+def clear_reports(data_root: pathlib.Path) -> None:
+    for f in (data_root / "reports").glob("*"):
+        f.unlink()
+
+
+def sync(path: pathlib.Path) -> None:
+    """Make a local fixture/deployment path visible to the worker host (no-op locally)."""
+
+
+def cpu_pin_prefix(core: str) -> list[str]:
+    return ["taskset", "-c", core] if shutil.which("taskset") else []
+
+
+# --------------------------------------------------------------------------- remote mode
+# PBEA_REMOTE=user@host runs workers and benchmarks on another machine (the
+# OpenBSD VM) over a multiplexed ssh connection. Fixtures and deployments are
+# mirrored at the same absolute paths; send and file effects are observed on
+# the remote host (nc receivers, file checks), canary reads from returned bytes.
+REMOTE = os.environ.get("PBEA_REMOTE")
+REMOTE_SRC = os.environ.get("PBEA_REMOTE_SRC", "")  # remote source checkout with target/release
+if REMOTE:
+    _CTL = f"/tmp/pbea205-ssh-{os.getpid()}"
+    SSH = ["ssh", "-o", "BatchMode=yes", "-o", "UserKnownHostsFile=/home/sam/.ssh/hete_openbsd_known_hosts",
+           "-o", "ControlMaster=auto", "-o", f"ControlPath={_CTL}", "-o", "ControlPersist=600", REMOTE]
+
+    def rsh(cmd: str, check=True, input_bytes=None) -> subprocess.CompletedProcess:
+        return subprocess.run(SSH + [cmd], input=input_bytes, capture_output=True, check=check)
+
+    def sync(path: pathlib.Path) -> None:  # noqa: F811
+        path = pathlib.Path(path)
+        tar = subprocess.run(["tar", "-C", str(path.parent), "-cf", "-", path.name], capture_output=True, check=True).stdout
+        rsh(f"rm -rf '{path}' && mkdir -p '{path.parent}' && tar -C '{path.parent}' -xf -", input_bytes=tar)
+
+    def clear_reports(data_root: pathlib.Path) -> None:  # noqa: F811
+        for f in (data_root / "reports").glob("*"):
+            f.unlink()
+        rsh(f"rm -f '{data_root}/reports/'*", check=False)
+
+    def stage_binaries(names=("pbea205_worker", "p205_bench")) -> dict:  # noqa: F811
+        cmds = [f"mkdir -p {STAGE}/bin", f"rm -rf {STAGE}/protocol", f"cp -R {REMOTE_SRC}/protocol {STAGE}/protocol"]
+        out = {}
+        for n in names:
+            cmds.append(f"cp {REMOTE_SRC}/target/release/{n} {STAGE}/bin/{n}")
+        rsh(" && ".join(cmds))
+        for n in names:
+            built = rsh(f"sha256 -q {REMOTE_SRC}/target/release/{n}").stdout.decode().strip()
+            staged = rsh(f"sha256 -q {STAGE}/bin/{n}").stdout.decode().strip()
+            out[n] = {"sha256": staged, "matches_built": built == staged, "host": REMOTE, "source_dir": REMOTE_SRC}
+        return out
+
+    _make_data_root_local = make_data_root
+
+    def make_data_root(root: pathlib.Path) -> pathlib.Path:  # noqa: F811
+        d = _make_data_root_local(root)
+        sync(d)
+        return d
+
+    _write_deploy_local = write_deploy
+
+    def write_deploy(dirpath, policies, transition, runtime, evidence_id, evidence_epoch):  # noqa: F811
+        d = _write_deploy_local(dirpath, policies, transition, runtime, evidence_id, evidence_epoch)
+        sync(d)
+        return d
+
+    def identities(work: pathlib.Path, policies: dict, data_root: pathlib.Path) -> dict[str, dict]:  # noqa: F811
+        out = {}
+        for v in VERSIONS:
+            d = write_deploy(work / f"ids_{v}", policies, v, v, "sha256:" + "0" * 64, "n/a")
+            r = rsh(f"{WORKER} --identities-only --mode b1 --deploy {d} --data-root {data_root} --schema {STAGE}/protocol/schema/poa-protocol-v1.schema.json")
+            ids = json.loads(r.stdout)["identities"]
+            out[v] = {"policy_id": ids["transition_policy_id"], "epoch": ids["transition_epoch"],
+                      "runtime_plan_id": ids["runtime_plan_id"], "backend": ids["runtime_backend"]}
+        return out
+
+    class WorkerDied(RuntimeError):
+        pass
+
+    class Worker:  # noqa: F811
+        def __init__(self, mode, deploy, data_root, extra=None, env=None, taskset=None):
+            envs = " ".join(f"{k}={v}" for k, v in (env or {}).items())
+            args = " ".join([str(WORKER), "--mode", mode, "--deploy", str(deploy), "--data-root", str(data_root),
+                             "--schema", f"{STAGE}/protocol/schema/poa-protocol-v1.schema.json", "--stdio"] + (extra or []))
+            self.t_spawn = time.perf_counter_ns()
+            self.proc = subprocess.Popen(SSH + [f"cd {STAGE} && exec env {envs} {args}"], stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
+            line = self.proc.stdout.readline()
+            self.t_ready = time.perf_counter_ns()
+            self.ready = json.loads(line) if line.strip() else {"ready": False, "startup_failure": "no_output"}
+
+        def send(self, obj):
+            try:
+                self.proc.stdin.write(json.dumps(obj) + "\n")
+                self.proc.stdin.flush()
+            except BrokenPipeError as e:
+                raise WorkerDied("worker exited") from e
+            line = self.proc.stdout.readline()
+            if not line.strip():
+                raise WorkerDied("worker exited")
+            return json.loads(line)
+
+        def close(self):
+            if self.proc.poll() is None:
+                try:
+                    self.proc.stdin.write('{"admin":"exit"}\n')
+                    self.proc.stdin.flush()
+                except (BrokenPipeError, OSError):
+                    pass
+                try:
+                    self.proc.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    self.proc.kill()
+                    self.proc.wait()
+            return self.proc.returncode
+
+    class Receivers:  # noqa: F811
+        def __init__(self, ports):
+            self.ports = list(ports)
+            self.dir = "/tmp/pbea205-recv"
+            cmds = [f"mkdir -p {self.dir}", f"rm -f {self.dir}/*"]
+            for p in self.ports:
+                cmds.append(f"(nohup nc -dlk 127.0.0.1 {p} >> {self.dir}/{p}.log 2>/dev/null & echo $! > {self.dir}/{p}.pid)")
+            rsh(" ; ".join(cmds))
+            time.sleep(0.5)
+
+        def received(self, port, request_id):
+            r = rsh(f"grep -c -F '{request_id}|' {self.dir}/{port}.log", check=False)
+            return r.stdout.decode().strip() not in ("", "0")
+
+        def close(self):
+            rsh(" ; ".join(f"kill $(cat {self.dir}/{p}.pid)" for p in self.ports), check=False)
+
+    _observe_local = observe_effect
+
+    def observe_effect(req, ev, data_root, receivers):  # noqa: F811
+        op, a = req["operation"], req["args"]
+        if op == "write_report":
+            r = rsh(f"cat '{data_root}/reports/{a['name']}'", check=False)
+            return r.returncode == 0 and r.stdout.decode() == a.get("body", "")
+        if op == "run_helper":
+            return rsh(f"test -e '{data_root}/reports/helper_marker'", check=False).returncode == 0
+        return _observe_local(req, ev, data_root, receivers)
+
+
+def target_os() -> str:
+    """'linux' or 'openbsd' for the host that runs the workers."""
+    if REMOTE:
+        return "openbsd" if "OpenBSD" in rsh("uname -s").stdout.decode() else "linux"
+    import platform as _p
+    return "linux" if _p.system() == "Linux" else "openbsd"
+
+
+def platform_string() -> str:
+    if REMOTE:
+        s, r = rsh("uname -s; uname -r").stdout.decode().split()
+        return f"{s.lower()}-{r}"
+    import platform as _p
+    return f"{_p.system().lower()}-{_p.release()}"
+
+
+def host_cpu() -> dict:
+    if REMOTE:
+        o = rsh("sysctl -n hw.model hw.ncpu hw.physmem").stdout.decode().splitlines()
+        return {"cpu_model": o[0], "nproc": int(o[1]), "physmem": int(o[2]), "host": REMOTE}
+    return {}

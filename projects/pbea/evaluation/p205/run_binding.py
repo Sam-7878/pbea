@@ -98,27 +98,26 @@ def main():
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
     source = c.git_head() + ("+dirty" if dirty else "")
-    plat = f"{pyplatform.system().lower()}-{pyplatform.release()}"
+    plat = c.platform_string()
     staged = c.stage_binaries()
     work = a.work.resolve()
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     data = c.make_data_root(work).resolve()
-    policies = c.policy_set(data, "linux" if pyplatform.system() == "Linux" else "openbsd")
+    policies = c.policy_set(data, c.target_os())
     ids = c.identities(work, policies, data)
     receivers = c.Receivers([c.PORT_SINK, c.PORT_PARTNER])
     a.output.parent.mkdir(parents=True, exist_ok=True)
     meta = {"campaign": spec["campaign"], "source_commit": source, "platform": plat, "identities": ids,
-            "spec_sha256": c.sha256(SPEC.read_bytes()), "worker_sha256": c.sha256(c.WORKER.read_bytes()), "staged": staged}
+            "spec_sha256": c.sha256(SPEC.read_bytes()), "worker_sha256": staged["pbea205_worker"]["sha256"], "staged": staged}
     a.output.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     reps = a.reps or spec["repetitions"]
     with a.output.open("w") as out:
         for it in range(1, reps + 1):
             for sc in spec["scenarios"]:
                 for mode in (spec["modes"] if it % 2 else list(reversed(spec["modes"]))):
-                    for f in (data / "reports").glob("*.txt"):
-                        f.unlink()
+                    c.clear_reports(data)
                     run_trial(spec, sc, mode, it, ids, policies, data, work, receivers, out, source, plat)
             print(f"iteration {it}/{reps} done", flush=True)
     receivers.close()

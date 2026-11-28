@@ -70,17 +70,21 @@ def main():
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
     source = c.git_head() + ("+dirty" if dirty else "")
-    plat = f"{pyplatform.system().lower()}-{pyplatform.release()}"
+    plat = c.platform_string()
     for d in ("allowed", "bin", "markers", "logs", "outside"):
         os.makedirs(f"/tmp/pbea-eval/{d}", exist_ok=True)
     pathlib.Path("/tmp/pbea-eval/allowed/input.json").write_bytes(b'{"synthetic":true}')
     sroot = pathlib.Path("/tmp/pbea205-startup")
     for i in range(256):
         (sroot / f"u{i:04}").mkdir(parents=True, exist_ok=True)
+    if c.REMOTE:
+        c.rsh("mkdir -p /tmp/pbea-eval/allowed /tmp/pbea-eval/bin /tmp/pbea-eval/markers /tmp/pbea-eval/logs /tmp/pbea-eval/outside"
+              " && printf '{\"synthetic\":true}' > /tmp/pbea-eval/allowed/input.json"
+              " && for i in $(jot 256 0); do mkdir -p $(printf '/tmp/pbea205-startup/u%04d' $i); done")
     staged = c.stage_binaries()
     plan = cells(set(a.parts.split(",")))
     meta = {"campaign": "P205-perf-v2", "source_commit": source, "platform": plat, "blocks": a.blocks,
-            "cpu_pin": a.cpu, "cells": len(plan), "bench_sha256": c.sha256(BENCH.read_bytes()), "staged": staged,
+            "cpu_pin": a.cpu if not c.REMOTE else "none (OpenBSD: no affinity tool)", "remote": c.REMOTE, "cells": len(plan), "bench_sha256": staged["p205_bench"]["sha256"], "staged": staged, "remote_host_cpu": c.host_cpu(),
             "cpu_model": next((l.split(":")[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), None)
             if os.path.exists("/proc/cpuinfo") else None,
             "nproc": os.cpu_count(), "cpu_mhz_start": cpu_mhz(), "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
@@ -91,9 +95,12 @@ def main():
             order = plan[offset:] + plan[:offset]
             for part, argv in order:
                 extra = [str(sroot)] if argv[0] == "startup" else []
-                cmd = ["taskset", "-c", a.cpu, str(BENCH)] + argv + extra
+                cmd = c.cpu_pin_prefix(a.cpu) + [str(BENCH)] + argv + extra
                 t0 = time.perf_counter_ns()
-                r = subprocess.run(cmd, cwd=c.STAGE, capture_output=True, text=True)
+                if c.REMOTE:
+                    r = subprocess.run(c.SSH + [f"cd {c.STAGE} && " + " ".join(cmd)], capture_output=True, text=True)
+                else:
+                    r = subprocess.run(cmd, cwd=c.STAGE, capture_output=True, text=True)
                 wall = time.perf_counter_ns() - t0
                 row = {"campaign": "P205-perf-v2", "source_commit": source, "platform": plat, "part": part,
                        "block": block, "argv": argv, "process_wall_ns": wall, "exit": r.returncode}
