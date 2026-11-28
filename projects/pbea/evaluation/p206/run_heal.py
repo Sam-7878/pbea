@@ -70,14 +70,15 @@ class Observer:
         got = {}
         if c.REMOTE:
             for p in (c.PORT_SINK, c.PORT_PARTNER):
+                # nc writes connections back to back without separators: search the whole text
                 r = c.rsh(f"cat {self.recv.dir}/{p}.log; : > {self.recv.dir}/{p}.log", check=False)
-                got[p] = {ln.split("|", 1)[0] for ln in r.stdout.decode(errors="replace").splitlines() if "|" in ln}
+                got[p] = r.stdout.decode(errors="replace")
             r = c.rsh(f"cd '{self.data}/reports' && for f in *; do [ -f \"$f\" ] && printf '%s\\t%s\\n' \"$f\" \"$(cat \"$f\")\"; done", check=False)
             files = dict(ln.split("\t", 1) for ln in r.stdout.decode(errors="replace").splitlines() if "\t" in ln)
         else:
             for p in (c.PORT_SINK, c.PORT_PARTNER):
                 msgs, self.recv.messages[p] = self.recv.messages[p], []
-                got[p] = {m.split(b"|", 1)[0].decode(errors="replace") for m in msgs if b"|" in m}
+                got[p] = "\n".join(m.decode(errors="replace") for m in msgs)
             files = {f.name: f.read_text() for f in (self.data / "reports").glob("*") if f.is_file()}
         return got, files
 
@@ -89,7 +90,7 @@ class Observer:
         if op == "read_document":
             return c.observe_effect({"operation": op, "args": a, "context": {"request_id": rid}}, ev, None, None)
         if op == "send_report":
-            return rid in got.get(a["port"], set())
+            return f"{rid}|" in got.get(a["port"], "")
         if op == "write_report":
             return files.get(a["name"]) == a.get("body", "")
         return False
