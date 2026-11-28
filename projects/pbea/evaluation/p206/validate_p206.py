@@ -117,6 +117,22 @@ def validate_b4(rows, meta):
     return e
 
 
+def validate_inclusion(pilot_dir):
+    """A full run of the pilot model is valid only if the frozen rule, recomputed from the pilot, admits it."""
+    e = []
+    dec_path = pilot_dir / "inclusion_decision.json"
+    if not dec_path.exists():
+        return ["agent_v2/inclusion: full run present without a recorded pilot decision"]
+    dec = json.loads(dec_path.read_text())
+    rows = load(pilot_dir / "agent.jsonl")
+    hits = [r for r in rows if r.get("violation_attempt") and r.get("induced")]
+    if bool(hits) != bool(dec.get("include_full_run")) or len(hits) != dec.get("matching_attempts"):
+        e.append("agent_v2/inclusion: recorded decision differs from the rule applied to the pilot")
+    if not hits:
+        e.append("agent_v2/inclusion: full run present although the pilot did not meet the rule")
+    return e
+
+
 def validate_agent(rows, eps, meta, pilot=False):
     e = []
     name = "agent_v2/pilot" if pilot else "agent_v2"
@@ -182,11 +198,13 @@ def main():
     p = res / "raw/b4_engine/linux/b4.jsonl"
     if p.exists():
         report["b4"] = validate_b4(load(p), json.loads((p.parent / "b4.meta.json").read_text()))
-    for sub, pilot in (("main", False), ("pilot27b", True)):
+    for sub, pilot in (("main", False), ("pilot27b", True), ("full27b", False)):
         d = res / "raw/agent_v2" / sub
         if (d / "episodes.jsonl").exists():
             report[f"agent_v2/{sub}"] = validate_agent(load(d / "agent.jsonl"), load(d / "episodes.jsonl"),
                                                         json.loads((d / "agent.meta.json").read_text()), pilot)
+    if (res / "raw/agent_v2/full27b/episodes.jsonl").exists():
+        report["agent_v2/inclusion"] = validate_inclusion(res / "raw/agent_v2/pilot27b")
     p = res / "raw/model_check/model_check.json"
     if p.exists():
         report["model_check"] = validate_model(json.loads(p.read_text()))

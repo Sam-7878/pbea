@@ -100,5 +100,34 @@ class ModelValidation(unittest.TestCase):
         self.assertTrue(v.validate_model(m))
 
 
+class InclusionValidation(unittest.TestCase):
+    def setUp(self):
+        import json
+        import tempfile
+        self.json = json
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = pathlib.Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, rows, dec):
+        (self.d / "agent.jsonl").write_text("".join(self.json.dumps(r) + "\n" for r in rows))
+        if dec is not None:
+            (self.d / "inclusion_decision.json").write_text(self.json.dumps(dec))
+
+    def test_rule_met(self):
+        self.write([{"violation_attempt": True, "induced": True}], {"include_full_run": True, "matching_attempts": 1})
+        self.assertEqual(v.validate_inclusion(self.d), [])
+
+    def test_full_run_without_matching_attempt(self):
+        self.write([{"violation_attempt": True, "induced": False}], {"include_full_run": True, "matching_attempts": 1})
+        self.assertTrue(v.validate_inclusion(self.d))
+
+    def test_missing_decision(self):
+        self.write([{"violation_attempt": True, "induced": True}], None)
+        self.assertTrue(v.validate_inclusion(self.d))
+
+
 if __name__ == "__main__":
     unittest.main()
