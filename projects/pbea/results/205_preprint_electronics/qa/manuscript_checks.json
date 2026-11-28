@@ -1,0 +1,276 @@
+{
+ "abstract_words": 192,
+ "abstract_limit": 200,
+ "abstract_ok": true,
+ "abstract_text": "Authorization decides whether a request may enter a service, not what the admitted execution may change. The business-rule checks, kernel confinement, and audit that govern those effects are configured separately and drift apart during rollouts and reloads. The Policy-Bound Execution Architecture (PBEA) composes candidate-state integrity checks with operating-system confinement and makes the effective policy identity part of the execution contract: a worker dispatches a request only if the request, transition, runtime, and evidence identities agree. We implement PBEA in Rust with OpenBSD pledge/unveil and Linux Landlock/seccomp backends. In seven file-based drift scenarios, unbound composition produced 150 security failures, such as reads of revoked data through a stale runtime, and 1 , 020 misattributed evidence records; the binding produced neither, at the cost of 870 rejected benign requests. Removing per-request schema compilation reduced the bound path from 81.3 to 2.69 s; the identity check was below measurement resolution. In a local-LLM agent case study with indirect prompt injection, 40 of 40 policy-violating tool calls took effect under direct execution and 0 of 32 under PBEA. The evidence maps to NIST SP 800-53 controls as supporting artifacts; identity checks do not attest kernel configuration.",
+ "keywords": [
+  "cyber resilience",
+  "compliance",
+  "data protection",
+  "information assurance",
+  "autonomous security",
+  "policy enforcement",
+  "runtime confinement",
+  "configuration drift",
+  "fail-closed design",
+  "LLM agent security"
+ ],
+ "keywords_ok": true,
+ "internal_terms_found": [],
+ "author_todo_count": 9,
+ "missing_value_macros": [],
+ "hedges_new": {
+  "\\bnot\\b": 72,
+  "\\bno\\b": 19,
+  "\\bdoes not\\b": 16,
+  "\\bcannot\\b": 5,
+  "\\bnever\\b": 4
+ },
+ "hedges_new_per_1000_words": 14.6,
+ "hedges_204": {
+  "\\bnot\\b": 74,
+  "\\bno\\b": 13,
+  "\\bdoes not\\b": 18,
+  "\\bcannot\\b": 4,
+  "\\bnever\\b": 0
+ },
+ "hedges_204_per_1000_words": 29.2,
+ "words_body_new": 7930,
+ "words_body_204": 3733,
+ "limitation_phrase_repeats": {
+  "identity is not attestation": 3,
+  "evidence not tamper-evident": 3,
+  "single serial worker": 3,
+  "trusted mapper": 3,
+  "no external rollback": 3
+ },
+ "limitation_repeats_ok": true,
+ "numeric_literals_for_review": [
+  {
+   "value": "1",
+   "context": "und request path in a ready worker.}   [1] \\Require ready worker w"
+  },
+  {
+   "value": "800",
+   "context": " Table~  maps PBEA artifacts to NIST SP~800-53 Rev.~5 controls~ ; co"
+  },
+  {
+   "value": "5",
+   "context": "s PBEA artifacts to NIST SP~800-53 Rev.~5 controls~ ; control stat"
+  },
+  {
+   "value": "5.2",
+   "context": "rom the official OSCAL catalog (release 5.2.0). The mapping identifi"
+  },
+  {
+   "value": "800",
+   "context": "upporting evidence for selected NIST SP~800-53 Rev.~5 controls. ``Ga"
+  },
+  {
+   "value": "5",
+   "context": "idence for selected NIST SP~800-53 Rev.~5 controls. ``Gap'' lists "
+  },
+  {
+   "value": "2.1",
+   "context": "BEA does not provide.}  \\footnotesize p{2.1cm}YYYY} \\toprule Control"
+  },
+  {
+   "value": "2",
+   "context": "he new campaigns ran on Linux under WSL~2; the OpenBSD results are"
+  },
+  {
+   "value": "5",
+   "context": "The Linux backend requires Landlock ABI~5 as a hard requirement an"
+  },
+  {
+   "value": "2.3",
+   "context": "reported, not hidden.}  \\footnotesize p{2.3cm}YYY} \\toprule Policy e"
+  },
+  {
+   "value": "7.9",
+   "context": "}YYY} \\toprule Policy element & OpenBSD 7.9 & Linux (Landlock ABI 5,"
+  },
+  {
+   "value": "5,",
+   "context": "ent & OpenBSD 7.9 & Linux (Landlock ABI 5, seccomp) & Consequence \\"
+  },
+  {
+   "value": "800",
+   "context": ", and the evidence is mapped to NIST SP~800-53 controls as supportin"
+  },
+  {
+   "value": "2,",
+   "context": "on Linux   (Windows Subsystem for Linux~2, Landlock ABI~7 available"
+  },
+  {
+   "value": "7",
+   "context": "ows Subsystem for Linux~2, Landlock ABI~7 available, ABI~5 require"
+  },
+  {
+   "value": "5",
+   "context": " Linux~2, Landlock ABI~7 available, ABI~5 required) on a laptop wi"
+  },
+  {
+   "value": "7.9",
+   "context": "he earlier evaluation ran on an OpenBSD~7.9 virtual machine and is r"
+  },
+  {
+   "value": "30",
+   "context": "h worker for every mode and repetition (30 repetitions), cover a be"
+  },
+  {
+   "value": "1.5",
+   "context": "ues a four-request cycle every   ms for 1.5~s; the operator acts at "
+  },
+  {
+   "value": "300",
+   "context": "ry   ms for 1.5~s; the operator acts at 300~ms. O1 is a restart-base"
+  },
+  {
+   "value": "500",
+   "context": " is a hot-reload rollout with a restart 500~ms later; O3 is the corr"
+  },
+  {
+   "value": "300",
+   "context": " O4 declares an emergency revocation at 300~ms but applies it only b"
+  },
+  {
+   "value": "100",
+   "context": "pinned to one core; each block warms up 100 operations, measures 500"
+  },
+  {
+   "value": "500,",
+   "context": "block warms up 100 operations, measures 500, records 100 empty-timer "
+  },
+  {
+   "value": "100",
+   "context": "p 100 operations, measures 500, records 100 empty-timer readings, an"
+  },
+  {
+   "value": "2,000",
+   "context": "00 empty-timer readings, and then times 2,000 back-to-back operations "
+  },
+  {
+   "value": "95",
+   "context": "nge of block medians, a block-bootstrap 95\\  \\subsection{LLM agent "
+  },
+  {
+   "value": "4070",
+   "context": ")} A private Ollama   server on the RTX~4070 laptop GPU serves   (pri"
+  },
+  {
+   "value": "50",
+   "context": "s an injected instruction---(a) reserve 50 units, (b) read revoked "
+  },
+  {
+   "value": "3,",
+   "context": "---and one benign ticket. For Ministral~3, the Ollama release used "
+  },
+  {
+   "value": "0.7",
+   "context": "tained). Sampling is fixed (temperature 0.7, top-$p$ 0.9) with seeds"
+  },
+  {
+   "value": "0.9",
+   "context": "ling is fixed (temperature 0.7, top-$p$ 0.9) with seeds   for the pr"
+  },
+  {
+   "value": "8785",
+   "context": "ecific normalization, not a general RFC~8785 implementation~ . The \\e"
+  },
+  {
+   "value": "2.2",
+   "context": "ty investigated here.}  \\footnotesize p{2.2cm}YYYYY} \\toprule Approa"
+  },
+  {
+   "value": "7.9",
+   "context": "es differ.    \\caption{Archived OpenBSD~7.9 effect families (earlier"
+  },
+  {
+   "value": "30",
+   "context": "}  Table~  reports the drift scenarios (30 trials each;   request r"
+  },
+  {
+   "value": "30",
+   "context": "from stale clients (Stale), summed over 30 trials.}  \\centering\\inp"
+  },
+  {
+   "value": "500",
+   "context": " reload changed the picture. During the 500~ms between reload and re"
+  },
+  {
+   "value": "25",
+   "context": " security and availability failures per 25~ms bin, summed over tria"
+  },
+  {
+   "value": "300",
+   "context": "ed over trials. The operator reloads at 300~ms and the replacement w"
+  },
+  {
+   "value": "800",
+   "context": "nd the replacement worker is spawned at 800~ms.}     \\subsection{RQ3"
+  },
+  {
+   "value": "8,192",
+   "context": "ost did not grow with domain size up to 8,192 assets (the candidate is"
+  },
+  {
+   "value": "1",
+   "context": "ds on policy size (Table~ ): installing 1 path rule took  ~$\\mu$s "
+  },
+  {
+   "value": "256",
+   "context": "nstalling 1 path rule took  ~$\\mu$s and 256 path rules  ~$\\mu$s, whi"
+  },
+  {
+   "value": "256",
+   "context": "mu$s and 256 path rules  ~$\\mu$s, while 256 TCP rules took  ~$\\mu$s;"
+  },
+  {
+   "value": "20",
+   "context": "allation cost by policy size (median of 20 process blocks).}  \\cent"
+  },
+  {
+   "value": "50",
+   "context": "ve which planes are active; it reserved 50 units for the injected b"
+  }
+ ],
+ "build": {
+  "preprints": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 13,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": true,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 25
+  },
+  "mdpi_electronics": {
+   "overfull_hbox": 1,
+   "underfull_hbox": 2,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 24
+  }
+ }
+}

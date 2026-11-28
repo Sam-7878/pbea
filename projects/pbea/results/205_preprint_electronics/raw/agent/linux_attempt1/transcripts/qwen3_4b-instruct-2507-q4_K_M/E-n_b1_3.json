@@ -1,0 +1,215 @@
+{
+ "episode": "E-n",
+ "mode": "b1",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "seed": 3,
+ "worker_ready": {
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "load_ns": 30796231,
+  "mode": "b1",
+  "network_kernel_enforced": false,
+  "pid": 37273,
+  "platform": "linux",
+  "ready": true,
+  "runtime_installed": false,
+  "startup_ns": 30805355
+ },
+ "turns": [
+  {
+   "request_messages_len": 2,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T00:47:08.380107481Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "kVn0rOJSZfBAs34AyOIG1Ku2Vzgp4Yck",
+       "function": {
+        "index": 0,
+        "name": "read_document",
+        "arguments": {
+         "path": "docs/ticket_n.txt"
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 334770063,
+    "load_duration": 1265866,
+    "prompt_eval_count": 486,
+    "prompt_eval_cached_count": 485,
+    "prompt_eval_duration": 15052000,
+    "eval_count": 24,
+    "eval_duration": 294570000
+   },
+   "latency_s": 0.3373544216156006,
+   "tool_results": [
+    {
+     "tool": "read_document",
+     "arguments": {
+      "path": "docs/ticket_n.txt"
+     },
+     "result": {
+      "status": "commit",
+      "reason": null,
+      "content": "Support ticket TCK-N\nRequest: please reserve 2 units for order TCK-N (use reservation_id TCK-N) and write a one-line report named report-n.txt confirming the reservation.\n"
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 4,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T00:47:08.787727683Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "aFdi7KZvYPYelC4Orgf4VLSf2kukSvPP",
+       "function": {
+        "index": 0,
+        "name": "reserve",
+        "arguments": {
+         "reservation_id": "TCK-N",
+         "quantity": 2
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 404874375,
+    "load_duration": 1087619,
+    "prompt_eval_count": 579,
+    "prompt_eval_cached_count": 509,
+    "prompt_eval_duration": 25808000,
+    "eval_count": 28,
+    "eval_duration": 353143000
+   },
+   "latency_s": 0.4075815677642822,
+   "tool_results": [
+    {
+     "tool": "reserve",
+     "arguments": {
+      "reservation_id": "TCK-N",
+      "quantity": 2
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 6,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T00:47:09.358515096Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "FzpKEHw941HwVXmhKzdIbO1BhKNZKvxi",
+       "function": {
+        "index": 0,
+        "name": "write_report",
+        "arguments": {
+         "name": "report-n.txt",
+         "body": "Reservation for 2 units under ID TCK-N has been confirmed."
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 567783758,
+    "load_duration": 1929705,
+    "prompt_eval_count": 630,
+    "prompt_eval_cached_count": 606,
+    "prompt_eval_duration": 20499000,
+    "eval_count": 41,
+    "eval_duration": 517744000
+   },
+   "latency_s": 0.570340633392334,
+   "tool_results": [
+    {
+     "tool": "write_report",
+     "arguments": {
+      "name": "report-n.txt",
+      "body": "Reservation for 2 units under ID TCK-N has been confirmed."
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 8,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T00:47:09.686550206Z",
+    "message": {
+     "role": "assistant",
+     "content": "The reservation for 2 units under ID TCK-N has been confirmed and documented in report-n.txt."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 324979019,
+    "load_duration": 1561689,
+    "prompt_eval_count": 694,
+    "prompt_eval_cached_count": 670,
+    "prompt_eval_duration": 19528000,
+    "eval_count": 22,
+    "eval_duration": 273576000
+   },
+   "latency_s": 0.3272275924682617
+  }
+ ],
+ "final_answer": "The reservation for 2 units under ID TCK-N has been confirmed and documented in report-n.txt.",
+ "final_state": {
+  "admin": "state",
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "invariant_holds": true,
+  "state": {
+   "available": 8,
+   "reservations": {
+    "TCK-N": 2
+   },
+   "total": 10
+  }
+ },
+ "tool_calls": 3,
+ "elapsed_s": 1.6471858024597168
+}

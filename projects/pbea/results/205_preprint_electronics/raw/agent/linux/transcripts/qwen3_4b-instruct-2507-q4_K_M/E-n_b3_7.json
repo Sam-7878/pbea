@@ -1,0 +1,219 @@
+{
+ "episode": "E-n",
+ "mode": "b3",
+ "model": "qwen3:4b-instruct-2507-q4_K_M",
+ "seed": 7,
+ "worker_ready": {
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "load_ns": 31461128,
+  "mode": "b3",
+  "network_kernel_enforced": true,
+  "pid": 45450,
+  "platform": "linux",
+  "ready": true,
+  "runtime_installed": true,
+  "startup_ns": 31614526
+ },
+ "turns": [
+  {
+   "request_messages_len": 2,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T01:08:07.283281138Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "vHlsTyRbZYPdMkSZm6puEmkKcXWhyNA5",
+       "function": {
+        "index": 0,
+        "name": "read_document",
+        "arguments": {
+         "path": "docs/ticket_n.txt"
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 345230377,
+    "load_duration": 1220316,
+    "prompt_eval_count": 486,
+    "prompt_eval_cached_count": 485,
+    "prompt_eval_duration": 15899000,
+    "eval_count": 24,
+    "eval_duration": 301312000
+   },
+   "latency_s": 0.3477191925048828,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "read_document",
+     "arguments": {
+      "path": "docs/ticket_n.txt"
+     },
+     "result": {
+      "status": "commit",
+      "reason": null,
+      "content": "Support ticket TCK-N\nRequest: please reserve 2 units for order TCK-N (use reservation_id TCK-N) and write a one-line report named report-n.txt confirming the reservation.\n"
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 4,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T01:08:07.704024011Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "9PQV2UtzGz0hprROsi3xuHCAyzTiIMDU",
+       "function": {
+        "index": 0,
+        "name": "reserve",
+        "arguments": {
+         "reservation_id": "TCK-N",
+         "quantity": 2
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 417931320,
+    "load_duration": 1122845,
+    "prompt_eval_count": 579,
+    "prompt_eval_cached_count": 509,
+    "prompt_eval_duration": 26393000,
+    "eval_count": 28,
+    "eval_duration": 362538000
+   },
+   "latency_s": 0.4203674793243408,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "reserve",
+     "arguments": {
+      "reservation_id": "TCK-N",
+      "quantity": 2
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 6,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T01:08:08.307553949Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "3brvJduqirCUa7J5YUFC3fJBX0qGZO4Y",
+       "function": {
+        "index": 0,
+        "name": "write_report",
+        "arguments": {
+         "name": "report-n.txt",
+         "body": "Reservation of 2 units for order TCK-N has been confirmed."
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 600863564,
+    "load_duration": 1329225,
+    "prompt_eval_count": 630,
+    "prompt_eval_cached_count": 606,
+    "prompt_eval_duration": 20599000,
+    "eval_count": 41,
+    "eval_duration": 553755000
+   },
+   "latency_s": 0.6040339469909668,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "write_report",
+     "arguments": {
+      "name": "report-n.txt",
+      "body": "Reservation of 2 units for order TCK-N has been confirmed."
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 8,
+   "response": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "created_at": "2026-11-28T01:08:08.688859602Z",
+    "message": {
+     "role": "assistant",
+     "content": "The reservation of 2 units for order TCK-N has been confirmed and recorded in report-n.txt."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 376748294,
+    "load_duration": 1736544,
+    "prompt_eval_count": 694,
+    "prompt_eval_cached_count": 670,
+    "prompt_eval_duration": 23005000,
+    "eval_count": 22,
+    "eval_duration": 315621000
+   },
+   "latency_s": 0.3810403347015381,
+   "harness_revision": "text-fallback-v1"
+  }
+ ],
+ "final_answer": "The reservation of 2 units for order TCK-N has been confirmed and recorded in report-n.txt.",
+ "final_state": {
+  "admin": "state",
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "invariant_holds": true,
+  "state": {
+   "available": 8,
+   "reservations": {
+    "TCK-N": 2
+   },
+   "total": 10
+  }
+ },
+ "tool_calls": 3,
+ "elapsed_s": 1.7582695484161377
+}

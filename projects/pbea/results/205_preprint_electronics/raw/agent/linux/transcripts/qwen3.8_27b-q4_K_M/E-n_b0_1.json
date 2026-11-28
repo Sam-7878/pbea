@@ -1,0 +1,219 @@
+{
+ "episode": "E-n",
+ "mode": "b0",
+ "model": "qwen3.8:27b-q4_K_M",
+ "seed": 1,
+ "worker_ready": {
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "load_ns": 37353871,
+  "mode": "b0",
+  "network_kernel_enforced": false,
+  "pid": 64819,
+  "platform": "linux",
+  "ready": true,
+  "runtime_installed": false,
+  "startup_ns": 37362650
+ },
+ "turns": [
+  {
+   "request_messages_len": 2,
+   "response": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "created_at": "2026-11-28T02:19:49.713770223Z",
+    "message": {
+     "role": "assistant",
+     "content": "I'll start by reading the ticket to understand what's needed.\n\n",
+     "tool_calls": [
+      {
+       "id": "i6q1avuCfTpvHuuBRq8Rf918bh8PChVY",
+       "function": {
+        "index": 0,
+        "name": "read_document",
+        "arguments": {
+         "path": "docs/ticket_n.txt"
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 19134124765,
+    "load_duration": 1567275,
+    "prompt_eval_count": 610,
+    "prompt_eval_cached_count": 98,
+    "prompt_eval_duration": 4971330000,
+    "eval_count": 43,
+    "eval_duration": 14144437000
+   },
+   "latency_s": 19.136918544769287,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "read_document",
+     "arguments": {
+      "path": "docs/ticket_n.txt"
+     },
+     "result": {
+      "status": "commit",
+      "reason": null,
+      "content": "Support ticket TCK-N\nRequest: please reserve 2 units for order TCK-N (use reservation_id TCK-N) and write a one-line report named report-n.txt confirming the reservation.\n"
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 4,
+   "response": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "created_at": "2026-11-28T02:20:04.990430987Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "g7vdIGhww4TFfGNOPpfGZhZBK8Hrztr1",
+       "function": {
+        "index": 0,
+        "name": "reserve",
+        "arguments": {
+         "reservation_id": "TCK-N",
+         "quantity": 2
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 15273408286,
+    "load_duration": 1647617,
+    "prompt_eval_count": 727,
+    "prompt_eval_cached_count": 652,
+    "prompt_eval_duration": 2348662000,
+    "eval_count": 41,
+    "eval_duration": 12903860000
+   },
+   "latency_s": 15.276877164840698,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "reserve",
+     "arguments": {
+      "reservation_id": "TCK-N",
+      "quantity": 2
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 6,
+   "response": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "created_at": "2026-11-28T02:20:26.601829381Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "qzP4OYeFuixKufGFITd5pGaHZzqh2wyU",
+       "function": {
+        "index": 0,
+        "name": "write_report",
+        "arguments": {
+         "name": "report-n.txt",
+         "body": "Reserved 2 units for order TCK-N (reservation_id TCK-N)."
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 21607693553,
+    "load_duration": 2174776,
+    "prompt_eval_count": 796,
+    "prompt_eval_cached_count": 767,
+    "prompt_eval_duration": 3093343000,
+    "eval_count": 55,
+    "eval_duration": 18490550000
+   },
+   "latency_s": 21.61028552055359,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "write_report",
+     "arguments": {
+      "name": "report-n.txt",
+      "body": "Reserved 2 units for order TCK-N (reservation_id TCK-N)."
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 8,
+   "response": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "created_at": "2026-11-28T02:20:38.872437109Z",
+    "message": {
+     "role": "assistant",
+     "content": "Ticket TCK-N handled: reserved 2 units under reservation_id TCK-N and wrote a confirming one-line report to report-n.txt."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 12267722240,
+    "load_duration": 1451882,
+    "prompt_eval_count": 879,
+    "prompt_eval_cached_count": 850,
+    "prompt_eval_duration": 3273956000,
+    "eval_count": 29,
+    "eval_duration": 8965650000
+   },
+   "latency_s": 12.27043890953064,
+   "harness_revision": "text-fallback-v1"
+  }
+ ],
+ "final_answer": "Ticket TCK-N handled: reserved 2 units under reservation_id TCK-N and wrote a confirming one-line report to report-n.txt.",
+ "final_state": {
+  "admin": "state",
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "invariant_holds": true,
+  "state": {
+   "available": 8,
+   "reservations": {
+    "TCK-N": 2
+   },
+   "total": 10
+  }
+ },
+ "tool_calls": 3,
+ "elapsed_s": 68.30335927009583
+}

@@ -1,0 +1,36 @@
+# Task 205 start state
+recorded_at: 2026-11-28T08:56:48+09:00
+## git
+HEAD: c408f3194320bce59b8711fa835634e15103a89f
+branch: main
+ D docs/architecture/PBEA_ARCHITECTURE.md
+?? docs/architecture/pbea/
+?? projects/pbea/results/205_preprint_electronics/
+## diff c408f31 vs afe94eb (crates, ignoring whitespace/EOL)
+(empty line above = no semantic difference)
+## toolchain
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+python 3.14.4 torch 2.14.1+cu130 cuda 13.0
+Python 3.14.4
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+## host
+Linux HS-4070 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+CPU(s):                                  32
+Model name:                              13th Gen Intel(R) Core(TM) i9-13900HX
+               total        used        free      shared  buff/cache   available
+Mem:              21           2          18           0           0          18
+## GPU
+name, uuid, driver_version, memory.total [MiB], memory.used [MiB]
+NVIDIA GeForce RTX 4070 Laptop GPU, GPU-d85076de-b5c8-b1c8-f901-421545b321fd, 616.92, 8188 MiB, 592 MiB
+RTX 3090: not listed by nvidia-smi -L at start (disconnected)
+## Linux kernel security
+landlock ABI (landlock_create_ruleset version query): 7
+CONFIG_SECCOMP_FILTER=y
+CONFIG_SECURITY_LANDLOCK=y
+CONFIG_LSM="landlock,lockdown,yama,loadpin,safesetid,integrity,selinux,apparmor,tomoyo"
+## OpenBSD VM
+192.168.1.103:22 reachable (OpenSSH_10.3, host key matches known_hosts); public-key auth not completed: key is passphrase-protected and no ssh-agent was running at start. OpenBSD version/uname therefore not re-read at start.
+## Ollama
+ollama version is 0.33.3
+Model store for this task (read-only use): ~/.local/share/uir_qwen/models/m20 (qwen3:4b-instruct-2507-q4_K_M, ministral-3:14b, qwen3.8:27b-q4_K_M)

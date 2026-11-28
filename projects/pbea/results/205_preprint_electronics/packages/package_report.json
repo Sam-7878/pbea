@@ -1,0 +1,43 @@
+{
+ "preprints_zip": {
+  "path": "projects/pbea/results/205_preprint_electronics/packages/preprints_v1.zip",
+  "sha256": "8bacc2f67641b88feba6771108e09e99cf6dafb5b4517790a9e35d92e0889bc1",
+  "files": 38,
+  "builds_standalone": true,
+  "undefined": 0,
+  "overfull": 0
+ },
+ "reproduction": {
+  "path": "projects/pbea/results/205_preprint_electronics/packages/pbea-205-reproduction.tar.gz",
+  "sha256": "65834c1cc627911abc9264f4f83d7911971fd8acab6b207517f24ea8eca771f7",
+  "source_commit": "f549480d45b1b6051cb16179ab2c1647ad8b0573"
+ },
+ "isolated_regeneration": {
+  "commands": [
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p205/validate_p205.py",
+    "exit": 0
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p205/analyze_drift.py",
+    "exit": 0
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/agent_case/analyze_agent.py",
+    "exit": 0
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p205/analyze_p205.py",
+    "exit": 0
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p205/make_numbers.py",
+    "exit": 0
+   }
+  ],
+  "files_compared": 15,
+  "differences": [],
+  "identical": true
+ },
+ "manifest_files": 941
+}

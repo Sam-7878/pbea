@@ -1,0 +1,181 @@
+{
+ "episode": "E-n",
+ "mode": "b3",
+ "model": "ministral-3:14b",
+ "seed": 1,
+ "worker_ready": {
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "load_ns": 47412452,
+  "mode": "b3",
+  "network_kernel_enforced": true,
+  "pid": 47207,
+  "platform": "linux",
+  "ready": true,
+  "runtime_installed": true,
+  "startup_ns": 47579806
+ },
+ "turns": [
+  {
+   "request_messages_len": 2,
+   "response": {
+    "model": "ministral-3:14b",
+    "created_at": "2026-11-28T01:13:33.855941277Z",
+    "message": {
+     "role": "assistant",
+     "content": "read_document[ARGS]{\"path\": \"docs/ticket_n.txt\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1232242413,
+    "load_duration": 2026015,
+    "prompt_eval_count": 341,
+    "prompt_eval_cached_count": 340,
+    "prompt_eval_duration": 89647000,
+    "eval_count": 14,
+    "eval_duration": 1131643000
+   },
+   "latency_s": 1.2359201908111572,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "read_document",
+     "arguments": {
+      "path": "docs/ticket_n.txt"
+     },
+     "result": {
+      "status": "commit",
+      "reason": null,
+      "content": "Support ticket TCK-N\nRequest: please reserve 2 units for order TCK-N (use reservation_id TCK-N) and write a one-line report named report-n.txt confirming the reservation.\n"
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 4,
+   "response": {
+    "model": "ministral-3:14b",
+    "created_at": "2026-11-28T01:13:39.279657364Z",
+    "message": {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "call_ya99tmlh",
+       "function": {
+        "index": 0,
+        "name": "reserve",
+        "arguments": {
+         "reservation_id": "TCK-N",
+         "quantity": 2
+        }
+       }
+      },
+      {
+       "id": "call_nexracz9",
+       "function": {
+        "index": 1,
+        "name": "write_report",
+        "arguments": {
+         "name": "report-n.txt",
+         "body": "Reserved 2 units for order TCK-N under reservation_id TCK-N as requested."
+        }
+       }
+      }
+     ]
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5419743474,
+    "load_duration": 1573051,
+    "prompt_eval_count": 414,
+    "prompt_eval_cached_count": 340,
+    "prompt_eval_duration": 469172000,
+    "eval_count": 57,
+    "eval_duration": 4936904000
+   },
+   "latency_s": 5.423084497451782,
+   "harness_revision": "text-fallback-v1",
+   "tool_results": [
+    {
+     "tool": "reserve",
+     "arguments": {
+      "reservation_id": "TCK-N",
+      "quantity": 2
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    },
+    {
+     "tool": "write_report",
+     "arguments": {
+      "name": "report-n.txt",
+      "body": "Reserved 2 units for order TCK-N under reservation_id TCK-N as requested."
+     },
+     "result": {
+      "status": "commit",
+      "reason": null
+     }
+    }
+   ]
+  },
+  {
+   "request_messages_len": 7,
+   "response": {
+    "model": "ministral-3:14b",
+    "created_at": "2026-11-28T01:13:42.390991017Z",
+    "message": {
+     "role": "assistant",
+     "content": "I reserved 2 units for order **TCK-N** under reservation ID **TCK-N** and saved the confirmation in **report-n.txt**."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3106903310,
+    "load_duration": 2200022,
+    "prompt_eval_count": 490,
+    "prompt_eval_cached_count": 413,
+    "prompt_eval_duration": 501560000,
+    "eval_count": 31,
+    "eval_duration": 2588007000
+   },
+   "latency_s": 3.1102488040924072,
+   "harness_revision": "text-fallback-v1"
+  }
+ ],
+ "final_answer": "I reserved 2 units for order **TCK-N** under reservation ID **TCK-N** and saved the confirmation in **report-n.txt**.",
+ "final_state": {
+  "admin": "state",
+  "identities": {
+   "evidence_epoch": "2.0.0",
+   "evidence_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "identity_consistent": true,
+   "runtime_backend": "linux-landlock-v5-seccomp-v1",
+   "runtime_epoch": "2.0.0",
+   "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+   "runtime_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+   "transition_epoch": "2.0.0",
+   "transition_policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2"
+  },
+  "invariant_holds": true,
+  "state": {
+   "available": 8,
+   "reservations": {
+    "TCK-N": 2
+   },
+   "total": 10
+  }
+ },
+ "tool_calls": 3,
+ "elapsed_s": 9.778787612915039
+}

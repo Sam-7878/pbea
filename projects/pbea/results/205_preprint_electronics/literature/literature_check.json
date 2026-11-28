@@ -1,0 +1,1519 @@
+[
+ {
+  "key": "rose2020zta",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Zero Trust Architecture",
+  "category": "access",
+  "metadata": {
+   "title": "Zero Trust Architecture",
+   "authors": [
+    "Rose, Scott",
+    "Borchert, Oliver",
+    "Mitchell, Stu",
+    "Connelly, Sean"
+   ],
+   "year": 2020,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-207",
+   "url": "https://doi.org/10.6028/nist.sp.800-207"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "chandramouli2023zta",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Zero Trust Architecture Model for Access Control in Cloud-Native Applications",
+  "category": "access",
+  "metadata": {
+   "title": "A zero trust architecture model for access control in cloud-native applications in multi-location environments",
+   "authors": [
+    "Chandramouli, Ramaswamy",
+    "Butcher, Zack"
+   ],
+   "year": 2023,
+   "container": "National Institute of Standards and Technology (U.S.)",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology (U.S.)",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-207a",
+   "url": "https://doi.org/10.6028/nist.sp.800-207a"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "syed2022ztasurvey",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Zero Trust Architecture (ZTA): A Comprehensive Survey",
+  "category": "access",
+  "metadata": {
+   "title": "Zero Trust Architecture (ZTA): A Comprehensive Survey",
+   "authors": [
+    "Syed, Naeem Firdous",
+    "Shah, Syed W.",
+    "Shaghaghi, Arash",
+    "Anwar, Adnan",
+    "Baig, Zubair",
+    "Doss, Robin"
+   ],
+   "year": 2022,
+   "container": "IEEE Access",
+   "volume": "10",
+   "issue": null,
+   "pages": "57143-57179",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "doi": "10.1109/access.2022.3174679",
+   "url": "https://doi.org/10.1109/access.2022.3174679"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "park2004ucon",
+  "status": "verified",
+  "source": "doi",
+  "expect": "The UCON ABC usage control model",
+  "category": "access",
+  "metadata": {
+   "title": "The UCON ABC usage control model",
+   "authors": [
+    "Park, Jaehong",
+    "Sandhu, Ravi"
+   ],
+   "year": 2004,
+   "container": "ACM Transactions on Information and System Security",
+   "volume": "7",
+   "issue": "1",
+   "pages": "128-174",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/984334.984339",
+   "url": "https://doi.org/10.1145/984334.984339"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "hu2014abac",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+  "category": "access",
+  "metadata": {
+   "title": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+   "authors": [
+    "Hu, Vincent C.",
+    "Ferraiolo, David",
+    "Kuhn, Rick",
+    "Schnitzer, Adam",
+    "Sandlin, Kenneth",
+    "Miller, Robert",
+    "Scarfone, Karen"
+   ],
+   "year": 2014,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-162",
+   "url": "https://doi.org/10.6028/nist.sp.800-162"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "oasis2013xacml",
+  "status": "verified",
+  "source": "page",
+  "expect": "eXtensible Access Control Markup Language (XACML) Version 3.0",
+  "category": "access",
+  "metadata": {
+   "title": "eXtensible Access Control Markup Language (XACML) Version 3.0",
+   "h1": "1     \r\nIntroduction",
+   "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "cutler2024cedar",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization",
+  "category": "access",
+  "metadata": {
+   "title": "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization",
+   "authors": [
+    "Cutler, Joseph W.",
+    "Disselkoen, Craig",
+    "Eline, Aaron",
+    "He, Shaobo",
+    "Headley, Kyle",
+    "Hicks, Michael",
+    "Hietala, Kesha",
+    "Ioannidis, Eleftherios",
+    "Kastner, John",
+    "Mamat, Anwar",
+    "McAdams, Darin",
+    "McCutchen, Matt",
+    "Rungta, Neha",
+    "Torlak, Emina",
+    "Wells, Andrew M."
+   ],
+   "year": 2024,
+   "container": "Proceedings of the ACM on Programming Languages",
+   "volume": "8",
+   "issue": "OOPSLA1",
+   "pages": "670-697",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/3649835",
+   "url": "https://doi.org/10.1145/3649835"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "opa2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Open Policy Agent",
+  "category": "access",
+  "metadata": {
+   "title": "Open Policy Agent (OPA) | Open Policy Agent",
+   "h1": "Open Policy Agent (OPA)",
+   "url": "https://www.openpolicyagent.org/docs"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "pang2019zanzibar",
+  "status": "verified",
+  "source": "page",
+  "expect": "Zanzibar: Google's Consistent, Global Authorization System",
+  "category": "access",
+  "metadata": {
+   "title": "Zanzibar: Google’s Consistent, Global Authorization System | USENIX",
+   "h1": "Zanzibar: Google’s Consistent, Global Authorization System",
+   "url": "https://www.usenix.org/conference/atc19/presentation/pang",
+   "citation_title": "Zanzibar: {Google’s} Consistent, Global Authorization System",
+   "authors": [
+    "Pang, Ruoming",
+    "Caceres, Ramon",
+    "Burrows, Mike",
+    "Chen, Zhifeng",
+    "Dave, Pratik",
+    "Germer, Nathan",
+    "Golynski, Alexander",
+    "Graney, Kevin",
+    "Kang, Nina",
+    "Kissner, Lea",
+    "Korn, Jeffrey L.",
+    "Parmar, Abhishek",
+    "Richards, Christina D.",
+    "Wang, Mengzhi"
+   ],
+   "year": 2019,
+   "container": "2019 USENIX Annual Technical Conference (USENIX ATC 19)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "saltzer1975protection",
+  "status": "verified",
+  "source": "doi",
+  "expect": "The protection of information in computer systems",
+  "category": "principles",
+  "metadata": {
+   "title": "The protection of information in computer systems",
+   "authors": [
+    "Saltzer, J.H.",
+    "Schroeder, M.D."
+   ],
+   "year": 1975,
+   "container": "Proceedings of the IEEE",
+   "volume": "63",
+   "issue": "9",
+   "pages": "1278-1308",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "doi": "10.1109/proc.1975.9939",
+   "url": "https://doi.org/10.1109/proc.1975.9939"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "hardy1988confused",
+  "status": "verified",
+  "source": "doi",
+  "expect": "The Confused Deputy",
+  "category": "principles",
+  "metadata": {
+   "title": "The Confused Deputy: (or why capabilities might have been invented)",
+   "authors": [
+    "Hardy, Norm"
+   ],
+   "year": 1988,
+   "container": "ACM SIGOPS Operating Systems Review",
+   "volume": "22",
+   "issue": "4",
+   "pages": "36-38",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/54289.871709",
+   "url": "https://doi.org/10.1145/54289.871709"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "lampson1974protection",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Protection",
+  "category": "principles",
+  "metadata": {
+   "title": "Protection",
+   "authors": [
+    "Lampson, Butler W."
+   ],
+   "year": 1974,
+   "container": "ACM SIGOPS Operating Systems Review",
+   "volume": "8",
+   "issue": "1",
+   "pages": "18-24",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/775265.775268",
+   "url": "https://doi.org/10.1145/775265.775268"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "clarkwilson1987integrity",
+  "status": "verified",
+  "source": "doi",
+  "expect": "A Comparison of Commercial and Military Computer Security Policies",
+  "category": "integrity",
+  "metadata": {
+   "title": "A Comparison of Commercial and Military Computer Security Policies",
+   "authors": [
+    "Clark, David D.",
+    "Wilson, David R."
+   ],
+   "year": 1987,
+   "container": "1987 IEEE Symposium on Security and Privacy",
+   "volume": null,
+   "issue": null,
+   "pages": "184-184",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "doi": "10.1109/sp.1987.10001",
+   "url": "https://doi.org/10.1109/sp.1987.10001"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "meyer1992contract",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Applying design by contract",
+  "category": "integrity",
+  "metadata": {
+   "title": "Applying 'design by contract'",
+   "authors": [
+    "Meyer, B."
+   ],
+   "year": 1992,
+   "container": "Computer",
+   "volume": "25",
+   "issue": "10",
+   "pages": "40-51",
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "doi": "10.1109/2.161279",
+   "url": "https://doi.org/10.1109/2.161279"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "schneider2000enforceable",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Enforceable security policies",
+  "category": "integrity",
+  "metadata": {
+   "title": "Enforceable security policies",
+   "authors": [
+    "Schneider, Fred B."
+   ],
+   "year": 2000,
+   "container": "ACM Transactions on Information and System Security",
+   "volume": "3",
+   "issue": "1",
+   "pages": "30-50",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/353323.353382",
+   "url": "https://doi.org/10.1145/353323.353382"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "ligatti2005edit",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Edit automata: enforcement mechanisms for run-time security policies",
+  "category": "integrity",
+  "metadata": {
+   "title": "Edit automata: enforcement mechanisms for run-time security policies",
+   "authors": [
+    "Ligatti, Jay",
+    "Bauer, Lujo",
+    "Walker, David"
+   ],
+   "year": 2005,
+   "container": "International Journal of Information Security",
+   "volume": "4",
+   "issue": "1-2",
+   "pages": "2-16",
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "doi": "10.1007/s10207-004-0046-8",
+   "url": "https://doi.org/10.1007/s10207-004-0046-8"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "leucker2009rv",
+  "status": "verified",
+  "source": "doi",
+  "expect": "A brief account of runtime verification",
+  "category": "integrity",
+  "metadata": {
+   "title": "A brief account of runtime verification",
+   "authors": [
+    "Leucker, Martin",
+    "Schallhart, Christian"
+   ],
+   "year": 2009,
+   "container": "The Journal of Logic and Algebraic Programming",
+   "volume": "78",
+   "issue": "5",
+   "pages": "293-303",
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "doi": "10.1016/j.jlap.2008.08.004",
+   "url": "https://doi.org/10.1016/j.jlap.2008.08.004"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "erlingsson2000sasi",
+  "status": "verified",
+  "source": "doi",
+  "expect": "SASI enforcement of security policies: a retrospective",
+  "category": "integrity",
+  "metadata": {
+   "title": "SASI enforcement of security policies: a retrospective",
+   "authors": [
+    "Erlingsson, Úlfar",
+    "Schneider, Fred B."
+   ],
+   "year": 1999,
+   "container": "Proceedings of the 1999 workshop on New security paradigms",
+   "volume": null,
+   "issue": null,
+   "pages": "87-95",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/335169.335201",
+   "url": "https://doi.org/10.1145/335169.335201"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "rundgren2020jcs",
+  "status": "verified",
+  "source": "doi",
+  "expect": "JSON Canonicalization Scheme (JCS)",
+  "category": "integrity",
+  "metadata": {
+   "title": "JSON Canonicalization Scheme (JCS)",
+   "authors": [
+    "Rundgren, A.",
+    "Jordan, B.",
+    "Erdtman, S."
+   ],
+   "year": 2020,
+   "container": "RFC Editor",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "RFC Editor",
+   "type": "report",
+   "doi": "10.17487/rfc8785",
+   "url": "https://doi.org/10.17487/rfc8785"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "openbsd79pledge",
+  "status": "verified",
+  "source": "page",
+  "expect": "pledge",
+  "category": "os",
+  "metadata": {
+   "title": "pledge(2) - OpenBSD manual pages",
+   "h1": "OpenBSD manual page server",
+   "url": "https://man.openbsd.org/pledge.2"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "openbsd79unveil",
+  "status": "verified",
+  "source": "page",
+  "expect": "unveil",
+  "category": "os",
+  "metadata": {
+   "title": "unveil(2) - OpenBSD manual pages",
+   "h1": "OpenBSD manual page server",
+   "url": "https://man.openbsd.org/unveil.2"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "landlock2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Landlock: unprivileged access control",
+  "category": "os",
+  "metadata": {
+   "title": "Landlock: unprivileged access control — The Linux Kernel  documentation",
+   "h1": "The Linux Kernel",
+   "url": "https://docs.kernel.org/userspace-api/landlock.html"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "seccomp2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Seccomp BPF (SECure COMPuting with filters)",
+  "category": "os",
+  "metadata": {
+   "title": "Seccomp BPF (SECure COMPuting with filters) — The Linux Kernel  documentation",
+   "h1": "The Linux Kernel",
+   "url": "https://docs.kernel.org/userspace-api/seccomp_filter.html"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "watson2010capsicum",
+  "status": "verified",
+  "source": "page",
+  "expect": "Capsicum: Practical Capabilities for UNIX",
+  "category": "os",
+  "metadata": {
+   "title": "Capsicum: Practical Capabilities for UNIX | USENIX",
+   "h1": "Capsicum: Practical Capabilities for UNIX",
+   "url": "https://www.usenix.org/conference/usenixsecurity10/capsicum-practical-capabilities-unix",
+   "citation_title": "Capsicum: Practical Capabilities for {UNIX}",
+   "authors": [
+    "Watson, Robert N.M.",
+    "Anderson, Jonathan",
+    "Laurie, Ben",
+    "Kennaway, Kris"
+   ],
+   "year": 2010,
+   "container": "19th USENIX Security Symposium (USENIX Security 10)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "krohn2007flume",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Information flow control for standard OS abstractions",
+  "category": "os",
+  "metadata": {
+   "title": "Information flow control for standard OS abstractions",
+   "authors": [
+    "Krohn, Maxwell",
+    "Yip, Alexander",
+    "Brodsky, Micah",
+    "Cliffer, Natan",
+    "Kaashoek, M. Frans",
+    "Kohler, Eddie",
+    "Morris, Robert"
+   ],
+   "year": 2007,
+   "container": "Proceedings of twenty-first ACM SIGOPS symposium on Operating systems principles",
+   "volume": null,
+   "issue": null,
+   "pages": "321-334",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/1294261.1294293",
+   "url": "https://doi.org/10.1145/1294261.1294293"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "provos2003privsep",
+  "status": "verified",
+  "source": "page",
+  "expect": "Preventing Privilege Escalation",
+  "category": "os",
+  "metadata": {
+   "title": "Preventing Privilege Escalation | USENIX",
+   "h1": "Preventing Privilege Escalation",
+   "url": "https://www.usenix.org/conference/12th-usenix-security-symposium/preventing-privilege-escalation",
+   "citation_title": "Preventing Privilege Escalation",
+   "authors": [
+    "Provos, Niels",
+    "Friedl, Markus",
+    "Honeyman, Peter"
+   ],
+   "year": 2003,
+   "container": "12th USENIX Security Symposium (USENIX Security 03)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "ghavamnia2020temporal",
+  "status": "verified",
+  "source": "page",
+  "expect": "Temporal System Call Specialization for Attack Surface Reduction",
+  "category": "os",
+  "metadata": {
+   "title": "Temporal System Call Specialization for Attack Surface Reduction | USENIX",
+   "h1": "Temporal System Call Specialization for Attack Surface Reduction",
+   "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/ghavamnia",
+   "citation_title": "Temporal System Call Specialization for Attack Surface Reduction",
+   "authors": [
+    "Ghavamnia, Seyedhamed",
+    "Palit, Tapti",
+    "Mishra, Shachee",
+    "Polychronakis, Michalis"
+   ],
+   "year": 2020,
+   "container": "29th USENIX Security Symposium (USENIX Security 20)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "demarinis2020sysfilter",
+  "status": "verified",
+  "source": "page",
+  "expect": "sysfilter: Automated System Call Filtering for Commodity Software",
+  "category": "os",
+  "metadata": {
+   "title": "sysfilter: Automated System Call Filtering for Commodity Software | USENIX",
+   "h1": "sysfilter: Automated System Call Filtering for Commodity Software",
+   "url": "https://www.usenix.org/conference/raid2020/presentation/demarinis",
+   "citation_title": "sysfilter: Automated System Call Filtering for Commodity Software",
+   "authors": [
+    "DeMarinis, Nicholas",
+    "Williams-King, Kent",
+    "Jin, Di",
+    "Fonseca, Rodrigo",
+    "Kemerlis, Vasileios P."
+   ],
+   "year": 2020,
+   "container": "23rd International Symposium on Research in Attacks, Intrusions and Defenses (RAID 2020)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "agache2020firecracker",
+  "status": "verified",
+  "source": "page",
+  "expect": "Firecracker: Lightweight Virtualization for Serverless Applications",
+  "category": "os",
+  "metadata": {
+   "title": "Firecracker: Lightweight Virtualization for Serverless Applications | USENIX",
+   "h1": "Firecracker: Lightweight Virtualization for Serverless Applications",
+   "url": "https://www.usenix.org/conference/nsdi20/presentation/agache",
+   "citation_title": "Firecracker: Lightweight Virtualization for Serverless Applications",
+   "authors": [
+    "Agache, Alexandru",
+    "Brooker, Marc",
+    "Iordache, Alexandra",
+    "Liguori, Anthony",
+    "Neugebauer, Rolf",
+    "Piwonka, Phil",
+    "Popa, Diana-Maria"
+   ],
+   "year": 2020,
+   "container": "17th USENIX Symposium on Networked Systems Design and Implementation (NSDI 20)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "young2019gvisor",
+  "status": "verified",
+  "source": "page",
+  "expect": "The True Cost of Containing: A gVisor Case Study",
+  "category": "os",
+  "metadata": {
+   "title": "The True Cost of Containing: A gVisor Case Study | USENIX",
+   "h1": "The True Cost of Containing: A gVisor Case Study",
+   "url": "https://www.usenix.org/conference/hotcloud19/presentation/young",
+   "citation_title": "The True Cost of Containing: A {gVisor} Case Study",
+   "authors": [
+    "Young, Ethan G.",
+    "Zhu, Pengfei",
+    "Caraza-Harter, Tyler",
+    "Arpaci-Dusseau, Andrea C.",
+    "Arpaci-Dusseau, Remzi H."
+   ],
+   "year": 2019,
+   "container": "11th USENIX Workshop on Hot Topics in Cloud Computing (HotCloud 19)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "haas2017wasm",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Bringing the web up to speed with WebAssembly",
+  "category": "os",
+  "metadata": {
+   "title": "Bringing the web up to speed with WebAssembly",
+   "authors": [
+    "Haas, Andreas",
+    "Rossberg, Andreas",
+    "Schuff, Derek L.",
+    "Titzer, Ben L.",
+    "Holman, Michael",
+    "Gohman, Dan",
+    "Wagner, Luke",
+    "Zakai, Alon",
+    "Bastien, JF"
+   ],
+   "year": 2017,
+   "container": "Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation",
+   "volume": null,
+   "issue": null,
+   "pages": "185-200",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/3062341.3062363",
+   "url": "https://doi.org/10.1145/3062341.3062363"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "narayan2020rlbox",
+  "status": "verified",
+  "source": "page",
+  "expect": "Retrofitting Fine Grain Isolation in the Firefox Renderer",
+  "category": "os",
+  "metadata": {
+   "title": "Retrofitting Fine Grain Isolation in the Firefox Renderer | USENIX",
+   "h1": "Retrofitting Fine Grain Isolation in the Firefox Renderer",
+   "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/narayan",
+   "citation_title": "Retrofitting Fine Grain Isolation in the Firefox Renderer",
+   "authors": [
+    "Narayan, Shravan",
+    "Disselkoen, Craig",
+    "Garfinkel, Tal",
+    "Froyd, Nathan",
+    "Rahm, Eric",
+    "Lerner, Sorin",
+    "Shacham, Hovav",
+    "Stefan, Deian"
+   ],
+   "year": 2020,
+   "container": "29th USENIX Security Symposium (USENIX Security 20)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "souppaya2017containers",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Application Container Security Guide",
+  "category": "os",
+  "metadata": {
+   "title": "Application container security guide",
+   "authors": [
+    "Souppaya, Murugiah",
+    "Morello, John",
+    "Scarfone, Karen"
+   ],
+   "year": 2017,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-190",
+   "url": "https://doi.org/10.6028/nist.sp.800-190"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "jin2024beebox",
+  "status": "verified",
+  "source": "page",
+  "expect": "BeeBox: Hardening BPF against Transient Execution Attacks",
+  "category": "os",
+  "metadata": {
+   "title": "BeeBox: Hardening BPF against Transient Execution Attacks | USENIX",
+   "h1": "BeeBox: Hardening BPF against Transient Execution Attacks",
+   "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/jin-di",
+   "citation_title": "{BeeBox}: Hardening {BPF} against Transient Execution Attacks",
+   "authors": [
+    "Jin, Di",
+    "Gaidis, Alexander J.",
+    "Kemerlis, Vasileios P."
+   ],
+   "year": 2024,
+   "container": "33rd USENIX Security Symposium (USENIX Security 24)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "jana2011txbox",
+  "status": "verified",
+  "source": "doi",
+  "expect": "TxBox: Building Secure, Efficient Sandboxes with System Transactions",
+  "category": "effects",
+  "metadata": {
+   "title": "TxBox: Building Secure, Efficient Sandboxes with System Transactions",
+   "authors": [
+    "Jana, Suman",
+    "Porter, Donald E.",
+    "Shmatikov, Vitaly"
+   ],
+   "year": 2011,
+   "container": "2011 IEEE Symposium on Security and Privacy",
+   "volume": null,
+   "issue": null,
+   "pages": "329-344",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "doi": "10.1109/sp.2011.33",
+   "url": "https://doi.org/10.1109/sp.2011.33"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "garciamolina1987sagas",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Sagas",
+  "category": "effects",
+  "metadata": {
+   "title": "Sagas",
+   "authors": [
+    "Garcia-Molina, Hector",
+    "Salem, Kenneth"
+   ],
+   "year": 1987,
+   "container": "Proceedings of the 1987 ACM SIGMOD international conference on Management of data  - SIGMOD '87",
+   "volume": null,
+   "issue": null,
+   "pages": "249-259",
+   "publisher": "ACM Press",
+   "type": "proceedings-article",
+   "doi": "10.1145/38713.38742",
+   "url": "https://doi.org/10.1145/38713.38742"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "yin2011configerrors",
+  "status": "verified",
+  "source": "doi",
+  "expect": "An empirical study on configuration errors in commercial and open source systems",
+  "category": "config",
+  "metadata": {
+   "title": "An empirical study on configuration errors in commercial and open source systems",
+   "authors": [
+    "Yin, Zuoning",
+    "Ma, Xiao",
+    "Zheng, Jing",
+    "Zhou, Yuanyuan",
+    "Bairavasundaram, Lakshmi N.",
+    "Pasupathy, Shankar"
+   ],
+   "year": 2011,
+   "container": "Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles",
+   "volume": null,
+   "issue": null,
+   "pages": "159-172",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/2043556.2043572",
+   "url": "https://doi.org/10.1145/2043556.2043572"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "xu2015configsurvey",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Systems Approaches to Tackling Configuration Errors: A Survey",
+  "category": "config",
+  "metadata": {
+   "title": "Systems Approaches to Tackling Configuration Errors: A Survey",
+   "authors": [
+    "Xu, Tianyin",
+    "Zhou, Yuanyuan"
+   ],
+   "year": 2015,
+   "container": "ACM Computing Surveys",
+   "volume": "47",
+   "issue": "4",
+   "pages": "1-41",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/2791577",
+   "url": "https://doi.org/10.1145/2791577"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "xu2015knobs",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Hey, you have given me too many knobs!: understanding and dealing with over-designed configuration in system software",
+  "category": "config",
+  "metadata": {
+   "title": "Hey, you have given me too many knobs!: understanding and dealing with over-designed configuration in system software",
+   "authors": [
+    "Xu, Tianyin",
+    "Jin, Long",
+    "Fan, Xuepeng",
+    "Zhou, Yuanyuan",
+    "Pasupathy, Shankar",
+    "Talwadker, Rukma"
+   ],
+   "year": 2015,
+   "container": "Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering",
+   "volume": null,
+   "issue": null,
+   "pages": "307-319",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/2786805.2786852",
+   "url": "https://doi.org/10.1145/2786805.2786852"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "schneier1999auditlogs",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Secure audit logs to support computer forensics",
+  "category": "audit",
+  "metadata": {
+   "title": "Secure audit logs to support computer forensics",
+   "authors": [
+    "Schneier, Bruce",
+    "Kelsey, John"
+   ],
+   "year": 1999,
+   "container": "ACM Transactions on Information and System Security",
+   "volume": "2",
+   "issue": "2",
+   "pages": "159-176",
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "doi": "10.1145/317087.317089",
+   "url": "https://doi.org/10.1145/317087.317089"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "crosby2009tamper",
+  "status": "verified",
+  "source": "page",
+  "expect": "Efficient Data Structures for Tamper-Evident Logging",
+  "category": "audit",
+  "metadata": {
+   "title": "Efficient Data Structures for Tamper-Evident Logging | USENIX",
+   "h1": "Efficient Data Structures for Tamper-Evident Logging",
+   "url": "https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident",
+   "citation_title": "Efficient Data Structures for {Tamper-Evident} Logging",
+   "authors": [],
+   "year": 2009,
+   "container": "18th USENIX Security Symposium (USENIX Security 09)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "sailer2004ima",
+  "status": "verified",
+  "source": "page",
+  "expect": "Design and Implementation of a TCG-based Integrity Measurement Architecture",
+  "category": "audit",
+  "metadata": {
+   "title": "Design and Implementation of a TCG-based Integrity Measurement Architecture | USENIX",
+   "h1": "Design and Implementation of a TCG-based Integrity Measurement Architecture",
+   "url": "https://www.usenix.org/conference/13th-usenix-security-symposium/design-and-implementation-tcg-based-integrity-measurement",
+   "citation_title": "Design and Implementation of a {TCG-based} Integrity Measurement Architecture",
+   "authors": [
+    "Sailer, Reiner",
+    "Zhang, Xiaolan",
+    "Jaeger, Trent",
+    "Doorn, Leendert van"
+   ],
+   "year": 2004,
+   "container": "13th USENIX Security Symposium (USENIX Security 04)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "schear2016keylime",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Bootstrapping and maintaining trust in the cloud",
+  "category": "audit",
+  "metadata": {
+   "title": "Bootstrapping and maintaining trust in the cloud",
+   "authors": [
+    "Schear, Nabil",
+    "Cable, Patrick T.",
+    "Moyer, Thomas M.",
+    "Richard, Bryan",
+    "Rudd, Robert"
+   ],
+   "year": 2016,
+   "container": "Proceedings of the 32nd Annual Conference on Computer Security Applications",
+   "volume": null,
+   "issue": null,
+   "pages": "65-77",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/2991079.2991104",
+   "url": "https://doi.org/10.1145/2991079.2991104"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "torresarias2019intoto",
+  "status": "verified",
+  "source": "page",
+  "expect": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+  "category": "audit",
+  "metadata": {
+   "title": "in-toto: Providing farm-to-table guarantees for bits and bytes | USENIX",
+   "h1": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+   "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+   "citation_title": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+   "authors": [
+    "Torres-Arias, Santiago",
+    "Afzali, Hammad",
+    "Kuppusamy, Trishank Karthik",
+    "Curtmola, Reza",
+    "Cappos, Justin"
+   ],
+   "year": 2019,
+   "container": "28th USENIX Security Symposium (USENIX Security 19)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "owaspAppSensorRevision",
+  "status": "verified",
+  "source": "page",
+  "expect": "AppSensor",
+  "category": "audit",
+  "metadata": {
+   "title": "OWASP AppSensor | OWASP Foundation",
+   "h1": "OWASP AppSensor",
+   "url": "https://owasp.org/www-project-appsensor/"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "nist2020sp80053r5",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Security and Privacy Controls for Information Systems and Organizations",
+  "category": "compliance",
+  "metadata": {
+   "title": "Security and Privacy Controls for Information Systems and Organizations",
+   "authors": [
+    ""
+   ],
+   "year": 2020,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-53r5",
+   "url": "https://doi.org/10.6028/nist.sp.800-53r5"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "ross2021sp800160v2",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Developing Cyber-Resilient Systems: A Systems Security Engineering Approach",
+  "category": "compliance",
+  "metadata": {
+   "title": "Developing cyber-resilient systems: a systems security engineering approach",
+   "authors": [
+    "Ross, Ron",
+    "Pillitteri, Victoria",
+    "Graubart, Richard",
+    "Bodeau, Deborah",
+    "McQuaid, Rosalie"
+   ],
+   "year": 2021,
+   "container": "National Institute of Standards and Technology (U.S.)",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology (U.S.)",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-160v2r1",
+   "url": "https://doi.org/10.6028/nist.sp.800-160v2r1"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "kent2006sp80092",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Guide to Computer Security Log Management",
+  "category": "compliance",
+  "metadata": {
+   "title": "Guide to computer security log management",
+   "authors": [
+    "Kent, K",
+    "Souppaya, M P"
+   ],
+   "year": 2006,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.sp.800-92",
+   "url": "https://doi.org/10.6028/nist.sp.800-92"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "greshake2023indirect",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "category": "agent",
+  "metadata": {
+   "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+   "authors": [
+    "Greshake, Kai",
+    "Abdelnabi, Sahar",
+    "Mishra, Shailesh",
+    "Endres, Christoph",
+    "Holz, Thorsten",
+    "Fritz, Mario"
+   ],
+   "year": 2023,
+   "container": "Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security",
+   "volume": null,
+   "issue": null,
+   "pages": "79-90",
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "doi": "10.1145/3605764.3623985",
+   "url": "https://doi.org/10.1145/3605764.3623985"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "debenedetti2024agentdojo",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+  "category": "agent",
+  "metadata": {
+   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+   "authors": [
+    "Debenedetti, Edoardo",
+    "Zhang, Jie",
+    "Balunović, Mislav",
+    "Beurer-Kellner, Luca",
+    "Fischer, Marc",
+    "Tramèr, Florian"
+   ],
+   "year": 2024,
+   "container": "arXiv",
+   "eprint": "2406.13352",
+   "url": "https://arxiv.org/abs/2406.13352",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "zhan2024injecagent",
+  "status": "verified",
+  "source": "doi",
+  "expect": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+  "category": "agent",
+  "metadata": {
+   "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+   "authors": [
+    "Zhan, Qiusi",
+    "Liang, Zhixiang",
+    "Ying, Zifan",
+    "Kang, Daniel"
+   ],
+   "year": 2024,
+   "container": "Findings of the Association for Computational Linguistics ACL 2024",
+   "volume": null,
+   "issue": null,
+   "pages": "10471-10506",
+   "publisher": "Association for Computational Linguistics",
+   "type": "proceedings-article",
+   "doi": "10.18653/v1/2024.findings-acl.624",
+   "url": "https://doi.org/10.18653/v1/2024.findings-acl.624"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "liu2024promptinjection",
+  "status": "verified",
+  "source": "page",
+  "expect": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+  "category": "agent",
+  "metadata": {
+   "title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses | USENIX",
+   "h1": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+   "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei",
+   "citation_title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+   "authors": [
+    "Liu, Yupei",
+    "Jia, Yuqi",
+    "Geng, Runpeng",
+    "Jia, Jinyuan",
+    "Gong, Neil Zhenqiang"
+   ],
+   "year": 2024,
+   "container": "33rd USENIX Security Symposium (USENIX Security 24)"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "debenedetti2025camel",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "Defeating Prompt Injections by Design",
+  "category": "agent",
+  "metadata": {
+   "title": "Defeating Prompt Injections by Design",
+   "authors": [
+    "Debenedetti, Edoardo",
+    "Shumailov, Ilia",
+    "Fan, Tianqi",
+    "Hayes, Jamie",
+    "Carlini, Nicholas",
+    "Fabian, Daniel",
+    "Kern, Christoph",
+    "Shi, Chongyang",
+    "Terzis, Andreas",
+    "Tramèr, Florian"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "eprint": "2503.18813",
+   "url": "https://arxiv.org/abs/2503.18813",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "shi2025progent",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "Progent: Programmable Privilege Control for LLM Agents",
+  "category": "agent",
+  "metadata": {
+   "title": "Progent: Securing AI Agents with Privilege Control",
+   "authors": [
+    "Shi, Tianneng",
+    "He, Jingxuan",
+    "Wang, Zhun",
+    "Li, Hongwei",
+    "Wu, Linyu",
+    "Guo, Wenbo",
+    "Song, Dawn"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "eprint": "2504.11703",
+   "url": "https://arxiv.org/abs/2504.11703",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "beurerkellner2025patterns",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "Design Patterns for Securing LLM Agents against Prompt Injections",
+  "category": "agent",
+  "metadata": {
+   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+   "authors": [
+    "Beurer-Kellner, Luca",
+    "Buesser, Beat",
+    "Creţu, Ana-Maria",
+    "Debenedetti, Edoardo",
+    "Dobos, Daniel",
+    "Fabian, Daniel",
+    "Fischer, Marc",
+    "Froelicher, David",
+    "Grosse, Kathrin",
+    "Naeff, Daniel",
+    "Ozoani, Ezinwanne",
+    "Paverd, Andrew",
+    "Tramèr, Florian",
+    "Volhejn, Václav"
+   ],
+   "year": 2025,
+   "container": "arXiv",
+   "eprint": "2506.08837",
+   "url": "https://arxiv.org/abs/2506.08837",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "wu2024isolategpt",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+  "category": "agent",
+  "metadata": {
+   "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+   "authors": [
+    "Wu, Yuhao",
+    "Roesner, Franziska",
+    "Kohno, Tadayoshi",
+    "Zhang, Ning",
+    "Iqbal, Umar"
+   ],
+   "year": 2024,
+   "container": "arXiv",
+   "eprint": "2403.04960",
+   "url": "https://arxiv.org/abs/2403.04960",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "ruan2024toolemu",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+  "category": "agent",
+  "metadata": {
+   "title": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+   "authors": [
+    "Ruan, Yangjun",
+    "Dong, Honghua",
+    "Wang, Andrew",
+    "Pitis, Silviu",
+    "Zhou, Yongchao",
+    "Ba, Jimmy",
+    "Dubois, Yann",
+    "Maddison, Chris J.",
+    "Hashimoto, Tatsunori"
+   ],
+   "year": 2023,
+   "container": "arXiv",
+   "eprint": "2309.15817",
+   "url": "https://arxiv.org/abs/2309.15817",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "wu2024fsecure",
+  "status": "verified",
+  "source": "arxiv",
+  "expect": "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective",
+  "category": "agent",
+  "metadata": {
+   "title": "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective",
+   "authors": [
+    "Wu, Fangzhou",
+    "Cecchetti, Ethan",
+    "Xiao, Chaowei"
+   ],
+   "year": 2024,
+   "container": "arXiv",
+   "eprint": "2409.19091",
+   "url": "https://arxiv.org/abs/2409.19091",
+   "type": "preprint"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "wang2026mcppep",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Runtime Policy Enforcement for MCP-Based LLM Agents",
+  "category": "agent",
+  "metadata": {
+   "title": "Runtime Policy Enforcement for MCP-Based LLM Agents",
+   "authors": [
+    "Wang, Shanshan",
+    "Zhu, Sizheng",
+    "Li, Rende"
+   ],
+   "year": 2026,
+   "container": "Electronics",
+   "volume": "15",
+   "issue": "13",
+   "pages": "2829",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics15132829",
+   "url": "https://doi.org/10.3390/electronics15132829"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "janulevicius2026zoa",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Zero-Override Architecture: Formally Verified Process Flow Integrity for Security Control Enforcement in Payment Systems",
+  "category": "integrity",
+  "metadata": {
+   "title": "Zero-Override Architecture: Formally Verified Process Flow Integrity for Security Control Enforcement in Payment Systems",
+   "authors": [
+    "Janulevičius, Justinas"
+   ],
+   "year": 2026,
+   "container": "Electronics",
+   "volume": "15",
+   "issue": "17",
+   "pages": "3905",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics15173905",
+   "url": "https://doi.org/10.3390/electronics15173905"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "qi2026regulatory",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Regulatory-Gated Zero-Trust Access Control for Cross-Border Data Sharing with Policy-Bound Blockchain Arbitration",
+  "category": "access",
+  "metadata": {
+   "title": "Regulatory-Gated Zero-Trust Access Control for Cross-Border Data Sharing with Policy-Bound Blockchain Arbitration",
+   "authors": [
+    "Qi, He",
+    "Chen, Xianjun"
+   ],
+   "year": 2026,
+   "container": "Electronics",
+   "volume": "15",
+   "issue": "20",
+   "pages": "4743",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics15204743",
+   "url": "https://doi.org/10.3390/electronics15204743"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "han2024szac",
+  "status": "verified",
+  "source": "doi",
+  "expect": "S-ZAC: Hardening Access Control of Service Mesh Using Intel SGX for Zero Trust in Cloud",
+  "category": "access",
+  "metadata": {
+   "title": "S-ZAC: Hardening Access Control of Service Mesh Using Intel SGX for Zero Trust in Cloud",
+   "authors": [
+    "Han, Changhee",
+    "Kim, Taehun",
+    "Lee, Woomin",
+    "Shin, Youngjoo"
+   ],
+   "year": 2024,
+   "container": "Electronics",
+   "volume": "13",
+   "issue": "16",
+   "pages": "3213",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics13163213",
+   "url": "https://doi.org/10.3390/electronics13163213"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "chatziamanetoglou2023cm",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Blockchain-Based Security Configuration Management for ICT Systems",
+  "category": "config",
+  "metadata": {
+   "title": "Blockchain-Based Security Configuration Management for ICT Systems",
+   "authors": [
+    "Chatziamanetoglou, Dimitrios",
+    "Rantos, Konstantinos"
+   ],
+   "year": 2023,
+   "container": "Electronics",
+   "volume": "12",
+   "issue": "8",
+   "pages": "1879",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics12081879",
+   "url": "https://doi.org/10.3390/electronics12081879"
+  },
+  "checked": "2026-11-28"
+ },
+ {
+  "key": "federici2023iiotzta",
+  "status": "verified",
+  "source": "doi",
+  "expect": "A Zero-Trust Architecture for Remote Access in Industrial IoT Infrastructures",
+  "category": "access",
+  "metadata": {
+   "title": "A Zero-Trust Architecture for Remote Access in Industrial IoT Infrastructures",
+   "authors": [
+    "Federici, Fabio",
+    "Martintoni, Davide",
+    "Senni, Valerio"
+   ],
+   "year": 2023,
+   "container": "Electronics",
+   "volume": "12",
+   "issue": "3",
+   "pages": "566",
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "doi": "10.3390/electronics12030566",
+   "url": "https://doi.org/10.3390/electronics12030566"
+  },
+  "checked": "2026-11-28"
+ }
+]

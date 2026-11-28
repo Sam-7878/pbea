@@ -1,0 +1,1 @@
+attempt1 retained: Ministral 3 14B tool calls returned as text '<name>[ARGS]{json}' and were not parsed by the harness (0 tools executed); Qwen3-4B rows valid but superseded by the full rerun with the same harness revision. Moved 2026-11-28T09:56:48+09:00.

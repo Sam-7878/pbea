@@ -1,0 +1,33 @@
+{
+  "campaign": "P205-perf-v2",
+  "source_commit": "47a86cf4a2b1cc87b81f9e7554c095eff80a5ba0",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "blocks": 20,
+  "cpu_pin": "6",
+  "cells": 73,
+  "bench_sha256": "a28c0b8b52a1327cb7c7663d301a00a7536b239d2c57b20765976c074ee0baf5",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "b66eebdb618d7c9ed870b576a2b1e6a80b00becb2d818cb96f37b37002b79041",
+      "matches_built": true
+    },
+    "p205_bench": {
+      "sha256": "a28c0b8b52a1327cb7c7663d301a00a7536b239d2c57b20765976c074ee0baf5",
+      "matches_built": true
+    }
+  },
+  "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+  "nproc": 32,
+  "cpu_mhz_start": {
+    "min": 2419.21,
+    "max": 2419.21,
+    "mean": 2419.21
+  },
+  "started": "2026-11-28T09:26:56+0900",
+  "cpu_mhz_end": {
+    "min": 2419.21,
+    "max": 2419.21,
+    "mean": 2419.21
+  },
+  "finished": "2026-11-28T09:32:08+0900"
+}

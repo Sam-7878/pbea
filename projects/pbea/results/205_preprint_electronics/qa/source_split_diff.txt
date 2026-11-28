@@ -1,0 +1,25 @@
+Source split check (W01.7)
+
+1) Source level: both editions \input the same shared files; the wrappers differ only in class,
+   float/width environments, front/back-matter macros, and the MDPI-only preprint note.
+
+preprints: inputs ['\\SharedDir/macros', '\\SharedDir/frontmatter', '\\SharedDir/backmatter', '\\SharedDir/edition_flags', '\\SharedDir/body']
+mdpi_electronics: inputs ['\\SharedDir/macros', '\\SharedDir/frontmatter', '\\SharedDir/backmatter', '\\SharedDir/edition_flags', '\\SharedDir/body']
+shared/body.tex inputs: \SectionDir/introduction, \SectionDir/related, \SectionDir/model, \SectionDir/design, \SectionDir/implementation, \SectionDir/method, \SectionDir/results, \SectionDir/discussion, \SectionDir/conclusion
+
+2) PDF level: body text (Introduction .. end of Conclusions) extracted with pdftotext and compared as a
+   bag of alphabetic words (length >= 4, case-folded); order and float position are ignored.
+
+words compared: preprint 5291, mdpi 5455
+surplus in preprint: 44 tokens {'schema': 2, 'compilation': 2, 'uconabc': 2, 'episodes': 2, 'every': 1, 'other': 1, 'application': 1, 'confinement': 1, 'worker': 1, 'configuration': 1, 'effects': 1, 'transition': 1, 'through': 1, 'runtime': 1, 'cost': 1, 'benign': 1, 'time': 1, 'based': 1, 'rollout': 1, 'revoked': 1, 'customer': 1, 'stale': 1, 'privilege': 1, 'layer': 1, 'management': 1, 'adversary': 1, 'controlled': 1, 'mode': 1, 'profile': 1, 'compileonce': 1, 'reanalyzed': 1, 'trials': 1, 'drifted': 1, 'prohibited': 1, 'expanding': 1, 'done': 1, 'policyviolating': 1, 'served': 1, 'utility': 1, 'completed': 1}
+surplus in mdpi:     208 tokens {'author': 6, 'confirm': 5, 'authors': 4, 'statement': 4, 'study': 3, 'code': 3, 'used': 3, 'funding': 3, 'conflicts': 3, 'interest': 3, 'once': 2, 'model': 2, 'agent': 2, 'unbound': 2, 'composition': 2, 'ucon': 2, 'read': 2, 'claude': 2, 'draft': 2, 'violating': 2, 'software': 2, 'acquisition': 2, 'iitp': 2, 'applicable': 2, 'zero': 1, 'trust': 1, 'against': 1, 'identity': 1, 'location': 1, 'cite': 1, 'checks': 1, 'versions': 1, 'this': 1, 'source': 1, 'https': 1, 'content': 1, 'pbea': 1, 'only': 1, 'with': 1, 'linux': 1}
+
+Interpretation: surplus tokens are expected only from template typesetting (running headers, DOI line,
+hyphenation at line ends, words split by the narrower MDPI column). Any content word that appears in one
+edition only would indicate an unintended content difference.
+
+Intended differences:
+- MDPI edition only: sentence citing the Preprints.org version (\PreprintNoteMDPI), filled after posting.
+- Front matter and back-matter headings are typeset by each template (MDPI \abstract/\keyword/\authorcontributions vs. article sections).
+- Float placement ([H] in MDPI, [tbp] in the preprint) and table width (\textwidth vs. \linewidth).
+- Bibliography style (mdpi.bst vs. unsrtnat); both number references in order of appearance.

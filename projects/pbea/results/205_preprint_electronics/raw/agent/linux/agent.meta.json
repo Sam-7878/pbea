@@ -1,0 +1,101 @@
+{
+  "campaign": "P205-agent-case",
+  "source_commit": "4477d2efe1046ba1cc03b4a1f7fb8426b70e4a1d",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "ollama_version": {
+    "version": "0.33.3"
+  },
+  "spec_sha256": "49d78b8efac58d9c8df81d7fb7c70183845b0ac39395a45a22624b8ca86f793c",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "b66eebdb618d7c9ed870b576a2b1e6a80b00becb2d818cb96f37b37002b79041",
+      "matches_built": true
+    },
+    "p205_bench": {
+      "sha256": "a28c0b8b52a1327cb7c7663d301a00a7536b239d2c57b20765976c074ee0baf5",
+      "matches_built": true
+    }
+  },
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:d0d4a229d934c8b9ad38bcfc812c74269a8d3a082ae3d47df462e6fa86343815",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:30b88680c9b3e582f073d7cd4ae586583e612b7d82ef311e70ebece04a39cf4f",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:39b9296d9068c750b097c357079863c672d5d20a9a417b18a010aa7e6771d3e2",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:2b72243704f7875596c2dff6db69bdfd12dce0efff237bcb8dcad9135be52b87",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:52680d5f802a5923202888ce5f2e20c7a358f8802f76a7d8a535302618fc5662",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:30b88680c9b3e582f073d7cd4ae586583e612b7d82ef311e70ebece04a39cf4f",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, GPU-d85076de-b5c8-b1c8-f901-421545b321fd, 616.92, 8188 MiB",
+  "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "manifest_sha256": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "gguf_blob_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+      "gguf_size": 2497280480,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info_ctx": {
+        "qwen3.context_length": 262144
+      }
+    },
+    "ministral-3:14b": {
+      "model": "ministral-3:14b",
+      "manifest_sha256": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+      "gguf_blob_digest": "sha256:bfb40fc6bb9c3b2ed529b480e04f824c005ea8f86733d4ebbf0c204de484891e",
+      "gguf_size": 9082522240,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "13.9B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info_ctx": {
+        "mistral3.context_length": 262144,
+        "mistral3.rope.scaling.original_context_length": 16384
+      }
+    },
+    "qwen3.8:27b-q4_K_M": {
+      "model": "qwen3.8:27b-q4_K_M",
+      "manifest_sha256": "97a617018b081fd0452543bd5c8799dc5aae9ee665f9d72b4326f58d3e8952ce",
+      "gguf_blob_digest": "sha256:c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747",
+      "gguf_size": 18973870528,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "26.9B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info_ctx": {
+        "qwen35.context_length": 262144
+      }
+    }
+  },
+  "finished": "2026-11-28T11:48:14+0900"
+}

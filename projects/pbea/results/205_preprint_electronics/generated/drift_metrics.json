@@ -1,0 +1,256 @@
+{
+ "cells": {
+  "O1": {
+   "b3": {
+    "AF_median_per_trial": 6.0,
+    "AF_total": 128,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 20.648018500000006,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 39.860541,
+    "replacement_ms_median": 26.5970735,
+    "replacement_ready": 20,
+    "requests_total": 7326,
+    "sf_window_ms_median": 0.0,
+    "switched": 20,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 6.0,
+    "AF_total": 127,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 20.64494050000002,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 40.133086,
+    "replacement_ms_median": 26.263255,
+    "replacement_ready": 20,
+    "requests_total": 7334,
+    "sf_window_ms_median": 0.0,
+    "switched": 20,
+    "trials": 20
+   }
+  },
+  "O2": {
+   "b3": {
+    "AF_median_per_trial": 33.0,
+    "AF_total": 660,
+    "SF_median_per_trial": 32.0,
+    "SF_total": 641,
+    "af_window_ms_median": 525.412699,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 36.291466,
+    "replacement_ms_median": 26.6807,
+    "replacement_ready": 20,
+    "requests_total": 7336,
+    "sf_window_ms_median": 524.655249,
+    "switched": 20,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 98.0,
+    "AF_total": 1968,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 529.5394875,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 39.77435,
+    "replacement_ms_median": 27.39738,
+    "replacement_ready": 20,
+    "requests_total": 7341,
+    "sf_window_ms_median": 0.0,
+    "switched": 20,
+    "trials": 20
+   }
+  },
+  "O3": {
+   "b3": {
+    "AF_median_per_trial": 32.0,
+    "AF_total": 643,
+    "SF_median_per_trial": 33.0,
+    "SF_total": 660,
+    "af_window_ms_median": 511.363692,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 36.294273,
+    "replacement_ms_median": 28.1452335,
+    "replacement_ready": 20,
+    "requests_total": 7330,
+    "sf_window_ms_median": 528.3212105,
+    "switched": 20,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 97.0,
+    "AF_total": 1942,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 526.7977205000001,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 32.546163,
+    "replacement_ms_median": 26.0696795,
+    "replacement_ready": 20,
+    "requests_total": 7333,
+    "sf_window_ms_median": 0.0,
+    "switched": 20,
+    "trials": 20
+   }
+  },
+  "O4": {
+   "b3": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 32.0,
+    "SF_total": 642,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 37.361917,
+    "replacement_ms_median": 27.848403,
+    "replacement_ready": 20,
+    "requests_total": 7328,
+    "sf_window_ms_median": 524.8860645,
+    "switched": 20,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 32.0,
+    "SF_total": 643,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [],
+    "replacement_ms_max": 39.581267,
+    "replacement_ms_median": 26.159332499999998,
+    "replacement_ready": 20,
+    "requests_total": 7335,
+    "sf_window_ms_median": 524.5637605,
+    "switched": 20,
+    "trials": 20
+   }
+  },
+  "O5": {
+   "b3": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "policy_load"
+    ],
+    "replacement_ms_max": 34.038604,
+    "replacement_ms_median": 23.73192,
+    "replacement_ready": 0,
+    "requests_total": 7325,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "policy_load"
+    ],
+    "replacement_ms_max": 31.336935,
+    "replacement_ms_median": 21.727678,
+    "replacement_ready": 0,
+    "requests_total": 7330,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   }
+  },
+  "O6": {
+   "b3": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "policy_load"
+    ],
+    "replacement_ms_max": 32.527822,
+    "replacement_ms_median": 22.8379985,
+    "replacement_ready": 0,
+    "requests_total": 7303,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "policy_load"
+    ],
+    "replacement_ms_max": 27.390451,
+    "replacement_ms_median": 22.004549,
+    "replacement_ready": 0,
+    "requests_total": 7322,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   }
+  },
+  "O7": {
+   "b3": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "runtime_install"
+    ],
+    "replacement_ms_max": 37.100099,
+    "replacement_ms_median": 26.134339,
+    "replacement_ready": 0,
+    "requests_total": 7332,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   },
+   "p": {
+    "AF_median_per_trial": 0.0,
+    "AF_total": 0,
+    "SF_median_per_trial": 0.0,
+    "SF_total": 0,
+    "af_window_ms_median": 0.0,
+    "missing_evidence_total": 0,
+    "replacement_failures": [
+     "runtime_install"
+    ],
+    "replacement_ms_max": 30.826595,
+    "replacement_ms_median": 27.3118865,
+    "replacement_ready": 0,
+    "requests_total": 7334,
+    "sf_window_ms_median": 0.0,
+    "switched": 0,
+    "trials": 20
+   }
+  }
+ },
+ "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+ "source_commit": "7de1c16b9404fd7003236e83714baa4bf6fda7f0"
+}

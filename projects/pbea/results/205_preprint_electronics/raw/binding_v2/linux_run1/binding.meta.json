@@ -1,0 +1,37 @@
+{
+  "campaign": "P205-binding-v2",
+  "source_commit": "596ed1ee5990cf569879895e66b75b086adbe10d",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:187cae9cd1ac6f80a1add5dffd253f201c655e98869a7edfe13a827492c46b7e",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:d1b1e918d67c5ef6a8c3650a53222ee033a4d770dbaade7ac09452d0717901a8",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:11ebb0a4c0485d1eb4d7e93b56e6c40b94ab242911a6b9b6dd18cd8f2c46a03c",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:0a5329a858bf6da4e1b0a7f9c83fe87f48e735a3c543ab9332e5112968368b50",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:d01c69841c654a375d799cd26f90806c4825c1d4bb324610796f00f83dc557f8",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:d1b1e918d67c5ef6a8c3650a53222ee033a4d770dbaade7ac09452d0717901a8",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "spec_sha256": "005cc76304857969ea7a901f886da6a3e709640843a8e3f07c5fa9b03dbbb07e",
+  "worker_sha256": "b66eebdb618d7c9ed870b576a2b1e6a80b00becb2d818cb96f37b37002b79041",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "b66eebdb618d7c9ed870b576a2b1e6a80b00becb2d818cb96f37b37002b79041",
+      "matches_built": true
+    },
+    "p205_bench": {
+      "sha256": "a28c0b8b52a1327cb7c7663d301a00a7536b239d2c57b20765976c074ee0baf5",
+      "matches_built": true
+    }
+  }
+}

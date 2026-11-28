@@ -1,0 +1,66 @@
+{
+ "ac-3": {
+  "title": "Access Enforcement",
+  "statement": "Enforce approved authorizations for logical access to information and system resources in accordance with applicable access control policies."
+ },
+ "ac-4": {
+  "title": "Information Flow Enforcement",
+  "statement": "Enforce approved authorizations for controlling the flow of information within the system and between connected systems based on [information flow control policies]."
+ },
+ "ac-6": {
+  "title": "Least Privilege",
+  "statement": "Employ the principle of least privilege, allowing only authorized accesses for users (or processes acting on behalf of users) that are necessary to accomplish assigned organizational tasks."
+ },
+ "au-2": {
+  "title": "Event Logging",
+  "statement": "a. Identify the types of events that the system is capable of logging in support of the audit function: [event types]; b. Coordinate the event logging function with other organizational entities requiring audit-related information to guide and inform the selection criteria for events to be logged; c. Specify the following event types for logging within the system: [organization-defined event types (subset of the event types defined in [AU-2a.](#au-2_smt.a)) along with the frequency of (or situation requiring) logging for each identified event type]; d. Provide a rationale for why the event types selected for logging are deemed to be adequate to support after-the-fact investigations of incidents; and e. Review and update the event types selected for logging [frequency]."
+ },
+ "au-3": {
+  "title": "Content of Audit Records",
+  "statement": "Ensure that audit records contain information that establishes the following: a. What type of event occurred; b. When the event occurred; c. Where the event occurred; d. Source of the event; e. Outcome of the event; and f. Identity of any individuals, subjects, or objects/entities associated with the event."
+ },
+ "au-9": {
+  "title": "Protection of Audit Information",
+  "statement": "a. Protect audit information and audit logging tools from unauthorized access, modification, and deletion; and b. Alert [personnel or roles] upon detection of unauthorized access, modification, or deletion of audit information."
+ },
+ "au-12": {
+  "title": "Audit Record Generation",
+  "statement": "a. Provide audit record generation capability for the event types the system is capable of auditing as defined in [AU-2a](#au-2_smt.a) on [system components]; b. Allow [personnel or roles] to select the event types that are to be logged by specific components of the system; and c. Generate audit records for the event types defined in [AU-2c](#au-2_smt.c) that include the audit record content defined in [AU-3](#au-3)."
+ },
+ "cm-2": {
+  "title": "Baseline Configuration",
+  "statement": "a. Develop, document, and maintain under configuration control, a current baseline configuration of the system; and b. Review and update the baseline configuration of the system: 1. [frequency]; 2. When required due to [circumstances] ; and 3. When system components are installed or upgraded."
+ },
+ "cm-3": {
+  "title": "Configuration Change Control",
+  "statement": "a. Determine and document the types of changes to the system that are configuration-controlled; b. Review proposed configuration-controlled changes to the system and approve or disapprove such changes with explicit consideration for security and privacy impact analyses; c. Document configuration change decisions associated with the system; d. Implement approved configuration-controlled changes to the system; e. Retain records of configuration-controlled changes to the system for [time period]; f. Monitor and review activities associated with configuration-controlled changes to the system; and g. Coordinate and provide oversight for configuration change control activities through [configuration change control element] that convenes [selection]."
+ },
+ "cm-6": {
+  "title": "Configuration Settings",
+  "statement": "a. Establish and document configuration settings for components employed within the system that reflect the most restrictive mode consistent with operational requirements using [common secure configurations]; b. Implement the configuration settings; c. Identify, document, and approve any deviations from established configuration settings for [system components] based on [operational requirements] ; and d. Monitor and control changes to the configuration settings in accordance with organizational policies and procedures."
+ },
+ "cm-7": {
+  "title": "Least Functionality",
+  "statement": "a. Configure the system to provide only [mission-essential capabilities] ; and b. Prohibit or restrict the use of the following functions, ports, protocols, software, and/or services: [organization-defined prohibited or restricted functions, system ports, protocols, software, and/or services]."
+ },
+ "sc-24": {
+  "title": "Fail in Known State",
+  "statement": "Fail to a [known system state] for the following failures on the indicated components while preserving [system state information] in failure: [types of system failures on system components]."
+ },
+ "sc-39": {
+  "title": "Process Isolation",
+  "statement": "Maintain a separate execution domain for each executing system process."
+ },
+ "si-7": {
+  "title": "Software, Firmware, and Information Integrity",
+  "statement": "a. Employ integrity verification tools to detect unauthorized changes to the following software, firmware, and information: [organization-defined software, firmware, and information] ; and b. Take the following actions when unauthorized changes to the software, firmware, and information are detected: [organization-defined actions]."
+ },
+ "si-10": {
+  "title": "Information Input Validation",
+  "statement": "Check the validity of the following information inputs: [information inputs]."
+ },
+ "si-17": {
+  "title": "Fail-safe Procedures",
+  "statement": "Implement the indicated fail-safe procedures when the indicated failures occur: [organization-defined list of failure conditions and associated fail-safe procedures]."
+ }
+}
