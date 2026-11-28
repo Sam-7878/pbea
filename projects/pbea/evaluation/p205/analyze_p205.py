@@ -294,6 +294,8 @@ def main():
         meta = json.loads((plat_dir / "perf.meta.json").read_text())
         pm = perf_metrics(rows)
         pm["meta"] = {k: meta[k] for k in ("source_commit", "platform", "blocks", "cpu_pin", "cpu_model", "nproc") if k in meta}
+        if meta.get("remote_host_cpu"):  # remote runs: CPU facts of the worker host, not the driver
+            pm["meta"].update({k: meta["remote_host_cpu"][k] for k in ("cpu_model", "nproc") if k in meta["remote_host_cpu"]})
         metrics["platforms"].setdefault(plat, {})["perf"] = pm
         for name, tex in perf_tables(pm).items():
             (gen / "tex" / f"{name}_{plat}.tex").write_text(tex)

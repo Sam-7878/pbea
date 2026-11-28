@@ -23,11 +23,7 @@ def fmt(x, nd=None):
     return str(x)
 
 
-def main():
-    res = pathlib.Path(sys.argv[1])
-    plat = sys.argv[2] if len(sys.argv) > 2 else "linux"
-    m = json.loads((res / "generated/metrics.json").read_text())
-    P = m["platforms"].get(plat, {})
+def platform_values(P: dict) -> dict:
     v: dict[str, str] = {}
     # binding
     b = P.get("binding", {})
@@ -101,7 +97,20 @@ def main():
         v[f"endpoint.{key}.ns"] = fmt(x["median_of_block_medians_ns"], 0)
     meta = pf.get("meta", {})
     v["perf.blocks"] = fmt(meta.get("blocks", 0))
+    v["perf.nproc"] = fmt(meta.get("nproc", 0))
     v["perf.cpu"] = meta.get("cpu_model", "unknown").replace("(R)", "").replace("(TM)", "")
+    return v
+
+
+def main():
+    res = pathlib.Path(sys.argv[1])
+    plat = sys.argv[2] if len(sys.argv) > 2 else "linux"
+    m = json.loads((res / "generated/metrics.json").read_text())
+    P = m["platforms"].get(plat, {})
+    v: dict[str, str] = {}
+    v.update(platform_values(P))
+    for k, val in platform_values(m["platforms"].get("openbsd", {})).items():
+        v["obsd." + k] = val
     # archived OpenBSD corpus (Task 204 canonical metrics; reanalyzed, not merged)
     h204 = res.parent / "204_Astra_review/generated"
     hm = json.loads((h204 / "historical_metrics.json").read_text())
