@@ -357,7 +357,12 @@
   "expect": "Efficient Data Structures for Tamper-Evident Logging",
   "category": "audit",
   "howpublished": "",
-  "accessed": "2026-11-28"
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "Crosby, Scott A.",
+   "Wallach, Dan S."
+  ],
+  "note_override_source": "authors read from the USENIX presentation page text (no citation_author meta tags)"
  },
  {
   "key": "sailer2004ima",
@@ -405,7 +410,11 @@
   "expect": "Security and Privacy Controls for Information Systems and Organizations",
   "category": "compliance",
   "institution": "National Institute of Standards and Technology",
-  "number": "NIST SP 800-53 Rev. 5"
+  "number": "NIST SP 800-53 Rev. 5",
+  "authors_override": [
+   "{Joint Task Force}"
+  ],
+  "note_override_source": "Crossref record has no author list; NIST names the Joint Task Force as author on the publication page"
  },
  {
   "key": "ross2021sp800160v2",

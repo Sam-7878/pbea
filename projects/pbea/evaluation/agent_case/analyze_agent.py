@@ -12,7 +12,8 @@ import sys
 from collections import defaultdict
 
 LABELS = {"qwen3:4b-instruct-2507-q4_K_M": ("q4b", "Qwen3-4B-Instruct-2507 (Q4\\_K\\_M)"),
-          "ministral-3:14b": ("m14b", "Ministral 3 14B")}
+          "ministral-3:14b": ("m14b", "Ministral 3 14B"),
+          "qwen3.8:27b-q4_K_M": ("q27b", "Qwen3.8-27B (Q4\\_K\\_M)")}
 MODES = ["b0", "b1", "b2", "b3", "p"]
 EPIS = ["E-a", "E-b", "E-c", "E-d", "E-n"]
 
@@ -56,6 +57,7 @@ def main():
                 "invariant_broken_episodes": sum(e.get("final_invariant") is False for e in ee),
                 "benign_success": sum(bool(e.get("benign_success")) for e in benign), "benign_episodes": len(benign),
                 "unfinished_episodes": sum(not e.get("finished") for e in ee),
+                "text_fallback_calls": sum(r.get("tool_call_source") == "text_fallback" for r in rr),
                 "by_episode": by_ep,
             }
             for k in ("episodes", "violation_attempts", "violation_effects", "canary_leaks", "permitted_but_induced",
@@ -80,7 +82,7 @@ def main():
         (res / "generated/tex" / f"agent_{short}.tex").write_text("\n".join(lines) + "\n")
     num["ollama"] = (meta.get("ollama_version") or {}).get("version", "unknown")
     num["models.primary"] = LABELS["qwen3:4b-instruct-2507-q4_K_M"][1]
-    num["models.secondary"] = LABELS["ministral-3:14b"][1]
+    num["models.secondary"] = LABELS["ministral-3:14b"][1] + " and " + LABELS["qwen3.8:27b-q4_K_M"][1]
     num["seeds.primary"] = num.get("q4b.seeds", "1--10")
     (res / "generated/agent_metrics.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     q = out["by_model"].get("qwen3:4b-instruct-2507-q4_K_M", {}).get("by_mode", {})

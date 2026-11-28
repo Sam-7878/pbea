@@ -67,6 +67,8 @@ def main():
         pre = r"\PBEAfinaltrue" if a.final else ""
         tex_cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-jobname", job,
                    (r"\AtBeginDocument{" + pre + "}" if pre else "") + r"\input{main.tex}"]
+        for ext in ("aux", "bbl", "blg", "out", "toc", "lol", "log"):
+            (cwd / f"{job}.{ext}").unlink(missing_ok=True)
         with (RES / "logs" / f"build_{ed}.log").open("w") as log:
             codes = [run(tex_cmd, cwd, log), run(["bibtex", job], cwd, log), run(tex_cmd, cwd, log), run(tex_cmd, cwd, log)]
         logtext = (cwd / f"{job}.log").read_text(errors="replace") if (cwd / f"{job}.log").exists() else ""
