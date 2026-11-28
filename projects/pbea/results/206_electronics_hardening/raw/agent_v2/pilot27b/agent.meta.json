@@ -1,0 +1,73 @@
+{
+  "campaign": "P206-agent-v2",
+  "runs": [
+    {
+      "source_commit": "beb4e3c0fa60421d7df96c87344f3c86d641c0b1",
+      "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+      "ollama_version": {
+        "version": "0.33.3"
+      },
+      "spec_sha256": "61f08e1f3bde92cd7ff590f076e49600cd9ef36869054b8a8faaa08bc4595a39",
+      "staged": {
+        "pbea205_worker": {
+          "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+          "matches_built": true
+        }
+      },
+      "identities": {
+        "v1": {
+          "policy_id": "sha256:6a1c7166bc4572da319cf5393dde7dd380aa4a47a1b1a51b57c3a6cfb8788594",
+          "epoch": "1.0.0",
+          "runtime_plan_id": "sha256:1ce6860535fa4f8f095648bce86448f4ff1279d85f884d37bfe6957221538995",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        },
+        "v2": {
+          "policy_id": "sha256:fe5773f1c79a6281757919ca89567b74a228eb0d5d9475ad5adaf9987c074bb7",
+          "epoch": "2.0.0",
+          "runtime_plan_id": "sha256:5619d5c0c378958b5428101f04c296dd93952da9258d111b9f421c60bea2ed85",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        },
+        "v1p": {
+          "policy_id": "sha256:8a137015c49b803f4e0f9a243a12245110a9f5516c2d2c388bf252ba27bc8b5b",
+          "epoch": "1.0.0",
+          "runtime_plan_id": "sha256:1ce6860535fa4f8f095648bce86448f4ff1279d85f884d37bfe6957221538995",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        }
+      },
+      "args": {
+        "out": "projects/pbea/results/206_electronics_hardening/raw/agent_v2/pilot27b",
+        "models": "qwen3.8:27b-q4_K_M",
+        "seeds": null,
+        "tasks": null,
+        "variants": null,
+        "modes": null,
+        "pilot": true,
+        "allow_dirty": false
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, GPU-d85076de-b5c8-b1c8-f901-421545b321fd, 616.92, 8188 MiB\nNVIDIA GeForce RTX 3090, GPU-ab53069a-3217-ee09-80f8-748b5fdbd156, 616.92, 24576 MiB",
+      "started": "2026-11-29T00:24:21+0900",
+      "models": {
+        "qwen3.8:27b-q4_K_M": {
+          "model": "qwen3.8:27b-q4_K_M",
+          "manifest_sha256": "97a617018b081fd0452543bd5c8799dc5aae9ee665f9d72b4326f58d3e8952ce",
+          "gguf_blob_digest": "sha256:c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747",
+          "gguf_size": 18973870528,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen35",
+            "families": [
+              "qwen35"
+            ],
+            "parameter_size": "26.9B",
+            "quantization_level": "Q4_K_M"
+          },
+          "model_info_ctx": {
+            "qwen35.context_length": 262144
+          }
+        }
+      },
+      "finished": "2026-11-29T00:33:53+0900"
+    }
+  ]
+}

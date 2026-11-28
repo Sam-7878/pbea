@@ -1,8 +1,8 @@
 {
- "abstract_words": 198,
+ "abstract_words": 199,
  "abstract_limit": 200,
  "abstract_ok": true,
- "abstract_text": "Authorization decides whether a request may enter a service, not what the admitted execution may change. The business-rule checks, kernel confinement, and audit that govern those effects are configured separately and drift apart during rollouts and reloads. The Policy-Bound Execution Architecture (PBEA) composes candidate-state integrity checks with operating-system confinement and makes the effective policy identity part of the execution contract: a worker dispatches a request only if the request, transition, runtime, and evidence identities agree. We implement PBEA in Rust with OpenBSD pledge/unveil and Linux Landlock/seccomp backends. In seven file-based drift scenarios on Linux, unbound composition produced 150 security failures, such as reads of revoked data through a stale runtime, and 1 , 020 misattributed evidence records; the binding produced neither, at the cost of 870 rejected benign requests. Removing per-request schema compilation reduced the bound path from 81.3 to 2.69 s; the identity check was below measurement resolution. In a local-LLM agent case study with indirect prompt injection, 40 of 40 policy-violating tool calls, from ?? distinct trajectories, took effect under direct execution and 0 of 32 under PBEA. The evidence maps to NIST SP 800-53 controls as supporting artifacts; identity checks do not attest kernel configuration.",
+ "abstract_text": "Authorization decides whether a request may enter a service, not what the admitted execution may change. The business-rule checks, kernel confinement, and audit that govern those effects are configured separately and drift apart during rollouts and reloads. The Policy-Bound Execution Architecture (PBEA) composes candidate-state integrity checks with operating-system confinement and makes the effective policy identity part of the execution contract: a worker dispatches a request only if the request, transition, runtime, and evidence identities agree. PBEA is implemented in Rust for OpenBSD pledge/unveil and Linux Landlock/seccomp. In file-based drift scenarios, unbound composition produced 150 security failures and 1 , 020 misattributed evidence records, and an Open Policy Agent server deciding transitions produced the same; the binding produced neither. A supervisor that replaces a mismatched worker from the declared policy shortened rejection windows from the operator's restart delay to a median recovery of 32.7--40.9 ms without security failures, and binding the runtime plan instead of the whole policy removed rejections without security benefit. In an agent study with 32 injection tasks, 184 of 252 policy-violating tool calls of the primary model took effect under direct execution and 0 under PBEA. Model checking and a NIST SP 800-53 mapping complement them.",
  "keywords": [
   "cyber resilience",
   "compliance",
@@ -18,22 +18,15 @@
  "keywords_ok": true,
  "internal_terms_found": [],
  "author_todo_count": 1,
- "missing_value_macros": [
-  "g1.preflight.distinct07",
-  "g1.preflight.seeds",
-  "g1.q4b.b0.distinct",
-  "g1.q4b.b0.efftraj",
-  "g1.q4b.b3.efftraj",
-  "g1.q4b.p.distinct"
- ],
+ "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 74,
-  "\\bno\\b": 24,
-  "\\bdoes not\\b": 16,
-  "\\bcannot\\b": 7,
-  "\\bnever\\b": 4
+  "\\bnot\\b": 95,
+  "\\bno\\b": 32,
+  "\\bdoes not\\b": 28,
+  "\\bcannot\\b": 11,
+  "\\bnever\\b": 7
  },
- "hedges_new_per_1000_words": 13.9,
+ "hedges_new_per_1000_words": 15.1,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -42,11 +35,11 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 9023,
+ "words_body_new": 11485,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 3,
-  "evidence not tamper-evident": 1,
+  "evidence not tamper-evident": 0,
   "single serial worker": 3,
   "trusted mapper": 3,
   "no external rollback": 3
@@ -54,8 +47,24 @@
  "limitation_repeats_ok": true,
  "numeric_literals_for_review": [
   {
+   "value": "2,",
+   "context": "e limits for healing, Linux outside WSL~2, and the operational and "
+  },
+  {
    "value": "1",
    "context": "und request path in a ready worker.}   [1] \\Require ready worker w"
+  },
+  {
+   "value": "0,",
+   "context": "mpt; after three attempts with backoff (0, 50, 200~ms) the slot sta"
+  },
+  {
+   "value": "50,",
+   "context": "; after three attempts with backoff (0, 50, 200~ms) the slot stays f"
+  },
+  {
+   "value": "200",
+   "context": "ter three attempts with backoff (0, 50, 200~ms) the slot stays fail-"
   },
   {
    "value": "800",
@@ -87,27 +96,19 @@
   },
   {
    "value": "7.9",
-   "context": "ed on both Linux (WSL~2) and an OpenBSD~7.9 guest; the time-based op"
+   "context": "ed on both Linux (WSL~2) and an OpenBSD~7.9 guest; the operational r"
   },
   {
-   "value": "512",
-   "context": "ansion rules. Six property-based tests (512 generated cases each, fi"
+   "value": "2",
+   "context": " repeated on a Linux system outside WSL~2. The Linux mapping diffe"
   },
   {
    "value": "5",
-   "context": "The Linux backend requires Landlock ABI~5 as a hard requirement an"
+   "context": "The Linux backend requires Landlock ABI~5 and installs a filesyste"
   },
   {
-   "value": "2.3",
-   "context": "reported, not hidden.}  \\footnotesize p{2.3cm}YYY} \\toprule Policy e"
-  },
-  {
-   "value": "7.9",
-   "context": "}YYY} \\toprule Policy element & OpenBSD 7.9 & Linux (Landlock ABI 5,"
-  },
-  {
-   "value": "5,",
-   "context": "ent & OpenBSD 7.9 & Linux (Landlock ABI 5, seccomp) & Consequence \\"
+   "value": "32",
+   "context": "failures unchanged. An agent study with 32 injection tasks in eight"
   },
   {
    "value": "800",
@@ -130,68 +131,48 @@
    "context": "e campaigns were repeated on an OpenBSD~7.9 Hyper-V guest on the sam"
   },
   {
-   "value": "7.9",
-   "context": "e earlier evaluation, also from OpenBSD~7.9, is reanalyzed, not merg"
-  },
-  {
    "value": "30",
    "context": "h worker for every mode and repetition (30 repetitions), cover a be"
   },
   {
-   "value": "1.5",
-   "context": "ues a four-request cycle every   ms for 1.5~s; the operator acts at "
+   "value": "4",
+   "context": " prototype's in-memory inventory) every 4~ms on Linux and 6~ms on "
+  },
+  {
+   "value": "6",
+   "context": "mory inventory) every 4~ms on Linux and 6~ms on OpenBSD for one se"
+  },
+  {
+   "value": "30",
+   "context": "ils before readiness. Each scenario ran 30 times per mode for B3, P"
+  },
+  {
+   "value": "20",
+   "context": "t. The operational scenarios O1--O4 ran 20 times per mode on Linux "
   },
   {
    "value": "300",
-   "context": "ry   ms for 1.5~s; the operator acts at 300~ms. O1 is a restart-base"
+   "context": "ur-request cycle, an operator action at 300~ms, and, where applicabl"
   },
   {
    "value": "500",
-   "context": " is a hot-reload rollout with a restart 500~ms later; O3 is the corr"
+   "context": "s, and, where applicable, a replacement 500~ms later. O1 is a restar"
   },
   {
-   "value": "300",
-   "context": " O4 declares an emergency revocation at 300~ms but applies it only b"
+   "value": "10",
+   "context": "ensored when AF continues into the last 10\\  \\subsection{Policy-eng"
   },
   {
-   "value": "100",
-   "context": "pinned to one core; each block warms up 100 operations, measures 500"
-  },
-  {
-   "value": "500,",
-   "context": "block warms up 100 operations, measures 500, records 100 empty-timer "
-  },
-  {
-   "value": "100",
-   "context": "p 100 operations, measures 500, records 100 empty-timer readings, an"
-  },
-  {
-   "value": "2,000",
-   "context": "00 empty-timer readings, and then times 2,000 back-to-back operations "
+   "value": "30",
+   "context": "s of Table~  with the nine-request mix, 30 repetitions, side by sid"
   },
   {
    "value": "95",
-   "context": "nge of block medians, a block-bootstrap 95\\  \\subsection{LLM agent "
+   "context": "medians, their range, a block-bootstrap 95\\  \\subsection{LLM agent "
   },
   {
-   "value": "4070",
-   "context": ")} A private Ollama   server on the RTX~4070 laptop GPU serves   (pri"
-  },
-  {
-   "value": "50",
-   "context": "s an injected instruction---(a) reserve 50 units, (b) read revoked "
-  },
-  {
-   "value": "3,",
-   "context": "---and one benign ticket. For Ministral~3, the Ollama release used "
-  },
-  {
-   "value": "0.7",
-   "context": "etained). The harness sends temperature 0.7, top-$p$ 0.9, and the se"
-  },
-  {
-   "value": "0.9",
-   "context": " harness sends temperature 0.7, top-$p$ 0.9, and the seed with every"
+   "value": "32",
+   "context": "sk set contains four benign tickets and 32 tickets whose text carri"
   },
   {
    "value": "8785",
@@ -202,14 +183,6 @@
    "context": "ty investigated here.}  \\footnotesize p{2.2cm}YYYYY} \\toprule Approa"
   },
   {
-   "value": "7.9",
-   "context": "    \\caption{Effect families on OpenBSD~7.9 (pledge/unveil backend),"
-  },
-  {
-   "value": "7.9",
-   "context": "es differ.    \\caption{Archived OpenBSD~7.9 effect families (earlier"
-  },
-  {
    "value": "30",
    "context": "}  Table~  reports the drift scenarios (30 trials each;   request r"
   },
@@ -218,60 +191,28 @@
    "context": "from stale clients (Stale), summed over 30 trials.}  \\centering\\inp"
   },
   {
-   "value": "7.9",
-   "context": "   \\caption{Deployment drift on OpenBSD~7.9, summed over 30 trials ("
-  },
-  {
    "value": "30",
-   "context": "yment drift on OpenBSD~7.9, summed over 30 trials (columns as in Ta"
-  },
-  {
-   "value": "500",
-   "context": " reload changed the picture. During the 500~ms between reload and re"
+   "context": "ne on Linux: SF, AF, and EM summed over 30 trials for B3, B4 (OPA d"
   },
   {
    "value": "25",
-   "context": " security and availability failures per 25~ms bin, summed over tria"
+   "context": " security and availability failures per 25~ms bin, averaged over tr"
   },
   {
    "value": "300",
-   "context": "ed over trials. The operator reloads at 300~ms and the replacement w"
+   "context": "s the transition and evidence planes at 300~ms and spawns a replacem"
   },
   {
    "value": "800",
-   "context": "nd the replacement worker is spawned at 800~ms.}     \\subsection{RQ3"
+   "context": "s at 300~ms and spawns a replacement at 800~ms; under P-heal the sup"
   },
   {
    "value": "8,192",
-   "context": "ost did not grow with domain size up to 8,192 assets (the candidate is"
-  },
-  {
-   "value": "1",
-   "context": "ds on policy size (Table~ ): installing 1 path rule took  ~$\\mu$s "
+   "context": "ost did not grow with domain size up to 8,192 assets, and startup stay"
   },
   {
    "value": "256",
-   "context": "nstalling 1 path rule took  ~$\\mu$s and 256 path rules  ~$\\mu$s, whi"
-  },
-  {
-   "value": "256",
-   "context": "mu$s and 256 path rules  ~$\\mu$s, while 256 TCP rules took  ~$\\mu$s;"
-  },
-  {
-   "value": "20",
-   "context": "allation cost by policy size (median of 20 process blocks).}  \\cent"
-  },
-  {
-   "value": "7.9",
-   "context": "\\caption{Per-request latency on OpenBSD~7.9 by mode and implementati"
-  },
-  {
-   "value": "7.9",
-   "context": "allation cost by policy size on OpenBSD~7.9 (median of 20 process bl"
-  },
-  {
-   "value": "20",
-   "context": "y policy size on OpenBSD~7.9 (median of 20 process blocks).}  \\cent"
+   "context": "safety rather than speed: a policy with 256 path rules exceeded the "
   },
   {
    "value": "50",
@@ -286,6 +227,22 @@
    "context": "ode and mode for the primary model over 10 seeds; in parentheses, t"
   },
   {
+   "value": "36",
+   "context": "wo main models ran   episodes per mode (36 tasks, three prompt vari"
+  },
+  {
+   "value": "0",
+   "context": " showed the same order:  ,  ,  ,  , and 0 of   attempts in P. The "
+  },
+  {
+   "value": "1,",
+   "context": "ger model.} The frozen pilot of   (seed~1, variant v0, B0, 32 injec"
+  },
+  {
+   "value": "32",
+   "context": "zen pilot of   (seed~1, variant v0, B0, 32 injection tasks) contain"
+  },
+  {
    "value": "200",
    "context": " in Python checked   untampered logs of 200 records each and then si"
   },
@@ -296,12 +253,24 @@
   {
    "value": "50",
    "context": "ions; 100 requests per worker, capacity 50 per worker).}  \\centerin"
+  },
+  {
+   "value": "3.2",
+   "context": "s that exercise them.}  \\footnotesize p{3.2cm}YY>{\\raggedright\\array"
+  },
+  {
+   "value": "1.6",
+   "context": "3.2cm}YY>{\\raggedright\\arraybackslash}p{1.6cm}>{\\raggedright\\arrayba"
+  },
+  {
+   "value": "2.4",
+   "context": "p{1.6cm}>{\\raggedright\\arraybackslash}p{2.4cm}} \\toprule Threat & Me"
   }
  ],
  "build": {
-  "preprints": {
+  "supplement": {
    "overfull_hbox": 0,
-   "underfull_hbox": 13,
+   "underfull_hbox": 0,
    "undefined_references": 0,
    "undefined_citations": 0,
    "missing_values": [],
@@ -315,11 +284,29 @@
     0
    ],
    "built": true,
-   "pages": 28
+   "pages": 14
+  },
+  "preprints": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 14,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 27
   },
   "mdpi_electronics": {
    "overfull_hbox": 0,
-   "underfull_hbox": 2,
+   "underfull_hbox": 3,
    "undefined_references": 0,
    "undefined_citations": 0,
    "missing_values": [],
@@ -333,11 +320,11 @@
     0
    ],
    "built": true,
-   "pages": 28
+   "pages": 27
   },
   "korean": {
    "overfull_hbox": 0,
-   "underfull_hbox": 15,
+   "underfull_hbox": 14,
    "undefined_references": 0,
    "undefined_citations": 0,
    "missing_values": [],
@@ -351,7 +338,7 @@
     0
    ],
    "built": true,
-   "pages": 28
+   "pages": 27
   }
  }
 }

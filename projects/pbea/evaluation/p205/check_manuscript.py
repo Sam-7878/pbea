@@ -28,7 +28,7 @@ LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not at
 
 def macros():
     vals = {}
-    for f in ("numbers.tex", "agent_numbers.tex"):
+    for f in ("numbers.tex", "agent_numbers.tex", "numbers_206.tex"):
         p = RES / "generated/tex" / f
         if p.exists():
             for k, v in re.findall(r"\\csname pbea@([^\\]+)\\endcsname\{(.*)\}$", p.read_text(), re.M):

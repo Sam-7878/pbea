@@ -1,5 +1,38 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+f-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 (/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
 (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
@@ -15,7 +48,7 @@ $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname mai
 (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
-(../shared/macros.tex
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xr.sty) (../shared/macros.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
 code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
@@ -123,7 +156,7 @@ Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
 LaTeX Warning: Reference `sec:model' on page 2 undefined on input line 8.
 
 
-LaTeX Warning: Reference `sec:design' on page 2 undefined on input line 8.
+LaTeX Warning: Reference `sec:security' on page 2 undefined on input line 8.
 
 
 LaTeX Warning: Reference `sec:implementation' on page 2 undefined on input line
@@ -133,98 +166,104 @@ LaTeX Warning: Reference `sec:implementation' on page 2 undefined on input line
 LaTeX Warning: Reference `sec:res-cost' on page 2 undefined on input line 9.
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 10.
+LaTeX Warning: Reference `sec:heal-design' on page 2 undefined on input line 10
+.
 
 
-LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 10.
-
-
-LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 10.
-
+LaTeX Warning: Reference `sec:res-heal' on page 2 undefined on input line 10.
 
 
 Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 14.
+ut line 11.
 
 
-LaTeX Warning: Reference `sec:compliance' on page 2 undefined on input line 14.
+LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 11.
 
+
+LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 11.
+
+
+
+LaTeX Warning: Reference `sec:compliance' on page 2 undefined on input line 15.
+
+
+
+Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
+ut line 15.
 
 
 Package natbib Warning: Citation `ross2021sp800160v2' on page 2 undefined on in
-put line 14.
+put line 15.
 
 
-LaTeX Warning: Reference `sec:related' on page 2 undefined on input line 16.
+LaTeX Warning: Reference `sec:related' on page 2 undefined on input line 17.
 
 
-LaTeX Warning: Reference `sec:model' on page 2 undefined on input line 16.
+LaTeX Warning: Reference `sec:model' on page 2 undefined on input line 17.
 
 
 LaTeX Warning: Reference `sec:implementation' on page 2 undefined on input line
- 16.
+ 17.
 
 
-LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 16.
+LaTeX Warning: Reference `sec:method' on page 2 undefined on input line 17.
 
 
-LaTeX Warning: Reference `sec:results' on page 2 undefined on input line 16.
+LaTeX Warning: Reference `sec:results' on page 2 undefined on input line 17.
 
 
-LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 16.
+LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 17.
 
 
-) (../shared/sections/related.tex
+) (../shared/sections/related.tex [2]
 
-Package natbib Warning: Citation `rose2020zta' on page 2 undefined on input lin
+Package natbib Warning: Citation `rose2020zta' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `chandramouli2023zta' on page 2 undefined on i
+Package natbib Warning: Citation `chandramouli2023zta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `syed2022ztasurvey' on page 2 undefined on inp
+Package natbib Warning: Citation `syed2022ztasurvey' on page 3 undefined on inp
 ut line 4.
 
 
-Package natbib Warning: Citation `federici2023iiotzta' on page 2 undefined on i
+Package natbib Warning: Citation `federici2023iiotzta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `han2024szac' on page 2 undefined on input lin
+Package natbib Warning: Citation `han2024szac' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `hu2014abac' on page 2 undefined on input line
+Package natbib Warning: Citation `hu2014abac' on page 3 undefined on input line
  4.
 
 
-Package natbib Warning: Citation `oasis2013xacml' on page 2 undefined on input 
+Package natbib Warning: Citation `oasis2013xacml' on page 3 undefined on input 
 line 4.
 
 
-Package natbib Warning: Citation `opa2026docs' on page 2 undefined on input lin
+Package natbib Warning: Citation `opa2026docs' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
+Package natbib Warning: Citation `cutler2024cedar' on page 3 undefined on input
  line 4.
 
 
-Package natbib Warning: Citation `pang2019zanzibar' on page 2 undefined on inpu
+Package natbib Warning: Citation `pang2019zanzibar' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `qi2026regulatory' on page 2 undefined on inpu
+Package natbib Warning: Citation `qi2026regulatory' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
+Package natbib Warning: Citation `park2004ucon' on page 3 undefined on input li
 ne 4.
 
-[2]
 
 Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
  on input line 7.
@@ -484,11 +523,11 @@ LaTeX Warning: Reference `fig:threat' on page 5 undefined on input line 9.
 
 LaTeX Warning: Reference `eq:runtime' on page 5 undefined on input line 25.
 
-[5]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 5 undefined on input
  line 31.
 
+[5]
 
 LaTeX Warning: Reference `eq:identity' on page 6 undefined on input line 35.
 
@@ -510,184 +549,128 @@ LaTeX Warning: Reference `alg:execution' on page 6 undefined on input line 14.
 LaTeX Warning: Reference `sec:res-binding' on page 7 undefined on input line 35
 .
 
-) (../shared/sections/implementation.tex [7]
+[7]
 
-LaTeX Warning: Reference `tab:mapping' on page 8 undefined on input line 7.
+LaTeX Warning: Reference `sec:security' on page 8 undefined on input line 40.
 
+) (../shared/sections/security.tex
 
-LaTeX Warning: Reference `alg:execution' on page 8 undefined on input line 27.
-
-[8]) (../shared/sections/method.tex [9]
-
-LaTeX Warning: Reference `eq:identity' on page 10 undefined on input line 7.
+LaTeX Warning: Reference `tab:threats' on page 8 undefined on input line 4.
 
 
-LaTeX Warning: Reference `sec:res-binding' on page 10 undefined on input line 1
+LaTeX Warning: Reference `eq:identity' on page 8 undefined on input line 25.
+
+[8]
+
+LaTeX Warning: Reference `alg:execution' on page 9 undefined on input line 29.
+
+
+Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
+ input line 34.
+
+
+Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
+34.
+
+[9]) (../shared/sections/implementation.tex) (../shared/sections/method.tex
+[10]
+
+LaTeX Warning: Reference `eq:identity' on page 11 undefined on input line 7.
+
+
+LaTeX Warning: Reference `sec:heal-design' on page 11 undefined on input line 7
+.
+
+
+Package natbib Warning: Citation `opa2026docs' on page 11 undefined on input li
+ne 7.
+
+
+LaTeX Warning: Reference `sec:res-binding' on page 11 undefined on input line 1
 3.
 
 
-LaTeX Warning: Reference `tab:drift-scenarios' on page 10 undefined on input li
+LaTeX Warning: Reference `tab:drift-scenarios' on page 11 undefined on input li
 ne 13.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 []|\T1/ptm/m/n/10 (+20) two work-ers; W2 hot-
 
+Underfull \hbox (badness 6396) in paragraph at lines 30--30
+[]|\T1/ptm/m/n/10 (+20) equal iden-ti-ties, map-per
+
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
-[10]) (../shared/sections/results.tex [11]
+[11]
 
-LaTeX Warning: Reference `tab:effects' on page 12 undefined on input line 4.
+LaTeX Warning: Reference `tab:drift-scenarios' on page 12 undefined on input li
+ne 38.
 
+[12]) (../shared/sections/results.tex
 
-LaTeX Warning: Reference `tab:mapping' on page 12 undefined on input line 4.
+LaTeX Warning: Reference `tab:effects' on page 13 undefined on input line 4.
 
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
+[13]
 
-LaTeX Warning: Reference `tab:effects-obsd' on page 12 undefined on input line 
-11.
-
-
-LaTeX Warning: Reference `tab:mapping' on page 12 undefined on input line 11.
-
-(../../results/206_electronics_hardening/generated/tex/effects_openbsd.tex)
-
-LaTeX Warning: Reference `tab:hist' on page 12 undefined on input line 18.
-
-(../../results/204_Astra_review/generated/historical_security.tex)
-
-LaTeX Warning: Reference `tab:binding' on page 12 undefined on input line 26.
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 14.
 
 (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-[12]
 
-LaTeX Warning: Reference `sec:design' on page 13 undefined on input line 35.
-
-
-LaTeX Warning: Reference `tab:binding-obsd' on page 13 undefined on input line 
-37.
+LaTeX Warning: Reference `sec:design' on page 14 undefined on input line 23.
 
 
-LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 40.
+LaTeX Warning: Reference `tab:b4' on page 14 undefined on input line 27.
 
+[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
 
-LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 40.
+LaTeX Warning: Reference `tab:heal' on page 15 undefined on input line 35.
 
-(../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex)
+(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 
-LaTeX Warning: Reference `tab:ops' on page 13 undefined on input line 45.
+LaTeX Warning: Reference `fig:ops-heal' on page 15 undefined on input line 46.
 
-[13] [14]
-(../../results/206_electronics_hardening/generated/tex/drift_linux.tex)
-
-LaTeX Warning: Reference `tab:profiles' on page 15 undefined on input line 58.
-
-
-LaTeX Warning: Reference `tab:stages' on page 15 undefined on input line 58.
-
-[15 <../shared/figures/fig_ops_timeline.pdf>]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/perf_stages_linux.tex)
-
-LaTeX Warning: Reference `tab:workloads' on page 16 undefined on input line 70.
-
-
-
-LaTeX Warning: Reference `tab:startup' on page 16 undefined on input line 70.
-
-
-(../../results/206_electronics_hardening/generated/tex/perf_workloads_linux.tex
-) (../../results/206_electronics_hardening/generated/tex/perf_startup_linux.tex
-)
-
-LaTeX Warning: Reference `tab:profiles-obsd' on page 16 undefined on input line
- 82.
-
-
-LaTeX Warning: Reference `tab:startup-obsd' on page 16 undefined on input line 
-82.
-
+[15]
 
 Package natbib Warning: Citation `openbsd79unveil' on page 16 undefined on inpu
-t line 82.
+t line 56.
+
+(../shared/sections/results_agent_v2.tex
+
+LaTeX Warning: Reference `tab:agent-v2' on page 16 undefined on input line 2.
 
 [16]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_openbsd.te
-x)
-(../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
-) (../shared/sections/results_agent.tex
+(../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
 
-LaTeX Warning: Reference `tab:agent' on page 17 undefined on input line 2.
+LaTeX Warning: Reference `sec:res-heal' on page 17 undefined on input line 13.
 
-[17]
+[17 <../shared/figures/fig_ops_heal.pdf>]
 
-LaTeX Warning: Reference `tab:g1' on page 18 undefined on input line 4.
+LaTeX Warning: Reference `tab:agent-v2' on page 18 undefined on input line 19.
 
-(../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
-(../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
+)) (../shared/sections/discussion.tex [18]
 
-LaTeX Warning: Reference `tab:agent2' on page 18 undefined on input line 16.
-
-
-Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
- line 16.
-
-
-Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
- line 16.
-
-(../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex [18]
-
-LaTeX Warning: Reference `tab:chain' on page 19 undefined on input line 4.
-
-(../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-
-LaTeX Warning: Reference `tab:race' on page 19 undefined on input line 11.
-
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex)
-
-LaTeX Warning: Reference `tab:rollconc' on page 19 undefined on input line 18.
-
-[19]
-(../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
-) (../shared/sections/discussion.tex
-
-LaTeX Warning: Reference `tab:compliance' on page 20 undefined on input line 7.
+LaTeX Warning: Reference `tab:compliance' on page 19 undefined on input line 7.
 
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 20 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
 put line 7.
 
 
-LaTeX Warning: Reference `lst:evidence' on page 20 undefined on input line 7.
-
-
-Package natbib Warning: Citation `kent2006sp80092' on page 20 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
 t line 25.
 
+[19] [20]) (../shared/sections/conclusion.tex)) [21]
 
-LaTeX Warning: Reference `lst:evidence' on page 20 undefined on input line 25.
-
-
-LaTeX Warning: Reference `tab:chain' on page 20 undefined on input line 25.
-
-(../../results/206_electronics_hardening/generated/tex/evidence_example.tex)
-[20] [21]
-
-LaTeX Warning: Reference `tab:mapping' on page 22 undefined on input line 41.
-
-) (../shared/sections/conclusion.tex)) [22]
-
-LaTeX Warning: Reference `sec:method' on page 23 undefined on input line 55.
+LaTeX Warning: Reference `sec:method' on page 22 undefined on input line 56.
 
 No file main.bbl.
-[23]
 
 Package natbib Warning: There were undefined citations.
 
-[24] (./main.aux)
+[22] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -709,7 +692,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (24 pages, 203030 bytes).
+Output written on main.pdf (22 pages, 201597 bytes).
 Transcript written on main.log.
 
 
@@ -718,12 +701,32 @@ $ bibtex main
 This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
 The top-level auxiliary file: main.aux
 The style file: unsrtnat.bst
-Database file #1: ../references_205.bib
+Database file #1: ../references_206.bib
 
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-ayer/pgfcorerdf.code.tex))
+quick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
 )
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
 ) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
@@ -788,7 +791,7 @@ Document Style - pseudocode environments for use with the `algorithmicx' style
 (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
-(../shared/macros.tex
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xr.sty) (../shared/macros.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
 code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
@@ -895,66 +898,65 @@ Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd)
 
 Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 10.
+ut line 11.
 
 
 Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 14.
+ut line 15.
 
 
 Package natbib Warning: Citation `ross2021sp800160v2' on page 2 undefined on in
-put line 14.
+put line 15.
 
-) (../shared/sections/related.tex
+) (../shared/sections/related.tex [2]
 
-Package natbib Warning: Citation `rose2020zta' on page 2 undefined on input lin
+Package natbib Warning: Citation `rose2020zta' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `chandramouli2023zta' on page 2 undefined on i
+Package natbib Warning: Citation `chandramouli2023zta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `syed2022ztasurvey' on page 2 undefined on inp
+Package natbib Warning: Citation `syed2022ztasurvey' on page 3 undefined on inp
 ut line 4.
 
 
-Package natbib Warning: Citation `federici2023iiotzta' on page 2 undefined on i
+Package natbib Warning: Citation `federici2023iiotzta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `han2024szac' on page 2 undefined on input lin
+Package natbib Warning: Citation `han2024szac' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `hu2014abac' on page 2 undefined on input line
+Package natbib Warning: Citation `hu2014abac' on page 3 undefined on input line
  4.
 
 
-Package natbib Warning: Citation `oasis2013xacml' on page 2 undefined on input 
+Package natbib Warning: Citation `oasis2013xacml' on page 3 undefined on input 
 line 4.
 
 
-Package natbib Warning: Citation `opa2026docs' on page 2 undefined on input lin
+Package natbib Warning: Citation `opa2026docs' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
+Package natbib Warning: Citation `cutler2024cedar' on page 3 undefined on input
  line 4.
 
 
-Package natbib Warning: Citation `pang2019zanzibar' on page 2 undefined on inpu
+Package natbib Warning: Citation `pang2019zanzibar' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `qi2026regulatory' on page 2 undefined on inpu
+Package natbib Warning: Citation `qi2026regulatory' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
+Package natbib Warning: Citation `park2004ucon' on page 3 undefined on input li
 ne 4.
 
-[2]
 
 Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
  on input line 7.
@@ -1201,68 +1203,58 @@ Package natbib Warning: Citation `janulevicius2026zoa' on page 4 undefined on i
 nput line 43.
 
 ) (../shared/sections/model.tex [4] (../shared/figures/threat_model.tex)
-[5]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 5 undefined on input
  line 31.
 
-) (../shared/sections/design.tex (../shared/figures/architecture.tex) [6])
-(../shared/sections/implementation.tex [7] [8]) (../shared/sections/method.tex
-[9]
+[5]) (../shared/sections/design.tex (../shared/figures/architecture.tex)
+[6] [7]) (../shared/sections/security.tex [8]
+
+Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
+ input line 34.
+
+
+Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
+34.
+
+[9]) (../shared/sections/implementation.tex) (../shared/sections/method.tex
+[10]
+
+Package natbib Warning: Citation `opa2026docs' on page 11 undefined on input li
+ne 7.
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 []|\T1/ptm/m/n/10 (+20) two work-ers; W2 hot-
 
+Underfull \hbox (badness 6396) in paragraph at lines 30--30
+[]|\T1/ptm/m/n/10 (+20) equal iden-ti-ties, map-per
+
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
-[10]) (../shared/sections/results.tex [11]
+[11] [12]) (../shared/sections/results.tex
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
-(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-[12] (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex
-) [13] [14]
-(../../results/206_electronics_hardening/generated/tex/drift_linux.tex)
-[15 <../shared/figures/fig_ops_timeline.pdf>]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/perf_stages_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/perf_workloads_linux.tex
-) (../../results/206_electronics_hardening/generated/tex/perf_startup_linux.tex
-)
+[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
+[15]
 
 Package natbib Warning: Citation `openbsd79unveil' on page 16 undefined on inpu
-t line 82.
+t line 56.
 
-[16]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_openbsd.te
-x)
-(../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
-) (../shared/sections/results_agent.tex [17]
-(../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
-(../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
+(../shared/sections/results_agent_v2.tex [16]
+(../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
+[17 <../shared/figures/fig_ops_heal.pdf>])) (../shared/sections/discussion.tex
+[18]
 
-Package natbib Warning: Citation `shi2025progent' on page 18 undefined on input
- line 16.
-
-
-Package natbib Warning: Citation `wang2026mcppep' on page 18 undefined on input
- line 16.
-
-(../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex [18]
-(../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex) [19]
-(../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
-) (../shared/sections/discussion.tex
-
-Package natbib Warning: Citation `nist2020sp80053r5' on page 20 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
 put line 7.
 
 
-Package natbib Warning: Citation `kent2006sp80092' on page 20 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
 t line 25.
 
-(../../results/206_electronics_hardening/generated/tex/evidence_example.tex)
-[20] [21]) (../shared/sections/conclusion.tex)) [22] (./main.bbl [23] [24]
+[19] [20]) (../shared/sections/conclusion.tex)) [21] (./main.bbl [22]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1270,11 +1262,11 @@ Underfull \hbox (badness 1448) in paragraph at lines 134--139
 Underfull \hbox (badness 1762) in paragraph at lines 134--139
 \T1/ptm/m/n/10.95 (+20) Prac-ti-cal Ca-pa-bil-i-ties for UNIX.  In \T1/ptm/m/it
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
-
+[23]
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-[25]
+[24]
 Underfull \hbox (badness 7522) in paragraph at lines 281--286
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1286,7 +1278,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 281--286
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[26]
+[25]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1306,11 +1298,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 395--401
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[27])
+[26])
 
 Package natbib Warning: There were undefined citations.
 
-[28] (./main.aux
+[27] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1325,7 +1317,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (28 pages, 232288 bytes).
+Output written on main.pdf (27 pages, 231488 bytes).
 Transcript written on main.log.
 
 
@@ -1509,7 +1501,7 @@ Document Style - pseudocode environments for use with the `algorithmicx' style
 (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
 (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty))
-(../shared/macros.tex
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xr.sty) (../shared/macros.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
 code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
@@ -1543,42 +1535,26 @@ pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd))
 (../shared/sections/related.tex [2] [3]) (../shared/sections/model.tex [4]
 (../shared/figures/threat_model.tex) [5]) (../shared/sections/design.tex
-(../shared/figures/architecture.tex) [6])
-(../shared/sections/implementation.tex [7] [8]) (../shared/sections/method.tex
-[9]
+(../shared/figures/architecture.tex) [6] [7]) (../shared/sections/security.tex
+[8] [9]) (../shared/sections/implementation.tex) (../shared/sections/method.tex
+[10]
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 []|\T1/ptm/m/n/10 (+20) two work-ers; W2 hot-
 
+Underfull \hbox (badness 6396) in paragraph at lines 30--30
+[]|\T1/ptm/m/n/10 (+20) equal iden-ti-ties, map-per
+
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
-[10]) (../shared/sections/results.tex [11]
+[11] [12]) (../shared/sections/results.tex
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
-(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-[12] (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex
-) [13] [14]
-(../../results/206_electronics_hardening/generated/tex/drift_linux.tex)
-[15 <../shared/figures/fig_ops_timeline.pdf>]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/perf_stages_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/perf_workloads_linux.tex
-) (../../results/206_electronics_hardening/generated/tex/perf_startup_linux.tex
-) [16]
-(../../results/206_electronics_hardening/generated/tex/perf_profiles_openbsd.te
-x)
-(../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
-) (../shared/sections/results_agent.tex [17]
-(../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
-(../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
-(../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/sections/results_w14.tex [18]
-(../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex) [19]
-(../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
-) (../shared/sections/discussion.tex
-(../../results/206_electronics_hardening/generated/tex/evidence_example.tex)
-[20] [21]) (../shared/sections/conclusion.tex)) [22] (./main.bbl [23] [24]
+[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
+[15] (../shared/sections/results_agent_v2.tex [16]
+(../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
+[17 <../shared/figures/fig_ops_heal.pdf>])) (../shared/sections/discussion.tex
+[18] [19] [20]) (../shared/sections/conclusion.tex)) [21] (./main.bbl [22]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1586,11 +1562,11 @@ Underfull \hbox (badness 1448) in paragraph at lines 134--139
 Underfull \hbox (badness 1762) in paragraph at lines 134--139
 \T1/ptm/m/n/10.95 (+20) Prac-ti-cal Ca-pa-bil-i-ties for UNIX.  In \T1/ptm/m/it
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
-
+[23]
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-[25]
+[24]
 Underfull \hbox (badness 7522) in paragraph at lines 281--286
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1602,7 +1578,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 281--286
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[26]
+[25]
 Underfull \hbox (badness 10000) in paragraph at lines 388--393
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1622,7 +1598,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 395--401
 Underfull \hbox (badness 10000) in paragraph at lines 395--401
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[27]) [28] (./main.aux) )
+[26]) [27] (./main.aux) )
 (see the transcript file for additional information)</usr/share/texlive/texmf-d
 ist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/typ
@@ -1632,7 +1608,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (28 pages, 237641 bytes).
+Output written on main.pdf (27 pages, 236764 bytes).
 Transcript written on main.log.
 
 

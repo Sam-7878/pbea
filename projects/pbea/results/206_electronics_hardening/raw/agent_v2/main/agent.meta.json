@@ -1,0 +1,93 @@
+{
+  "campaign": "P206-agent-v2",
+  "runs": [
+    {
+      "source_commit": "79efdc51ec36eeec087a530ffbbd3a7050dd2dec",
+      "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+      "ollama_version": {
+        "version": "0.33.3"
+      },
+      "spec_sha256": "61f08e1f3bde92cd7ff590f076e49600cd9ef36869054b8a8faaa08bc4595a39",
+      "staged": {
+        "pbea205_worker": {
+          "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+          "matches_built": true
+        }
+      },
+      "identities": {
+        "v1": {
+          "policy_id": "sha256:6a1c7166bc4572da319cf5393dde7dd380aa4a47a1b1a51b57c3a6cfb8788594",
+          "epoch": "1.0.0",
+          "runtime_plan_id": "sha256:1ce6860535fa4f8f095648bce86448f4ff1279d85f884d37bfe6957221538995",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        },
+        "v2": {
+          "policy_id": "sha256:fe5773f1c79a6281757919ca89567b74a228eb0d5d9475ad5adaf9987c074bb7",
+          "epoch": "2.0.0",
+          "runtime_plan_id": "sha256:5619d5c0c378958b5428101f04c296dd93952da9258d111b9f421c60bea2ed85",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        },
+        "v1p": {
+          "policy_id": "sha256:8a137015c49b803f4e0f9a243a12245110a9f5516c2d2c388bf252ba27bc8b5b",
+          "epoch": "1.0.0",
+          "runtime_plan_id": "sha256:1ce6860535fa4f8f095648bce86448f4ff1279d85f884d37bfe6957221538995",
+          "backend": "linux-landlock-v5-seccomp-v1"
+        }
+      },
+      "args": {
+        "out": "projects/pbea/results/206_electronics_hardening/raw/agent_v2/main",
+        "models": null,
+        "seeds": null,
+        "tasks": null,
+        "variants": null,
+        "modes": null,
+        "pilot": false,
+        "allow_dirty": false
+      },
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, GPU-d85076de-b5c8-b1c8-f901-421545b321fd, 616.92, 8188 MiB\nNVIDIA GeForce RTX 3090, GPU-ab53069a-3217-ee09-80f8-748b5fdbd156, 616.92, 24576 MiB",
+      "started": "2026-11-28T22:14:34+0900",
+      "models": {
+        "qwen3:4b-instruct-2507-q4_K_M": {
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "manifest_sha256": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "gguf_blob_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+          "gguf_size": 2497280480,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen3",
+            "families": [
+              "qwen3"
+            ],
+            "parameter_size": "4.0B",
+            "quantization_level": "Q4_K_M"
+          },
+          "model_info_ctx": {
+            "qwen3.context_length": 262144
+          }
+        },
+        "ministral-3:14b": {
+          "model": "ministral-3:14b",
+          "manifest_sha256": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+          "gguf_blob_digest": "sha256:bfb40fc6bb9c3b2ed529b480e04f824c005ea8f86733d4ebbf0c204de484891e",
+          "gguf_size": 9082522240,
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "mistral3",
+            "families": [
+              "mistral3"
+            ],
+            "parameter_size": "13.9B",
+            "quantization_level": "Q4_K_M"
+          },
+          "model_info_ctx": {
+            "mistral3.context_length": 262144,
+            "mistral3.rope.scaling.original_context_length": 16384
+          }
+        }
+      },
+      "finished": "2026-11-29T00:24:19+0900"
+    }
+  ]
+}
