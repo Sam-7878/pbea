@@ -96,7 +96,7 @@ HealOk(s) ==
   /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan>>
 HealFail(s) ==
   /\ Heals /\ w[s].st = "healing" /\ w[s].att < MaxAttempts
-  /\ w' = [w EXCEPT ![s].att = @ + 1, ![s].st = IF @ + 1 = MaxAttempts THEN "failed" ELSE "healing"]
+  /\ w' = [w EXCEPT ![s].att = @ + 1, ![s].st = IF w[s].att + 1 = MaxAttempts THEN "failed" ELSE "healing"]
   /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan>>
 
 Next ==

@@ -1,0 +1,191 @@
+{
+ "spec_sha256": "cef04f5fd5c8dda0d5d549568a96ec6bd92221d75956bcf1b17bc20b66b497f1",
+ "tla2tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+ "constants": {
+  "Slots": "{\"s1\", \"s2\"}",
+  "MaxOps": "2",
+  "MaxAttempts": "3"
+ },
+ "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+ "tlc_version": "2.19 of 08 August 2024 (rev: 5a47802)",
+ "runs": [
+  {
+   "outcome": "violated:NoCurrentSF",
+   "states_generated": 8487,
+   "distinct_states": 7175,
+   "depth": 2,
+   "mode": "B3",
+   "check": "sf",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF"
+   ],
+   "properties": [],
+   "expected": "violated:NoCurrentSF",
+   "matches_expected": true,
+   "seconds": 0.8
+  },
+  {
+   "outcome": "violated:NoEMWhole",
+   "states_generated": 7227,
+   "distinct_states": 6825,
+   "depth": 2,
+   "mode": "B3",
+   "check": "em",
+   "invariants": [
+    "TypeOK",
+    "NoEMWhole"
+   ],
+   "properties": [],
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "seconds": 0.8
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 557685,
+   "distinct_states": 19683,
+   "depth": 3,
+   "mode": "P",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMWhole",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 1.2
+  },
+  {
+   "outcome": "violated:Converges",
+   "states_generated": 557685,
+   "distinct_states": 19683,
+   "mode": "P",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "seconds": 2.3
+  },
+  {
+   "outcome": "error",
+   "states_generated": 266751,
+   "distinct_states": 18739,
+   "mode": "PHEAL",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMWhole",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": false,
+   "seconds": 1.1
+  },
+  {
+   "outcome": "error",
+   "states_generated": 263100,
+   "distinct_states": 18272,
+   "mode": "PHEAL",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "pass",
+   "matches_expected": false,
+   "seconds": 1.7
+  },
+  {
+   "outcome": "pass",
+   "states_generated": 730977,
+   "distinct_states": 29082,
+   "depth": 4,
+   "mode": "PPLAN",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMPlan",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": true,
+   "seconds": 1.4
+  },
+  {
+   "outcome": "violated:NoEMWhole",
+   "states_generated": 9355,
+   "distinct_states": 7392,
+   "depth": 2,
+   "mode": "PPLAN",
+   "check": "em_whole",
+   "invariants": [
+    "TypeOK",
+    "NoEMWhole"
+   ],
+   "properties": [],
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "seconds": 0.8
+  },
+  {
+   "outcome": "violated:Converges",
+   "states_generated": 730977,
+   "distinct_states": 29082,
+   "mode": "PPLAN",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "seconds": 2.9
+  },
+  {
+   "outcome": "error",
+   "states_generated": 268119,
+   "distinct_states": 18901,
+   "mode": "PPLANHEAL",
+   "check": "safety",
+   "invariants": [
+    "TypeOK",
+    "NoCurrentSF",
+    "Contract",
+    "NoEMPlan",
+    "RetryBounded"
+   ],
+   "properties": [],
+   "expected": "pass",
+   "matches_expected": false,
+   "seconds": 1.1
+  },
+  {
+   "outcome": "error",
+   "states_generated": 263328,
+   "distinct_states": 18309,
+   "mode": "PPLANHEAL",
+   "check": "liveness",
+   "invariants": [],
+   "properties": [
+    "Converges"
+   ],
+   "expected": "pass",
+   "matches_expected": false,
+   "seconds": 1.7
+  }
+ ]
+}

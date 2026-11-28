@@ -1,0 +1,73 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 59 and seed 8162288606657694979 with 4 workers on 32 cores with 5461MB heap and 64MB offheap memory [pid: 203044] (Linux 6.18.33.2-microsoft-standard-WSL2 amd64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/pbea206-tlc/PPLANHEAL_safety/PBEABinding.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PBEABinding
+Starting... (2026-11-28 20:04:02)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Finished computing initial states: 6561 distinct states generated at 2026-11-28 20:04:02.
+Error: TLC threw an unexpected exception.
+This was probably caused by an error in the spec or model.
+See the User Output or TLC Console for clues to what happened.
+The exception was a java.lang.RuntimeException
+: Attempted to apply the operator overridden by the Java method
+public static tlc2.value.impl.IntValue tlc2.module.Naturals.Plus(tlc2.value.impl.IntValue,tlc2.value.impl.IntValue),
+but it produced the following error:
+Cannot cast tlc2.value.impl.StringValue to tlc2.value.impl.IntValue
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ declared = "v1"
+/\ ops = 0
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1", r |-> "v1", e |-> "v2", st |-> "serving", att |-> 0] ]
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+State 2: <Request line 84, col 6 to line 90, col 43 of module PBEABinding>
+/\ declared = "v1"
+/\ ops = 0
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1", r |-> "v1", e |-> "v2", st |-> "healing", att |-> 0] ]
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+Error: The error occurred when TLC was evaluating the nested
+expressions at the following positions:
+0. Line 98, column 3 to line 100, column 84 in PBEABinding
+1. Line 98, column 6 to line 98, column 59 in PBEABinding
+2. Line 98, column 6 to line 98, column 33 in PBEABinding
+3. Line 98, column 6 to line 98, column 10 in PBEABinding
+4. Line 98, column 15 to line 98, column 33 in PBEABinding
+5. Line 98, column 38 to line 98, column 59 in PBEABinding
+6. Line 99, column 6 to line 99, column 100 in PBEABinding
+7. Line 99, column 11 to line 99, column 100 in PBEABinding
+8. Line 99, column 49 to line 99, column 99 in PBEABinding
+9. Line 99, column 52 to line 99, column 70 in PBEABinding
+10. Line 99, column 52 to line 99, column 56 in PBEABinding
+
+
+268119 states generated, 18901 distinct states found, 12018 states left on queue.
+Finished in 00s at (2026-11-28 20:04:03)
