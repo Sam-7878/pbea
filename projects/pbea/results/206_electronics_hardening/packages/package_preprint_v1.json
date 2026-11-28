@@ -1,0 +1,26 @@
+{
+ "zip": {
+  "path": "projects/pbea/results/206_electronics_hardening/packages/preprint_v1.zip",
+  "sha256": "c5dde07a6f766fe0e337221ad24aa96b0327a38e5b36f0afd192f116c037d33d",
+  "bytes": 158662,
+  "files": 50
+ },
+ "pdf": {
+  "path": "projects/pbea/papers/build/206_electronics_hardening/output/PBEA_preprint_v1.pdf",
+  "sha256": "9f5660ebe1ae03f3dfd4c16eaec73882ac45fc46dc4609a88b67134a3b9b1c7d",
+  "bytes": 237641
+ },
+ "standalone_build": {
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "builds_standalone": true,
+  "undefined_references": 0,
+  "overfull_hbox": 0,
+  "pages": 28
+ },
+ "source_commit": "79efdc51ec36eeec087a530ffbbd3a7050dd2dec"
+}
