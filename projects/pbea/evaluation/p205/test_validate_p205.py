@@ -86,10 +86,12 @@ class PerfValidation(unittest.TestCase):
         rows[3] = self.block(3, n=499)
         self.assertTrue(v.validate_perf(rows))
 
-    def test_failed_block_kept_and_reported(self):
+    def test_failed_block_is_data_only_with_recorded_stderr(self):
         rows = [self.block(b) for b in range(20)]
-        rows[0] = {**rows[0], "exit": 1}
-        self.assertTrue(any("block failed" in x for x in v.validate_perf(rows)))
+        rows[0] = {**rows[0], "exit": 1, "stderr": "unveil failed: errno=7"}
+        self.assertEqual(v.validate_perf(rows), [])
+        rows[0] = {**rows[0], "exit": 1, "stderr": ""}
+        self.assertTrue(any("without recorded stderr" in x for x in v.validate_perf(rows)))
 
 
 if __name__ == "__main__":

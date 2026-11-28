@@ -66,6 +66,8 @@ def platform_values(P: dict) -> dict:
         v[base + ".timer"] = fmt(x["empty_timer_median_ns"], 0)
     A = pf.get("payment", {})
     g = lambda mode, prof, wl="state1", part="A": A.get(f"{part}|{mode}|{prof}|{wl}", {}).get("median_of_block_medians_us")
+    def d(a, b, nd):
+        return fmt(a - b, nd) if a is not None and b is not None else None
     if g("full", "legacy-204") and g("full", "optimized"):
         v["perf.ratio.full.legacy_over_opt"] = fmt(g("full", "legacy-204") / g("full", "optimized"), 1)
         v["perf.ratio.full.compile_over_opt"] = fmt(g("full", "compile-once") / g("full", "optimized"), 2)
@@ -74,7 +76,9 @@ def platform_values(P: dict) -> dict:
         v["perf.delta.p_minus_b3.state1"] = fmt(g("full", "optimized") - g("unbound", "optimized"), 3)
         v["perf.delta.p_minus_b3.state128"] = fmt(g("full", "optimized", "state128") - g("unbound", "optimized", "state128"), 3)
         v["perf.delta.p_minus_b3.io"] = fmt(g("full", "optimized", "allowed-io") - g("unbound", "optimized", "allowed-io"), 3)
-        v["perf.delta.p_minus_b3.net"] = fmt(g("full", "optimized", "net-io") - g("unbound", "optimized", "net-io"), 1)
+        net = d(g("full", "optimized", "net-io"), g("unbound", "optimized", "net-io"), 1)
+        if net is not None:
+            v["perf.delta.p_minus_b3.net"] = net
         v["perf.delta.p_minus_b0.opt"] = fmt(g("full", "optimized") - g("access-only", "optimized"), 2)
         v["perf.delta.io_minus_state1.full"] = fmt(g("full", "optimized", "allowed-io") - g("full", "optimized"), 2)
     for key, s in pf.get("stages", {}).items():
@@ -90,6 +94,9 @@ def platform_values(P: dict) -> dict:
             v[f"stage.{mode}.{prof}.schemaShare"] = fmt(100 * s["schema"]["median_of_block_medians_us"] / tot_s, 0)
     for key, x in pf.get("startup", {}).items():
         u, ep = key.split("|")
+        if x.get("failed_blocks"):
+            v[f"startup.{u}.{ep}.failed"] = fmt(x["failed_blocks"])
+            continue
         v[f"startup.{u}.{ep}.install"] = fmt(x["install_median_us"], 1)
         v[f"startup.{u}.{ep}.inproc"] = fmt(x["in_process_total_median_ms"], 2)
         v[f"startup.{u}.{ep}.wall"] = fmt(x["process_wall_median_ms"], 1)

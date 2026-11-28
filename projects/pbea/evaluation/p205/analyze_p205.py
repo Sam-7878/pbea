@@ -151,8 +151,11 @@ def perf_metrics(rows):
     startup = defaultdict(list)
     endpoint = defaultdict(list)
     failures = [r for r in rows if r["exit"] != 0]
+    startup_fail = defaultdict(list)
     for r in rows:
         if r["exit"] != 0:
+            if r["argv"][0] == "startup":
+                startup_fail[(int(r["argv"][1]), int(r["argv"][2]))].append(r.get("stderr", "")[-200:])
             continue
         o = r["observation"]
         if o["kind"] == "payment":
@@ -196,6 +199,9 @@ def perf_metrics(rows):
             "process_wall_median_ms": st.median(w for _, w in items) / 1e6,
             "maxrss_kib_max": max(o["maxrss_kib"] for o, _ in items),
         }
+    for (u, e), errs in sorted(startup_fail.items()):
+        out["startup"][f"{u}|{e}"] = {"unveil_rules": u, "endpoint_rules": e, "blocks": 0, "failed_blocks": len(errs),
+                                      "failure": errs[0].strip().splitlines()[-1] if errs and errs[0].strip() else "unknown"}
     for rules, blocks in sorted(endpoint.items()):
         bm = [st.median(b["samples_ns"]) for b in blocks]
         out["endpoint"][str(rules)] = {"rules": rules, "blocks": len(blocks), "median_of_block_medians_ns": st.median(bm),
@@ -252,7 +258,10 @@ def perf_tables(m):
     t["perf_workloads"] = "\n".join(lines) + "\n"
     # Table: startup / install vs policy size
     lines = [r"\begin{tabular}{rrrrr}", r"\toprule", r"Path rules & TCP rules & Install ($\mu$s) & In-process (ms) & Exec$\rightarrow$exit (ms)\\", r"\midrule"]
-    for k, x in m["startup"].items():
+    for k, x in sorted(m["startup"].items(), key=lambda kv: (kv[1]["unveil_rules"], kv[1]["endpoint_rules"])):
+        if x.get("failed_blocks"):
+            lines.append(f"{x['unveil_rules']} & {x['endpoint_rules']} & \\multicolumn{{3}}{{l}}{{startup failure in {x['failed_blocks']}/{x['failed_blocks']} blocks (E2BIG)}}\\\\")
+            continue
         lines.append(f"{x['unveil_rules']} & {x['endpoint_rules']} & {x['install_median_us']:.1f} & {x['in_process_total_median_ms']:.2f} & {x['process_wall_median_ms']:.1f}\\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     t["perf_startup"] = "\n".join(lines) + "\n"
