@@ -1,5 +1,6 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-tex/generic/ltxcmds/ltxcmds.sty)
+ve/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
 (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
 (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
@@ -618,9 +619,6 @@ LaTeX Warning: Reference `tab:agent-v2' on page 17 undefined on input line 2.
 
 LaTeX Warning: Reference `sec:res-heal' on page 18 undefined on input line 12.
 
-
-LaTeX Warning: Reference `tab:agent-v2' on page 18 undefined on input line 18.
-
 )) (../korean/sections/discussion.tex [18]
 
 LaTeX Warning: Reference `tab:compliance' on page 19 undefined on input line 7.
@@ -662,8 +660,8 @@ Package rerunfilecheck Warning: File `main.out' has changed.
  699 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 68 attribute, 58 glue_spe
 c, 35 attribute_list, 2 write nodes
-   avail lists: 1:2,2:19961,3:2395,4:92,5:339,6:169,7:9671,8:46,9:1204,10:38,11
-:403
+   avail lists: 1:2,2:20935,3:2395,4:92,5:339,6:169,7:9675,8:46,9:1204,10:38,11
+:405
 </usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
 pe/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -688,7 +686,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (22 pages, 526580 bytes).
+Output written on main.pdf (22 pages, 528605 bytes).
 Transcript written on main.log.
 
 
@@ -1278,7 +1276,7 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1185 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 196 attribute, 58 glue_sp
 ec, 99 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:2,2:19757,3:2450,4:92,5:437,6:152,7:9754,8:123,9:1204,10:38,1
+   avail lists: 1:2,2:20731,3:2450,4:92,5:437,6:152,7:9758,8:123,9:1204,10:38,1
 1:526
 </usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
@@ -1304,7 +1302,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (27 pages, 571497 bytes).
+Output written on main.pdf (27 pages, 573505 bytes).
 Transcript written on main.log.
 
 
@@ -1596,7 +1594,7 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1185 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 196 attribute, 58 glue_sp
 ec, 99 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:2,2:19787,3:2498,4:85,5:437,6:166,7:9754,8:123,9:1261,10:36,1
+   avail lists: 1:2,2:20761,3:2498,4:85,5:437,6:166,7:9758,8:123,9:1261,10:36,1
 1:526
 </usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
@@ -1622,7 +1620,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (27 pages, 575476 bytes).
+Output written on main.pdf (27 pages, 577504 bytes).
 Transcript written on main.log.
 
 

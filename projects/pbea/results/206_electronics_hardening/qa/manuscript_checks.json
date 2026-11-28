@@ -20,13 +20,13 @@
  "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 95,
+  "\\bnot\\b": 94,
   "\\bno\\b": 32,
   "\\bdoes not\\b": 28,
   "\\bcannot\\b": 11,
   "\\bnever\\b": 7
  },
- "hedges_new_per_1000_words": 15.1,
+ "hedges_new_per_1000_words": 14.9,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 11485,
+ "words_body_new": 11539,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 3,

@@ -242,17 +242,16 @@ LaTeX Warning: Reference `tab:mapping' on page 4 undefined on input line 2.
 
 LaTeX Warning: Reference `tab:hist' on page 4 undefined on input line 9.
 
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [4]
 
-LaTeX Warning: Reference `tab:binding-obsd' on page 4 undefined on input line 1
+LaTeX Warning: Reference `tab:binding-obsd' on page 5 undefined on input line 1
 7.
 
 (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 
-LaTeX Warning: Reference `tab:heal-obsd' on page 4 undefined on input line 2.
+LaTeX Warning: Reference `tab:heal-obsd' on page 5 undefined on input line 2.
 
-[4]
 (../../results/206_electronics_hardening/generated/tex/heal_drift_openbsd.tex)
 
 LaTeX Warning: Reference `tab:ops-heal' on page 5 undefined on input line 9.
@@ -297,28 +296,27 @@ Package natbib Warning: Citation `openbsd79unveil' on page 8 undefined on input
 (../../results/206_electronics_hardening/generated/tex/perf_profiles_openbsd.te
 x)
 (../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
-)) (../shared/supplement/s_w14.tex [8]
+)) (../shared/supplement/s_w14.tex
 
-LaTeX Warning: Reference `tab:chain' on page 9 undefined on input line 4.
+LaTeX Warning: Reference `tab:chain' on page 8 undefined on input line 4.
 
-(../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
+[8] (../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
 
 LaTeX Warning: Reference `tab:race' on page 9 undefined on input line 11.
 
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex)
+[9] (../../results/206_electronics_hardening/generated/tex/race_linux.tex)
 
-LaTeX Warning: Reference `tab:rollconc' on page 9 undefined on input line 18.
+LaTeX Warning: Reference `tab:rollconc' on page 10 undefined on input line 18.
 
-[9]
 (../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
 (../shared/supplement/s_agent205.tex
 
 LaTeX Warning: Reference `tab:agent' on page 10 undefined on input line 4.
 
-
-LaTeX Warning: Reference `tab:g1' on page 10 undefined on input line 6.
-
 [10]
+
+LaTeX Warning: Reference `tab:g1' on page 11 undefined on input line 6.
+
 (../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
 (../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
 
@@ -341,19 +339,19 @@ LaTeX Warning: Reference `tab:s-av2-q4b' on page 11 undefined on input line 2.
 LaTeX Warning: Reference `tab:s-av2-q27b' on page 11 undefined on input line 2.
 
 
-
+[11]
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q4b.
 tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_m14b
 .tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q27b
-.tex)) (../shared/supplement/s_model.tex [11] [12]
+.tex)) (../shared/supplement/s_model.tex [12]
 (../../results/206_electronics_hardening/generated/tex/model_check.tex)))
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
 
-[13] (./main.aux)
+[13] [14] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -374,7 +372,7 @@ fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (13 pages, 162054 bytes).
+Output written on main.pdf (14 pages, 162911 bytes).
 Transcript written on main.log.
 
 
@@ -612,9 +610,9 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
 
 ) (../shared/supplement/s_obsd.tex
 (../../results/206_electronics_hardening/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [4]
 (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [4]
+(../shared/supplement/s_heal.tex
 (../../results/206_electronics_hardening/generated/tex/heal_drift_openbsd.tex)
 (../../results/206_electronics_hardening/generated/tex/heal_ops_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/drift_linux.tex))
@@ -635,7 +633,7 @@ x)
 (../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
 )) (../shared/supplement/s_w14.tex [8]
 (../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex) [9]
+[9] (../../results/206_electronics_hardening/generated/tex/race_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
 (../shared/supplement/s_agent205.tex [10]
 (../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
@@ -649,13 +647,13 @@ Package natbib Warning: Citation `wang2026mcppep' on page 11 undefined on input
  line 18.
 
 (../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../shared/supplement/s_agentv2.tex [11]
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q4b.
 tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_m14b
 .tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q27b
-.tex)) (../shared/supplement/s_model.tex [11] [12]
+.tex)) (../shared/supplement/s_model.tex [12]
 (../../results/206_electronics_hardening/generated/tex/model_check.tex)))
 (./main.bbl [13])
 
@@ -675,7 +673,7 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (14 pages, 165762 bytes).
+Output written on main.pdf (14 pages, 166359 bytes).
 Transcript written on main.log.
 
 
@@ -900,9 +898,9 @@ base/8r.enc}]
 (../../results/206_electronics_hardening/generated/tex/evidence_example.tex))
 (../shared/supplement/s_eval.tex [2] [3]) (../shared/supplement/s_obsd.tex
 (../../results/206_electronics_hardening/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [4]
 (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [4]
+(../shared/supplement/s_heal.tex
 (../../results/206_electronics_hardening/generated/tex/heal_drift_openbsd.tex)
 (../../results/206_electronics_hardening/generated/tex/heal_ops_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/drift_linux.tex))
@@ -918,19 +916,19 @@ x)
 (../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
 )) (../shared/supplement/s_w14.tex [8]
 (../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex) [9]
+[9] (../../results/206_electronics_hardening/generated/tex/race_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
 (../shared/supplement/s_agent205.tex [10]
 (../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
 (../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
 (../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../shared/supplement/s_agentv2.tex [11]
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q4b.
 tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_m14b
 .tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q27b
-.tex)) (../shared/supplement/s_model.tex [11] [12]
+.tex)) (../shared/supplement/s_model.tex [12]
 (../../results/206_electronics_hardening/generated/tex/model_check.tex)))
 (./main.bbl [13]) [14] (./main.aux) )</usr/share/texlive/texmf-dist/fonts/type1
 /public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
@@ -942,7 +940,7 @@ texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri
 8a.pfb>
-Output written on main.pdf (14 pages, 165621 bytes).
+Output written on main.pdf (14 pages, 166201 bytes).
 Transcript written on main.log.
 
 

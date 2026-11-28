@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  29 NOV 2026 01:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  29 NOV 2026 02:58
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1018,13 +1018,13 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1.
 )
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [4]
 (../../results/206_electronics_hardening/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [4]
+(../shared/supplement/s_heal.tex
 (../../results/206_electronics_hardening/generated/tex/heal_drift_openbsd.tex)
 (../../results/206_electronics_hardening/generated/tex/heal_ops_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/drift_linux.tex)
-<../shared/figures/fig_ops_timeline.pdf, id=122, 505.89pt x 158.99399pt>
+<../shared/figures/fig_ops_timeline.pdf, id=121, 505.89pt x 158.99399pt>
 File: ../shared/figures/fig_ops_timeline.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_timeline.pdf>
 Package pdftex.def Info: ../shared/figures/fig_ops_timeline.pdf  used on input 
@@ -1043,19 +1043,19 @@ x)
 (../../results/206_electronics_hardening/generated/tex/perf_startup_openbsd.tex
 )) (../shared/supplement/s_w14.tex [8]
 (../../results/206_electronics_hardening/generated/tex/chain_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/race_linux.tex) [9]
+[9] (../../results/206_electronics_hardening/generated/tex/race_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/rollout_conc_linux.tex))
 (../shared/supplement/s_agent205.tex [10]
 (../../results/206_electronics_hardening/generated/tex/g1_trajectories_q4b.tex)
 (../../results/206_electronics_hardening/generated/tex/agent_q4b.tex)
 (../../results/206_electronics_hardening/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../shared/supplement/s_agentv2.tex [11]
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q4b.
 tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_m14b
 .tex)
 (../../results/206_electronics_hardening/generated/tex/agent_v2_categories_q27b
-.tex)) (../shared/supplement/s_model.tex [11] [12]
+.tex)) (../shared/supplement/s_model.tex [12]
 (../../results/206_electronics_hardening/generated/tex/model_check.tex)))
 (./main.bbl [13]) [14] (./main.aux)
  ***********
@@ -1066,10 +1066,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 59DDBB766DBEA9EACEDF51EF6F293A75;1814.
  ) 
 Here is how much of TeX's memory you used:
- 35287 strings out of 469438
- 743524 string characters out of 5468411
- 1094609 words of memory out of 5000000
- 62944 multiletter control sequences out of 15000+600000
+ 35438 strings out of 469438
+ 748742 string characters out of 5468411
+ 1095135 words of memory out of 5000000
+ 63095 multiletter control sequences out of 15000+600000
  711994 words of font info for 352 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,10n,97p,1963b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1082,7 +1082,7 @@ fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (14 pages, 165621 bytes).
+Output written on main.pdf (14 pages, 166201 bytes).
 PDF statistics:
  292 PDF objects out of 1000 (max. 8388607)
  248 compressed objects within 3 object streams
