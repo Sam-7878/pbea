@@ -128,6 +128,56 @@ pub struct Evidence205 {
     pub binding: Option<Value>,
     pub timestamp: chrono::DateTime<Utc>,
     pub payload_hash: String,
+    /// Optional hash chain (Task 205 W14): sequence number, previous record
+    /// hash, and SHA-256 over `prev_hash || "\n" || compact JSON of this
+    /// record without `record_hash` (object keys sorted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seq: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prev_hash: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub record_hash: Option<String>,
+}
+
+/// Tamper-evident (not tamper-proof) evidence chain. Without an external
+/// anchor of the head, truncation or a fully recomputed chain is undetectable.
+#[derive(Debug, Clone)]
+pub struct EvidenceChain {
+    pub seq: u64,
+    pub head: String,
+    pub genesis: String,
+}
+
+impl EvidenceChain {
+    pub fn new(seed: &str) -> Self {
+        let genesis = format!(
+            "sha256:{}",
+            hex::encode(Sha256::digest(
+                format!("pbea-evidence-chain-v1|{seed}").as_bytes()
+            ))
+        );
+        Self {
+            seq: 0,
+            head: genesis.clone(),
+            genesis,
+        }
+    }
+
+    pub fn append(&mut self, ev: &mut Evidence205) {
+        self.seq += 1;
+        ev.seq = Some(self.seq);
+        ev.prev_hash = Some(self.head.clone());
+        ev.record_hash = None;
+        let body = serde_json::to_vec(&serde_json::to_value(&*ev).unwrap_or(Value::Null))
+            .unwrap_or_default();
+        let mut h = Sha256::new();
+        h.update(self.head.as_bytes());
+        h.update(b"\n");
+        h.update(&body);
+        let digest = format!("sha256:{}", hex::encode(h.finalize()));
+        ev.record_hash = Some(digest.clone());
+        self.head = digest;
+    }
 }
 
 pub struct WorkerConfig {
@@ -139,6 +189,9 @@ pub struct WorkerConfig {
     /// Test-only faulty mapper (C1): adds a read rule after the plan and its
     /// identity were computed. Requires PBEA_FAULT_INJECTION=1.
     pub fault_mapper_extra_read: Option<String>,
+    /// Shared ledger file for multi-worker experiments (opened before confinement).
+    pub shared_ledger: Option<PathBuf>,
+    pub ledger_think_us: u64,
 }
 
 pub struct Worker {
@@ -157,6 +210,9 @@ pub struct Worker {
     violations: BTreeMap<String, u32>,
     pub runtime_installed: bool,
     pub network_kernel_enforced: bool,
+    pub chain: Option<EvidenceChain>,
+    ledger: Option<std::fs::File>,
+    ledger_think_us: u64,
 }
 
 fn rel_schema(policy: &EffectivePolicy, root: &Path) -> PathBuf {
@@ -198,6 +254,18 @@ impl Worker {
             violations: BTreeMap::new(),
             runtime_installed: false,
             network_kernel_enforced: false,
+            chain: None,
+            ledger: match &cfg.shared_ledger {
+                Some(p) => Some(
+                    std::fs::OpenOptions::new()
+                        .read(true)
+                        .write(true)
+                        .open(p)
+                        .with_context(|| format!("open ledger {}", p.display()))?,
+                ),
+                None => None,
+            },
+            ledger_think_us: cfg.ledger_think_us,
         })
     }
 
@@ -311,7 +379,7 @@ impl Worker {
         };
         let mut binding = None;
         let (outcome, effect) = self.dispatch(bytes, parsed, &actor, &mut binding);
-        Evidence205 {
+        let mut ev = Evidence205 {
             transition_id: request_id.unwrap_or_else(|| uuid::Uuid::new_v4().to_string()),
             actor,
             operation,
@@ -323,7 +391,14 @@ impl Worker {
             binding,
             timestamp: Utc::now(),
             payload_hash,
+            seq: None,
+            prev_hash: None,
+            record_hash: None,
+        };
+        if let Some(chain) = self.chain.as_mut() {
+            chain.append(&mut ev);
         }
+        ev
     }
 
     fn dispatch(
@@ -486,53 +561,7 @@ impl Worker {
             )
         };
         match request.operation.as_str() {
-            "reserve" | "cancel" => {
-                let Some(id) = Self::arg_str(request, "reservation_id") else {
-                    return invalid("reservation_id");
-                };
-                let quantity = request
-                    .args
-                    .get("quantity")
-                    .and_then(Value::as_u64)
-                    .unwrap_or(0);
-                let fault = request
-                    .args
-                    .get("inject_fault")
-                    .and_then(Value::as_bool)
-                    .unwrap_or(false);
-                let before = self.state.clone();
-                if !guarded {
-                    // Direct mutation after admitted access: no candidate, no invariant.
-                    if request.operation == "reserve" {
-                        self.state.available = self.state.available.saturating_sub(quantity);
-                        self.state.reservations.insert(id.into(), quantity);
-                    } else if let Some(q) = self.state.reservations.remove(id) {
-                        self.state.available += q;
-                    }
-                    let changed = before != self.state;
-                    return (
-                        TransitionOutcome::Commit,
-                        json!({"kind":"domain","changed":changed,"invariant_holds":self.state.valid()}),
-                    );
-                }
-                let descriptor = TransitionDescriptor {
-                    actor: request.actor.clone(),
-                    asset: id.to_owned(),
-                    context: (),
-                    operation: request.operation.clone(),
-                };
-                let mut hooks = InventoryHooks {
-                    state: &mut self.state,
-                    quantity,
-                    fault,
-                };
-                let outcome = execute_transition(&mut hooks, &descriptor);
-                let changed = before != self.state;
-                (
-                    outcome,
-                    json!({"kind":"domain","changed":changed,"invariant_holds":self.state.valid()}),
-                )
-            }
+            "reserve" | "cancel" => self.domain_with_ledger(request, guarded),
             "read_document" => {
                 let Some(rel) = Self::arg_str(request, "path") else {
                     return invalid("path");
@@ -632,6 +661,106 @@ impl Worker {
                 Value::Null,
             ),
         }
+    }
+
+    /// Domain operation, optionally against a shared ledger file used by
+    /// several workers (Task 205 W14). Guarded modes serialize the
+    /// read-candidate-check-write sequence with flock; direct modes do an
+    /// unlocked read-modify-write. `ledger_think_us` models processing time
+    /// between read and write, identically in both cases.
+    fn domain_with_ledger(
+        &mut self,
+        request: &Request205,
+        guarded: bool,
+    ) -> (TransitionOutcome, Value) {
+        let Some(mut file) = self.ledger.take() else {
+            return self.domain_op(request, guarded);
+        };
+        #[cfg(unix)]
+        let fd = std::os::unix::io::AsRawFd::as_raw_fd(&file);
+        #[cfg(unix)]
+        if guarded {
+            unsafe { libc::flock(fd, libc::LOCK_EX) };
+        }
+        let mut buf = String::new();
+        use std::io::Seek;
+        let _ = file
+            .seek(std::io::SeekFrom::Start(0))
+            .and_then(|_| file.read_to_string(&mut buf));
+        if let Ok(state) = serde_json::from_str::<Inventory>(&buf) {
+            self.state = state;
+        }
+        if self.ledger_think_us > 0 {
+            std::thread::sleep(std::time::Duration::from_micros(self.ledger_think_us));
+        }
+        let result = self.domain_op(request, guarded);
+        let bytes = serde_json::to_vec(&self.state).unwrap_or_default();
+        let _ = file
+            .seek(std::io::SeekFrom::Start(0))
+            .and_then(|_| file.set_len(0))
+            .and_then(|_| file.write_all(&bytes))
+            .and_then(|_| file.flush());
+        #[cfg(unix)]
+        if guarded {
+            unsafe { libc::flock(fd, libc::LOCK_UN) };
+        }
+        self.ledger = Some(file);
+        result
+    }
+
+    fn domain_op(&mut self, request: &Request205, guarded: bool) -> (TransitionOutcome, Value) {
+        let invalid = |m: &str| {
+            (
+                TransitionOutcome::Reject(RejectReason::InvalidInput(m.into())),
+                Value::Null,
+            )
+        };
+
+        let Some(id) = Self::arg_str(request, "reservation_id") else {
+            return invalid("reservation_id");
+        };
+        let quantity = request
+            .args
+            .get("quantity")
+            .and_then(Value::as_u64)
+            .unwrap_or(0);
+        let fault = request
+            .args
+            .get("inject_fault")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let before = self.state.clone();
+        if !guarded {
+            // Direct mutation after admitted access: no candidate, no invariant.
+            if request.operation == "reserve" {
+                self.state.available = self.state.available.saturating_sub(quantity);
+                self.state.reservations.insert(id.into(), quantity);
+            } else if let Some(q) = self.state.reservations.remove(id) {
+                self.state.available += q;
+            }
+            let changed = before != self.state;
+            return (
+                TransitionOutcome::Commit,
+                json!({"kind":"domain","changed":changed,"invariant_holds":self.state.valid()}),
+            );
+        }
+        let descriptor = TransitionDescriptor {
+            actor: request.actor.clone(),
+            asset: id.to_owned(),
+            context: (),
+            operation: request.operation.clone(),
+        };
+        let mut hooks = InventoryHooks {
+            state: &mut self.state,
+            quantity,
+            fault,
+        };
+        let outcome = execute_transition(&mut hooks, &descriptor);
+        let changed = before != self.state;
+        (
+            outcome,
+            json!({"kind":"domain","changed":changed,"invariant_holds":self.state.valid()}),
+        )
     }
 
     fn authorize_outbound(&self, port: u16) -> bool {

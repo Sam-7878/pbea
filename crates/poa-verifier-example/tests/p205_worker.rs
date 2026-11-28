@@ -93,6 +93,8 @@ impl Fixture {
             schema_path: repo().join("protocol/schema/poa-protocol-v1.schema.json"),
             inventory_total: 10,
             fault_mapper_extra_read: None,
+            shared_ledger: None,
+            ledger_think_us: 0,
         })
         .unwrap()
     }
@@ -197,4 +199,35 @@ fn p205_004_stale_client_rejected_by_digest_check_in_b3_and_p() {
         let e = w.handle(&reserve(&format!("sha256:{}", "a".repeat(64)), "r1"));
         assert_eq!(kind(&e)["reason"], "policy_digest_mismatch");
     }
+}
+
+#[test]
+fn p205_005_evidence_chain_links_records() {
+    use poa_verifier_example::p205::EvidenceChain;
+    use sha2::{Digest, Sha256};
+    let f = Fixture::new("chain", "1.0.0", None);
+    let h = f.align_evidence();
+    let mut w = f.worker(Mode::P);
+    w.chain = Some(EvidenceChain::new("test"));
+    let genesis = w.chain.as_ref().unwrap().genesis.clone();
+    let a = w.handle(&reserve(&h, "r1"));
+    let b = w.handle(&reserve(&h, "r2"));
+    assert_eq!(a.seq, Some(1));
+    assert_eq!(a.prev_hash.as_deref(), Some(genesis.as_str()));
+    assert_eq!(b.prev_hash, a.record_hash);
+    // Recompute b's hash independently.
+    let mut v = serde_json::to_value(&b).unwrap();
+    v.as_object_mut().unwrap().remove("record_hash");
+    let mut hasher = Sha256::new();
+    hasher.update(b.prev_hash.as_ref().unwrap().as_bytes());
+    hasher.update(b"\n");
+    hasher.update(serde_json::to_vec(&v).unwrap());
+    assert_eq!(
+        b.record_hash.as_deref().unwrap(),
+        format!("sha256:{}", hex::encode(hasher.finalize()))
+    );
+    assert_eq!(
+        w.chain.as_ref().unwrap().head,
+        b.record_hash.clone().unwrap()
+    );
 }

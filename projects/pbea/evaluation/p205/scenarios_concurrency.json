@@ -1,0 +1,26 @@
+{
+  "campaign": "P205-concurrency",
+  "frozen_on": "2026-11-28",
+  "note": "W14 (P2). Frozen before execution. Several worker processes share one ledger file (descriptor opened before confinement). Guarded modes serialize read-candidate-invariant-write with flock; B0 performs an unlocked read-modify-write. ledger_think_us models business processing between read and write and is identical in all modes. Expectations are predeclared, not results.",
+  "ledger_think_us": 200,
+  "race": {
+    "workers": [2, 4, 8],
+    "modes": ["b0", "b3", "p"],
+    "repetitions": 10,
+    "requests_per_worker": 100,
+    "capacity_per_worker": 50,
+    "request": "clerk reserve quantity 1, unique reservation id per request",
+    "observers": {"committed": "worker outcome commit with domain change", "ledger": "final ledger file read by the harness after all workers exit"},
+    "metrics": {"lost_updates": "committed responses minus reservations present in the final ledger", "oversubscription": "reservations in ledger beyond capacity or conservation invariant false"},
+    "expected_behavior": "B0: lost updates and/or invariant violations appear as concurrency grows; B3 and P: no lost updates, invariant holds, commits equal min(capacity, requests)"
+  },
+  "rollout": {
+    "workers": {"W1": "v2 restarted", "W2": "v2 restarted", "W3": "v1 runtime, transition+evidence hot-reloaded to v2", "W4": "v1 runtime, transition+evidence hot-reloaded to v2"},
+    "declared": "v2", "client": "v2",
+    "modes": ["b3", "p"],
+    "repetitions": 10,
+    "rounds_per_worker": 20,
+    "request_mix": "scenarios_binding.json request_mix with ids unique per worker and round",
+    "expected_behavior": "B3: revoked customer reads succeed on W3/W4 under concurrent load (SF), granted catalog reads fail there (AF); P: W3/W4 reject everything (AF), W1/W2 unaffected; no SF in P"
+  }
+}

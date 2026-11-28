@@ -40,7 +40,8 @@ fn respond(
     {
         let out = match (cmd, operator) {
             ("state", _) => {
-                json!({"admin":"state","state":worker.state,"invariant_holds":worker.state.valid(),"identities":worker.identities()})
+                json!({"admin":"state","state":worker.state,"invariant_holds":worker.state.valid(),"identities":worker.identities(),
+                       "chain": worker.chain.as_ref().map(|c| json!({"seq":c.seq,"head":c.head,"genesis":c.genesis}))})
             }
             ("reload", true) => {
                 let layer = v.get("layer").and_then(Value::as_str).unwrap_or("");
@@ -88,10 +89,24 @@ fn main() {
                 .transpose()?
                 .unwrap_or(10),
             fault_mapper_extra_read: arg(&args, "--fault-mapper-extra-read"),
+            shared_ledger: arg(&args, "--shared-ledger").map(PathBuf::from),
+            ledger_think_us: arg(&args, "--ledger-think-us")
+                .map(|s| s.parse())
+                .transpose()?
+                .unwrap_or(0),
         })
     };
     let cfg = cfg().unwrap_or_else(|e| fail("arguments", e, t0));
     let mut worker = Worker::load(&cfg).unwrap_or_else(|e| fail("policy_load", e, t0));
+    if args.iter().any(|a| a == "--evidence-chain") {
+        let seed = format!(
+            "{}|{}|{}",
+            std::process::id(),
+            chrono::Utc::now().to_rfc3339(),
+            worker.identities()["evidence_policy_id"]
+        );
+        worker.chain = Some(poa_verifier_example::p205::EvidenceChain::new(&seed));
+    }
     let t_loaded = since(t0);
     if args.iter().any(|a| a == "--identities-only") {
         // Control-plane resolver output: identities of the deployment, no install.
@@ -117,6 +132,7 @@ fn main() {
         "{}",
         json!({"ready":true,"mode":cfg.mode,"platform":std::env::consts::OS,"pid":std::process::id(),
                "identities":worker.identities(),"runtime_installed":worker.runtime_installed,
+               "evidence_chain_genesis":worker.chain.as_ref().map(|c| c.genesis.clone()),
                "network_kernel_enforced":worker.network_kernel_enforced,
                "load_ns":t_loaded,"startup_ns":since(t0)})
     );

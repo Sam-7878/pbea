@@ -1,0 +1,19 @@
+{
+  "campaign": "P205-evidence-chain",
+  "frozen_on": "2026-11-28",
+  "note": "W14 (P2). Frozen before execution. The chain is tamper-evident, not tamper-proof: it has no key, so a party that can rewrite the log can recompute it. Detection of truncation and recomputation requires an external anchor of the genesis and final head (here: the readiness record and the operator state query held by the harness).",
+  "mode": "p",
+  "records_per_log": 200,
+  "trials_per_case": 30,
+  "rng_seed": 205,
+  "tamper_cases": [
+    {"id": "T0", "action": "none", "expected_chain_only": "valid", "expected_with_anchor": "valid"},
+    {"id": "T1", "action": "modify one field of record k (outcome kind or actor)", "expected_chain_only": "detected", "expected_with_anchor": "detected"},
+    {"id": "T2", "action": "delete record k", "expected_chain_only": "detected", "expected_with_anchor": "detected"},
+    {"id": "T3", "action": "swap records k and k+1", "expected_chain_only": "detected", "expected_with_anchor": "detected"},
+    {"id": "T4", "action": "truncate the last m records", "expected_chain_only": "not detected", "expected_with_anchor": "detected"},
+    {"id": "T5", "action": "modify record k and recompute all later hashes (unkeyed chain)", "expected_chain_only": "not detected", "expected_with_anchor": "detected"},
+    {"id": "T6", "action": "insert a forged record after k and recompute later hashes", "expected_chain_only": "not detected", "expected_with_anchor": "detected"}
+  ],
+  "overhead": {"blocks_per_setting": 20, "requests_per_block": 500, "warmup": 100, "settings": ["chain_off", "chain_on"], "request": "agent read_document docs/manual.txt (permitted), mode p, runtime installed", "measure": "worker-side elapsed_ns of handle() (includes chain append)"}
+}
