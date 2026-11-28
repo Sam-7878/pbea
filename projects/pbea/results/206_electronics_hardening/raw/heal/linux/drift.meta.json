@@ -1,0 +1,36 @@
+{
+  "campaign": "P206-heal-plan",
+  "family": "drift",
+  "source_commit": "b811e8d39d22bec0f9c2220212787dc67451ad9e",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "environment_kind": "wsl2",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:4017b281d4549a341b98ff17dbac2e47ed9b85bca0e02e979f505a2fba5795db",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:915a2f0f02e9a6fc42091a7fbb6865c5ab56de13fc7d495ae9f64db49b9d8aee",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:98087783c074698b910a8fa635c61305171d1729344e2828e4e3e5279131df78",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:a3126e8acd8d68c5819c9215fedbdbccc8d23380eef95e3aba3b897862c6c930",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:46354f2dab4560972f30a00b54322adb12d0112f9c122a41311ea6292f7501f5",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:915a2f0f02e9a6fc42091a7fbb6865c5ab56de13fc7d495ae9f64db49b9d8aee",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+      "matches_built": true
+    }
+  },
+  "host_cpu": {},
+  "remote": null
+}

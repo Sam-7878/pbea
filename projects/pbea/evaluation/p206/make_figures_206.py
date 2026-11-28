@@ -11,6 +11,9 @@ import pathlib
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from rawio import lines  # noqa: E402
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -22,7 +25,7 @@ MODES = [("b3", "B3 (unbound)"), ("p", "P (bound)"), ("pheal", "P-heal")]
 
 def main():
     raw, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    rows = [json.loads(l) for l in raw.read_text().splitlines() if l.strip()]
+    rows = list(lines(raw))
     summ = [r for r in rows if r["type"] == "summary" and r["scenario"] == "O2"]
     trials = defaultdict(int)
     for s in summ:

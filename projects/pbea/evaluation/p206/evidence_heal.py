@@ -8,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "p205"))
 from make_numbers import fmt  # noqa: E402
 from analyze_heal import analyze  # noqa: E402
+from rawio import exists  # noqa: E402
 
 MODES = ["b3", "p", "pheal", "pplan", "pplan-heal"]
 LABEL = {"b3": "B3", "p": "P", "pheal": "P-heal", "pheal-reroute": "P-heal-rr", "pplan": "P-plan", "pplan-heal": "P-plan-heal"}
@@ -85,7 +86,7 @@ def build(v, r206, out):
     for plat in ("linux", "openbsd"):
         for fam in ("drift", "ops"):
             raw = r206 / "raw/heal" / plat / f"{fam}.jsonl"
-            if not raw.exists():
+            if not exists(raw):
                 continue
             m = analyze(raw)
             (gen / f"heal_{fam}_{plat}.json").write_text(json.dumps(m, indent=1, sort_keys=True) + "\n")

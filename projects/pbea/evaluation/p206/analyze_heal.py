@@ -11,6 +11,9 @@ import statistics as st
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from rawio import lines, meta_path  # noqa: E402
+
 
 def med(xs):
     xs = [x for x in xs if x is not None]
@@ -25,8 +28,8 @@ def q(xs, p):
 
 
 def analyze(raw: pathlib.Path) -> dict:
-    rows = [json.loads(l) for l in raw.read_text().splitlines() if l.strip()]
-    meta = json.loads(raw.with_suffix(".meta.json").read_text())
+    rows = list(lines(raw))
+    meta = json.loads(meta_path(raw).read_text())
     trials, summaries = defaultdict(list), {}
     for r in rows:
         key = (r["scenario"], r["mode"], r["iteration"])

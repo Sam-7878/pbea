@@ -1,0 +1,36 @@
+{
+  "campaign": "P206-heal-plan",
+  "family": "ops",
+  "source_commit": "49f200e2b27e10c54816af2ae2f47633937b085d",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "environment_kind": "wsl2",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:7f5f437b29e1a909c5c1c6d2a6c3f1094c531dc0e8699e21e67819aa9999870a",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:d794b7937a1030a9a61188c7a98a3e6c1ed1eaa6df0d559df87ecfac88739e2d",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:2978cf54d8367b023e05cddf8616832ad3c338345eb0219be556d1bdc65be94b",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:cdba5628a9837269c5c1e1937e5ad1df43856ec64f4e0580b16444adc48eedef",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:c6811ee5c5cbc861079ccee3955c5bd00f738a27e4952481797214e623a30d46",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:d794b7937a1030a9a61188c7a98a3e6c1ed1eaa6df0d559df87ecfac88739e2d",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+      "matches_built": true
+    }
+  },
+  "host_cpu": {},
+  "remote": null
+}

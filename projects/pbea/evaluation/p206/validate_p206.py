@@ -16,6 +16,9 @@ import pathlib
 import sys
 from collections import Counter
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from rawio import exists, lines, meta_path  # noqa: E402
+
 HERE = pathlib.Path(__file__).resolve().parent
 SPEC_H = json.loads((HERE / "scenarios_heal.json").read_text())
 SPEC_B4 = json.loads((HERE / "scenarios_b4.json").read_text())
@@ -24,7 +27,7 @@ SPEC_A = json.loads((HERE / "agent_v2/tasks_v2.json").read_text())
 
 
 def load(p):
-    return [json.loads(l) for l in pathlib.Path(p).read_text().splitlines() if l.strip()]
+    return list(lines(p))
 
 
 def sha(p):
@@ -174,8 +177,8 @@ def main():
     for plat in ("linux", "openbsd"):
         for fam in ("drift", "ops"):
             p = res / "raw/heal" / plat / f"{fam}.jsonl"
-            if p.exists():
-                report[f"heal/{plat}/{fam}"] = validate_heal(load(p), json.loads(p.with_suffix(".meta.json").read_text()), fam, plat)
+            if exists(p):
+                report[f"heal/{plat}/{fam}"] = validate_heal(load(p), json.loads(meta_path(p).read_text()), fam, plat)
     p = res / "raw/b4_engine/linux/b4.jsonl"
     if p.exists():
         report["b4"] = validate_b4(load(p), json.loads((p.parent / "b4.meta.json").read_text()))
