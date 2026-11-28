@@ -23,15 +23,33 @@ PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 # Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
 LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
-EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics"}
+EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics", "korean": "PBEA_preprint_ko"}
 
 
 # Extra TeX tree: official Ubuntu texlive-plain-generic (soul.sty for the MDPI
 # class) extracted without root under /tmp/pbea-tex-tree; system TeX unchanged.
-EXTRA_TEX = pathlib.Path("/tmp/pbea-tex-tree/usr/share/texlive/texmf-dist")
+# The same tree holds texlive-lang-korean, texlive-luatex (luatexko, luaotfload)
+# and fonts-nanum for the Korean reading edition. Restored automatically.
+TREE = pathlib.Path("/tmp/pbea-tex-tree")
+EXTRA_TEX = TREE / "usr/share/texlive/texmf-dist"
+DEBS = ("texlive-plain-generic", "texlive-lang-korean", "texlive-luatex", "fonts-nanum")
+
+
+def ensure_tex_tree():
+    if (EXTRA_TEX / "tex/luatex/luatexko/luatexko.sty").exists() and (TREE / "usr/share/fonts/truetype/nanum").exists() \
+            and list(EXTRA_TEX.glob("tex/generic/soul/soul.sty")):
+        return
+    d = pathlib.Path("/tmp/pbea-tex-debs")
+    d.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["apt-get", "download", *DEBS], cwd=d, check=True)
+    for deb in d.glob("*.deb"):
+        subprocess.run(["dpkg-deb", "-x", str(deb), str(TREE)], check=True)
+
+
+ensure_tex_tree()
 ENV = dict(os.environ)
-if EXTRA_TEX.exists():
-    ENV["TEXINPUTS"] = f".:{EXTRA_TEX}/tex//:"
+ENV["TEXINPUTS"] = f".:{EXTRA_TEX}/tex//:"
+ENV["LUAINPUTS"] = f".:{EXTRA_TEX}/tex//:{EXTRA_TEX}/scripts//:"
 
 
 def run(cmd, cwd, log):
@@ -67,7 +85,10 @@ def main():
         cwd = PAPER / ed
         job = "main"
         pre = r"\PBEAfinaltrue" if a.final else ""
-        tex_cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-jobname", job,
+        engine = "lualatex" if ed == "korean" else "pdflatex"
+        if ed == "korean":
+            subprocess.run([sys.executable, str(cwd / "assemble.py"), *map(str, sorted((cwd / "sections").glob("*.src.tex")))], check=True)
+        tex_cmd = [engine, "-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "-jobname", job,
                    (r"\AtBeginDocument{" + pre + "}" if pre else "") + r"\input{main.tex}"]
         for ext in ("aux", "bbl", "blg", "out", "toc", "lol", "log"):
             (cwd / f"{job}.{ext}").unlink(missing_ok=True)

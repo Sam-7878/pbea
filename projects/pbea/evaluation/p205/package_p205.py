@@ -105,7 +105,7 @@ def repro_package():
     shutil.copytree(RES, dst, ignore=ignore)
     # manuscript sources (paper/ is git-ignored except selected files)
     pdst = stage / "source/projects/pbea/papers"
-    for sub in ("shared", "preprints", "mdpi_electronics"):
+    for sub in ("shared", "preprints", "mdpi_electronics", "korean"):
         if (pdst / sub).exists():
             shutil.rmtree(pdst / sub)
         shutil.copytree(PAPER / sub, pdst / sub, ignore=shutil.ignore_patterns("main.aux", "main.log", "main.bbl", "main.blg", "main.out", "main.pdf", "main.lol"))
