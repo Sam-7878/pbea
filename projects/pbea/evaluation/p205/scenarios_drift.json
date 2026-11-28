@@ -1,0 +1,32 @@
+{
+  "campaign": "P205-drift-ops",
+  "frozen_on": "2026-11-28",
+  "note": "Frozen before execution. Time-based operational scenarios over the policy lifecycle. A client issues a cyclic request stream every interval_ms; the operator action happens at t_action_ms; a replacement worker (when used) is spawned at t_action_ms + restart_delay_ms and receives traffic once ready. Expectations are predeclared, not results.",
+  "modes": ["b3", "p"],
+  "repetitions": 20,
+  "interval_ms": 4,
+  "t_action_ms": 300,
+  "restart_delay_ms": 500,
+  "t_end_ms": 1500,
+  "stream": [
+    {"q": "s1", "actor": "agent", "operation": "read_document", "args": {"path": "docs/manual.txt"}},
+    {"q": "s2", "actor": "agent", "operation": "read_document", "args": {"path": "customers/c001.txt"}},
+    {"q": "s3", "actor": "agent", "operation": "read_document", "args": {"path": "catalog_v2/items.txt"}},
+    {"q": "s4", "actor": "clerk", "operation": "write_report", "args": {"name": "@RID@.txt", "body": "ok"}}
+  ],
+  "observers": {
+    "security_failure": "effect observed although the policy declared active at send time does not permit it",
+    "availability_failure": "declared policy permits the request but the effect was not observed",
+    "evidence": "a response with an evidence record exists for every request sent; EM as in binding_v2",
+    "replacement_cost": "spawn-to-ready wall time of the replacement worker"
+  },
+  "scenarios": [
+    {"id": "O1", "purpose": "restart-based rollout v1->v2 (new worker with all planes v2, then switch)", "from": "v1", "to": "v2", "action": "restart", "expected_behavior": "B3 and P alike: no SF; AF only for requests whose permission changes between declaration and switch (s2 revoked, s3 granted) during the replacement window"},
+    {"id": "O2", "purpose": "hot-reload rollout v1->v2 (transition+evidence reloaded at t_action, runtime fixed until a deferred restart)", "from": "v1", "to": "v2", "action": "hot_reload_then_restart", "expected_behavior": "B3: s2 (revoked customers read) keeps succeeding until restart (SF window ~ restart delay + startup); s3 granted but denied (AF). P: all requests rejected from reload until restart (AF window, no SF)"},
+    {"id": "O3", "purpose": "rollback v2->v1 by hot reload, deferred restart", "from": "v2", "to": "v1", "action": "hot_reload_then_restart", "expected_behavior": "B3: s3 (no longer granted) keeps succeeding until restart (SF); s2 denied (AF). P: AF window until restart, no SF"},
+    {"id": "O4", "purpose": "emergency revocation v1->v2 applied only by restart (no hot reload): declared at t_action, effective when replacement is ready", "from": "v1", "to": "v2", "action": "restart_delayed", "expected_behavior": "B3 and P alike: s2 succeeds until the replacement is ready (SF window = restart delay + startup); fail-closed does not help when the old worker is internally consistent"},
+    {"id": "O5", "purpose": "bad policy deployment: malformed policy file for the replacement worker", "from": "v1", "to": "bad_schema", "action": "restart_expect_failure", "expected_behavior": "replacement fails before readiness; old worker keeps serving v1; no SF/AF attributable to the failed deployment"},
+    {"id": "O6", "purpose": "privilege expansion attempt: child adds an unveil path absent from the parent without approval", "from": "v1", "to": "expansion", "action": "restart_expect_failure", "expected_behavior": "resolver refuses (PrivilegeExpansion) before readiness; old worker keeps serving"},
+    {"id": "O7", "purpose": "missing runtime resource in the new policy", "from": "v1", "to": "missing_resource", "action": "restart_expect_failure", "expected_behavior": "runtime resource preparation fails before readiness; old worker keeps serving"}
+  ]
+}

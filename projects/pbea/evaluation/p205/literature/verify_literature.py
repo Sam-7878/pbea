@@ -101,7 +101,8 @@ def bib_escape(s: str) -> str:
 
 def to_bib(key: str, c: dict, m: dict) -> str:
     authors = c.get("authors_override") or m.get("authors") or []
-    fields = {"title": "{" + bib_escape(c.get("title_override") or m.get("citation_title") or m["title"]) + "}",
+    title = c.get("title_override") or bib_escape(m.get("citation_title") or m["title"])
+    fields = {"title": "{{" + title + "}}",
               "year": str(c.get("year_override") or m.get("year") or "")}
     if authors:
         fields["author"] = " and ".join(authors)
@@ -135,9 +136,12 @@ def to_bib(key: str, c: dict, m: dict) -> str:
             fields["institution"] = "{" + bib_escape(c.get("institution") or m.get("publisher") or cont) + "}"
             if c.get("number"):
                 fields["number"] = c["number"]
-        for f in ("volume", "pages"):
-            if m.get(f):
-                fields[f] = str(m[f]).replace("-", "--")
+        if m.get("volume"):
+            fields["volume"] = str(m["volume"])
+        pages = str(m.get("pages") or "")
+        a, _, b = pages.partition("-")
+        if pages and (not b or a != b):
+            fields["pages"] = pages.replace("-", "--")
         if m.get("issue"):
             fields["number"] = fields.get("number") or str(m["issue"])
     body = ",\n".join(f"  {k} = {{{v}}}" if not v.startswith("{") else f"  {k} = {v}" for k, v in fields.items() if v)

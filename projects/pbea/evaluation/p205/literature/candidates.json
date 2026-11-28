@@ -28,8 +28,9 @@
   "key": "park2004ucon",
   "source": "doi",
   "doi": "10.1145/984334.984339",
-  "expect": "The UCONABC usage control model",
-  "category": "access"
+  "expect": "The UCON ABC usage control model",
+  "category": "access",
+  "title_override": "The {UCON$_{ABC}$} usage control model"
  },
  {
   "key": "hu2014abac",
@@ -495,5 +496,53 @@
   "arxiv": "2409.19091",
   "expect": "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective",
   "category": "agent"
+ },
+ {
+  "key": "wang2026mcppep",
+  "source": "doi",
+  "doi": "10.3390/electronics15132829",
+  "expect": "Runtime Policy Enforcement for MCP-Based LLM Agents",
+  "category": "agent",
+  "bibtype": "article"
+ },
+ {
+  "key": "janulevicius2026zoa",
+  "source": "doi",
+  "doi": "10.3390/electronics15173905",
+  "expect": "Zero-Override Architecture: Formally Verified Process Flow Integrity for Security Control Enforcement in Payment Systems",
+  "category": "integrity",
+  "bibtype": "article"
+ },
+ {
+  "key": "qi2026regulatory",
+  "source": "doi",
+  "doi": "10.3390/electronics15204743",
+  "expect": "Regulatory-Gated Zero-Trust Access Control for Cross-Border Data Sharing with Policy-Bound Blockchain Arbitration",
+  "category": "access",
+  "bibtype": "article"
+ },
+ {
+  "key": "han2024szac",
+  "source": "doi",
+  "doi": "10.3390/electronics13163213",
+  "expect": "S-ZAC: Hardening Access Control of Service Mesh Using Intel SGX for Zero Trust in Cloud",
+  "category": "access",
+  "bibtype": "article"
+ },
+ {
+  "key": "chatziamanetoglou2023cm",
+  "source": "doi",
+  "doi": "10.3390/electronics12081879",
+  "expect": "Blockchain-Based Security Configuration Management for ICT Systems",
+  "category": "config",
+  "bibtype": "article"
+ },
+ {
+  "key": "federici2023iiotzta",
+  "source": "doi",
+  "doi": "10.3390/electronics12030566",
+  "expect": "A Zero-Trust Architecture for Remote Access in Industrial IoT Infrastructures",
+  "category": "access",
+  "bibtype": "article"
  }
 ]
