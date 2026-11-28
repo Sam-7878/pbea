@@ -38,7 +38,8 @@ USER = pathlib.Path.home().name
 REDACT = [(re.compile(re.escape(HOME) + r"\b"), "/home/USER"),
           (re.compile(r"\b" + re.escape(USER) + r"@(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"), r"USER@\1")]
 LEAK = [re.compile(re.escape(HOME) + r"\b"), re.compile(r"\b" + re.escape(USER) + r"@\d"),
-        re.compile(r"BEGIN [A-Z ]*PRIVATE KEY"), re.compile(r"ghp_[A-Za-z0-9]{20}|github_pat_|AKIA[0-9A-Z]{16}")]
+        re.compile("BEGIN [A-Z ]*" + "PRIVATE" + " KEY"),
+        re.compile("gh" + "p_[A-Za-z0-9]{20}|github" + "_pat_|AK" + "IA[0-9A-Z]{16}")]  # split so this file does not match itself
 TEXT = {".json", ".jsonl", ".log", ".md", ".txt", ".tex", ".py", ".cfg", ".tla", ".rego", ".toml", ".sh", ".bib", ".yml", ".yaml", ".csv"}
 SKIP_BUILD = ("main.aux", "main.log", "main.bbl", "main.blg", "main.out", "main.pdf", "main.lol", "*.synctex.gz")
 
@@ -58,6 +59,9 @@ def stage_tree(stage: pathlib.Path, head: str):
     with tarfile.open(tmp) as t:
         t.extractall(stage / "source", filter="data")
     tmp.unlink()
+    # earlier tasks' delivered packages are not needed to reproduce 206 (and predate the redaction rule)
+    for d in (stage / "source/projects/pbea/results").glob("*/packages"):
+        shutil.rmtree(d)
     dst = stage / "source/projects/pbea/results" / TAG
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(RES, dst, ignore=lambda d, names: [n for n in names if n == "packages"])
