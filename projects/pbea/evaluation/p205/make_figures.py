@@ -120,13 +120,14 @@ def binding_fig(res, fig, plat):
 def evidence_example(res, plat):
     rows = load(res / f"raw/binding_v2/{plat}/binding.jsonl")
     r = next(x for x in rows if x["scenario"] == "D1" and x["mode"] == "p" and x["q"] == "q4" and x["iteration"] == 1)
+    ev = dict(r["evidence"])  # full record as written by the worker
     short = lambda h: (h[:15] + "...") if isinstance(h, str) and h.startswith("sha256:") else h
-    b = r["binding"]
-    rec = {"transition_id": f"{r['scenario']}-{r['mode']}-{r['iteration']}-{r['worker']}-{r['q']}", "actor": r["actor"],
-           "operation": r["operation"], "outcome": r["outcome"], "policy_id": short(r["evidence_policy_id"]),
-           "binding": {"request": short(b["request"]), "transition": short(b["transition"]), "runtime": short(b["runtime"]),
-                       "runtime_plan_id": short(b["runtime_plan_id"]), "evidence": short(b["evidence"]), "mismatched": b["mismatched"]},
-           "effect": None}
+    ev["policy_id"] = short(ev["policy_id"])
+    ev["payload_hash"] = short(ev["payload_hash"])
+    ev["binding"] = {k: short(v) if isinstance(v, str) else v for k, v in ev["binding"].items()}
+    order = ["transition_id", "timestamp", "actor", "operation", "outcome", "effect", "policy_id", "policy_epoch",
+             "mode", "payload_hash", "binding"]
+    rec = {k: ev[k] for k in order if k in ev}
     txt = json.dumps(rec, indent=1)
     out = res / "generated/tex/evidence_example.tex"
     out.write_text("\\begin{lstlisting}[basicstyle=\\scriptsize\\ttfamily,breaklines=true,frame=single]\n" + txt + "\n\\end{lstlisting}\n")

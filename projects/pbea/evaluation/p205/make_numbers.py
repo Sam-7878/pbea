@@ -18,7 +18,7 @@ def fmt(x, nd=None):
         return f"{x:,}".replace(",", "{,}")
     if isinstance(x, float):
         if nd is None:
-            nd = 3 if abs(x) < 10 else 1
+            nd = 3 if abs(x) < 1 else 2 if abs(x) < 10 else 1
         return f"{x:,.{nd}f}".replace(",", "{,}")
     return str(x)
 
@@ -79,7 +79,7 @@ def main():
         v["perf.delta.p_minus_b3.state128"] = fmt(g("full", "optimized", "state128") - g("unbound", "optimized", "state128"), 3)
         v["perf.delta.p_minus_b3.io"] = fmt(g("full", "optimized", "allowed-io") - g("unbound", "optimized", "allowed-io"), 3)
         v["perf.delta.p_minus_b3.net"] = fmt(g("full", "optimized", "net-io") - g("unbound", "optimized", "net-io"), 1)
-        v["perf.delta.p_minus_b0.opt"] = fmt(g("full", "optimized") - g("access-only", "optimized"), 3)
+        v["perf.delta.p_minus_b0.opt"] = fmt(g("full", "optimized") - g("access-only", "optimized"), 2)
         v["perf.delta.io_minus_state1.full"] = fmt(g("full", "optimized", "allowed-io") - g("full", "optimized"), 2)
     for key, s in pf.get("stages", {}).items():
         mode, prof = key.split("|")

@@ -266,6 +266,8 @@ def main():
     metrics = {"task": 205, "platforms": {}}
     for plat_dir in sorted((res / "raw/binding_v2").glob("*")) if (res / "raw/binding_v2").exists() else []:
         plat = plat_dir.name
+        if "_run" in plat or "_attempt" in plat:
+            continue
         rows = load(plat_dir / "binding.jsonl")
         meta = json.loads((plat_dir / "binding.meta.json").read_text())
         bm = binding_metrics(rows)
@@ -274,6 +276,8 @@ def main():
         (gen / "tex" / f"binding_{plat}.tex").write_text(binding_table(bm, plat))
     for plat_dir in sorted((res / "raw/effects").glob("*")) if (res / "raw/effects").exists() else []:
         plat = plat_dir.name
+        if "_run" in plat or "_attempt" in plat:
+            continue
         rows = load(plat_dir / "effects.jsonl")
         meta = json.loads((plat_dir / "effects.meta.json").read_text())
         em = effects_metrics(rows)
@@ -282,6 +286,8 @@ def main():
         (gen / "tex" / f"effects_{plat}.tex").write_text(effects_table(em))
     for plat_dir in sorted((res / "raw/perf_v2").glob("*")) if (res / "raw/perf_v2").exists() else []:
         plat = plat_dir.name
+        if "_run" in plat or "_attempt" in plat:
+            continue
         if not (plat_dir / "perf.jsonl").exists():
             continue
         rows = load(plat_dir / "perf.jsonl")
