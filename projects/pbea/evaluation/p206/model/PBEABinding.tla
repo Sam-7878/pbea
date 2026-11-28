@@ -63,7 +63,7 @@ Init ==
   /\ sfCurrent = FALSE /\ contractBroken = FALSE /\ emWhole = FALSE /\ emPlan = FALSE
 
 (* --- operator / control plane (bounded) --- *)
-Op(upd) == ops < MaxOps /\ ops' = ops + 1 /\ upd
+Op(upd) == ops < MaxOps /\ ops' = ops + 1 /\ upd /\ UNCHANGED <<sfCurrent, contractBroken, emWhole, emPlan>>
 Declare(v)         == Op(declared' = v /\ UNCHANGED <<w, client>>)
 UpdateClient(v)    == Op(client' = v /\ UNCHANGED <<w, declared>>)
 ReloadTrans(s, v)  == Op(w' = [w EXCEPT ![s].t = v] /\ UNCHANGED <<declared, client>>)
