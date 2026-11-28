@@ -32,7 +32,7 @@
 | W05 | 완료 | `model/PBEABinding.tla`, 11개 검사 일치, 원고 Security 절과 Supplementary 표 |
 | W06 | 차단 | WSL 밖 Linux 장비 없음 |
 | W07 | 완료(분량 목표 근접) | 본문 재구성, Supplementary 분리, 한국어판 갱신, DoS·resilience·compliance 논의. ISO/IEC 27001·ISMS-P 단락은 원문 확인이 필요해 추가하지 않음. 문헌 재확인(2027년 1월 말)은 예정 |
-| W08 | 일부 완료 | validator(+음성 테스트 15개), claim–evidence matrix(E22–E36), 재현 패키지(사용자 정보 치환, 비밀 검사, 격리 재생성 42개 파일 동일). release·Zenodo 절차서는 D7 결정 후 |
+| W08 | 일부 완료 | validator(테스트 15개, 음성 fixture 포함), claim–evidence matrix(E22–E36), 재현 패키지(사용자 정보 치환, 비밀 검사, 격리 재생성 42개 파일 동일). release·Zenodo 절차서는 D7 결정 후 |
 | W09 | 보류 | 저자 결정 후 |
 
 ## 3. 편차와 사고(모두 원시 기록 보존)
