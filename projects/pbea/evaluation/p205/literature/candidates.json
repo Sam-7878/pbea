@@ -1,0 +1,499 @@
+[
+ {
+  "key": "rose2020zta",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-207",
+  "expect": "Zero Trust Architecture",
+  "category": "access",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-207"
+ },
+ {
+  "key": "chandramouli2023zta",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-207A",
+  "expect": "Zero Trust Architecture Model for Access Control in Cloud-Native Applications",
+  "category": "access",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-207A"
+ },
+ {
+  "key": "syed2022ztasurvey",
+  "source": "doi",
+  "doi": "10.1109/ACCESS.2022.3174679",
+  "expect": "Zero Trust Architecture (ZTA): A Comprehensive Survey",
+  "category": "access"
+ },
+ {
+  "key": "park2004ucon",
+  "source": "doi",
+  "doi": "10.1145/984334.984339",
+  "expect": "The UCONABC usage control model",
+  "category": "access"
+ },
+ {
+  "key": "hu2014abac",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-162",
+  "expect": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+  "category": "access",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-162"
+ },
+ {
+  "key": "oasis2013xacml",
+  "source": "page",
+  "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html",
+  "expect": "eXtensible Access Control Markup Language (XACML) Version 3.0",
+  "category": "access",
+  "howpublished": "OASIS Standard",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{OASIS}"
+  ],
+  "title_override": "eXtensible Access Control Markup Language (XACML) Version 3.0",
+  "year_override": 2013
+ },
+ {
+  "key": "cutler2024cedar",
+  "source": "doi",
+  "doi": "10.1145/3649835",
+  "expect": "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization",
+  "category": "access"
+ },
+ {
+  "key": "opa2026docs",
+  "source": "page",
+  "url": "https://www.openpolicyagent.org/docs",
+  "expect": "Open Policy Agent",
+  "category": "access",
+  "howpublished": "Project documentation",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{Open Policy Agent project}"
+  ],
+  "title_override": "Open Policy Agent Documentation",
+  "year_override": 2026
+ },
+ {
+  "key": "pang2019zanzibar",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/atc19/presentation/pang",
+  "expect": "Zanzibar: Google's Consistent, Global Authorization System",
+  "category": "access",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "saltzer1975protection",
+  "source": "doi",
+  "doi": "10.1109/PROC.1975.9939",
+  "expect": "The protection of information in computer systems",
+  "category": "principles"
+ },
+ {
+  "key": "hardy1988confused",
+  "source": "doi",
+  "doi": "10.1145/54289.871709",
+  "expect": "The Confused Deputy",
+  "category": "principles"
+ },
+ {
+  "key": "lampson1974protection",
+  "source": "doi",
+  "doi": "10.1145/775265.775268",
+  "expect": "Protection",
+  "category": "principles"
+ },
+ {
+  "key": "clarkwilson1987integrity",
+  "source": "doi",
+  "doi": "10.1109/SP.1987.10001",
+  "expect": "A Comparison of Commercial and Military Computer Security Policies",
+  "category": "integrity"
+ },
+ {
+  "key": "meyer1992contract",
+  "source": "doi",
+  "doi": "10.1109/2.161279",
+  "expect": "Applying design by contract",
+  "category": "integrity"
+ },
+ {
+  "key": "schneider2000enforceable",
+  "source": "doi",
+  "doi": "10.1145/353323.353382",
+  "expect": "Enforceable security policies",
+  "category": "integrity"
+ },
+ {
+  "key": "ligatti2005edit",
+  "source": "doi",
+  "doi": "10.1007/s10207-004-0046-8",
+  "expect": "Edit automata: enforcement mechanisms for run-time security policies",
+  "category": "integrity"
+ },
+ {
+  "key": "leucker2009rv",
+  "source": "doi",
+  "doi": "10.1016/j.jlap.2008.08.004",
+  "expect": "A brief account of runtime verification",
+  "category": "integrity"
+ },
+ {
+  "key": "erlingsson2000sasi",
+  "source": "doi",
+  "doi": "10.1145/335169.335201",
+  "expect": "SASI enforcement of security policies: a retrospective",
+  "category": "integrity"
+ },
+ {
+  "key": "rundgren2020jcs",
+  "source": "doi",
+  "doi": "10.17487/RFC8785",
+  "expect": "JSON Canonicalization Scheme (JCS)",
+  "category": "integrity",
+  "institution": "RFC Editor",
+  "number": "RFC 8785"
+ },
+ {
+  "key": "openbsd79pledge",
+  "source": "page",
+  "url": "https://man.openbsd.org/pledge.2",
+  "expect": "pledge",
+  "category": "os",
+  "howpublished": "OpenBSD manual page",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{OpenBSD project}"
+  ],
+  "title_override": "pledge(2): restrict system operations",
+  "year_override": 2026
+ },
+ {
+  "key": "openbsd79unveil",
+  "source": "page",
+  "url": "https://man.openbsd.org/unveil.2",
+  "expect": "unveil",
+  "category": "os",
+  "howpublished": "OpenBSD manual page",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{OpenBSD project}"
+  ],
+  "title_override": "unveil(2): unveil parts of a restricted filesystem view",
+  "year_override": 2026
+ },
+ {
+  "key": "landlock2026docs",
+  "source": "page",
+  "url": "https://docs.kernel.org/userspace-api/landlock.html",
+  "expect": "Landlock: unprivileged access control",
+  "category": "os",
+  "howpublished": "Linux kernel documentation",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{The kernel development community}"
+  ],
+  "title_override": "Landlock: unprivileged access control",
+  "year_override": 2026
+ },
+ {
+  "key": "seccomp2026docs",
+  "source": "page",
+  "url": "https://docs.kernel.org/userspace-api/seccomp_filter.html",
+  "expect": "Seccomp BPF (SECure COMPuting with filters)",
+  "category": "os",
+  "howpublished": "Linux kernel documentation",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{The kernel development community}"
+  ],
+  "title_override": "Seccomp BPF (SECure COMPuting with filters)",
+  "year_override": 2026
+ },
+ {
+  "key": "watson2010capsicum",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity10/capsicum-practical-capabilities-unix",
+  "expect": "Capsicum: Practical Capabilities for UNIX",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "krohn2007flume",
+  "source": "doi",
+  "doi": "10.1145/1294261.1294293",
+  "expect": "Information flow control for standard OS abstractions",
+  "category": "os"
+ },
+ {
+  "key": "provos2003privsep",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/12th-usenix-security-symposium/preventing-privilege-escalation",
+  "expect": "Preventing Privilege Escalation",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "ghavamnia2020temporal",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/ghavamnia",
+  "expect": "Temporal System Call Specialization for Attack Surface Reduction",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "demarinis2020sysfilter",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/raid2020/presentation/demarinis",
+  "expect": "sysfilter: Automated System Call Filtering for Commodity Software",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "agache2020firecracker",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/nsdi20/presentation/agache",
+  "expect": "Firecracker: Lightweight Virtualization for Serverless Applications",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "young2019gvisor",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/hotcloud19/presentation/young",
+  "expect": "The True Cost of Containing: A gVisor Case Study",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "haas2017wasm",
+  "source": "doi",
+  "doi": "10.1145/3062341.3062363",
+  "expect": "Bringing the web up to speed with WebAssembly",
+  "category": "os"
+ },
+ {
+  "key": "narayan2020rlbox",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/narayan",
+  "expect": "Retrofitting Fine Grain Isolation in the Firefox Renderer",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "souppaya2017containers",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-190",
+  "expect": "Application Container Security Guide",
+  "category": "os",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-190"
+ },
+ {
+  "key": "jin2024beebox",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/jin-di",
+  "expect": "BeeBox: Hardening BPF against Transient Execution Attacks",
+  "category": "os",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "jana2011txbox",
+  "source": "doi",
+  "doi": "10.1109/SP.2011.33",
+  "expect": "TxBox: Building Secure, Efficient Sandboxes with System Transactions",
+  "category": "effects"
+ },
+ {
+  "key": "garciamolina1987sagas",
+  "source": "doi",
+  "doi": "10.1145/38713.38742",
+  "expect": "Sagas",
+  "category": "effects"
+ },
+ {
+  "key": "yin2011configerrors",
+  "source": "doi",
+  "doi": "10.1145/2043556.2043572",
+  "expect": "An empirical study on configuration errors in commercial and open source systems",
+  "category": "config"
+ },
+ {
+  "key": "xu2015configsurvey",
+  "source": "doi",
+  "doi": "10.1145/2791577",
+  "expect": "Systems Approaches to Tackling Configuration Errors: A Survey",
+  "category": "config"
+ },
+ {
+  "key": "xu2015knobs",
+  "source": "doi",
+  "doi": "10.1145/2786805.2786852",
+  "expect": "Hey, you have given me too many knobs!: understanding and dealing with over-designed configuration in system software",
+  "category": "config"
+ },
+ {
+  "key": "schneier1999auditlogs",
+  "source": "doi",
+  "doi": "10.1145/317087.317089",
+  "expect": "Secure audit logs to support computer forensics",
+  "category": "audit"
+ },
+ {
+  "key": "crosby2009tamper",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident",
+  "expect": "Efficient Data Structures for Tamper-Evident Logging",
+  "category": "audit",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "sailer2004ima",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/13th-usenix-security-symposium/design-and-implementation-tcg-based-integrity-measurement",
+  "expect": "Design and Implementation of a TCG-based Integrity Measurement Architecture",
+  "category": "audit",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "schear2016keylime",
+  "source": "doi",
+  "doi": "10.1145/2991079.2991104",
+  "expect": "Bootstrapping and maintaining trust in the cloud",
+  "category": "audit"
+ },
+ {
+  "key": "torresarias2019intoto",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+  "expect": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+  "category": "audit",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "owaspAppSensorRevision",
+  "source": "page",
+  "url": "https://owasp.org/www-project-appsensor/",
+  "expect": "AppSensor",
+  "category": "audit",
+  "howpublished": "OWASP project page",
+  "accessed": "2026-11-28",
+  "authors_override": [
+   "{OWASP Foundation}"
+  ],
+  "title_override": "OWASP AppSensor",
+  "year_override": 2026
+ },
+ {
+  "key": "nist2020sp80053r5",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-53r5",
+  "expect": "Security and Privacy Controls for Information Systems and Organizations",
+  "category": "compliance",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-53 Rev. 5"
+ },
+ {
+  "key": "ross2021sp800160v2",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-160v2r1",
+  "expect": "Developing Cyber-Resilient Systems: A Systems Security Engineering Approach",
+  "category": "compliance",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-160 Vol. 2 Rev. 1"
+ },
+ {
+  "key": "kent2006sp80092",
+  "source": "doi",
+  "doi": "10.6028/NIST.SP.800-92",
+  "expect": "Guide to Computer Security Log Management",
+  "category": "compliance",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST SP 800-92"
+ },
+ {
+  "key": "greshake2023indirect",
+  "source": "doi",
+  "doi": "10.1145/3605764.3623985",
+  "expect": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "category": "agent"
+ },
+ {
+  "key": "debenedetti2024agentdojo",
+  "source": "arxiv",
+  "arxiv": "2406.13352",
+  "expect": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+  "category": "agent"
+ },
+ {
+  "key": "zhan2024injecagent",
+  "source": "doi",
+  "doi": "10.18653/v1/2024.findings-acl.624",
+  "expect": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+  "category": "agent"
+ },
+ {
+  "key": "liu2024promptinjection",
+  "source": "page",
+  "url": "https://www.usenix.org/conference/usenixsecurity24/presentation/liu-yupei",
+  "expect": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+  "category": "agent",
+  "howpublished": "",
+  "accessed": "2026-11-28"
+ },
+ {
+  "key": "debenedetti2025camel",
+  "source": "arxiv",
+  "arxiv": "2503.18813",
+  "expect": "Defeating Prompt Injections by Design",
+  "category": "agent"
+ },
+ {
+  "key": "shi2025progent",
+  "source": "arxiv",
+  "arxiv": "2504.11703",
+  "expect": "Progent: Programmable Privilege Control for LLM Agents",
+  "category": "agent"
+ },
+ {
+  "key": "beurerkellner2025patterns",
+  "source": "arxiv",
+  "arxiv": "2506.08837",
+  "expect": "Design Patterns for Securing LLM Agents against Prompt Injections",
+  "category": "agent"
+ },
+ {
+  "key": "wu2024isolategpt",
+  "source": "arxiv",
+  "arxiv": "2403.04960",
+  "expect": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+  "category": "agent"
+ },
+ {
+  "key": "ruan2024toolemu",
+  "source": "arxiv",
+  "arxiv": "2309.15817",
+  "expect": "Identifying the Risks of LM Agents with an LM-Emulated Sandbox",
+  "category": "agent"
+ },
+ {
+  "key": "wu2024fsecure",
+  "source": "arxiv",
+  "arxiv": "2409.19091",
+  "expect": "System-Level Defense against Indirect Prompt Injection Attacks: An Information Flow Control Perspective",
+  "category": "agent"
+ }
+]
