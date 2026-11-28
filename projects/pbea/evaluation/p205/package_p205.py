@@ -21,7 +21,7 @@ import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-PAPER = REPO / "projects/pbea/paper"
+PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 HIST = REPO / "projects/pbea/results/204_Astra_review/generated"
 FORBIDDEN = ("local_security", ".ssh", "id_ed25519", ".gguf", "open_bsd_connection")
@@ -103,7 +103,7 @@ def repro_package():
         return [n for n in names if n in ("packages",) or (n.endswith(".png") and "page-" in n)]
     shutil.copytree(RES, dst, ignore=ignore)
     # manuscript sources (paper/ is git-ignored except selected files)
-    pdst = stage / "source/projects/pbea/paper"
+    pdst = stage / "source/projects/pbea/papers"
     for sub in ("shared", "preprints", "mdpi_electronics"):
         if (pdst / sub).exists():
             shutil.rmtree(pdst / sub)

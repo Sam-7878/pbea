@@ -1,0 +1,26 @@
+{
+  "candidate_id": "PBEA_205_PREPRINT_V1",
+  "applied_from": "dlg_gnn/projects/tds/submission/author_records/320 (author facts, CRediT, declarations); 317/318 for affiliation and ORCID basis",
+  "applied_on": "2026-11-28",
+  "applied_by": "agent at the user's instruction (differences to be reviewed by the user)",
+  "authors": {
+    "Seong-Su Park": {
+      "credit": "Conceptualization, Methodology, Software, Investigation, Writing - Original Draft, Data Curation",
+      "email": "parky@ajou.ac.kr",
+      "orcid": "0009-0008-4056-3875",
+      "affiliation": "Department of Computer Engineering, Ajou University, Suwon 16499, Republic of Korea",
+      "signed": false
+    },
+    "Ki-Hyung Kim": {
+      "corresponding": true,
+      "credit": "Supervision, Project Administration, Funding Acquisition, Writing - Review & Editing",
+      "email": "kkim86@ajou.ac.kr",
+      "orcid": "0000-0001-6624-3003",
+      "telephone": "+82-31-219-2433",
+      "affiliation": "Department of Computer Engineering, Graduate School, Ajou University, Suwon, Republic of Korea",
+      "signed": false
+    }
+  },
+  "title": "Policy-Bound Execution: Fail-Closed Composition of State-Transition Integrity and Runtime Confinement for Post-Authorization Security",
+  "status": "PENDING_MEETING_SIGNOFF"
+}

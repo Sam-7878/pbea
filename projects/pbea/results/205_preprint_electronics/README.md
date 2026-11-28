@@ -31,7 +31,7 @@ python3 projects/pbea/evaluation/p205/analyze_drift.py $R
 python3 projects/pbea/evaluation/agent_case/analyze_agent.py $R
 python3 projects/pbea/evaluation/p205/analyze_p205.py $R
 python3 projects/pbea/evaluation/p205/make_numbers.py $R
-/mnt/d/_Work/goat_bank/.venv_cuda/bin/python projects/pbea/evaluation/p205/make_figures.py $R projects/pbea/paper/shared/figures
+/mnt/d/_Work/goat_bank/.venv_cuda/bin/python projects/pbea/evaluation/p205/make_figures.py $R projects/pbea/papers/shared/figures
 python3 projects/pbea/evaluation/p205/build_papers.py          # add --final once author gates are resolved
 python3 projects/pbea/evaluation/p205/check_manuscript.py
 python3 projects/pbea/evaluation/p205/package_p205.py

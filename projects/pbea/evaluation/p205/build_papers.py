@@ -19,7 +19,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-PAPER = REPO / "projects/pbea/paper"
+PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics"}
 

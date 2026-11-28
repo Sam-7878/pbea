@@ -20,7 +20,7 @@
 | ID | 상태 | 결과 |
 |---|---|---|
 | W00 | 완료 | `logs/start_state.txt`. 아키텍처 문서의 RFC 8785 표현 정정, Linux backend·바인딩 계약·모드 갱신(v1.1.0). 문서 이동(`docs/architecture/pbea/`)은 삭제본과 내용이 같아 의도된 이동으로 보고 커밋함 |
-| W01 | 완료 | `paper/shared/`(sections, figures, macros), `paper/preprints/main.tex`, `paper/mdpi_electronics/main.tex`. `evaluation/p205/build_papers.py`로 한 번에 빌드. `qa/source_split_diff.txt`에 의도된 차이 목록과 PDF 비교 |
+| W01 | 완료 | `papers/shared/`(sections, figures, macros), `papers/preprints/main.tex`, `papers/mdpi_electronics/main.tex`. `evaluation/p205/build_papers.py`로 한 번에 빌드. `qa/source_split_diff.txt`에 의도된 차이 목록과 PDF 비교 |
 | W02 | 완료 | 기여 C1–C3을 실측과 연결, 특별호 연결(서론 1문단 + Discussion 1소절), 초록 192단어, 부정형 한정 밀도 29.2 → 14.3(1,000단어당), 같은 한계 표현은 각 3회 이하, 내부 작업 용어 0건 (`qa/manuscript_checks.json`) |
 | W03 | 완료 (Linux) | 요청 경로 바인딩, 계층별 정책 파일, D1–D6 + C1 + 정렬 A1/A2 × {B3, P} × 30. 동결 명세 `evaluation/p205/scenarios_binding.json`. identity 불일치는 actor 위반으로 세지 않도록 설계 변경(개발 중 발견) |
 | W04 | 완료 (Linux) | 프로파일 3종(legacy-204, compile-once, optimized), 단계 분해, 상태 1–8,192, 파일 I/O, loopback 전송, throughput, RSS, startup(경로 규칙 1–256, TCP 규칙 1–256). 블록 20개, 코어 고정 |

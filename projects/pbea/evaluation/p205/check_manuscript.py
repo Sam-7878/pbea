@@ -11,7 +11,7 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
-PAPER = REPO / "projects/pbea/paper"
+PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 OLD = PAPER / "mdpi_revision/main.tex"
 

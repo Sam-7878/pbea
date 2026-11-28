@@ -1,0 +1,20 @@
+{
+  "aliases": {
+    "Ki-Hyung Kim": [
+      "K. H. Kim",
+      "Ki-Hyung Kim",
+      "K.-H. Kim"
+    ],
+    "Seong-Su Park": [
+      "S. S. Park",
+      "Seong-Su Park",
+      "S.-S. Park",
+      "SeongSu Park"
+    ]
+  },
+  "canonical": [
+    "Seong-Su Park",
+    "Ki-Hyung Kim"
+  ],
+  "note": "The Task 204 manuscript and the repository LICENSE use 'SeongSu Park'; the 205 manuscripts use the canonical 'Seong-Su Park'."
+}

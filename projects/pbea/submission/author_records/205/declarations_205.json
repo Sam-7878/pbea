@@ -1,0 +1,9 @@
+{
+  "conflict_of_interest": "The authors declare no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.",
+  "funding": "This work was supported by Institute of Information & Communications Technology Planning & Evaluation (IITP) grant funded by the Korea government (MSIT) (No. IITP-2026-RS-2021-II211835).",
+  "irb": "Not applicable.",
+  "informed_consent": "Not applicable.",
+  "ai_disclosure": "Claude Opus 5.5, Google Gemini 4 Argon, and OpenAI ChatGPT 6.1 Sol assisted with drafting, review, translation, LaTeX formatting, and analysis scripts. In this revision, Claude Code (Anthropic; model Claude Opus 5.5) was also used to implement and test code, run and analyze the campaigns, and verify bibliographic metadata. Local models Qwen3-4B-Instruct-2507, Ministral 3 14B, and Qwen3.8-27B were objects of study, not authoring tools.",
+  "data_availability": "Source code at https://github.com/Sam-7878/pbea; scenario specifications, raw records, analysis scripts and figure generators under projects/pbea/evaluation and projects/pbea/results/205_preprint_electronics.",
+  "preprint_doi": "PENDING (inserted into the MDPI edition after posting)"
+}

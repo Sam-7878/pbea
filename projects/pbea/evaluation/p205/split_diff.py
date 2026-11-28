@@ -46,7 +46,7 @@ def _unused_sentences(ws):
 
 
 def source_level():
-    paper = REPO / "projects/pbea/paper"
+    paper = REPO / "projects/pbea/papers"
     lines = []
     for ed in ("preprints", "mdpi_electronics"):
         m = (paper / ed / "main.tex").read_text()
