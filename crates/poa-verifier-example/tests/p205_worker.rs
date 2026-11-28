@@ -231,3 +231,56 @@ fn p205_005_evidence_chain_links_records() {
         b.record_hash.clone().unwrap()
     );
 }
+
+// Task 206 W02: plan-granularity binding (P-plan).
+#[test]
+fn p206_001_pplan_accepts_identical_runtime_plan_that_p_rejects() {
+    // Runtime child differs only in its version label: different policy
+    // digest, byte-identical runtime plan.
+    let f = Fixture::new("pplan-same-plan", "2.0.0", None);
+    let h = f.align_evidence();
+    let mut p = f.worker(Mode::P);
+    let ids = p.identities();
+    assert_ne!(ids["transition_policy_id"], ids["runtime_policy_id"]);
+    assert_eq!(ids["expected_runtime_plan_id"], ids["runtime_plan_id"]);
+    assert_eq!(
+        kind(&p.handle(&reserve(&h, "r1")))["reason"],
+        json!({"policy_identity_mismatch":"runtime"})
+    );
+    let mut pp = f.worker(Mode::PPlan);
+    let e = pp.handle(&reserve(&h, "r1"));
+    assert_eq!(kind(&e)["kind"], "commit");
+    let b = e.binding.unwrap();
+    assert_eq!(b["granularity"], "runtime-plan");
+    assert_eq!(b["mismatched"], json!([]));
+}
+
+#[test]
+fn p206_002_pplan_rejects_when_transition_maps_to_a_different_plan() {
+    let f = Fixture::new("pplan-diff-plan", "1.0.0", None);
+    let h = f.align_evidence();
+    let mut pp = f.worker(Mode::PPlan);
+    assert_eq!(kind(&pp.handle(&reserve(&h, "r1")))["kind"], "commit");
+    // Transition reload that narrows the promises (drops rpath): the plan it
+    // maps to no longer equals the installed plan.
+    let base = policy(
+        "t.base",
+        "1.0.0",
+        None,
+        &["agent", "clerk"],
+        &["agent", "clerk"],
+    );
+    let mut child = policy("t.child", "1.0.0", Some("t.base"), &["agent", "clerk"], &[]);
+    child["process_constraints"]["pledge_promises"] = json!(["stdio"]);
+    let ids = pp
+        .reload("transition", &json!({"base": base, "active": child}))
+        .unwrap();
+    assert_ne!(ids["expected_runtime_plan_id"], ids["runtime_plan_id"]);
+    let h_new = ids["transition_policy_id"].as_str().unwrap();
+    let e = pp.handle(&reserve(h_new, "r2"));
+    assert_eq!(
+        kind(&e)["reason"],
+        json!({"policy_identity_mismatch":"runtime_plan,evidence"})
+    );
+    assert_eq!(pp.state.available, 9, "only the aligned request dispatched");
+}

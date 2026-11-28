@@ -39,6 +39,10 @@ pub enum Mode {
     B2,
     B3,
     P,
+    /// Task 206: transition and evidence bound by whole-policy digest, the
+    /// runtime plane by the runtime plan ID that the transition policy maps to.
+    #[serde(rename = "pplan")]
+    PPlan,
 }
 
 impl Mode {
@@ -49,17 +53,22 @@ impl Mode {
             "b2" => Self::B2,
             "b3" => Self::B3,
             "p" => Self::P,
+            "pplan" => Self::PPlan,
             _ => bail!("unknown mode {s}"),
         })
     }
     pub fn transition_guards(self) -> bool {
-        matches!(self, Self::B1 | Self::B3 | Self::P)
+        matches!(self, Self::B1 | Self::B3 | Self::P | Self::PPlan)
     }
     pub fn runtime(self) -> bool {
-        matches!(self, Self::B2 | Self::B3 | Self::P)
+        matches!(self, Self::B2 | Self::B3 | Self::P | Self::PPlan)
     }
     pub fn bound(self) -> bool {
-        self == Self::P
+        matches!(self, Self::P | Self::PPlan)
+    }
+    /// Runtime plane compared by runtime plan ID instead of policy digest.
+    pub fn plan_granularity(self) -> bool {
+        self == Self::PPlan
     }
 }
 
@@ -205,6 +214,8 @@ pub struct Worker {
     runtime: EffectivePolicy,
     h_r: String,
     pub plan: RuntimePlan,
+    /// Runtime plan ID the current transition policy maps to (P-plan check).
+    expected_plan_id: String,
     evidence: EvidenceConfig,
     pub state: Inventory,
     violations: BTreeMap<String, u32>,
@@ -238,6 +249,7 @@ impl Worker {
         let h_i = policy_digest(&transition)?;
         let h_r = policy_digest(&runtime)?;
         let plan = RuntimePlan::for_policy(&runtime)?;
+        let expected_plan_id = RuntimePlan::for_policy(&transition)?.plan_id;
         Ok(Self {
             mode: cfg.mode,
             schema,
@@ -249,6 +261,7 @@ impl Worker {
             runtime,
             h_r,
             plan,
+            expected_plan_id,
             evidence,
             state: Inventory::new(cfg.inventory_total),
             violations: BTreeMap::new(),
@@ -274,6 +287,7 @@ impl Worker {
             "transition_policy_id": self.h_i, "transition_epoch": self.transition.version,
             "runtime_policy_id": self.h_r, "runtime_epoch": self.runtime.version,
             "runtime_plan_id": self.plan.plan_id, "runtime_backend": self.plan.backend,
+            "expected_runtime_plan_id": self.expected_plan_id,
             "evidence_policy_id": self.evidence.policy_id, "evidence_epoch": self.evidence.policy_epoch,
             "identity_consistent": self.h_i == self.h_r && self.h_r == self.evidence.policy_id,
         })
@@ -334,6 +348,7 @@ impl Worker {
                     "request schema cannot change on reload"
                 );
                 self.h_i = policy_digest(&policy)?;
+                self.expected_plan_id = RuntimePlan::for_policy(&policy)?.plan_id;
                 self.transition = policy;
             }
             "evidence" => {
@@ -490,7 +505,11 @@ impl Worker {
         }
         if self.mode.bound() {
             let mut skewed = Vec::new();
-            if self.h_r != self.h_i {
+            if self.mode.plan_granularity() {
+                if self.plan.plan_id != self.expected_plan_id {
+                    skewed.push("runtime_plan");
+                }
+            } else if self.h_r != self.h_i {
                 skewed.push("runtime");
             }
             if self.evidence.policy_id != self.h_i {
@@ -499,6 +518,8 @@ impl Worker {
             *binding = Some(json!({
                 "request": request.context.policy_digest, "transition": self.h_i,
                 "runtime": self.h_r, "runtime_plan_id": self.plan.plan_id,
+                "expected_runtime_plan_id": self.expected_plan_id,
+                "granularity": if self.mode.plan_granularity() { "runtime-plan" } else { "whole-policy" },
                 "evidence": self.evidence.policy_id, "mismatched": skewed,
             }));
             if !skewed.is_empty() {

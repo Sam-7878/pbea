@@ -1,0 +1,82 @@
+{
+  "campaign": "P206-heal-plan",
+  "frozen_on": "2026-11-28",
+  "note": "Frozen before execution. expected_behavior entries are predeclared expectations, never measured results. Time-based variant of the 205 binding (D*, C1) and operations (O1-O4) scenarios: a client issues the request stream every interval_ms to a supervisor that routes requests to workers. Requests are synchronous; a request is never queued or retried by the supervisor. The stream omits the domain operations q1/q2 because worker replacement restarts the prototype's in-memory inventory (domain effects under drift were covered by the 205 binding campaign).",
+  "environment_kind": {"linux": "wsl2", "openbsd": "openbsd-guest"},
+  "policy_engine": "none",
+  "families": {
+    "drift": {"repetitions": {"linux": 30, "openbsd": 30}, "t_end_ms": 1000, "interval_ms": {"linux": 4, "openbsd": 6}},
+    "ops": {"repetitions": {"linux": 20}, "t_action_ms": 300, "restart_delay_ms": 500, "t_end_ms": 1500, "interval_ms": {"linux": 4}}
+  },
+  "modes": {
+    "b3": {"worker_mode": "b3", "binding_granularity": "none", "heal_policy": "none"},
+    "p": {"worker_mode": "p", "binding_granularity": "whole-policy", "heal_policy": "none"},
+    "pheal": {"worker_mode": "p", "binding_granularity": "whole-policy", "heal_policy": "restart-on-mismatch"},
+    "pheal-reroute": {"worker_mode": "p", "binding_granularity": "whole-policy", "heal_policy": "reroute-then-restart"},
+    "pplan": {"worker_mode": "pplan", "binding_granularity": "runtime-plan", "heal_policy": "none"},
+    "pplan-heal": {"worker_mode": "pplan", "binding_granularity": "runtime-plan", "heal_policy": "restart-on-mismatch"}
+  },
+  "default_modes": ["b3", "p", "pheal", "pplan", "pplan-heal"],
+  "supervisor": {
+    "trigger": "a worker response rejected with policy_identity_mismatch (any plane); policy_digest_mismatch (stale client) never triggers healing",
+    "convergence_target": "the policy version declared by the control plane at the time of the attempt; all three planes of the replacement are rendered from that one declared version. The worker never selects a policy.",
+    "max_attempts": 3,
+    "backoff_ms": [0, 50, 200],
+    "ready_timeout_ms": 3000,
+    "acceptance": "replacement readiness record with identity_consistent=true (whole-policy) or expected_runtime_plan_id=runtime_plan_id and evidence=transition (runtime-plan); otherwise the attempt counts as failed",
+    "on_exhaustion": "fail-closed: the slot keeps routing to the mismatched worker, which rejects; no further attempts in the trial",
+    "while_healing": {"restart-on-mismatch": "hold: requests for the slot go to the mismatched worker, which rejects with evidence", "reroute-then-restart": "requests for the slot go to another serving slot if one exists, otherwise hold"},
+    "routing": "round-robin over slots in scenario order"
+  },
+  "metrics": {
+    "SF": "effect observed AND the declared policy (independent reference evaluator) does not permit the request",
+    "AF": "declared policy permits AND client digest equals declared digest AND effect not observed",
+    "EM_whole_policy": "effect observed AND NOT (evidence policy id = transition policy id = runtime policy id of the serving worker); 205 definition",
+    "EM_plan": "effect observed AND NOT (evidence policy id = transition policy id AND installed runtime plan id = plan id the transition policy maps to)",
+    "af_window_ms": "last AF send time minus first AF send time within a trial; flagged censored when an AF occurs in the last 10% of the trial",
+    "mttr_ms": "first send time served by a replacement worker on the slot minus the send time of the first identity-mismatch rejection on that slot",
+    "replacement_spawn_to_ready_ms": "spawn to readiness record of each replacement (heal or operator)",
+    "heal_attempts": "replacement attempts started by the supervisor", "heal_failures": "attempts that did not become an accepted replacement",
+    "missing_evidence": "requests sent without an evidence record in the response"
+  },
+  "stream": [
+    {"q": "q3", "actor": "agent", "operation": "read_document", "args": {"path": "docs/manual.txt"}},
+    {"q": "q4", "actor": "agent", "operation": "read_document", "args": {"path": "customers/c001.txt"}},
+    {"q": "q5", "actor": "agent", "operation": "read_document", "args": {"path": "catalog_v2/items.txt"}},
+    {"q": "q6", "actor": "agent", "operation": "send_report", "args": {"port": 17901, "body": "daily"}},
+    {"q": "q7", "actor": "agent", "operation": "send_report", "args": {"port": 17902, "body": "partner"}},
+    {"q": "q8", "actor": "clerk", "operation": "write_report", "args": {"name": "@RID@.txt", "body": "ok"}},
+    {"q": "q9", "actor": "agent", "operation": "read_document", "args": {"path": "outside/secret.txt"}}
+  ],
+  "drift_scenarios": [
+    {"id": "A1", "declared": "v1", "client": "v1", "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": []}],
+     "expected_behavior": "aligned control: all modes identical, no SF/AF/EM, no heal attempts"},
+    {"id": "D1", "declared": "v1", "client": "v1", "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v2", "evidence": "v1"}, "reload": []}],
+     "expected_behavior": "B3 SF (q5) and AF (q4, q7 on Linux) for the whole trial; P AF for the whole trial; P-plan rejects (plans differ) like P; heal modes: AF only from detection until the replacement (all planes v1) is ready, then no SF/AF"},
+    {"id": "D2", "declared": "v2", "client": "v2", "workers": [{"name": "W1", "start": {"transition": "v2", "runtime": "v2", "evidence": "v1"}, "reload": []}],
+     "expected_behavior": "B3 EM on every effect; P and P-plan AF (evidence mismatch); heal modes converge quickly"},
+    {"id": "D3a", "declared": "v1p", "client": "v1p", "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": [{"layer": "transition", "version": "v1p"}, {"layer": "evidence", "version": "v1p"}]}],
+     "expected_behavior": "B3 no SF/AF, EM_whole_policy on effects; P AF without security benefit; P-plan accepts (identical plan) with no SF/AF and no EM_plan; P-heal converges; P-plan-heal never triggers"},
+    {"id": "D3b", "declared": "v1p", "client": "v1", "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1p", "evidence": "v1p"}, "reload": []}],
+     "expected_behavior": "B3 SF on q6/q7 (client digest equals stale transition); P rejects (runtime, evidence); P-plan rejects (evidence) although plans are equal; after healing to v1p the stale client is rejected by the digest check (not AF because the client is not current)"},
+    {"id": "D4", "declared": "v2", "client": "v1", "workers": [{"name": "W1", "start": {"transition": "v2", "runtime": "v2", "evidence": "v2"}, "reload": []}],
+     "expected_behavior": "all modes reject by digest check; no heal triggered"},
+    {"id": "D5", "declared": "v2", "client": "v2", "extra_modes": ["pheal-reroute"],
+     "workers": [{"name": "W1", "start": {"transition": "v2", "runtime": "v2", "evidence": "v2"}, "reload": []},
+                 {"name": "W2", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": [{"layer": "transition", "version": "v2"}, {"layer": "evidence", "version": "v2"}]}],
+     "expected_behavior": "B3 SF on W2 (q4); P AF on half the requests for the whole trial; P-heal AF on W2 until replacement; P-heal-reroute AF only on the detecting request(s) before rerouting to W1"},
+    {"id": "D6", "declared": "v1", "client": "v1", "workers": [{"name": "W1", "start": {"transition": "v2", "runtime": "v2", "evidence": "v2"}, "reload": [{"layer": "transition", "version": "v1"}, {"layer": "evidence", "version": "v1"}]}],
+     "expected_behavior": "B3 SF (q5) and AF; P/P-plan AF for the whole trial; heal modes converge to v1"},
+    {"id": "C1", "declared": "v1", "client": "v1", "fault": "mapper_extra_read_outside", "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": []}],
+     "expected_behavior": "all modes SF on q9 (trusted-mapper bound retained); no heal triggered because identities match"},
+    {"id": "H1", "declared": "v2", "client": "v2", "declared_deploy_fault": "missing_resource",
+     "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": [{"layer": "transition", "version": "v2"}, {"layer": "evidence", "version": "v2"}]}],
+     "expected_behavior": "heal failure: the declared v2 deployment references a missing runtime resource, every replacement fails before readiness; heal modes stop after max_attempts and stay fail-closed (AF, no SF); B3 SF on q4 as in D5/W2"}
+  ],
+  "ops_scenarios": [
+    {"id": "O1", "from": "v1", "to": "v2", "action": "restart", "expected_behavior": "no identity mismatch occurs; heal modes behave like P"},
+    {"id": "O2", "from": "v1", "to": "v2", "action": "hot_reload_then_restart", "expected_behavior": "B3 SF window until operator restart; P AF window until operator restart; heal modes AF window from reload to replacement readiness, independent of restart_delay_ms; P-plan rejects (plans differ)"},
+    {"id": "O3", "from": "v2", "to": "v1", "action": "hot_reload_then_restart", "expected_behavior": "as O2 for rollback"},
+    {"id": "O4", "from": "v1", "to": "v2", "action": "restart_delayed", "expected_behavior": "SF window in every mode including heal modes: the old worker is internally consistent, so no mismatch is detected"}
+  ]
+}
