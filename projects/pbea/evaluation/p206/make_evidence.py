@@ -94,7 +94,7 @@ def main():
     for name in ("heal", "b4", "agent_v2", "model_check"):
         f = HERE / f"evidence_{name}.py"
         if f.exists():
-            ns: dict = {}
+            ns: dict = {"__file__": str(f), "__name__": f"evidence_{name}"}
             exec(compile(f.read_text(), str(f), "exec"), ns)
             ns["build"](v, R206, OUT)
     write_numbers(v)

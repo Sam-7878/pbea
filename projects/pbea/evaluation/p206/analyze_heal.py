@@ -33,6 +33,8 @@ def analyze(raw: pathlib.Path) -> dict:
         (summaries.__setitem__(key, r) if r["type"] == "summary" else trials[key].append(r))
     cells = defaultdict(lambda: defaultdict(list))
     for key, reqs in trials.items():
+        if key not in summaries:  # trial still being written (partial file)
+            continue
         s = summaries[key]
         t_end = s["t_end_ms"]
         sf = [r for r in reqs if r["effect"] and not r["permitted"]]
