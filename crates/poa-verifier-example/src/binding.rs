@@ -15,6 +15,7 @@ pub struct RuntimePlan {
 }
 
 impl RuntimePlan {
+    /// OpenBSD plan (Task 204 behaviour, unchanged plan ID derivation).
     pub fn from_policy(policy: &EffectivePolicy) -> anyhow::Result<Self> {
         let pledge = poa_sandbox::mapper::pledge_string(&policy.process_constraints)?;
         let unveil = poa_sandbox::mapper::unveil_plan(&policy.process_constraints)?;
@@ -33,6 +34,30 @@ impl RuntimePlan {
             unveil,
             locked: policy.process_constraints.lock_after_initialization,
         })
+    }
+
+    /// Plan for the backend selected by `process_constraints.os_backend`.
+    /// The Linux plan ID hashes the concrete Landlock/seccomp call plan.
+    pub fn for_policy(policy: &EffectivePolicy) -> anyhow::Result<Self> {
+        match policy.process_constraints.os_backend {
+            poa_protocol::OsBackend::Linux => {
+                let plan = poa_sandbox::linux_plan(
+                    &policy.process_constraints,
+                    policy.network_policy.as_ref(),
+                )?;
+                let bytes = canonicalize_value(&serde_json::to_value(&plan)?)?;
+                Ok(Self {
+                    policy_id: policy_digest(policy)?,
+                    policy_epoch: policy.version.clone(),
+                    backend: plan.backend.into(),
+                    plan_id: format!("sha256:{}", hex::encode(Sha256::digest(bytes))),
+                    pledge: poa_sandbox::mapper::pledge_string(&policy.process_constraints)?,
+                    unveil: poa_sandbox::mapper::normalized_unveil(&policy.process_constraints)?,
+                    locked: policy.process_constraints.lock_after_initialization,
+                })
+            }
+            _ => Self::from_policy(policy),
+        }
     }
 }
 

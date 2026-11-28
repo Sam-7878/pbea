@@ -70,8 +70,11 @@ pub fn validate_mode_policy(mode: VerifierMode, policy: &EffectivePolicy) -> any
             "{label} requires production policy mode"
         );
         anyhow::ensure!(
-            policy.process_constraints.os_backend == OsBackend::Openbsd,
-            "{label} requires os_backend=openbsd"
+            matches!(
+                policy.process_constraints.os_backend,
+                OsBackend::Openbsd | OsBackend::Linux
+            ),
+            "{label} requires os_backend=openbsd or os_backend=linux"
         );
         anyhow::ensure!(
             policy.process_constraints.lock_after_initialization,

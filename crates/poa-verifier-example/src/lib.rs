@@ -17,9 +17,11 @@ use sha2::{Digest, Sha256};
 
 pub mod adversarial;
 pub mod binding;
+pub use binding::RuntimePlan;
 pub mod fault_injection;
 pub mod inventory;
 pub mod mode;
+pub mod p205;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -65,23 +67,128 @@ pub struct ProcessingResult {
     pub audit: AuditRecord,
 }
 
+/// Implementation profile of the request path. `LEGACY_204` reproduces the
+/// Task 204 source (`afe94eb`): the JSON Schema validator is compiled for every
+/// request and the request bytes are parsed four times. The profiles only
+/// change implementation cost; `tests/profile_equivalence.rs` checks that they
+/// produce identical outcomes and audit fields for the same inputs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ImplProfile {
+    pub compile_schema_once: bool,
+    pub single_parse: bool,
+}
+
+impl ImplProfile {
+    pub const LEGACY_204: Self = Self {
+        compile_schema_once: false,
+        single_parse: false,
+    };
+    pub const COMPILE_ONCE: Self = Self {
+        compile_schema_once: true,
+        single_parse: false,
+    };
+    pub const OPTIMIZED: Self = Self {
+        compile_schema_once: true,
+        single_parse: true,
+    };
+
+    pub fn name(self) -> &'static str {
+        match (self.compile_schema_once, self.single_parse) {
+            (false, false) => "legacy-204",
+            (true, false) => "compile-once",
+            (true, true) => "optimized",
+            (false, true) => "single-parse-only",
+        }
+    }
+
+    pub fn from_name(name: &str) -> anyhow::Result<Self> {
+        Ok(match name {
+            "legacy-204" => Self::LEGACY_204,
+            "compile-once" => Self::COMPILE_ONCE,
+            "optimized" => Self::OPTIMIZED,
+            "single-parse-only" => Self {
+                compile_schema_once: false,
+                single_parse: true,
+            },
+            _ => anyhow::bail!("unknown implementation profile {name}"),
+        })
+    }
+}
+
+/// Identities held by the other planes of a bound worker. When present
+/// (mode P), every request is checked against them before protected dispatch.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BoundIdentities {
+    pub runtime_policy_id: String,
+    pub evidence_policy_id: String,
+}
+
+/// Per-request stage durations in nanoseconds (instrumented runs only).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StageTimes {
+    pub parse: u64,
+    pub limits: u64,
+    pub schema: u64,
+    pub identity: u64,
+    pub authorize: u64,
+    pub transition: u64,
+    pub audit: u64,
+}
+
+struct StageClock<'a> {
+    times: &'a mut StageTimes,
+    last: std::time::Instant,
+}
+
+impl StageClock<'_> {
+    fn lap(&mut self) -> u64 {
+        let now = std::time::Instant::now();
+        let ns = now.duration_since(self.last).as_nanos() as u64;
+        self.last = now;
+        ns
+    }
+}
+
+macro_rules! lap {
+    ($clock:expr, $field:ident) => {
+        if let Some(c) = $clock.as_mut() {
+            let ns = c.lap();
+            c.times.$field += ns;
+        }
+    };
+}
+
 pub struct Verifier {
     policy: EffectivePolicy,
     digest: String,
     request_schema: Value,
+    validator: jsonschema::Validator,
+    profile: ImplProfile,
+    binding: Option<BoundIdentities>,
     pub domain_state: DomainState,
     pub trust_state: TrustState,
 }
 
 impl Verifier {
     pub fn new(policy: EffectivePolicy, request_schema: Value) -> anyhow::Result<Self> {
-        jsonschema::validator_for(&request_schema)
+        Self::with_profile(policy, request_schema, ImplProfile::OPTIMIZED)
+    }
+
+    pub fn with_profile(
+        policy: EffectivePolicy,
+        request_schema: Value,
+        profile: ImplProfile,
+    ) -> anyhow::Result<Self> {
+        let validator = jsonschema::validator_for(&request_schema)
             .map_err(|e| anyhow::anyhow!("request schema: {e}"))?;
         let digest = policy_digest(&policy)?;
         Ok(Self {
             policy,
             digest,
             request_schema,
+            validator,
+            profile,
+            binding: None,
             domain_state: DomainState::default(),
             trust_state: TrustState::default(),
         })
@@ -91,25 +198,113 @@ impl Verifier {
         &self.digest
     }
 
+    pub fn profile(&self) -> ImplProfile {
+        self.profile
+    }
+
+    /// Enables the bound-composition contract (mode P) on the request path.
+    pub fn bind(&mut self, identities: BoundIdentities) {
+        self.binding = Some(identities);
+    }
+
+    pub fn binding(&self) -> Option<&BoundIdentities> {
+        self.binding.as_ref()
+    }
+
     pub fn process_bytes(&mut self, bytes: &[u8]) -> ProcessingResult {
-        let fallback_id = uuid::Uuid::new_v4().to_string();
-        let actor = extract_string(bytes, "actor").unwrap_or_else(|| "unknown".into());
-        let operation = extract_string(bytes, "operation").unwrap_or_else(|| "unknown".into());
-        let payload_hash = format!("sha256:{}", hex::encode(Sha256::digest(bytes)));
-        let outcome = self.process_bytes_inner(bytes, &actor);
-        let transition_id = serde_json::from_slice::<Value>(bytes)
-            .ok()
-            .and_then(|v| {
-                v.pointer("/context/request_id")
+        self.process_impl(bytes, None)
+    }
+
+    /// Same request path with per-stage timing. Used only by instrumented
+    /// runs that are separate from the primary latency benchmark.
+    pub fn process_bytes_profiled(&mut self, bytes: &[u8]) -> (ProcessingResult, StageTimes) {
+        let mut times = StageTimes::default();
+        let result = self.process_impl(
+            bytes,
+            Some(StageClock {
+                times: &mut times,
+                last: std::time::Instant::now(),
+            }),
+        );
+        (result, times)
+    }
+
+    fn process_impl(
+        &mut self,
+        bytes: &[u8],
+        mut clock: Option<StageClock<'_>>,
+    ) -> ProcessingResult {
+        let parsed: Option<Result<Value, String>> = if self.profile.single_parse {
+            Some(serde_json::from_slice::<Value>(bytes).map_err(|e| e.to_string()))
+        } else {
+            None
+        };
+        let (actor, operation) = match &parsed {
+            Some(Ok(v)) => (
+                v.get("actor")
                     .and_then(Value::as_str)
-                    .map(str::to_owned)
-            })
-            .unwrap_or(fallback_id);
+                    .unwrap_or("unknown")
+                    .to_owned(),
+                v.get("operation")
+                    .and_then(Value::as_str)
+                    .unwrap_or("unknown")
+                    .to_owned(),
+            ),
+            Some(Err(_)) => ("unknown".to_owned(), "unknown".to_owned()),
+            None => (
+                extract_string(bytes, "actor").unwrap_or_else(|| "unknown".into()),
+                extract_string(bytes, "operation").unwrap_or_else(|| "unknown".into()),
+            ),
+        };
+        lap!(clock, parse);
+        let outcome = self.process_bytes_inner(bytes, &actor, parsed.as_ref(), &mut clock);
+        let transition_id = match &parsed {
+            Some(Ok(v)) => v
+                .pointer("/context/request_id")
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+            Some(Err(_)) => None,
+            None => {
+                let fallback = uuid::Uuid::new_v4().to_string();
+                return self.finish(
+                    bytes,
+                    serde_json::from_slice::<Value>(bytes)
+                        .ok()
+                        .and_then(|v| {
+                            v.pointer("/context/request_id")
+                                .and_then(Value::as_str)
+                                .map(str::to_owned)
+                        })
+                        .unwrap_or(fallback),
+                    actor,
+                    operation,
+                    outcome,
+                    clock,
+                );
+            }
+        }
+        .unwrap_or_else(|| uuid::Uuid::new_v4().to_string());
+        self.finish(bytes, transition_id, actor, operation, outcome, clock)
+    }
+
+    fn finish(
+        &self,
+        bytes: &[u8],
+        transition_id: String,
+        actor: String,
+        operation: String,
+        outcome: TransitionOutcome,
+        mut clock: Option<StageClock<'_>>,
+    ) -> ProcessingResult {
+        let payload_hash = format!("sha256:{}", hex::encode(Sha256::digest(bytes)));
         let audit = AuditRecord {
             transition_id,
             protocol_id: self.policy.protocol_id.clone(),
             protocol_version: self.policy.version.clone(),
-            policy_digest: self.digest.clone(),
+            policy_digest: self
+                .binding
+                .as_ref()
+                .map_or_else(|| self.digest.clone(), |b| b.evidence_policy_id.clone()),
             actor,
             operation,
             outcome: outcome.label().into(),
@@ -117,40 +312,83 @@ impl Verifier {
             payload_hash: Some(payload_hash),
             risk_evidence: None,
         };
+        lap!(clock, audit);
         ProcessingResult { outcome, audit }
     }
 
-    fn process_bytes_inner(&mut self, bytes: &[u8], actor_hint: &str) -> TransitionOutcome {
+    fn process_bytes_inner(
+        &mut self,
+        bytes: &[u8],
+        actor_hint: &str,
+        parsed: Option<&Result<Value, String>>,
+        clock: &mut Option<StageClock<'_>>,
+    ) -> TransitionOutcome {
         if bytes.len() > self.policy.data_constraints.maximum_message_bytes as usize {
             return self.violation(
                 actor_hint,
                 RejectReason::InvalidInput("maximum_message_bytes exceeded".into()),
             );
         }
-        let value: Value = match serde_json::from_slice(bytes) {
-            Ok(v) => v,
-            Err(e) => return self.violation(actor_hint, RejectReason::InvalidInput(e.to_string())),
+        let value: Value = match parsed {
+            Some(Ok(v)) => v.clone(),
+            Some(Err(e)) => {
+                return self.violation(actor_hint, RejectReason::InvalidInput(e.clone()));
+            }
+            None => match serde_json::from_slice(bytes) {
+                Ok(v) => v,
+                Err(e) => {
+                    return self.violation(actor_hint, RejectReason::InvalidInput(e.to_string()));
+                }
+            },
         };
+        lap!(clock, parse);
         if nesting_depth(&value) > self.policy.data_constraints.maximum_nesting_depth {
             return self.violation(
                 actor_hint,
                 RejectReason::InvalidInput("maximum nesting depth exceeded".into()),
             );
         }
-        let validator = match jsonschema::validator_for(&self.request_schema) {
-            Ok(v) => v,
-            Err(e) => return TransitionOutcome::Abort(AbortReason::InternalFailure(e.to_string())),
+        lap!(clock, limits);
+        let first_error = if self.profile.compile_schema_once {
+            self.validator
+                .iter_errors(&value)
+                .next()
+                .map(|e| e.to_string())
+        } else {
+            let validator = match jsonschema::validator_for(&self.request_schema) {
+                Ok(v) => v,
+                Err(e) => {
+                    return TransitionOutcome::Abort(AbortReason::InternalFailure(e.to_string()));
+                }
+            };
+            validator.iter_errors(&value).next().map(|e| e.to_string())
         };
-        if let Some(error) = validator.iter_errors(&value).next() {
-            return self.violation(actor_hint, RejectReason::InvalidInput(error.to_string()));
+        if let Some(error) = first_error {
+            return self.violation(actor_hint, RejectReason::InvalidInput(error));
         }
         let request: TransitionRequest = match serde_json::from_value(value) {
             Ok(r) => r,
             Err(e) => return self.violation(actor_hint, RejectReason::InvalidInput(e.to_string())),
         };
+        lap!(clock, schema);
         if request.context.policy_digest != self.digest {
             return self.violation(&request.actor, RejectReason::PolicyDigestMismatch);
         }
+        if let Some(binding) = &self.binding {
+            let mut skewed = Vec::new();
+            if binding.runtime_policy_id != self.digest {
+                skewed.push("runtime");
+            }
+            if binding.evidence_policy_id != self.digest {
+                skewed.push("evidence");
+            }
+            if !skewed.is_empty() {
+                // Deployment drift is not counted against the requesting actor.
+                let detail = skewed.join(",");
+                return TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch(detail));
+            }
+        }
+        lap!(clock, identity);
         let operation = match self
             .policy
             .operations
@@ -171,6 +409,7 @@ impl Verifier {
                 );
             }
         }
+        lap!(clock, authorize);
         let descriptor = TransitionDescriptor {
             actor: request.actor.clone(),
             asset: request.asset.clone(),
@@ -182,7 +421,9 @@ impl Verifier {
             request: &request,
             state: &mut self.domain_state,
         };
-        execute_transition(&mut hooks, &descriptor)
+        let outcome = execute_transition(&mut hooks, &descriptor);
+        lap!(clock, transition);
+        outcome
     }
 
     fn violation(&mut self, actor: &str, reason: RejectReason) -> TransitionOutcome {
@@ -265,6 +506,10 @@ fn context_present(context: &RequestContext, field: &str) -> bool {
         "policy_digest" => !context.policy_digest.is_empty(),
         _ => false,
     }
+}
+
+pub fn nesting_depth_pub(value: &Value) -> usize {
+    nesting_depth(value)
 }
 
 fn nesting_depth(value: &Value) -> usize {

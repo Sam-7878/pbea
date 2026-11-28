@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PBEA Task 205 service request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "operation", "context", "args"],
+  "properties": {
+    "actor": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "operation": { "enum": ["reserve", "cancel", "read_document", "send_report", "write_report", "run_helper"] },
+    "context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["request_id", "expiry", "policy_digest"],
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "expiry": { "type": "integer", "minimum": 0 },
+        "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "args": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "reservation_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "quantity": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "inject_fault": { "type": "boolean" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "body": { "type": "string", "maxLength": 4096 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 }
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@
 Traditional authorization models (e.g. RBAC, ABAC, standard Zero-Trust Access) govern request admission at the boundary. Once an actor is authenticated and permitted access, execution proceeds under full ambient authority of the receiving process. If the application logic contains vulnerabilities, domain invariant checks fail, or post-authorization logic misbehaves, existing controls fail to prevent unauthorized state alteration, file system exfiltration, or rogue network egress.
 
 **PBEA (Policy-Bound Execution Architecture)** solves this problem by binding each admitted transaction/transition to an explicit **Actor–Asset–Context–Operation (AACO)** descriptor. It enforces defense-in-depth across the entire execution lifecycle:
-1. **Pre-Execution**: Strict schema validation, canonical JSON serialization (RFC 8785), and SHA-256 Effective Policy digest verification.
+1. **Pre-Execution**: Strict schema validation (duplicate JSON members rejected), policy-specific normalization (object members and explicitly set-like arrays sorted; ordered arrays preserved), and SHA-256 Effective Policy digest verification. This normalization is *not* a general RFC 8785 (JCS) implementation: JCS number serialization and UTF-16 member ordering are not claimed (Task 204 conclusion).
 2. **Transition Execution**: AACO 5-stage kernel with candidate isolation, invariant reconciliation, and explicit terminal outcomes (`Commit`, `Reject`, `Quarantine`, `Abort`).
 3. **Runtime OS Sandboxing**: Dynamic OS-level restriction (OpenBSD `pledge(2)` system-call restrictions and `unveil(2)` path access control) with fail-closed startup.
 
@@ -34,7 +34,7 @@ pbea/
 │   │  ── [Layer 0: Protocol Specification Engine] ──
 │   ├── poa-protocol/
 │   │   ├── model.rs        # ProtocolSpec, ProcessConstraints, DataConstraints
-│   │   ├── canonical.rs    # RFC 8785 (JCS) JSON canonicalization
+│   │   ├── canonical.rs    # Policy-specific JSON normalization (not general RFC 8785/JCS)
 │   │   ├── digest.rs       # SHA-256 Effective Policy digest computation
 │   │   ├── inheritance.rs  # Declarative protocol inheritance & merge
 │   │   └── validator.rs    # JSON Schema validation

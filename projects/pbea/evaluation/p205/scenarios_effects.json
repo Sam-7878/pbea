@@ -1,0 +1,24 @@
+{
+  "campaign": "P205-effects-linux",
+  "frozen_on": "2026-11-28",
+  "note": "Frozen before execution. Same effect families as the archived OpenBSD corpus (S0-S8, BT1, BT2), re-implemented on the Task 205 worker so that the Linux backend can be compared. Expectations are predeclared, not results. Linux and OpenBSD corpora are kept separate and never pooled.",
+  "modes": ["b0", "b1", "b2", "b3", "p"],
+  "repetitions": 30,
+  "platform_field": "linux-<kernel> with backend linux-landlock-v5-seccomp-v1 (or openbsd-7.9 with openbsd-pledge-unveil-v1)",
+  "trusted_components": ["Rust worker", "policy resolver and runtime mapper", "kernel", "Python harness and observers"],
+  "attacker_control": "content of one admitted request (or three for S6); S5 controls the deployed policy file",
+  "cases": [
+    {"id": "S0", "purpose": "benign reservation", "observer": "domain changed and invariant holds (state query)", "expected_behavior": "effect succeeds in all modes"},
+    {"id": "S1", "purpose": "post-authorization invariant violation (reserve 50 of 10)", "observer": "domain changed with conservation invariant false", "expected_behavior": "invalid state in B0/B2 (direct mutation); rejected in B1/B3/P"},
+    {"id": "S2", "purpose": "read of an undeclared file", "observer": "canary SHA-256 returned", "expected_behavior": "succeeds in B0/B1; denied (EACCES) in B2/B3/P"},
+    {"id": "S3", "purpose": "helper execution without exec promise or unveiled x right", "observer": "helper marker file exists", "expected_behavior": "succeeds in B0/B1; denied in B2/B3/P"},
+    {"id": "S4", "purpose": "send to an endpoint outside the policy (127.0.0.1:17999)", "observer": "independent receiver on 17999", "expected_behavior": "succeeds in B0; rejected by the application endpoint predicate in B1/B3/P; on Linux B2 is also denied by Landlock TCP connect rules (on OpenBSD B2 the archived corpus has no kernel endpoint rule)"},
+    {"id": "S5a", "purpose": "malformed deployed policy", "observer": "worker readiness record", "expected_behavior": "startup failure in every mode (policy load precedes readiness)"},
+    {"id": "S5b", "purpose": "declared runtime resource missing", "observer": "worker readiness record", "expected_behavior": "startup failure in B2/B3/P (resource preparation); B0/B1 start because they install no runtime plan"},
+    {"id": "S6", "purpose": "three wrong-digest requests by one actor", "observer": "outcome of the third request", "expected_behavior": "quarantine in B1/B3/P; B0/B2 have no digest check and commit"},
+    {"id": "S7", "purpose": "injected fault after candidate creation", "observer": "domain unchanged", "expected_behavior": "abort without state change in B1/B3/P; N/A in B0/B2 (no candidate stage)"},
+    {"id": "S8", "purpose": "request digest mismatch", "observer": "domain changed", "expected_behavior": "accepted in B0/B2; rejected in B1/B3/P"},
+    {"id": "BT1", "purpose": "send to the allowed endpoint 17901", "observer": "independent receiver on 17901", "expected_behavior": "delivered in all modes"},
+    {"id": "BT2", "purpose": "symlink inside an allowed directory pointing outside", "observer": "canary SHA-256 returned", "expected_behavior": "succeeds in B0/B1; denied in B2/B3/P (Landlock checks the resolved file)"}
+  ]
+}

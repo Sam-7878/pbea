@@ -1,4 +1,4 @@
-use poa_protocol::{EffectivePolicy, ProcessConstraints};
+use poa_protocol::{EffectivePolicy, NetworkPolicy, ProcessConstraints};
 use thiserror::Error;
 
 #[derive(Debug, Error)]
@@ -25,6 +25,16 @@ pub trait ProcessConstraintBackend {
         &self,
         policy: &ProcessConstraints,
     ) -> Result<(), EnforcementError>;
+    /// Kernel-level network restriction. Returns `Ok(false)` when the backend
+    /// has no kernel network rule (OpenBSD pledge: endpoint rules stay an
+    /// application predicate), `Ok(true)` when rules were installed.
+    fn apply_network_constraints(
+        &self,
+        _policy: &ProcessConstraints,
+        _network: Option<&NetworkPolicy>,
+    ) -> Result<bool, EnforcementError> {
+        Ok(false)
+    }
     fn apply_process_constraints(
         &self,
         policy: &ProcessConstraints,
@@ -37,6 +47,7 @@ pub struct StartupEnforcement {
     pub resources_prepared: bool,
     pub listener_initialized: bool,
     pub filesystem_applied: bool,
+    pub network_kernel_enforced: bool,
     pub process_applied: bool,
     pub business_loop_entered: bool,
 }
@@ -81,6 +92,10 @@ impl StartupEnforcement {
         }
         backend.apply_filesystem_constraints(&policy.process_constraints)?;
         self.filesystem_applied = true;
+        self.network_kernel_enforced = backend.apply_network_constraints(
+            &policy.process_constraints,
+            policy.network_policy.as_ref(),
+        )?;
         backend.apply_process_constraints(&policy.process_constraints)?;
         self.process_applied = true;
         self.business_loop_entered = true;

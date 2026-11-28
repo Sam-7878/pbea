@@ -8,7 +8,11 @@ license.workspace = true
 libc.workspace = true
 poa-protocol = { path = "../poa-protocol" }
 thiserror.workspace = true
-
-[dev-dependencies]
+serde.workspace = true
 serde_json.workspace = true
 
+
+
+[target.'cfg(target_os = "linux")'.dependencies]
+landlock = "0.4.4"
+seccompiler = "0.5"

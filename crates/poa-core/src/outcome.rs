@@ -8,6 +8,9 @@ pub enum RejectReason {
     MissingContext(String),
     InvalidInput(String),
     PolicyDigestMismatch,
+    /// Bound-composition contract: request, transition, runtime-plan, and
+    /// evidence policy identities disagree. The payload names the components.
+    PolicyIdentityMismatch(String),
     InvariantViolation(String),
     RiskEvidenceInsufficient,
 }
