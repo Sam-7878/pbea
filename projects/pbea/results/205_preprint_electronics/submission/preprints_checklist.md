@@ -4,7 +4,7 @@ Prepared by the agent; **posting is done by the authors**. Requirements as recor
 
 ## Files
 - [ ] `packages/preprints_v1.zip` — flattened LaTeX source (main.tex, sections/, figures/, generated/, references_205.bib). SHA-256 in `packages/package_report.json`. It builds standalone (checked by `package_p205.py`).
-- [ ] `local_storage/205_preprint_electronics/output/PBEA_preprint.pdf` — for visual reference.
+- [ ] `projects/pbea/papers/build/205_preprint_electronics/output/PBEA_preprint.pdf` — for visual reference.
 
 ## Author gates (the build `python3 projects/pbea/evaluation/p205/build_papers.py --final` must succeed)
 - [ ] Author order, affiliations, ORCID iDs, corresponding author
@@ -18,7 +18,7 @@ Prepared by the agent; **posting is done by the authors**. Requirements as recor
 
 ## Content checks already done by the agent
 - [x] MDPI template, logo, journal name, and DOI placeholders are absent from the preprint edition
-- [x] All page images reviewed (`local_storage/205_preprint_electronics/qa_preprints/`), 0 overfull boxes, 0 undefined references/citations, 0 BibTeX warnings
+- [x] All page images reviewed (`projects/pbea/papers/build/205_preprint_electronics/qa_preprints/`), 0 overfull boxes, 0 undefined references/citations, 0 BibTeX warnings
 - [x] Abstract ≤ 200 words; 10 keywords
 - [x] Every number in the text comes from `generated/tex/numbers.tex` (generated from raw records)
 - [x] 64 references, all verified against Crossref/arXiv/official pages (`literature_log.md`)

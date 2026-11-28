@@ -2,7 +2,7 @@
 """Render every page of the built manuscripts for visual QA into git-ignored
 local storage (paper images are not committed or pushed).
 
-usage: render_qa.py [DPI]   (default 60) -> local_storage/205_preprint_electronics/qa_<edition>/page-NN.png
+usage: render_qa.py [DPI]   (default 60) -> projects/pbea/papers/build/205_preprint_electronics/qa_<edition>/page-NN.png
 """
 import pathlib
 import shutil
@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
-LOCAL = REPO / "local_storage/205_preprint_electronics"
+LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
 dpi = sys.argv[1] if len(sys.argv) > 1 else "60"
 for pdf, ed in (("PBEA_preprint.pdf", "qa_preprints"), ("PBEA_electronics.pdf", "qa_electronics"), ("PBEA_preprint_ko.pdf", "qa_korean")):
     src = LOCAL / "output" / pdf

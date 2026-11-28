@@ -13,7 +13,7 @@ import subprocess
 
 REPO = pathlib.Path(__file__).resolve().parents[4]
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
-LOCAL = REPO / "local_storage/205_preprint_electronics"
+LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
 INTENDED = [
     "MDPI edition only: sentence citing the Preprints.org version (\\PreprintNoteMDPI), filled after posting.",
     "Front matter and back-matter headings are typeset by each template (MDPI \\abstract/\\keyword/\\authorcontributions vs. article sections).",

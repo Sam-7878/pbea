@@ -14,8 +14,8 @@ Completion status of W00–W14 and open author gates: [completion_report.md](com
 | `raw/perf_v2/linux/` | W04 benchmark blocks (20 per cell, raw ns samples and empty timers) |
 | `raw/agent/linux/` | W07 agent case study: per-call rows, per-episode rows, verbatim transcripts, model digests; `linux_attempt1/` = first run (Ministral textual tool calls not parsed) retained |
 | `generated/` | `metrics.json`, `drift_metrics.json`, `agent_metrics.json`, `tex/*.tex` (tables, `numbers.tex` macros, evidence example) |
-| `qa/` | `manuscript_checks.json`, `source_split_diff.txt` (page images: `local_storage/205_preprint_electronics/qa_*`, not in git) |
-| `local_storage/205_preprint_electronics/output/` | built PDFs (local only; paper images and PDFs are not committed) |
+| `qa/` | `manuscript_checks.json`, `source_split_diff.txt` (page images: `projects/pbea/papers/build/205_preprint_electronics/qa_*`, not in git) |
+| `projects/pbea/papers/build/205_preprint_electronics/output/` | built PDFs (local only; paper images and PDFs are not committed) |
 | `packages/` | `preprints_v1.zip`, `pbea-205-reproduction.tar.gz`, `package_report.json` |
 | `manifests/` | SHA-256 manifest of this folder (excluding packages and page images) |
 | `literature/`, `literature_log.md` | W09 verification records and generated bibliography |
@@ -34,7 +34,7 @@ python3 projects/pbea/evaluation/p205/make_numbers.py $R
 /mnt/d/_Work/goat_bank/.venv_cuda/bin/python projects/pbea/evaluation/p205/make_figures.py $R projects/pbea/papers/shared/figures
 python3 projects/pbea/evaluation/p205/build_papers.py          # add --final once author gates are resolved
 python3 projects/pbea/evaluation/p205/check_manuscript.py
-python3 projects/pbea/evaluation/p205/render_qa.py          # page images -> local_storage (git-ignored)
+python3 projects/pbea/evaluation/p205/render_qa.py          # page images -> projects/pbea/papers/build (git-ignored)
 python3 projects/pbea/evaluation/p205/package_p205.py
 ```
 

@@ -21,8 +21,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
-# Rendered manuscripts stay in git-ignored local storage (not pushed to GitHub).
-LOCAL = REPO / "local_storage/205_preprint_electronics"
+# Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
+LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics"}
 
 

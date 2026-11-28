@@ -24,7 +24,7 @@ REPO = HERE.parents[3]
 PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results/205_preprint_electronics"
 HIST = REPO / "projects/pbea/results/204_Astra_review/generated"
-LOCAL = REPO / "local_storage/205_preprint_electronics"
+LOCAL = REPO / "projects/pbea/papers/build/205_preprint_electronics"
 FORBIDDEN = ("local_security", ".ssh", "id_ed25519", ".gguf", "open_bsd_connection")
 
 
