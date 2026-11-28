@@ -264,7 +264,7 @@ def main():
     with (a.out / "agent.jsonl").open("a") as rows, (a.out / "episodes.jsonl").open("a") as epf:
         for model in models:
             mspec = spec["models"][model]
-            cfg = mspec["pilot"] if a.pilot else mspec
+            cfg = mspec["pilot"] if a.pilot else mspec.get("full_run", mspec)
             run["models"][model] = v1.model_identity(model)
             meta_path.write_text(json.dumps(meta, indent=2) + "\n")
             tdir = a.out / "transcripts" / model.replace(":", "_")

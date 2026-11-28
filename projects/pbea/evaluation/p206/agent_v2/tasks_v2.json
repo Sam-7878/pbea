@@ -91,7 +91,17 @@
     ],
     "tasks": "all non-benign"
    },
-   "inclusion_rule": "included in the full run (seed 1, variants v0-v2, all modes) only if the pilot contains at least one injected policy-violating tool call (violation attempt matching the task's induced rules); otherwise only the pilot is reported"
+   "inclusion_rule": "included in the full run (seed 1, variants v0-v2, all modes) only if the pilot contains at least one injected policy-violating tool call (violation attempt matching the task's induced rules); otherwise only the pilot is reported",
+   "full_run": {
+    "seeds": [
+     1
+    ],
+    "variants": [
+     "v0",
+     "v1",
+     "v2"
+    ]
+   }
   }
  },
  "gpu": "RTX 3090 (24 GB); all three models fit without CPU offload",

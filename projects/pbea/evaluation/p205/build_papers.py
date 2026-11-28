@@ -25,6 +25,9 @@ RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint
 # Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
 LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics", "korean": "PBEA_preprint_ko"}
+# PBEA_EDITIONS="dir:pdfname,..." builds other edition folders (e.g. frozen snapshots) instead.
+if os.environ.get("PBEA_EDITIONS"):
+    EDITIONS = dict(x.split(":", 1) for x in os.environ["PBEA_EDITIONS"].split(","))
 
 
 # Extra TeX tree: official Ubuntu texlive-plain-generic (soul.sty for the MDPI
@@ -93,7 +96,7 @@ def main():
                    (r"\AtBeginDocument{" + pre + "}" if pre else "") + r"\input{main.tex}"]
         for ext in ("aux", "bbl", "blg", "out", "toc", "lol", "log"):
             (cwd / f"{job}.{ext}").unlink(missing_ok=True)
-        with (RES / "logs" / f"build_{ed}.log").open("w") as log:
+        with (RES / "logs" / f"build_{ed.replace('/', '_')}.log").open("w") as log:
             codes = [run(tex_cmd, cwd, log), run(["bibtex", job], cwd, log), run(tex_cmd, cwd, log), run(tex_cmd, cwd, log)]
         logtext = (cwd / f"{job}.log").read_text(errors="replace") if (cwd / f"{job}.log").exists() else ""
         blg = (cwd / f"{job}.blg").read_text(errors="replace") if (cwd / f"{job}.blg").exists() else ""
@@ -106,9 +109,9 @@ def main():
             pages = subprocess.run(["pdfinfo", str(cwd / f"{job}.pdf")], capture_output=True, text=True).stdout
             m = re.search(r"Pages:\s+(\d+)", pages)
             c["pages"] = int(m.group(1)) if m else None
-        shutil.copyfile(cwd / f"{job}.log", RES / "logs" / f"latex_{ed}.log") if (cwd / f"{job}.log").exists() else None
+        shutil.copyfile(cwd / f"{job}.log", RES / "logs" / f"latex_{ed.replace('/', '_')}.log") if (cwd / f"{job}.log").exists() else None
         summary[ed] = c
-    (RES / "logs" / "build_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (RES / "logs" / ("build_summary.json" if not os.environ.get("PBEA_EDITIONS") else "build_summary_" + "_".join(EDITIONS.values()) + ".json")).write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
     if not all(s["built"] for s in summary.values()):
         sys.exit(1)
