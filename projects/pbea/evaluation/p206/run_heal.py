@@ -13,6 +13,7 @@ import argparse
 import json
 import pathlib
 import shutil
+import subprocess
 import sys
 import time
 
@@ -255,7 +256,8 @@ def main():
     ap.add_argument("--allow-dirty", action="store_true", help="smoke runs only; rows are marked dirty")
     a = ap.parse_args()
     spec = json.loads(SPEC.read_text())
-    dirty = c.git_dirty()
+    dirty = c.git_dirty() or bool(subprocess.check_output(
+        ["git", "-C", str(c.REPO), "status", "--porcelain", "--", str(HERE)], text=True).strip())
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
     source = c.git_head() + ("+dirty" if dirty else "")

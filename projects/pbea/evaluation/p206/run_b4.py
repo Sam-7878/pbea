@@ -200,7 +200,8 @@ def main():
         sys.exit("PBEA_OPA must point to the OPA binary whose sha256 is frozen in scenarios_b4.json")
     if c.REMOTE:
         sys.exit("B4 runs on the Linux host only")
-    dirty = c.git_dirty()
+    dirty = c.git_dirty() or bool(subprocess.check_output(
+        ["git", "-C", str(c.REPO), "status", "--porcelain", "--", str(HERE)], text=True).strip())
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
     source = c.git_head() + ("+dirty" if dirty else "")
