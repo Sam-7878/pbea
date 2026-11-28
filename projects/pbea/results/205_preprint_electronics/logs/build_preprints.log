@@ -75,7 +75,8 @@ No file main.aux.
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd) (../shared/body.tex
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd) (../shared/body.tex
 (../shared/sections/introduction.tex
 
 Package natbib Warning: Citation `rose2020zta' on page 1 undefined on input lin
@@ -113,7 +114,6 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 1 undefined
 Package natbib Warning: Citation `hardy1988confused' on page 1 undefined on inp
 ut line 2.
 
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd)
 
 Package natbib Warning: Citation `openbsd79pledge' on page 1 undefined on input
  line 4.
@@ -656,13 +656,14 @@ LaTeX Warning: Reference `tab:mapping' on page 18 undefined on input line 41.
 
 ) (../shared/sections/conclusion.tex [18]))
 
-LaTeX Warning: Reference `sec:method' on page 19 undefined on input line 53.
+LaTeX Warning: Reference `sec:method' on page 19 undefined on input line 55.
 
 No file main.bbl.
+[19]
 
 Package natbib Warning: There were undefined citations.
 
-[19] [20] (./main.aux)
+[20] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -684,7 +685,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (20 pages, 191754 bytes).
+Output written on main.pdf (20 pages, 192691 bytes).
 Transcript written on main.log.
 
 
@@ -809,7 +810,8 @@ zlibrarycalc.code.tex)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd) (../shared/body.tex
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd) (../shared/body.tex
 (../shared/sections/introduction.tex
 
 Package natbib Warning: Citation `rose2020zta' on page 1 undefined on input lin
@@ -847,7 +849,6 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 1 undefined
 Package natbib Warning: Citation `hardy1988confused' on page 1 undefined on inp
 ut line 2.
 
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd)
 
 Package natbib Warning: Citation `openbsd79pledge' on page 1 undefined on input
  line 4.
@@ -1301,7 +1302,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (24 pages, 220829 bytes).
+Output written on main.pdf (24 pages, 221608 bytes).
 Transcript written on main.log.
 
 
@@ -1511,11 +1512,11 @@ zlibrarycalc.code.tex)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omsztmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxztmcm.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd) (../shared/body.tex
-(../shared/sections/introduction.tex
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd) [1{/var/lib/texmf/fon
-ts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/
-base/8r.enc}] (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd))
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd) (../shared/body.tex
+(../shared/sections/introduction.tex [1{/var/lib/texmf/fonts/map/pdftex/updmap/
+pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd))
 (../shared/sections/related.tex [2] [3]) (../shared/sections/model.tex [4]
 (../shared/figures/threat_model.tex) [5]) (../shared/sections/design.tex
 (../shared/figures/architecture.tex) [6])
@@ -1599,7 +1600,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (25 pages, 226498 bytes).
+Output written on main.pdf (25 pages, 227230 bytes).
 Transcript written on main.log.
 
 

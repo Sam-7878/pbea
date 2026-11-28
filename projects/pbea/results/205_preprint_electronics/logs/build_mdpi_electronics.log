@@ -626,7 +626,7 @@ No file main.bbl.
 Package natbib Warning: There were undefined citations.
 
 
-LaTeX Warning: Reference `LastPage' on page 20 undefined on input line 53.
+LaTeX Warning: Reference `LastPage' on page 20 undefined on input line 55.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -650,7 +650,7 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 
-Package lastpage Warning: Rerun to get the references right on input line 53.
+Package lastpage Warning: Rerun to get the references right on input line 55.
 
  )
 (see the transcript file for additional information) </home/sam/.texlive2025/te
@@ -665,7 +665,7 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (20 pages, 258879 bytes).
+Output written on main.pdf (20 pages, 270011 bytes).
 Transcript written on main.log.
 
 
@@ -679,7 +679,7 @@ Database file #1: ../references_205.bib
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-ackage natbib Warning: Citation `yin2011configerrors' on page 1 undefined on i
+ `yin2011configerrors' on page 1 undefined on i
 nput line 2.
 
 
@@ -711,7 +711,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
 dist/fonts/enc/dvips/base/8r.enc} <./Definitions/logo-mdpi-eps-converted-to.pdf
->]
+> <./Definitions/logo-orcid.pdf>]
 
 Package natbib Warning: Citation `openbsd79pledge' on page 2 undefined on input
  line 4.
@@ -1305,13 +1305,13 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (24 pages, 284653 bytes).
+Output written on main.pdf (24 pages, 295352 bytes).
 Transcript written on main.log.
 
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+/pgf/math/pgfmathfunctions.base.code.
 tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
 .tex)
@@ -1476,15 +1476,15 @@ nary-english.trsl)
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-eur.cfg)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 39.
+(hyperref)                removing `math shift' on input line 41.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\mu' on input line 39.
+(hyperref)                removing `\mu' on input line 41.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 39.
+(hyperref)                removing `math shift' on input line 41.
 
 (../shared/body.tex (../shared/sections/introduction.tex
 
@@ -1496,7 +1496,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
 dist/fonts/enc/dvips/base/8r.enc} <./Definitions/logo-mdpi-eps-converted-to.pdf
->]
+> <./Definitions/logo-orcid.pdf>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1710,7 +1710,7 @@ mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/mathpazo/f
 plmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (24 pages, 289423 bytes).
+Output written on main.pdf (24 pages, 300642 bytes).
 Transcript written on main.log.
 
 

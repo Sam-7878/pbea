@@ -47,6 +47,8 @@ evaluation/uir_law/law200/results/
 evaluation/uir_law/law200/results/**
 evaluation/uir_law/law200/data/
 
+projects/*/papers/
+
 # data/
 wasm/
 
@@ -70,8 +72,7 @@ local_storage/
 *.whl
 *.zip
 # Manuscripts remain local; code and numerical evidence are public candidates.
-projects/*/paper/
-archive/*/paper/
+archive/*/papers/
 *.tex
 *.bib
 *.pdf
