@@ -48,6 +48,8 @@ evaluation/uir_law/law200/results/**
 evaluation/uir_law/law200/data/
 
 projects/*/papers/
+projects/*/submission/
+projects/*/presentations/
 
 # data/
 wasm/
