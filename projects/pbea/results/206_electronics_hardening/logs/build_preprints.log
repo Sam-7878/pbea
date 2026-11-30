@@ -1,5 +1,5 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-mf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+ex/generic/pgf/frontendlayer/tikz/tikz.code.tex
 
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
 .code.tex)
@@ -525,11 +525,11 @@ LaTeX Warning: Reference `fig:threat' on page 5 undefined on input line 9.
 
 LaTeX Warning: Reference `eq:runtime' on page 5 undefined on input line 25.
 
+[5]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 5 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
  line 31.
 
-[5]
 
 LaTeX Warning: Reference `eq:identity' on page 6 undefined on input line 35.
 
@@ -542,11 +542,10 @@ LaTeX Warning: Reference `sec:limitations' on page 6 undefined on input line 38
 LaTeX Warning: Reference `fig:architecture' on page 6 undefined on input line 4
 .
 
-(../shared/figures/architecture.tex)
+(../shared/figures/architecture.tex) [6]
 
-LaTeX Warning: Reference `alg:execution' on page 6 undefined on input line 14.
+LaTeX Warning: Reference `alg:execution' on page 7 undefined on input line 14.
 
-[6]
 
 LaTeX Warning: Reference `sec:res-binding' on page 7 undefined on input line 35
 .
@@ -559,22 +558,23 @@ LaTeX Warning: Reference `sec:security' on page 8 undefined on input line 40.
 
 LaTeX Warning: Reference `tab:threats' on page 8 undefined on input line 4.
 
-
-LaTeX Warning: Reference `eq:identity' on page 8 undefined on input line 25.
-
 [8]
+
+LaTeX Warning: Reference `eq:identity' on page 9 undefined on input line 25.
+
 
 LaTeX Warning: Reference `alg:execution' on page 9 undefined on input line 29.
 
+[9]
 
-Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
- input line 34.
+Package natbib Warning: Citation `lamport2002specifying' on page 10 undefined o
+n input line 34.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
-34.
+Package natbib Warning: Citation `yu1999tlc' on page 10 undefined on input line
+ 34.
 
-[9]) (../shared/sections/implementation.tex) (../shared/sections/method.tex
+) (../shared/sections/implementation.tex) (../shared/sections/method.tex
 [10]
 
 LaTeX Warning: Reference `eq:identity' on page 11 undefined on input line 7.
@@ -614,41 +614,41 @@ ne 38.
 LaTeX Warning: Reference `tab:effects' on page 13 undefined on input line 4.
 
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-[13]
 
-LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 14.
+LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 14.
 
 (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+[13]
 
 LaTeX Warning: Reference `sec:design' on page 14 undefined on input line 23.
 
+[14]
 
-LaTeX Warning: Reference `tab:b4' on page 14 undefined on input line 27.
+LaTeX Warning: Reference `tab:b4' on page 15 undefined on input line 27.
 
-[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
 
 LaTeX Warning: Reference `tab:heal' on page 15 undefined on input line 35.
 
 (../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
-
-LaTeX Warning: Reference `fig:ops-heal' on page 15 undefined on input line 46.
-
 [15]
+
+LaTeX Warning: Reference `fig:ops-heal' on page 16 undefined on input line 46.
+
 
 Package natbib Warning: Citation `openbsd79unveil' on page 16 undefined on inpu
 t line 56.
 
-(../shared/sections/results_agent_v2.tex
+[16] (../shared/sections/results_agent_v2.tex
 
-LaTeX Warning: Reference `tab:agent-v2' on page 16 undefined on input line 2.
+LaTeX Warning: Reference `tab:agent-v2' on page 17 undefined on input line 2.
 
-[16]
 (../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
+[17 <../shared/figures/fig_ops_heal.pdf>]
 
-LaTeX Warning: Reference `sec:res-heal' on page 17 undefined on input line 13.
+LaTeX Warning: Reference `sec:res-heal' on page 18 undefined on input line 13.
 
-[17 <../shared/figures/fig_ops_heal.pdf>])) (../shared/sections/discussion.tex
-[18]
+) [18]) (../shared/sections/discussion.tex
 
 LaTeX Warning: Reference `tab:compliance' on page 19 undefined on input line 7.
 
@@ -666,10 +666,11 @@ t line 25.
 LaTeX Warning: Reference `sec:method' on page 22 undefined on input line 56.
 
 No file main.bbl.
+[22]
 
 Package natbib Warning: There were undefined citations.
 
-[22] (./main.aux)
+[23] (./main.aux)
 
 LaTeX Warning: There were undefined references.
 
@@ -691,7 +692,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (22 pages, 201875 bytes).
+Output written on main.pdf (23 pages, 203167 bytes).
 Transcript written on main.log.
 
 
@@ -705,7 +706,7 @@ Database file #1: ../references_206.bib
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-quick.code.tex
+.code.tex
 )
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
 ex)
@@ -1202,21 +1203,22 @@ Package natbib Warning: Citation `janulevicius2026zoa' on page 4 undefined on i
 nput line 43.
 
 ) (../shared/sections/model.tex [4] (../shared/figures/threat_model.tex)
+[5]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 5 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
  line 31.
 
-[5]) (../shared/sections/design.tex (../shared/figures/architecture.tex)
-[6] [7]) (../shared/sections/security.tex [8]
+) (../shared/sections/design.tex (../shared/figures/architecture.tex) [6]
+[7]) (../shared/sections/security.tex [8] [9]
 
-Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
- input line 34.
+Package natbib Warning: Citation `lamport2002specifying' on page 10 undefined o
+n input line 34.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
-34.
+Package natbib Warning: Citation `yu1999tlc' on page 10 undefined on input line
+ 34.
 
-[9]) (../shared/sections/implementation.tex) (../shared/sections/method.tex
+) (../shared/sections/implementation.tex) (../shared/sections/method.tex
 [10]
 
 Package natbib Warning: Citation `opa2026docs' on page 11 undefined on input li
@@ -1233,18 +1235,18 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
 [11] [12]) (../shared/sections/results.tex
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+[13] [14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 [15]
 
 Package natbib Warning: Citation `openbsd79unveil' on page 16 undefined on inpu
 t line 56.
 
-(../shared/sections/results_agent_v2.tex [16]
+[16] (../shared/sections/results_agent_v2.tex
 (../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
-[17 <../shared/figures/fig_ops_heal.pdf>])) (../shared/sections/discussion.tex
-[18]
+[17 <../shared/figures/fig_ops_heal.pdf>]) [18])
+(../shared/sections/discussion.tex
 
 Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
 put line 7.
@@ -1253,7 +1255,7 @@ put line 7.
 Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
 t line 25.
 
-[19] [20]) (../shared/sections/conclusion.tex)) [21] (./main.bbl [22]
+[19] [20]) (../shared/sections/conclusion.tex)) [21] (./main.bbl [22] [23]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1261,7 +1263,7 @@ Underfull \hbox (badness 1448) in paragraph at lines 134--139
 Underfull \hbox (badness 1762) in paragraph at lines 134--139
 \T1/ptm/m/n/10.95 (+20) Prac-ti-cal Ca-pa-bil-i-ties for UNIX.  In \T1/ptm/m/it
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
-[23]
+
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
@@ -1316,7 +1318,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (27 pages, 231761 bytes).
+Output written on main.pdf (27 pages, 232768 bytes).
 Transcript written on main.log.
 
 
@@ -1547,13 +1549,14 @@ Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][] 
 [11] [12]) (../shared/sections/results.tex
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-[14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+[13] [14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
 (../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
-[15] (../shared/sections/results_agent_v2.tex [16]
+[15] [16] (../shared/sections/results_agent_v2.tex
 (../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
-[17 <../shared/figures/fig_ops_heal.pdf>])) (../shared/sections/discussion.tex
-[18] [19] [20]) (../shared/sections/conclusion.tex)) [21] (./main.bbl [22]
+[17 <../shared/figures/fig_ops_heal.pdf>]) [18])
+(../shared/sections/discussion.tex [19] [20])
+(../shared/sections/conclusion.tex)) [21] (./main.bbl [22] [23]
 Underfull \hbox (badness 1448) in paragraph at lines 134--139
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1561,7 +1564,7 @@ Underfull \hbox (badness 1448) in paragraph at lines 134--139
 Underfull \hbox (badness 1762) in paragraph at lines 134--139
 \T1/ptm/m/n/10.95 (+20) Prac-ti-cal Ca-pa-bil-i-ties for UNIX.  In \T1/ptm/m/it
 /10.95 (+20) 19th USENIX Se-cu-rity Sym-po-sium (USENIX Se-cu-
-[23]
+
 Underfull \hbox (badness 2772) in paragraph at lines 194--200
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
@@ -1607,7 +1610,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (27 pages, 236956 bytes).
+Output written on main.pdf (27 pages, 238113 bytes).
 Transcript written on main.log.
 
 

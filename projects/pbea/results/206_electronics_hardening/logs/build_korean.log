@@ -1,5 +1,5 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-ve/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+xlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
 (/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 (/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
@@ -180,56 +180,55 @@ LaTeX Warning: Reference `sec:results' on page 2 undefined on input line 17.
 LaTeX Warning: Reference `sec:discussion' on page 2 undefined on input line 17.
 
 
-) (../korean/sections/related.tex
+) (../korean/sections/related.tex [2]
 
-Package natbib Warning: Citation `rose2020zta' on page 2 undefined on input lin
+Package natbib Warning: Citation `rose2020zta' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `chandramouli2023zta' on page 2 undefined on i
+Package natbib Warning: Citation `chandramouli2023zta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `syed2022ztasurvey' on page 2 undefined on inp
+Package natbib Warning: Citation `syed2022ztasurvey' on page 3 undefined on inp
 ut line 4.
 
 
-Package natbib Warning: Citation `federici2023iiotzta' on page 2 undefined on i
+Package natbib Warning: Citation `federici2023iiotzta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `han2024szac' on page 2 undefined on input lin
+Package natbib Warning: Citation `han2024szac' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `hu2014abac' on page 2 undefined on input line
+Package natbib Warning: Citation `hu2014abac' on page 3 undefined on input line
  4.
 
 
-Package natbib Warning: Citation `oasis2013xacml' on page 2 undefined on input 
+Package natbib Warning: Citation `oasis2013xacml' on page 3 undefined on input 
 line 4.
 
 
-Package natbib Warning: Citation `opa2026docs' on page 2 undefined on input lin
+Package natbib Warning: Citation `opa2026docs' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
+Package natbib Warning: Citation `cutler2024cedar' on page 3 undefined on input
  line 4.
 
 
-Package natbib Warning: Citation `pang2019zanzibar' on page 2 undefined on inpu
+Package natbib Warning: Citation `pang2019zanzibar' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `qi2026regulatory' on page 2 undefined on inpu
+Package natbib Warning: Citation `qi2026regulatory' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
+Package natbib Warning: Citation `park2004ucon' on page 3 undefined on input li
 ne 4.
 
-[2]
 
 Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
  on input line 7.
@@ -350,34 +349,34 @@ e 16.
 Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 3 undefined 
 on input line 16.
 
+[3]
 
-Package natbib Warning: Citation `schneier1999auditlogs' on page 3 undefined on
+Package natbib Warning: Citation `schneier1999auditlogs' on page 4 undefined on
  input line 19.
 
 
-Package natbib Warning: Citation `crosby2009tamper' on page 3 undefined on inpu
+Package natbib Warning: Citation `crosby2009tamper' on page 4 undefined on inpu
 t line 19.
 
 
-Package natbib Warning: Citation `sailer2004ima' on page 3 undefined on input l
+Package natbib Warning: Citation `sailer2004ima' on page 4 undefined on input l
 ine 19.
 
 
-Package natbib Warning: Citation `schear2016keylime' on page 3 undefined on inp
+Package natbib Warning: Citation `schear2016keylime' on page 4 undefined on inp
 ut line 19.
 
 
-Package natbib Warning: Citation `torresarias2019intoto' on page 3 undefined on
+Package natbib Warning: Citation `torresarias2019intoto' on page 4 undefined on
  input line 19.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 3 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
 n input line 19.
 
 
-LaTeX Warning: Reference `sec:res-w14' on page 3 undefined on input line 19.
+LaTeX Warning: Reference `sec:res-w14' on page 4 undefined on input line 19.
 
-[3]
 
 Package natbib Warning: Citation `greshake2023indirect' on page 4 undefined on 
 input line 22.
@@ -481,14 +480,15 @@ line 43.
 Package natbib Warning: Citation `janulevicius2026zoa' on page 4 undefined on i
 nput line 43.
 
-) (../korean/sections/model.tex
+) (../korean/sections/model.tex [4]
 
-LaTeX Warning: Reference `fig:threat' on page 4 undefined on input line 9.
+LaTeX Warning: Reference `fig:threat' on page 5 undefined on input line 9.
 
-(../shared/figures/threat_model.tex) [4] [5]
+(../shared/figures/threat_model.tex)
 
-LaTeX Warning: Reference `eq:runtime' on page 6 undefined on input line 25.
+LaTeX Warning: Reference `eq:runtime' on page 5 undefined on input line 25.
 
+[5]
 
 Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
  line 31.
@@ -505,19 +505,19 @@ LaTeX Warning: Reference `sec:limitations' on page 6 undefined on input line 38
 LaTeX Warning: Reference `fig:architecture' on page 6 undefined on input line 4
 .
 
-(../shared/figures/architecture.tex)
+(../shared/figures/architecture.tex) [6] [7]
 
-LaTeX Warning: Reference `alg:execution' on page 6 undefined on input line 14.
+LaTeX Warning: Reference `alg:execution' on page 8 undefined on input line 14.
 
-[6] [7]
 
 LaTeX Warning: Reference `sec:res-binding' on page 8 undefined on input line 35
 .
 
+[8]
 
-LaTeX Warning: Reference `sec:security' on page 8 undefined on input line 40.
+LaTeX Warning: Reference `sec:security' on page 9 undefined on input line 40.
 
-[8]) (../korean/sections/security.tex
+) (../korean/sections/security.tex
 
 LaTeX Warning: Reference `tab:threats' on page 9 undefined on input line 4.
 
@@ -527,16 +527,16 @@ LaTeX Warning: Reference `eq:identity' on page 9 undefined on input line 25.
 
 LaTeX Warning: Reference `alg:execution' on page 9 undefined on input line 28.
 
-[9]
 
-Package natbib Warning: Citation `lamport2002specifying' on page 10 undefined o
-n input line 33.
+Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
+ input line 33.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 10 undefined on input line
- 33.
+Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
+33.
 
-) (../korean/sections/implementation.tex [10]) (../korean/sections/method.tex
+[9]) (../korean/sections/implementation.tex [10])
+(../korean/sections/method.tex
 
 LaTeX Warning: Reference `eq:identity' on page 11 undefined on input line 7.
 
@@ -585,15 +585,15 @@ ne 38.
 
 LaTeX Warning: Reference `tab:effects' on page 13 undefined on input line 4.
 
-(../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
+[13] (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
 
-LaTeX Warning: Reference `tab:binding' on page 13 undefined on input line 13.
+LaTeX Warning: Reference `tab:binding' on page 14 undefined on input line 13.
 
-[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
-
-LaTeX Warning: Reference `sec:design' on page 14 undefined on input line 21.
-
+(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
 [14]
+
+LaTeX Warning: Reference `sec:design' on page 15 undefined on input line 21.
+
 
 LaTeX Warning: Reference `tab:b4' on page 15 undefined on input line 25.
 
@@ -601,8 +601,8 @@ LaTeX Warning: Reference `tab:b4' on page 15 undefined on input line 25.
 
 LaTeX Warning: Reference `tab:heal' on page 15 undefined on input line 32.
 
-(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 [15]
+(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 
 LaTeX Warning: Reference `fig:ops-heal' on page 16 undefined on input line 42.
 
@@ -619,7 +619,7 @@ LaTeX Warning: Reference `tab:agent-v2' on page 17 undefined on input line 2.
 
 LaTeX Warning: Reference `sec:res-heal' on page 18 undefined on input line 12.
 
-)) (../korean/sections/discussion.tex [18]
+[18])) (../korean/sections/discussion.tex
 
 LaTeX Warning: Reference `tab:compliance' on page 19 undefined on input line 7.
 
@@ -657,15 +657,15 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 )
 (see the transcript file for additional information)
- 699 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 68 attribute, 58 glue_spe
-c, 35 attribute_list, 2 write nodes
-   avail lists: 1:2,2:20935,3:2395,4:92,5:339,6:169,7:9675,8:46,9:1204,10:38,11
-:405
-</usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
-pe/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf><
+ 693 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 66 attribute, 58 glue_spe
+c, 34 attribute_list, 2 write nodes
+   avail lists: 1:1,2:23786,3:2434,4:93,5:358,6:162,7:9922,8:46,9:1175,10:39,11
+:406
+</usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/tex
+mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf><
 /usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.otf></tmp/pbea-tex-tre
 e/usr/share/fonts/truetype/nanum/NanumMyeongjoBold.ttf></usr/share/texmf/fonts/
 opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/opentype/public
@@ -686,7 +686,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (22 pages, 528605 bytes).
+Output written on main.pdf (22 pages, 529850 bytes).
 Transcript written on main.log.
 
 
@@ -700,7 +700,7 @@ Database file #1: ../references_206.bib
 
 exit=0
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-lothandlers
+yplothandlers
 .code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 )
@@ -858,56 +858,55 @@ ut line 15.
 Package natbib Warning: Citation `ross2021sp800160v2' on page 2 undefined on in
 put line 15.
 
-) (../korean/sections/related.tex
+) (../korean/sections/related.tex [2]
 
-Package natbib Warning: Citation `rose2020zta' on page 2 undefined on input lin
+Package natbib Warning: Citation `rose2020zta' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `chandramouli2023zta' on page 2 undefined on i
+Package natbib Warning: Citation `chandramouli2023zta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `syed2022ztasurvey' on page 2 undefined on inp
+Package natbib Warning: Citation `syed2022ztasurvey' on page 3 undefined on inp
 ut line 4.
 
 
-Package natbib Warning: Citation `federici2023iiotzta' on page 2 undefined on i
+Package natbib Warning: Citation `federici2023iiotzta' on page 3 undefined on i
 nput line 4.
 
 
-Package natbib Warning: Citation `han2024szac' on page 2 undefined on input lin
+Package natbib Warning: Citation `han2024szac' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `hu2014abac' on page 2 undefined on input line
+Package natbib Warning: Citation `hu2014abac' on page 3 undefined on input line
  4.
 
 
-Package natbib Warning: Citation `oasis2013xacml' on page 2 undefined on input 
+Package natbib Warning: Citation `oasis2013xacml' on page 3 undefined on input 
 line 4.
 
 
-Package natbib Warning: Citation `opa2026docs' on page 2 undefined on input lin
+Package natbib Warning: Citation `opa2026docs' on page 3 undefined on input lin
 e 4.
 
 
-Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
+Package natbib Warning: Citation `cutler2024cedar' on page 3 undefined on input
  line 4.
 
 
-Package natbib Warning: Citation `pang2019zanzibar' on page 2 undefined on inpu
+Package natbib Warning: Citation `pang2019zanzibar' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `qi2026regulatory' on page 2 undefined on inpu
+Package natbib Warning: Citation `qi2026regulatory' on page 3 undefined on inpu
 t line 4.
 
 
-Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
+Package natbib Warning: Citation `park2004ucon' on page 3 undefined on input li
 ne 4.
 
-[2]
 
 Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
  on input line 7.
@@ -1028,31 +1027,31 @@ e 16.
 Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 3 undefined 
 on input line 16.
 
+[3]
 
-Package natbib Warning: Citation `schneier1999auditlogs' on page 3 undefined on
+Package natbib Warning: Citation `schneier1999auditlogs' on page 4 undefined on
  input line 19.
 
 
-Package natbib Warning: Citation `crosby2009tamper' on page 3 undefined on inpu
+Package natbib Warning: Citation `crosby2009tamper' on page 4 undefined on inpu
 t line 19.
 
 
-Package natbib Warning: Citation `sailer2004ima' on page 3 undefined on input l
+Package natbib Warning: Citation `sailer2004ima' on page 4 undefined on input l
 ine 19.
 
 
-Package natbib Warning: Citation `schear2016keylime' on page 3 undefined on inp
+Package natbib Warning: Citation `schear2016keylime' on page 4 undefined on inp
 ut line 19.
 
 
-Package natbib Warning: Citation `torresarias2019intoto' on page 3 undefined on
+Package natbib Warning: Citation `torresarias2019intoto' on page 4 undefined on
  input line 19.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 3 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
 n input line 19.
 
-[3]
 
 Package natbib Warning: Citation `greshake2023indirect' on page 4 undefined on 
 input line 22.
@@ -1153,23 +1152,24 @@ line 43.
 Package natbib Warning: Citation `janulevicius2026zoa' on page 4 undefined on i
 nput line 43.
 
-) (../korean/sections/model.tex (../shared/figures/threat_model.tex) [4]
+) (../korean/sections/model.tex [4] (../shared/figures/threat_model.tex)
 [5]
 
 Package natbib Warning: Citation `rundgren2020jcs' on page 6 undefined on input
  line 31.
 
 ) (../korean/sections/design.tex (../shared/figures/architecture.tex) [6]
-[7] [8]) (../korean/sections/security.tex [9]
+[7] [8]) (../korean/sections/security.tex
 
-Package natbib Warning: Citation `lamport2002specifying' on page 10 undefined o
-n input line 33.
+Package natbib Warning: Citation `lamport2002specifying' on page 9 undefined on
+ input line 33.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 10 undefined on input line
- 33.
+Package natbib Warning: Citation `yu1999tlc' on page 9 undefined on input line 
+33.
 
-) (../korean/sections/implementation.tex [10]) (../korean/sections/method.tex
+[9]) (../korean/sections/implementation.tex [10])
+(../korean/sections/method.tex
 
 Package natbib Warning: Citation `opa2026docs' on page 11 undefined on input li
 ne 7.
@@ -1195,20 +1195,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--30
 
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][]
-[12]) (../korean/sections/results.tex
+[12]) (../korean/sections/results.tex [13]
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
 [14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
-(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 [15]
+(../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
 
 Package natbib Warning: Citation `openbsd79unveil' on page 16 undefined on inpu
 t line 51.
 
 [16] (../korean/sections/results_agent_v2.tex
 (../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
-[17<../shared/figures/fig_ops_heal.pdf>])) (../korean/sections/discussion.tex
-[18]
+[17<../shared/figures/fig_ops_heal.pdf>] [18]))
+(../korean/sections/discussion.tex
 
 Package natbib Warning: Citation `nist2020sp80053r5' on page 19 undefined on in
 put line 7.
@@ -1217,12 +1217,12 @@ put line 7.
 Package natbib Warning: Citation `kent2006sp80092' on page 19 undefined on inpu
 t line 25.
 
-[19] [20]) (../korean/sections/conclusion.tex)) [21] (./main.bbl [22]
+[19] [20]) (../korean/sections/conclusion.tex)) [21] (./main.bbl [22] [23]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[23]
+
 Underfull \hbox (badness 6141) in paragraph at lines 194--200
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
@@ -1273,15 +1273,15 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 )
 (see the transcript file for additional information)
- 1185 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 196 attribute, 58 glue_sp
-ec, 99 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:2,2:20731,3:2450,4:92,5:437,6:152,7:9758,8:123,9:1204,10:38,1
-1:526
-</usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
-pe/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf><
+ 1179 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 194 attribute, 58 glue_sp
+ec, 98 attribute_list, 2 write, 17 pdf_action nodes
+   avail lists: 1:1,2:23578,3:2434,4:93,5:452,6:147,7:9922,8:123,9:1176,10:39,1
+1:510
+</usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/tex
+mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf><
 /usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.otf></tmp/pbea-tex-tre
 e/usr/share/fonts/truetype/nanum/NanumMyeongjoBold.ttf></usr/share/texmf/fonts/
 opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/opentype/public
@@ -1302,7 +1302,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (27 pages, 573505 bytes).
+Output written on main.pdf (27 pages, 574403 bytes).
 Transcript written on main.log.
 
 
@@ -1511,7 +1511,7 @@ LaTeX Font Warning: Font shape `TU/NanumMyeongjo(0)/m/it' undefined
 
 (../korean/body.tex (../korean/sections/introduction.tex [1{/var/lib/texmf/font
 s/map/pdftex/updmap/pdftex.map}]) (../korean/sections/related.tex [2] [3])
-(../korean/sections/model.tex (../shared/figures/threat_model.tex) [4] [5])
+(../korean/sections/model.tex [4] (../shared/figures/threat_model.tex) [5])
 (../korean/sections/design.tex (../shared/figures/architecture.tex) [6]
 [7] [8]) (../korean/sections/security.tex [9])
 (../korean/sections/implementation.tex [10]) (../korean/sections/method.tex
@@ -1536,20 +1536,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 30--30
 
 Underfull \hbox (badness 10000) in alignment at lines 30--30
 [][][][][][][]
-[12]) (../korean/sections/results.tex
+[12]) (../korean/sections/results.tex [13]
 (../../results/206_electronics_hardening/generated/tex/effects_linux.tex)
-[13] (../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
+(../../results/206_electronics_hardening/generated/tex/binding_linux.tex)
 [14] (../../results/206_electronics_hardening/generated/tex/b4_linux.tex)
+[15]
 (../../results/206_electronics_hardening/generated/tex/heal_drift_linux.tex)
-[15] [16] (../korean/sections/results_agent_v2.tex
+[16] (../korean/sections/results_agent_v2.tex
 (../../results/206_electronics_hardening/generated/tex/agent_v2_summary.tex)
-[17<../shared/figures/fig_ops_heal.pdf>])) (../korean/sections/discussion.tex
-[18] [19] [20]) (../korean/sections/conclusion.tex)) [21] (./main.bbl [22]
+[17<../shared/figures/fig_ops_heal.pdf>] [18]))
+(../korean/sections/discussion.tex [19] [20])
+(../korean/sections/conclusion.tex)) [21] (./main.bbl [22] [23]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[23]
+
 Underfull \hbox (badness 6141) in paragraph at lines 194--200
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
@@ -1591,15 +1593,15 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 )
 (see the transcript file for additional information)
- 1185 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 196 attribute, 58 glue_sp
-ec, 99 attribute_list, 2 write, 17 pdf_action nodes
-   avail lists: 1:2,2:20761,3:2498,4:85,5:437,6:166,7:9758,8:123,9:1261,10:36,1
-1:526
-</usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/texmf/fonts/openty
-pe/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf><
+ 1179 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 194 attribute, 58 glue_sp
+ec, 98 attribute_list, 2 write, 17 pdf_action nodes
+   avail lists: 1:1,2:23608,3:2464,4:93,5:452,6:165,7:9914,8:123,9:1232,10:39,1
+1:510
+</usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/share/tex
+mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf><
 /usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.otf></tmp/pbea-tex-tre
 e/usr/share/fonts/truetype/nanum/NanumMyeongjoBold.ttf></usr/share/texmf/fonts/
 opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/opentype/public
@@ -1620,7 +1622,7 @@ e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (27 pages, 577504 bytes).
+Output written on main.pdf (27 pages, 578203 bytes).
 Transcript written on main.log.
 
 
