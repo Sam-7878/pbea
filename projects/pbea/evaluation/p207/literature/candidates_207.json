@@ -163,13 +163,15 @@
   "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
   "expect": "Security and Privacy Controls for Information Systems and Organizations",
   "category": "compliance",
-  "howpublished": "NIST SP 800-53 Rev. 5 supplemental material: Crosswalk 800-53 Rev. 5 to ISO/IEC 27001:2022 (OLIR)",
+  "howpublished": "Spreadsheet, updated 2023-10-12; supplemental material of NIST SP 800-53 Rev. 5",
   "accessed": "2026-12-06",
   "authors_override": [
    "{National Institute of Standards and Technology}"
   ],
-  "title_override": "Crosswalk: NIST SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (OLIR)",
-  "year_override": 2026
+  "title_override": "NIST SP 800-53 Rev. 5 to ISO/IEC 27001:2022 Crosswalk (OLIR)",
+  "year_override": 2023,
+  "entry_type": "misc",
+  "note_local_file": "results/207_prof_review/raw/compliance/sp800-53r5-to-iso-27001-mapping-2022-OLIR-2023-10-12-UPDATED.xlsx (author download 2026-12-06)"
  },
  {
   "key": "microsoft2026stride",

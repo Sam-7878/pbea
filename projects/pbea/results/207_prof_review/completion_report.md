@@ -20,7 +20,7 @@
   - T-race 메시지 100,000개, 재적재 1,036회, 커밋 8,772건, 위반 0.
   - T-flap 160 trial: 재시도 한도만으로는 5초에 교체 중앙값 93.5회(최대 97), token bucket은 7회(최대 7, 상한 8). 대가로 AF 639 → 841. SF 0.
   - T-fuzz: 요청 경로(worker의 검사 순서 그대로), 정책 경로, 상속 해석을 각각 4시간 fuzzing했다. 입력 126,266,747개(요청 98,909,625, 정책 16,980,873, 상속 10,376,249) 가운데 crash, hang, 메모리 초과는 0건이다. corpus는 `raw/selftest/fuzz_corpus.tar.gz`에 보관했다.
-  - 준수: NIST SP 800-53 통제에 CSF 2.0 하위 범주를 공식 informative reference로 붙였다. 회복력 표(SP 800-160 Vol. 2)와 사고 재구성(O2 재분석: B3는 효과 4,371건 중 1,483건(34%)의 정책을 잘못 기록, 회수된 읽기 363건 모두 오기; P는 0건)을 넣었다.
+  - 준수: NIST SP 800-53 통제에 CSF 2.0 하위 범주(공식 informative reference)와 ISO/IEC 27001:2022 항목(NIST 공식 OLIR crosswalk, 2023-10-12판, 저자 다운로드)을 붙였다. crosswalk는 16개 통제 중 11개에 ISO 항목을 제시한다(SC-24, SC-39, SI-7, SI-10, SI-17은 없음). 회복력 표(SP 800-160 Vol. 2)와 사고 재구성(O2 재분석: B3는 효과 4,371건 중 1,483건(34%)의 정책을 잘못 기록, 회수된 읽기 363건 모두 오기; P는 0건)을 넣었다.
   - 데이터 보호는 "회수가 실제로 적용되었는가"로 묶었고, 실험 데이터가 모두 합성이라는 문장을 Method와 Data Availability에 넣었다.
 - **원고 통합(W07)**: 초록 199단어(비교 결과 한 문장 포함), 기여 C5와 RQ5, 키워드에 "post-authorization security". 영문 세 판과 한국어판 모두 빌드했다. 정의되지 않은 참조 0, 넘치는 줄 0(네 판 모두), 내부 용어 0, "오탐 없음" 표현 0. MDPI판 36쪽, preprint판 34쪽, 한국어판 35쪽, 부록 15쪽(기록만).
 - **206 잔여(W08)**: 플랫폼 범위 문장(D14), 207 validator와 음성 fixture 18개, claim–evidence matrix E37–E53, 재현 패키지, release·Zenodo 절차서.
@@ -37,7 +37,7 @@
 | W05 클라우드·LLM 향후 과제 | 완료 | Discussion `sec:future-orchestration`, `followup_orchestration_notes.md` |
 | W06.1 공격자·목표·STRIDE | 완료 | `tab:attackers`, `tab:threats` |
 | W06.2 자체 공격 시험 | T-digest, T-canon, T-race, T-flap, T-super 완료; T-fuzz 완료(발견 0건); T-evid는 205 결과 사용(P2 keyed chain 미실행) | `evaluation/p207/selftest_*.py`, `raw/selftest/` |
-| W06.3 준수 매핑 | 800-53 + CSF 2.0 완료. ISO/IEC 27001:2022 열은 OLIR crosswalk 파일 대기. ISMS-P(선택) 미실행 | `raw/compliance/`, `generated/compliance_csf2.json` |
+| W06.3 준수 매핑 | 800-53 + CSF 2.0 + ISO/IEC 27001:2022(OLIR 직접 crosswalk) 완료. ISMS-P(선택) 미실행 | `raw/compliance/`, `generated/compliance_csf2.json`, `generated/compliance_iso27001.json`, `evaluation/p207/olir_map.py` |
 | W06.4 회복력 표 | 완료 | `tab:resilience` |
 | W06.5 사고 재구성 | 완료(새 측정 없음) | `generated/forensics_o2.json`, `tab:forensics` |
 | W06.6 AI·데이터 보호 서술 | 완료 | Discussion 첫 절, Method, Data Availability |
@@ -56,12 +56,12 @@
 3. **B7 예상과 관측의 차이**: 예상은 `agent`와 `clerk` 모두 격리였지만 `agent`만 격리되었다. D1에서 `clerk`는 치유 전까지 trial당 identity 불일치 거부를 1건만 받아 기준(3건)에 못 미쳤다. matrix에 기록했다.
 4. **B6-block의 예상하지 못한 결과**: D1, D6, O3의 금지된 읽기도 막았고(SF 0), v2를 선언한 D2, D5, O4에서 카탈로그 읽기를 오탐으로 거부했다. 본문 RQ5 절에 막은 경우와 대가를 함께 썼다.
 5. **fuzz 대상 수정(실행 전)**: request 대상이 처음에는 정책 schema를 썼다. worker의 실제 요청 경로(serde_json 파싱 → 크기·깊이 제한 → `pbea205-request.json` → `Request205`)를 따르도록 고쳤고, jsonschema 버전과 기능 집합을 workspace와 같게 맞췄다(0.33.0, default features 끔). 동결 사양의 "strict JSON" 표현은 정책 경로에 해당한다. request 대상은 두 파서를 모두 돌린다(`fuzz_summary.json`의 note).
-6. **OLIR crosswalk**: NIST OLIR API 조회는 자동 권한 판단에서 거부되어 중단했다. 공개 링크 파일만 썼고, 800-53 → ISO 27001:2022 crosswalk는 저자가 브라우저로 내려받아 `raw/compliance/`에 넣어야 한다.
+6. **OLIR crosswalk**: NIST OLIR API 조회는 자동 권한 판단에서 거부되어 중단했다. 800-53 → ISO 27001:2022 crosswalk는 저자가 브라우저로 내려받아 넣었고(2026-12-06), 그 파일로 ISO 열을 채웠다. 기존 참고문헌 항목 `nist2026olir`의 형식 오류(빈 booktitle, 연도)도 파일에 맞게 고쳤다.
 
 ## 4. 남은 일과 저자 결정이 필요한 점
 
 - **저자 결정**: D3–D5(저자, 소속, 연구비, AI 공개 최종 확인), D11 제목(후보 셋은 `decisions_207.md`), D13 사전 문의 발송(초안 `submission/presubmission_inquiry_draft.md`, 244단어).
-- **저자 작업**: OLIR crosswalk 다운로드(받으면 ISO 열을 채움), GitHub push와 release, Zenodo DOI, preprint v1 게시(2027-02-02 전후), Electronics 투고(2027-02-05~10).
+- **저자 작업**: GitHub push와 release, Zenodo DOI(preprint 게시 때 진행하기로 함), preprint v1 게시(2027-02-02 전후), Electronics 투고(2027-02-05~10).
 - **예정**: 2027년 1월 말 문헌 재확인(W08.2), preprint 게시일을 `\PBEAPreprintDate`에 입력, DOI 반영 후 `--final` 빌드.
 - **선택 항목(미실행)**: W03.4 제품 실행(AppArmor·Tetragon 등; WSL2에는 securityfs가 없음), B6 agent 부분집합(GPU), T-evid P2(keyed chain), ISMS-P 대응.
 - **심사 대응 메모**: 심사자가 WSL 밖 Linux 결과를 요구하면 수정 단계에서 대응한다(원고에는 쓰지 않음).

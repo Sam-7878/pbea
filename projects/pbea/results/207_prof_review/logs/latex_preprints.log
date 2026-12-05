@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 08:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 08:49
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1082,7 +1082,7 @@ Underfull \hbox (badness 5741) in paragraph at lines 595--601
  []
 
 
-Underfull \hbox (badness 1838) in paragraph at lines 629--634
+Underfull \hbox (badness 1838) in paragraph at lines 637--642
 []\T1/ptm/m/n/10.95 (+20) Model Con-text Pro-to-col project.  Model Con-text Pr
 o-to-col Spec-i-fi-ca-tion.  Spec-i-fi-ca-tion,
  []
@@ -1100,11 +1100,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 1508AC32DF7196144E910C33D4BD7F7B;11096.
  ) 
 Here is how much of TeX's memory you used:
- 39610 strings out of 469438
- 845295 string characters out of 5468411
- 1007640 words of memory out of 5000000
- 66977 multiletter control sequences out of 15000+600000
- 739093 words of font info for 495 fonts, out of 8000000 for 9000
+ 39628 strings out of 469438
+ 845610 string characters out of 5468411
+ 1010994 words of memory out of 5000000
+ 66991 multiletter control sequences out of 15000+600000
+ 739223 words of font info for 497 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,15n,97p,2081b,912s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
@@ -1115,10 +1115,10 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (34 pages, 274739 bytes).
+Output written on main.pdf (34 pages, 276021 bytes).
 PDF statistics:
- 952 PDF objects out of 1000 (max. 8388607)
- 784 compressed objects within 8 object streams
- 201 named destinations out of 1000 (max. 500000)
+ 957 PDF objects out of 1000 (max. 8388607)
+ 789 compressed objects within 8 object streams
+ 202 named destinations out of 1000 (max. 500000)
  108498 words of extra memory for PDF output out of 128383 (max. 10000000)
 

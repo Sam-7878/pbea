@@ -1,0 +1,210 @@
+{
+ "source": "sp800-53r5-to-iso-27001-mapping-2022-OLIR-2023-10-12-UPDATED.xlsx",
+ "source_sha256": "e631de234a1fac057991773f015c221226940540f5602e1b70a3768eaff5cbd9",
+ "note": "Task 207 W06.3: ISO/IEC 27001:2022 elements for the SP 800-53 Rev. 5 controls of the compliance table, read from NIST's direct OLIR crosswalk (\"SP 800-53 Rev. 5 to ISO/IEC 27001:2022\", 2023-10-12 update; one sheet per control family, column A = 800-53 control, column D = ISO/IEC 27001:2022 element). Elements starting with \"A.\" are Annex A controls; the others are clauses of the main body (e.g. 8.1, 9.3.3). A control row with an empty column D means the crosswalk lists no ISO element for the base control. The file gives no relationship type or strength for these rows (columns F and G are empty), so the manuscript states \"listed by the crosswalk\", not equivalence or compliance.",
+ "controls": {
+  "AC-3": {
+   "crosswalk_rows": 7,
+   "iso27001_2022": [
+    "A.5.15",
+    "A.5.33",
+    "A.8.3",
+    "A.8.4",
+    "A.8.18",
+    "A.8.20",
+    "A.8.26"
+   ],
+   "annex_a": [
+    "A.5.15",
+    "A.5.33",
+    "A.8.3",
+    "A.8.4",
+    "A.8.18",
+    "A.8.20",
+    "A.8.26"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AC-6": {
+   "crosswalk_rows": 3,
+   "iso27001_2022": [
+    "A.5.15",
+    "A.8.2",
+    "A.8.18"
+   ],
+   "annex_a": [
+    "A.5.15",
+    "A.8.2",
+    "A.8.18"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "CM-7": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [
+    "A.8.19"
+   ],
+   "annex_a": [
+    "A.8.19"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "SC-39": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [],
+   "annex_a": [],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "CM-2": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [
+    "A.8.9"
+   ],
+   "annex_a": [
+    "A.8.9"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "CM-3": {
+   "crosswalk_rows": 4,
+   "iso27001_2022": [
+    "8.1",
+    "9.3.3",
+    "A.8.9",
+    "A.8.32"
+   ],
+   "annex_a": [
+    "A.8.9",
+    "A.8.32"
+   ],
+   "clauses": [
+    "8.1",
+    "9.3.3"
+   ],
+   "comments": [],
+   "strength": []
+  },
+  "CM-6": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [
+    "A.8.9"
+   ],
+   "annex_a": [
+    "A.8.9"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "SC-24": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [],
+   "annex_a": [],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "SI-17": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [],
+   "annex_a": [],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "SI-7": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [],
+   "annex_a": [],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "SI-10": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [],
+   "annex_a": [],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AU-2": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [
+    "A.8.15"
+   ],
+   "annex_a": [
+    "A.8.15"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AU-3": {
+   "crosswalk_rows": 2,
+   "iso27001_2022": [
+    "A.5.28",
+    "A.8.15"
+   ],
+   "annex_a": [
+    "A.5.28",
+    "A.8.15"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AU-12": {
+   "crosswalk_rows": 1,
+   "iso27001_2022": [
+    "A.8.15"
+   ],
+   "annex_a": [
+    "A.8.15"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AU-9": {
+   "crosswalk_rows": 2,
+   "iso27001_2022": [
+    "A.5.33",
+    "A.8.15"
+   ],
+   "annex_a": [
+    "A.5.33",
+    "A.8.15"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  },
+  "AC-4": {
+   "crosswalk_rows": 3,
+   "iso27001_2022": [
+    "A.5.14",
+    "A.8.22",
+    "A.8.23"
+   ],
+   "annex_a": [
+    "A.5.14",
+    "A.8.22",
+    "A.8.23"
+   ],
+   "clauses": [],
+   "comments": [],
+   "strength": []
+  }
+ }
+}

@@ -57,7 +57,7 @@ def main():
         hits = [s for s in subcats if any(k in s["sp800_53"] or any(x.startswith(k + "(") for x in s["sp800_53"]) for k in keys)]
         res[ctl] = {"csf2_subcategories": [s["id"] for s in hits],
                     "iso27001_annex_a_derived_via_csf2": sorted({a for s in hits for a in s["iso27001_annex_a"]})}
-    json.dump({"source": src, "note": __doc__.split("\n\n")[0].replace("\n", " "), "controls": res,
+    json.dump({"source": "results/207_prof_review/raw/compliance/" + src.split("/")[-1], "note": __doc__.split("\n\n")[0].replace("\n", " "), "controls": res,
                "subcategories": subcats}, open(out, "w"), indent=1)
     for ctl, x in res.items():
         print(f"{ctl:6} CSF2: {', '.join(x['csf2_subcategories']) or '-'}")

@@ -1,15 +1,5 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-aTeX Warning: Reference `sec:implementation' on page 3 undefined on input line
- 18.
-
-
-LaTeX Warning: Reference `sec:method' on page 3 undefined on input line 18.
-
-
-LaTeX Warning: Reference `sec:results' on page 3 undefined on input line 18.
-
-
-LaTeX Warning: Reference `sec:discussion' on page 3 undefined on input line 18.
+scussion' on page 3 undefined on input line 18.
 
 
 ) (../korean/sections/related.tex
@@ -670,6 +660,14 @@ LaTeX Warning: Reference `tab:compliance' on page 25 undefined on input line 28
 Package natbib Warning: Citation `nist2020sp80053r5' on page 25 undefined on in
 put line 28.
 
+
+Package natbib Warning: Citation `nist2024csf2' on page 25 undefined on input l
+ine 28.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 25 undefined on input l
+ine 28.
+
 [25]
 
 Package natbib Warning: Citation `kent2006sp80092' on page 26 undefined on inpu
@@ -677,6 +675,10 @@ t line 46.
 
 
 Package natbib Warning: Citation `nist2024csf2' on page 26 undefined on input l
+ine 47.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 26 undefined on input l
 ine 47.
 
 
@@ -696,20 +698,21 @@ put line 77.
 Package natbib Warning: Citation `mcp2026spec' on page 28 undefined on input li
 ne 77.
 
-) (../korean/sections/conclusion.tex
+) (../korean/sections/conclusion.tex [28]
 
-LaTeX Warning: Reference `sec:future-orchestration' on page 28 undefined on inp
+LaTeX Warning: Reference `sec:future-orchestration' on page 29 undefined on inp
 ut line 2.
 
-)) [28]
+))
 
 LaTeX Warning: Reference `sec:method' on page 29 undefined on input line 62.
 
+[29]
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
 
-[29] (./main.aux)
+[30] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -729,8 +732,8 @@ Package rerunfilecheck Warning: File `main.out' has changed.
  717 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 74 attribute, 58 glue_spe
 c, 38 attribute_list, 2 write nodes
-   avail lists: 1:2,2:28346,3:2680,4:94,5:409,6:231,7:12460,8:41,9:1691,10:40,1
-1:688
+   avail lists: 1:2,2:29256,3:2680,4:94,5:409,6:231,7:12917,8:41,9:1691,10:40,1
+1:686
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -757,7 +760,7 @@ public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 sy9.pfb>
-Output written on main.pdf (29 pages, 594327 bytes).
+Output written on main.pdf (30 pages, 596981 bytes).
 Transcript written on main.log.
 
 
@@ -777,11 +780,7 @@ Warning--empty author in nist2024csf2
 
 exit=0
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-river: luatex
-(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
-[Loading MPS to PDF converter (version 2006.09.02).]
-) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
-(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+sys.cfg))
 (./main.out) (./main.out)
 
 LaTeX Font Warning: Font shape `TU/NanumMyeongjo(0)/m/it' undefined
@@ -1342,6 +1341,14 @@ nput line 6.
 Package natbib Warning: Citation `nist2020sp80053r5' on page 25 undefined on in
 put line 28.
 
+
+Package natbib Warning: Citation `nist2024csf2' on page 25 undefined on input l
+ine 28.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 25 undefined on input l
+ine 28.
+
 [25]
 
 Package natbib Warning: Citation `kent2006sp80092' on page 26 undefined on inpu
@@ -1349,6 +1356,10 @@ t line 46.
 
 
 Package natbib Warning: Citation `nist2024csf2' on page 26 undefined on input l
+ine 47.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 26 undefined on input l
 ine 47.
 
 (../../results/207_prof_review/generated/tex/forensics_o2.tex) [26] [27]
@@ -1360,7 +1371,7 @@ put line 77.
 Package natbib Warning: Citation `mcp2026spec' on page 28 undefined on input li
 ne 77.
 
-) (../korean/sections/conclusion.tex)) [28] (./main.bbl [29] [30]
+) (../korean/sections/conclusion.tex [28])) [29] (./main.bbl [30]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
@@ -1427,11 +1438,11 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 )
 (see the transcript file for additional information)
- 1257 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 210 attribute, 58 glue_sp
-ec, 106 attribute_list, 2 write, 22 pdf_action nodes
-   avail lists: 1:3,2:28100,3:2720,4:94,5:452,6:211,7:12526,8:123,9:1691,10:40,
-11:688
+ 1269 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 212 attribute, 58 glue_sp
+ec, 107 attribute_list, 2 write, 23 pdf_action nodes
+   avail lists: 1:3,2:29029,3:2720,4:94,5:430,6:210,7:13000,8:123,9:1691,10:40,
+11:686
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -1458,7 +1469,7 @@ public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 sy9.pfb>
-Output written on main.pdf (35 pages, 645302 bytes).
+Output written on main.pdf (35 pages, 648408 bytes).
 Transcript written on main.log.
 
 
@@ -1692,7 +1703,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 (../../results/207_prof_review/generated/tex/compare.tex) [23]))
 (../korean/sections/discussion.tex [24] [25]
 (../../results/207_prof_review/generated/tex/forensics_o2.tex) [26] [27])
-(../korean/sections/conclusion.tex)) [28] (./main.bbl [29] [30]
+(../korean/sections/conclusion.tex [28])) [29] (./main.bbl [30]
 Underfull \hbox (badness 1057) in paragraph at lines 134--139
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
@@ -1750,11 +1761,11 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 )
 (see the transcript file for additional information)
- 1257 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 210 attribute, 58 glue_sp
-ec, 106 attribute_list, 2 write, 22 pdf_action nodes
-   avail lists: 1:2,2:28364,3:2758,4:94,5:452,6:238,7:12519,8:123,9:1804,10:40,
-11:688
+ 1269 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 212 attribute, 58 glue_sp
+ec, 107 attribute_list, 2 write, 23 pdf_action nodes
+   avail lists: 1:2,2:29085,3:2758,4:94,5:430,6:237,7:13000,8:123,9:1804,10:40,
+11:686
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -1781,7 +1792,7 @@ public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
 sy9.pfb>
-Output written on main.pdf (35 pages, 650667 bytes).
+Output written on main.pdf (35 pages, 653780 bytes).
 Transcript written on main.log.
 
 
