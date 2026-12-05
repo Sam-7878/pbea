@@ -1,0 +1,58 @@
+{
+ "test": "T-fuzz",
+ "source_commit": "b8a8949cc5df68ec668db1e5db8cfed41610e3ca",
+ "versions": {
+  "cargo_fuzz": "cargo-fuzz 0.13.2",
+  "rustc_nightly": "rustc 1.102.0-nightly (61893d563 2026-12-04)"
+ },
+ "build_seconds": 2.9,
+ "max_total_time": 14400,
+ "targets": [
+  {
+   "name": "request_parser",
+   "exit_code": 0,
+   "seconds": 14424.2,
+   "fuzzer_seconds": 14405,
+   "executions": 98909625,
+   "crashes": 0,
+   "timeouts": 0,
+   "ooms": 0,
+   "artifacts": [],
+   "corpus_files": 2766,
+   "corpus_bytes": 703850,
+   "peak_rss_mb": 706,
+   "command": "cargo +nightly fuzz run -O request_parser corpus/request_parser seeds/request_parser -- -max_total_time=14400 -timeout=10 -rss_limit_mb=2048 -print_final_stats=1"
+  },
+  {
+   "name": "policy_parser",
+   "exit_code": 0,
+   "seconds": 14426.5,
+   "fuzzer_seconds": 14406,
+   "executions": 16980873,
+   "crashes": 0,
+   "timeouts": 0,
+   "ooms": 0,
+   "artifacts": [],
+   "corpus_files": 2578,
+   "corpus_bytes": 1980653,
+   "peak_rss_mb": 608,
+   "command": "cargo +nightly fuzz run -O policy_parser corpus/policy_parser seeds/policy_parser -- -max_total_time=14400 -timeout=10 -rss_limit_mb=2048 -print_final_stats=1"
+  },
+  {
+   "name": "inheritance",
+   "exit_code": 0,
+   "seconds": 14430.6,
+   "fuzzer_seconds": 14405,
+   "executions": 10376249,
+   "crashes": 0,
+   "timeouts": 0,
+   "ooms": 0,
+   "artifacts": [],
+   "corpus_files": 2544,
+   "corpus_bytes": 3359850,
+   "peak_rss_mb": 573,
+   "command": "cargo +nightly fuzz run -O inheritance corpus/inheritance seeds/inheritance -- -max_total_time=14400 -timeout=10 -rss_limit_mb=2048 -print_final_stats=1"
+  }
+ ],
+ "note": "the worker parses requests with serde_json (not the strict policy parser); the request target runs both parsers and then the worker's request checks in order (see the target's header)"
+}

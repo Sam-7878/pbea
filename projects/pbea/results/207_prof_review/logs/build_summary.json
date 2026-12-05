@@ -1,0 +1,74 @@
+{
+ "supplement": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 0,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 0,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 15
+ },
+ "preprints": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 14,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 5,
+  "rerun_needed": true,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 34
+ },
+ "mdpi_electronics": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 3,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 3,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 36
+ },
+ "korean": {
+  "overfull_hbox": 0,
+  "underfull_hbox": 13,
+  "undefined_references": 0,
+  "undefined_citations": 0,
+  "missing_values": [],
+  "author_todo_rendered": null,
+  "bibtex_warnings": 5,
+  "rerun_needed": false,
+  "exit_codes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "built": true,
+  "pages": 35
+ }
+}

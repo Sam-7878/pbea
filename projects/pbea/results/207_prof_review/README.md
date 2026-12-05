@@ -10,7 +10,7 @@ Claims and their evidence: [claim_evidence_matrix.md](claim_evidence_matrix.md) 
 | `logs/start_state.txt` | HEAD, toolchain, platform at start |
 | `logs/` | build logs and `build_summary.json` |
 | `raw/baselines/linux/` | B3, B5f, B5t, B6, B7, P, P-heal, P-plan: drift scenarios A1, A2, D1–D6, C1 × 13 modes × 30 and O1–O4 × 13 × 20 (`drift.jsonl.gz`, `ops.jsonl.gz`, meta, logs); B6 profile and its training rows |
-| `raw/selftest/` | T-canon logs (attempt 1 kept), T-race summary and log, T-flap (`flap.jsonl`; attempt 1 with the transition plane kept), T-fuzz logs and `fuzz_summary.json` |
+| `raw/selftest/` | T-canon logs (attempt 1 kept), T-race summary and log, T-flap (`flap.jsonl`; attempt 1 with the transition plane kept), T-fuzz logs (`fuzz_*.log.gz`), corpus (`fuzz_corpus.tar.gz`), and `fuzz_summary.json` |
 | `raw/compliance/` | public NIST sources: CSF 2.0 informative references, CSF 1.1 → 800-53 mapping, SP 800-160 Vol. 2 Rev. 1 |
 | `literature/` | verified bibliography and check records for the new related work |
 | `generated/` | `baselines_{drift,ops}.json`, `forensics_o2.json`, `compliance_csf2.json`, `tex/` (tables and `numbers_207.tex`; the 206 tables are copied unchanged) |
