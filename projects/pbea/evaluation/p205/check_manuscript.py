@@ -47,6 +47,38 @@ def plain(tex: str, vals) -> str:
     return re.sub(r"\s+", " ", tex).strip()
 
 
+GUIDE = re.compile(r"better|should be|Read |read as|Example|means |mean |Counts are", re.S)
+FORBIDDEN_CLAIMS = [r"no false positives?", r"zero false positives?", r"\bno FPs?\b", r"오탐이 없"]
+TABLE_ENVS = ("PBEAtable", "PBEAwidetable")
+
+
+def included(main_body: pathlib.Path, dirs: dict) -> list[pathlib.Path]:
+    """Files reached from a body.tex through \\input{\\SectionDir/...} or \\input{\\SharedDir/...}."""
+    out, todo = [], [main_body]
+    while todo:
+        f = todo.pop(0)
+        if not f.exists() or f in out:
+            continue
+        out.append(f)
+        for macro, name in re.findall(r"\\input\{\\(SectionDir|SharedDir)/([^}]+)\}", re.sub(r"(?m)%.*$", "", f.read_text())):
+            todo.append(dirs[macro] / (name if name.endswith(".tex") else name + ".tex"))
+    return out
+
+
+def table_guides(files) -> dict:
+    """W04: every table float needs a reading guide (direction, example, or how to read a row)."""
+    seen, missing = 0, []
+    for f in files:
+        t = f.read_text()
+        for env in TABLE_ENVS:
+            for m in re.finditer(r"\\begin\{" + env + r"\}(.*?)\\end\{" + env + r"\}", t, re.S):
+                seen += 1
+                lab = re.search(r"\\label\{([^}]+)\}", m.group(1))
+                if not GUIDE.search(m.group(1)):
+                    missing.append(f"{f.name}:{lab.group(1) if lab else '?'}")
+    return {"tables": seen, "missing": missing}
+
+
 def body_text(files):
     out = []
     for f in files:
@@ -74,6 +106,13 @@ def main():
     old_body = old[old.find(r"\begin{document}"):]
     hedge = lambda t: {h: len(re.findall(h, plain(t, vals), re.I)) for h in HEDGES}
     rep = {k: len(re.findall(p, plain(body, vals), re.I)) for k, p in LIMIT_PHRASES.items()}
+    sh = PAPER / "shared"
+    en_files = included(sh / "body.tex", {"SectionDir": sh / "sections", "SharedDir": sh})
+    sup_files = included(sh / "supplement/body.tex", {"SectionDir": sh / "sections", "SharedDir": sh})
+    ko_files = included(PAPER / "korean/body.tex", {"SectionDir": PAPER / "korean/sections", "SharedDir": sh})
+    guides = table_guides(en_files + sup_files)
+    all_editions = body_text(en_files + sup_files + ko_files) + front + (PAPER / "korean/frontmatter_ko.tex").read_text()
+    forbidden = [p for p in FORBIDDEN_CLAIMS if re.search(p, plain(all_editions, vals), re.I)]
     build = json.loads((RES / "logs/build_summary.json").read_text()) if (RES / "logs/build_summary.json").exists() else {}
     words_new, words_old = len(plain(body, vals).split()), len(plain(old_body, {}).split())
     hn, ho = hedge(body), hedge(old_body)
@@ -89,6 +128,9 @@ def main():
         "hedges_204": ho, "hedges_204_per_1000_words": round(1000 * sum(ho.values()) / max(words_old, 1), 1),
         "words_body_new": words_new, "words_body_204": words_old,
         "limitation_phrase_repeats": rep, "limitation_repeats_ok": all(v <= 3 for v in rep.values()),
+        "table_guides": guides, "table_guides_ok": not guides["missing"],
+        "forbidden_claims_found": forbidden,
+        "missing_value_macros_all_editions": sorted({k for k in re.findall(r"\\V\{([^}]+)\}", all_editions) if k not in vals}),
         "numeric_literals_for_review": literals,
         "build": build,
     }

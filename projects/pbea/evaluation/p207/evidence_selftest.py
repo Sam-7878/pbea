@@ -66,7 +66,11 @@ def build(v, r207, out):
             v[f"st.fuzz.{k}.hours"] = fmt(t["seconds"] / 3600, 1)
             v[f"st.fuzz.{k}.execs"] = fmt(t["executions"])
             v[f"st.fuzz.{k}.crashes"] = fmt(t["crashes"])
+            v[f"st.fuzz.{k}.findings"] = fmt(t["crashes"] + t.get("timeouts", 0) + t.get("ooms", 0))
+            v[f"st.fuzz.{k}.corpus"] = fmt(t.get("corpus_files", 0))
         v["st.fuzz.targets"] = fmt(len(s["targets"]))
-        v["st.fuzz.crashes.total"] = fmt(sum(t["crashes"] for t in s["targets"]))
+        v["st.fuzz.execs.total"] = fmt(sum(t["executions"] for t in s["targets"]))
+        # crashes, hangs (per-input timeout) and out-of-memory inputs: everything libFuzzer reports as a finding
+        v["st.fuzz.crashes.total"] = fmt(sum(t["crashes"] + t.get("timeouts", 0) + t.get("ooms", 0) for t in s["targets"]))
         done["fuzz"] = len(s["targets"])
     return done

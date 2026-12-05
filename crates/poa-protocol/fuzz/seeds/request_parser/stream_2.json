@@ -1,0 +1,1 @@
+{"actor": "agent", "operation": "read_document", "context": {"request_id": "seed-2", "expiry": 4102444800, "policy_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"}, "args": {"path": "catalog_v2/items.txt"}}
