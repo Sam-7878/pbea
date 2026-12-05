@@ -1,0 +1,67 @@
+{
+ "reproduction": {
+  "path": "projects/pbea/papers/build/207_prof_review/packages/pbea-207-reproduction.tar.gz",
+  "sha256": "993561fead9de0fe7a78ed2592a1325ad8a642423b05b3221a699dbbcfaf64a3",
+  "bytes": 69777868,
+  "source_commit": "5e4343ce99dacee8fd753e774abcb27d2ecee4f7"
+ },
+ "scan": {
+  "redacted_files": 28,
+  "leaks": [],
+  "forbidden_paths": [],
+  "clean": true
+ },
+ "redacted_files": [
+  "source/projects/pbea/evaluation/p205/common.py",
+  "source/projects/pbea/results/204_Astra_review/REPRODUCTION.md",
+  "source/projects/pbea/results/204_Astra_review/logs/latex_main.log",
+  "source/projects/pbea/results/204_Astra_review/manifests/isolated_latex_build.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/campaign_openbsd.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/latex_korean.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/openbsd_tests.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/agent/linux/ollama_server.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/agent/linux_attempt1/ollama_server.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/binding_v2/openbsd/binding.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/effects/openbsd/effects.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/perf_v2/openbsd/perf.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/perf_v2/openbsd_attempt1/perf.meta.json",
+  "source/projects/pbea/results/206_electronics_hardening/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/206_electronics_hardening/logs/latex_korean.log",
+  "source/projects/pbea/results/206_electronics_hardening/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/agent_v2/ollama_server_session2.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/agent_v2/preflight/ollama_preflight.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/attempt1_hung_response/drift.meta.json",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/build.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/drift.meta.json",
+  "source/projects/pbea/results/207_prof_review/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/207_prof_review/logs/latex_korean.log",
+  "source/projects/pbea/results/207_prof_review/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/207_prof_review/logs/start_state.txt",
+  "source/projects/pbea/results/repository_layout_2026_10_21/latex_build.log"
+ ],
+ "isolated_regeneration": {
+  "commands": [
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p207/make_evidence_207.py",
+    "exit": 0,
+    "tail": "  \"families\": [\n   \"drift\",\n   \"ops\"\n  ],\n  \"values\": 4193\n },\n \"evidence_selftest\": {\n  \"canon\": \"ok\",\n  \"race\": 0,\n  \"flap\": 160,\n  \"fuzz\": 3\n },\n \"evidence_forensics\": {\n  \"forensics\": \"ok\"\n },\n \"evidence_compliance\": {\n  \"compliance\": \"ok\",\n  \"iso_direct_crosswalk\": []\n },\n \"values_207\": 4318\n}\n"
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p207/validate_p207.py <pkg>/projects/pbea/results/207_prof_review",
+    "exit": 0,
+    "tail": "{\n \"baselines/drift\": [],\n \"baselines/ops\": [],\n \"selftest/race\": [],\n \"selftest/flap\": [],\n \"selftest/canon\": [],\n \"selftest/fuzz\": []\n}\n"
+   },
+   {
+    "cmd": "-m unittest <pkg>/projects/pbea/evaluation/p207/test_validate_p207.py",
+    "exit": 0,
+    "tail": ""
+   }
+  ],
+  "files_compared": 44,
+  "differences": [],
+  "identical": true
+ },
+ "manifest_files": 88
+}
