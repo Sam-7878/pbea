@@ -1,0 +1,265 @@
+[
+ {
+  "key": "forrest1996sense",
+  "status": "verified",
+  "source": "doi",
+  "expect": "A sense of self for Unix processes",
+  "category": "detection",
+  "metadata": {
+   "title": "A sense of self for Unix processes",
+   "authors": [
+    "Forrest, S.",
+    "Hofmeyr, S.A.",
+    "Somayaji, A.",
+    "Longstaff, T.A."
+   ],
+   "year": null,
+   "container": "Proceedings 1996 IEEE Symposium on Security and Privacy",
+   "volume": null,
+   "issue": null,
+   "pages": "120-128",
+   "publisher": "IEEE Comput. Soc. Press",
+   "type": "proceedings-article",
+   "doi": "10.1109/secpri.1996.502675",
+   "url": "https://doi.org/10.1109/secpri.1996.502675"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "hofmeyr1998syscalls",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Intrusion detection using sequences of system calls",
+  "category": "detection",
+  "metadata": {
+   "title": "Intrusion detection using sequences of system calls",
+   "authors": [
+    "Hofmeyr, Steven A.",
+    "Forrest, Stephanie",
+    "Somayaji, Anil"
+   ],
+   "year": 1998,
+   "container": "Journal of Computer Security",
+   "volume": "6",
+   "issue": "3",
+   "pages": "151-180",
+   "publisher": "SAGE Publications",
+   "type": "journal-article",
+   "doi": "10.3233/jcs-980109",
+   "url": "https://doi.org/10.3233/jcs-980109"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "wright2003lsm",
+  "status": "verified",
+  "source": "doi",
+  "expect": "Linux security modules: general security support for the linux kernel",
+  "category": "mac",
+  "metadata": {
+   "title": "Linux security modules: general security support for the linux kernel",
+   "authors": [
+    "Wright, C.",
+    "Cowan, C.",
+    "Morris, J.",
+    "Smalley, S.",
+    "Kroah-Hartman, G."
+   ],
+   "year": null,
+   "container": "Foundations of Intrusion Tolerant Systems, 2003 [Organically Assured and Survivable Information Systems]",
+   "volume": null,
+   "issue": null,
+   "pages": "213-226",
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "doi": "10.1109/fits.2003.1264934",
+   "url": "https://doi.org/10.1109/fits.2003.1264934"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "loscocco2001selinux",
+  "status": "verified",
+  "source": "page",
+  "expect": "Integrating Flexible Support for Security Policies into the Linux Operating System",
+  "category": "mac",
+  "metadata": {
+   "title": "2001 FREENIX Track Technical Program - Abstract",
+   "h1": "",
+   "url": "https://www.usenix.org/legacy/publications/library/proceedings/usenix01/freenix01/loscocco.html"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "apparmor2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "AppArmor",
+  "category": "mac",
+  "metadata": {
+   "title": "AppArmor — The Linux Kernel  documentation",
+   "h1": "The Linux Kernel",
+   "url": "https://docs.kernel.org/admin-guide/LSM/apparmor.html"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "bpflsm2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "LSM BPF Programs",
+  "category": "mac",
+  "metadata": {
+   "title": "LSM BPF Programs — The Linux Kernel  documentation",
+   "h1": "The Linux Kernel",
+   "url": "https://docs.kernel.org/bpf/prog_lsm.html"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "tetragon2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Tetragon",
+  "category": "ebpf",
+  "metadata": {
+   "title": "Welcome to Tetragon documentation | Tetragon - eBPF-based Security Observability and Runtime Enforcement",
+   "h1": "Welcome to Tetragon documentation",
+   "url": "https://tetragon.io/docs/"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "kubearmor2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "KubeArmor",
+  "category": "ebpf",
+  "metadata": {
+   "title": "KubeArmor",
+   "h1": "KubeArmor",
+   "url": "https://docs.kubearmor.io/kubearmor"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "falco2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Falco",
+  "category": "detection",
+  "metadata": {
+   "title": "The Falco Project | Falco",
+   "h1": "The Falco Project",
+   "url": "https://falco.org/docs/"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "argocd2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Argo CD",
+  "category": "gitops",
+  "metadata": {
+   "title": "Argo CD - Declarative GitOps CD for Kubernetes",
+   "h1": "Overview¶",
+   "url": "https://argo-cd.readthedocs.io/en/stable/"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "flux2026docs",
+  "status": "verified",
+  "source": "page",
+  "expect": "Flux",
+  "category": "gitops",
+  "metadata": {
+   "title": "Flux Documentation | Flux",
+   "h1": "Flux Documentation",
+   "url": "https://fluxcd.io/flux/"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "opengitops2026",
+  "status": "verified",
+  "source": "page",
+  "expect": "OpenGitOps",
+  "category": "gitops",
+  "metadata": {
+   "title": "Home | OpenGitOps",
+   "h1": "What is OpenGitOps?",
+   "url": "https://opengitops.dev/"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "nist2024csf2",
+  "status": "verified",
+  "source": "doi",
+  "expect": "The NIST Cybersecurity Framework (CSF) 2.0",
+  "category": "compliance",
+  "metadata": {
+   "title": "The NIST Cybersecurity Framework (CSF) 2.0",
+   "authors": [
+    ""
+   ],
+   "year": 2024,
+   "container": "National Institute of Standards and Technology",
+   "volume": null,
+   "issue": null,
+   "pages": null,
+   "publisher": "National Institute of Standards and Technology",
+   "type": "report",
+   "doi": "10.6028/nist.cswp.29",
+   "url": "https://doi.org/10.6028/nist.cswp.29"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "nist2026olir",
+  "status": "verified",
+  "source": "page",
+  "expect": "Security and Privacy Controls for Information Systems and Organizations",
+  "category": "compliance",
+  "metadata": {
+   "title": "SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations | CSRC",
+   "h1": "Security and Privacy Controls for Information Systems and Organizations",
+   "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+   "citation_title": "Security and Privacy Controls for Information Systems and Organizations",
+   "authors": [
+    "Force, Joint Task"
+   ],
+   "year": 2020,
+   "container": ""
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "microsoft2026stride",
+  "status": "verified",
+  "source": "page",
+  "expect": "STRIDE",
+  "category": "threat",
+  "metadata": {
+   "title": "Threats - Microsoft Threat Modeling Tool - Azure | Microsoft Learn",
+   "h1": "Microsoft Threat Modeling Tool threats",
+   "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats"
+  },
+  "checked": "2026-12-06"
+ },
+ {
+  "key": "mcp2026spec",
+  "status": "verified",
+  "source": "page",
+  "expect": "Model Context Protocol",
+  "category": "agents",
+  "metadata": {
+   "title": "Specification - Model Context Protocol",
+   "h1": "Specification",
+   "url": "https://modelcontextprotocol.io/specification/2025-06-18"
+  },
+  "checked": "2026-12-06"
+ }
+]

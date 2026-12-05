@@ -1,0 +1,2609 @@
+{
+ "source": "results/207_prof_review/raw/compliance/csf2_core_informative_references.xlsx",
+ "note": "Task 207 W06.3: map the SP 800-53 Rev. 5 controls of the compliance table to NIST CSF 2.0 subcategories using only NIST's published informative references (CSF 2.0 core download, 'SP 800-53 Rev 5.2.0' entries). ISO/IEC 27001:2022 Annex A controls listed for the same subcategories are recorded as a *derived* relationship (through CSF 2.0), which NIST does not present as equivalence and which is not the direct 800-53-to-ISO crosswalk.",
+ "controls": {
+  "AC-3": {
+   "csf2_subcategories": [
+    "PR.AA-05",
+    "PR.DS-10",
+    "PR.IR-01"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.1",
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.17",
+    "8.18",
+    "8.2",
+    "8.20",
+    "8.21",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4",
+    "8.5"
+   ]
+  },
+  "AC-6": {
+   "csf2_subcategories": [
+    "PR.AA-05"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.1",
+    "5.14",
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "5.3",
+    "8.18",
+    "8.2",
+    "8.3",
+    "8.5"
+   ]
+  },
+  "CM-7": {
+   "csf2_subcategories": [
+    "PR.PS-01",
+    "PR.PS-03",
+    "PR.PS-05"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.9",
+    "8.19",
+    "8.9"
+   ]
+  },
+  "SC-39": {
+   "csf2_subcategories": [
+    "PR.DS-01",
+    "PR.DS-10",
+    "PR.PS-03",
+    "PR.IR-03"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.1",
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.29",
+    "5.3",
+    "5.9",
+    "6.1",
+    "6.2",
+    "6.5",
+    "7.10",
+    "7.7",
+    "8.14",
+    "8.17",
+    "8.19",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4",
+    "8.7",
+    "8.8"
+   ]
+  },
+  "CM-2": {
+   "csf2_subcategories": [
+    "PR.PS-01"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "8.9"
+   ]
+  },
+  "CM-3": {
+   "csf2_subcategories": [
+    "ID.RA-07",
+    "PR.PS-01",
+    "DE.CM-01",
+    "DE.CM-09"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "8.16",
+    "8.32",
+    "8.9"
+   ]
+  },
+  "CM-6": {
+   "csf2_subcategories": [
+    "PR.PS-01",
+    "DE.CM-09"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "8.16",
+    "8.9"
+   ]
+  },
+  "SC-24": {
+   "csf2_subcategories": [
+    "PR.DS-10",
+    "PR.IR-03"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.29",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.14",
+    "8.17",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  },
+  "SI-17": {
+   "csf2_subcategories": [],
+   "iso27001_annex_a_derived_via_csf2": []
+  },
+  "SI-7": {
+   "csf2_subcategories": [
+    "ID.RA-09",
+    "PR.DS-01",
+    "PR.DS-02",
+    "PR.DS-10",
+    "PR.PS-02",
+    "DE.CM-09"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.1",
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.19",
+    "5.20",
+    "5.22",
+    "5.3",
+    "5.9",
+    "6.1",
+    "6.2",
+    "6.5",
+    "7.10",
+    "7.7",
+    "8.16",
+    "8.17",
+    "8.19",
+    "8.2",
+    "8.20",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4",
+    "8.7",
+    "8.8"
+   ]
+  },
+  "SI-10": {
+   "csf2_subcategories": [
+    "PR.DS-10"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.17",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  },
+  "AU-2": {
+   "csf2_subcategories": [
+    "PR.PS-04"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "8.15",
+    "8.17"
+   ]
+  },
+  "AU-3": {
+   "csf2_subcategories": [
+    "PR.PS-04"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "8.15",
+    "8.17"
+   ]
+  },
+  "AU-12": {
+   "csf2_subcategories": [
+    "PR.PS-04",
+    "DE.CM-01",
+    "DE.CM-03",
+    "DE.CM-09"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "7.4",
+    "8.15",
+    "8.16",
+    "8.17"
+   ]
+  },
+  "AU-9": {
+   "csf2_subcategories": [
+    "PR.DS-10"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.17",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  },
+  "AC-4": {
+   "csf2_subcategories": [
+    "ID.AM-03",
+    "PR.DS-10",
+    "PR.IR-01",
+    "DE.CM-09"
+   ],
+   "iso27001_annex_a_derived_via_csf2": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.16",
+    "8.17",
+    "8.2",
+    "8.20",
+    "8.21",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  }
+ },
+ "subcategories": [
+  {
+   "id": "GV.OC-01",
+   "text": "The organizational mission is understood and informs cybersecurity risk management",
+   "sp800_53": [
+    "PM-11"
+   ],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "GV.OC-02",
+   "text": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are understood and considered",
+   "sp800_53": [
+    "PM-09",
+    "PM-18",
+    "PM-30",
+    "SR-03",
+    "SR-05",
+    "SR-06",
+    "SR-08"
+   ],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "GV.OC-03",
+   "text": "Legal, regulatory, and contractual requirements regarding cybersecurity - including privacy and civil liberties obligations - are understood and managed",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CM-01",
+    "CP-01",
+    "IA-01",
+    "IR-01",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PM-01",
+    "PM-28",
+    "PS-01",
+    "PT",
+    "PT-01",
+    "RA-01",
+    "SA-01",
+    "SC-01",
+    "SI-01",
+    "SR-01"
+   ],
+   "iso27001_annex_a": [
+    "5.20",
+    "5.31"
+   ]
+  },
+  {
+   "id": "GV.OC-04",
+   "text": "Critical objectives, capabilities, and services that external stakeholders depend on or expect from the organization are understood and communicated",
+   "sp800_53": [
+    "CP-02(08)",
+    "PM-08",
+    "PM-11",
+    "PM-30(01)",
+    "RA-09"
+   ],
+   "iso27001_annex_a": [
+    "5.20",
+    "5.31"
+   ]
+  },
+  {
+   "id": "GV.OC-05",
+   "text": "Outcomes, capabilities, and services that the organization depends on are understood and communicated",
+   "sp800_53": [
+    "PM-11",
+    "PM-30",
+    "RA-07",
+    "SA-09",
+    "SR-05"
+   ],
+   "iso27001_annex_a": [
+    "5.3"
+   ]
+  },
+  {
+   "id": "GV.RM-01",
+   "text": "Risk management objectives are established and agreed to by organizational stakeholders",
+   "sp800_53": [
+    "PM-09",
+    "RA-07",
+    "SR-02"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.RM-02",
+   "text": "Risk appetite and risk tolerance statements are established, communicated, and maintained",
+   "sp800_53": [
+    "PM-09"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.RM-03",
+   "text": "Cybersecurity risk management activities and outcomes are included in enterprise risk management processes",
+   "sp800_53": [
+    "PM-03",
+    "PM-09",
+    "PM-30",
+    "RA-07",
+    "SA-24",
+    "SR-02"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.RM-04",
+   "text": "Strategic direction that describes appropriate risk response options is established and communicated",
+   "sp800_53": [
+    "PM-09",
+    "PM-28",
+    "PM-30",
+    "SR-02"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.RM-05",
+   "text": "Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties",
+   "sp800_53": [
+    "PM-09",
+    "PM-30"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19"
+   ]
+  },
+  {
+   "id": "GV.RM-06",
+   "text": "A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated",
+   "sp800_53": [
+    "PM-09",
+    "PM-18",
+    "PM-28",
+    "PM-30",
+    "RA-03"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.RM-07",
+   "text": "Strategic opportunities (i.e., positive risks) are characterized and are included in organizational cybersecurity risk discussions",
+   "sp800_53": [
+    "PM-09",
+    "PM-18",
+    "PM-28",
+    "PM-30",
+    "RA-03"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "GV.RR-01",
+   "text": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving",
+   "sp800_53": [
+    "PM-02",
+    "PM-19",
+    "PM-23",
+    "PM-24",
+    "PM-29"
+   ],
+   "iso27001_annex_a": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "GV.RR-02",
+   "text": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, understood, and enforced",
+   "sp800_53": [
+    "PM-02",
+    "PM-13",
+    "PM-19",
+    "PM-23",
+    "PM-24",
+    "PM-29"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "GV.RR-03",
+   "text": "Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies",
+   "sp800_53": [
+    "PM-03"
+   ],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "GV.RR-04",
+   "text": "Cybersecurity is included in human resources practices",
+   "sp800_53": [
+    "PM-13",
+    "PS-01",
+    "PS-07",
+    "PS-09"
+   ],
+   "iso27001_annex_a": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8"
+   ]
+  },
+  {
+   "id": "GV.PO-01",
+   "text": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CM-01",
+    "CP-01",
+    "IA-01",
+    "IR-01",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PM-01",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "SA-01",
+    "SC-01",
+    "SI-01",
+    "SR-01"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.PO-02",
+   "text": "Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CM-01",
+    "CP-01",
+    "IA-01",
+    "IR-01",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PM-01",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "SA-01",
+    "SC-01",
+    "SI-01",
+    "SR-01"
+   ],
+   "iso27001_annex_a": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "GV.OV-01",
+   "text": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CM-01",
+    "CP-01",
+    "IA-01",
+    "IR-01",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PM-01",
+    "PM-09",
+    "PM-18",
+    "PM-30",
+    "PM-31",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "RA-07",
+    "SA-01",
+    "SC-01",
+    "SI-01",
+    "SR-01",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19"
+   ]
+  },
+  {
+   "id": "GV.OV-02",
+   "text": "The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks",
+   "sp800_53": [
+    "PM-09",
+    "PM-19",
+    "PM-30",
+    "PM-31",
+    "RA-07",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19"
+   ]
+  },
+  {
+   "id": "GV.OV-03",
+   "text": "Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed",
+   "sp800_53": [
+    "PM-04",
+    "PM-06",
+    "RA-07",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19",
+    "5.20"
+   ]
+  },
+  {
+   "id": "GV.SC-01",
+   "text": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders",
+   "sp800_53": [
+    "PM-30",
+    "SR-02",
+    "SR-03"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22"
+   ]
+  },
+  {
+   "id": "GV.SC-02",
+   "text": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally",
+   "sp800_53": [
+    "SR-02",
+    "SR-03",
+    "SR-05"
+   ],
+   "iso27001_annex_a": [
+    "5.2",
+    "5.4"
+   ]
+  },
+  {
+   "id": "GV.SC-03",
+   "text": "Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CM-01",
+    "CP-01",
+    "IA-01",
+    "IR-01",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PM-01",
+    "PM-09",
+    "PM-18",
+    "PM-30",
+    "PM-31",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "RA-03",
+    "RA-07",
+    "SA-01",
+    "SC-01",
+    "SI-01",
+    "SR-01",
+    "SR-02",
+    "SR-03"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.19",
+    "5.20",
+    "5.21"
+   ]
+  },
+  {
+   "id": "GV.SC-04",
+   "text": "Suppliers are known and prioritized by criticality",
+   "sp800_53": [
+    "RA-09",
+    "SA-09",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.22"
+   ]
+  },
+  {
+   "id": "GV.SC-05",
+   "text": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties",
+   "sp800_53": [
+    "SA-04",
+    "SA-09",
+    "SR-03",
+    "SR-05",
+    "SR-06",
+    "SR-10"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.31"
+   ]
+  },
+  {
+   "id": "GV.SC-06",
+   "text": "Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships",
+   "sp800_53": [
+    "SA-04",
+    "SA-09",
+    "SR-05",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.31"
+   ]
+  },
+  {
+   "id": "GV.SC-07",
+   "text": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship",
+   "sp800_53": [
+    "RA-09",
+    "SA-04",
+    "SA-09",
+    "SR-03",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.31"
+   ]
+  },
+  {
+   "id": "GV.SC-08",
+   "text": "Relevant suppliers and other third parties are included in incident planning, response, and recovery activities",
+   "sp800_53": [
+    "CP-01",
+    "IR-01",
+    "SA-04",
+    "SA-09",
+    "SR-02",
+    "SR-03",
+    "SR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "GV.SC-09",
+   "text": "Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle",
+   "sp800_53": [
+    "PM-09",
+    "PM-19",
+    "PM-28",
+    "PM-30",
+    "PM-31",
+    "RA-03",
+    "RA-07",
+    "SA-04",
+    "SA-09",
+    "SR-02",
+    "SR-03",
+    "SR-05",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22"
+   ]
+  },
+  {
+   "id": "GV.SC-10",
+   "text": "Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement",
+   "sp800_53": [
+    "PM-31",
+    "RA-03",
+    "RA-05",
+    "RA-07",
+    "SA-04",
+    "SA-09",
+    "SR-02",
+    "SR-03",
+    "SR-05",
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22"
+   ]
+  },
+  {
+   "id": "ID.AM-01",
+   "text": "Inventories of hardware managed by the organization are maintained",
+   "sp800_53": [
+    "CM-08",
+    "PM-05"
+   ],
+   "iso27001_annex_a": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "ID.AM-02",
+   "text": "Inventories of software, services, and systems managed by the organization are maintained",
+   "sp800_53": [
+    "AC-20",
+    "CM-08",
+    "PM-05",
+    "SA-05",
+    "SA-09"
+   ],
+   "iso27001_annex_a": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "ID.AM-03",
+   "text": "Representations of the organization's authorized network communication and internal and external network data flows are maintained",
+   "sp800_53": [
+    "AC-04",
+    "CA-03",
+    "CA-09",
+    "PL-02",
+    "PL-08",
+    "PM-07"
+   ],
+   "iso27001_annex_a": [
+    "5.14",
+    "8.20",
+    "8.21",
+    "8.22"
+   ]
+  },
+  {
+   "id": "ID.AM-04",
+   "text": "Inventories of services provided by suppliers are maintained",
+   "sp800_53": [
+    "AC-20",
+    "SA-09",
+    "SR-02"
+   ],
+   "iso27001_annex_a": [
+    "5.22"
+   ]
+  },
+  {
+   "id": "ID.AM-05",
+   "text": "Assets are prioritized based on classification, criticality, resources, and impact on the mission",
+   "sp800_53": [
+    "RA-02",
+    "RA-03",
+    "RA-09"
+   ],
+   "iso27001_annex_a": [
+    "5.12",
+    "5.13",
+    "5.9"
+   ]
+  },
+  {
+   "id": "ID.AM-06",
+   "text": "[Withdrawn: Incorporated into GV.RR-02, GV.SC-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.AM-07",
+   "text": "Inventories of data and corresponding metadata for designated data types are maintained",
+   "sp800_53": [
+    "CM-12",
+    "CM-13",
+    "SI-12"
+   ],
+   "iso27001_annex_a": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "ID.AM-08",
+   "text": "Systems, hardware, software, services, and data are managed throughout their life cycles",
+   "sp800_53": [
+    "CM-09",
+    "CM-13",
+    "MA-02",
+    "MA-06",
+    "PL-02",
+    "PM-22",
+    "PM-23",
+    "SA-03",
+    "SA-04",
+    "SA-08",
+    "SA-22",
+    "SI-12",
+    "SI-18",
+    "SR-05",
+    "SR-12"
+   ],
+   "iso27001_annex_a": [
+    "5.12",
+    "5.13",
+    "5.19",
+    "5.22",
+    "5.8",
+    "5.9",
+    "7.10",
+    "7.13",
+    "7.14"
+   ]
+  },
+  {
+   "id": "ID.RA-01",
+   "text": "Vulnerabilities in assets are identified, validated, and recorded",
+   "sp800_53": [
+    "CA-02",
+    "CA-07",
+    "CA-08",
+    "RA-03",
+    "RA-05",
+    "SA-11(02)",
+    "SA-15(07)",
+    "SA-15(08)",
+    "SI-04",
+    "SI-05"
+   ],
+   "iso27001_annex_a": [
+    "8.8"
+   ]
+  },
+  {
+   "id": "ID.RA-02",
+   "text": "Cyber threat intelligence is received from information sharing forums and sources",
+   "sp800_53": [
+    "PM-15",
+    "PM-16",
+    "SI-05"
+   ],
+   "iso27001_annex_a": [
+    "5.22",
+    "5.7",
+    "8.16"
+   ]
+  },
+  {
+   "id": "ID.RA-03",
+   "text": "Internal and external threats to the organization are identified and recorded",
+   "sp800_53": [
+    "PM-12",
+    "PM-16",
+    "RA-03",
+    "SI-05"
+   ],
+   "iso27001_annex_a": [
+    "5.22",
+    "5.7",
+    "8.16"
+   ]
+  },
+  {
+   "id": "ID.RA-04",
+   "text": "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded",
+   "sp800_53": [
+    "PM-09",
+    "PM-11",
+    "RA-02",
+    "RA-03",
+    "RA-08",
+    "RA-09"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "ID.RA-05",
+   "text": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization",
+   "sp800_53": [
+    "PM-16",
+    "RA-02",
+    "RA-03",
+    "RA-07"
+   ],
+   "iso27001_annex_a": [
+    "5.7"
+   ]
+  },
+  {
+   "id": "ID.RA-06",
+   "text": "Risk responses are chosen, prioritized, planned, tracked, and communicated",
+   "sp800_53": [
+    "PM-09",
+    "PM-18",
+    "PM-30",
+    "RA-07"
+   ],
+   "iso27001_annex_a": [
+    "5.7"
+   ]
+  },
+  {
+   "id": "ID.RA-07",
+   "text": "Changes and exceptions are managed, assessed for risk impact, recorded, and tracked",
+   "sp800_53": [
+    "CA-07",
+    "CM-03",
+    "CM-04"
+   ],
+   "iso27001_annex_a": [
+    "8.32"
+   ]
+  },
+  {
+   "id": "ID.RA-08",
+   "text": "Processes for receiving, analyzing, and responding to vulnerability disclosures are established",
+   "sp800_53": [
+    "RA-05"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "ID.RA-09",
+   "text": "The authenticity and integrity of hardware and software are assessed prior to acquisition and use",
+   "sp800_53": [
+    "SA-04",
+    "SA-05",
+    "SA-10",
+    "SA-11",
+    "SA-15",
+    "SA-17",
+    "SI-07",
+    "SR-05",
+    "SR-06",
+    "SR-10",
+    "SR-11"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.22"
+   ]
+  },
+  {
+   "id": "ID.RA-10",
+   "text": "Critical suppliers are assessed prior to acquisition",
+   "sp800_53": [
+    "SR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.20",
+    "5.22"
+   ]
+  },
+  {
+   "id": "ID.IM-01",
+   "text": "Improvements are identified from evaluations",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CA-02",
+    "CA-05",
+    "CA-07",
+    "CA-08",
+    "CM-01",
+    "CP-01",
+    "CP-02",
+    "IA-01",
+    "IR-01",
+    "IR-04",
+    "IR-08",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PL-02",
+    "PM-01",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "RA-03",
+    "RA-05",
+    "RA-07",
+    "SA-01",
+    "SA-08",
+    "SA-11",
+    "SA-17(06)",
+    "SC-01",
+    "SI-01",
+    "SI-02",
+    "SI-04",
+    "SR-01",
+    "SR-05"
+   ],
+   "iso27001_annex_a": [
+    "5.35"
+   ]
+  },
+  {
+   "id": "ID.IM-02",
+   "text": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CA-02",
+    "CA-05",
+    "CA-07",
+    "CA-08",
+    "CM-01",
+    "CP-01",
+    "CP-02",
+    "CP-04",
+    "IA-01",
+    "IR-01",
+    "IR-03",
+    "IR-04",
+    "IR-08",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PL-02",
+    "PM-01",
+    "PM-04",
+    "PM-31",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "RA-03",
+    "RA-05",
+    "RA-07",
+    "SA-01",
+    "SA-08",
+    "SA-11",
+    "SC-01",
+    "SI-01",
+    "SI-02",
+    "SI-04",
+    "SR-01",
+    "SR-05"
+   ],
+   "iso27001_annex_a": [
+    "5.19",
+    "5.35"
+   ]
+  },
+  {
+   "id": "ID.IM-03",
+   "text": "Improvements are identified from execution of operational processes, procedures, and activities",
+   "sp800_53": [
+    "AC-01",
+    "AT-01",
+    "AU-01",
+    "CA-01",
+    "CA-02",
+    "CA-05",
+    "CA-07",
+    "CA-08",
+    "CM-01",
+    "CP-01",
+    "CP-02",
+    "IA-01",
+    "IR-01",
+    "IR-04",
+    "IR-08",
+    "MA-01",
+    "MP-01",
+    "PE-01",
+    "PL-01",
+    "PL-02",
+    "PM-01",
+    "PM-04",
+    "PM-31",
+    "PS-01",
+    "PT-01",
+    "RA-01",
+    "RA-03",
+    "RA-05",
+    "RA-07",
+    "SA-01",
+    "SA-04",
+    "SA-08",
+    "SA-11",
+    "SC-01",
+    "SI-01",
+    "SI-02",
+    "SI-04",
+    "SR-01",
+    "SR-05"
+   ],
+   "iso27001_annex_a": [
+    "5.27"
+   ]
+  },
+  {
+   "id": "ID.IM-04",
+   "text": "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved",
+   "sp800_53": [
+    "CP-02",
+    "IR-08",
+    "PL-02",
+    "SR-02"
+   ],
+   "iso27001_annex_a": [
+    "5.24",
+    "5.26",
+    "5.27"
+   ]
+  },
+  {
+   "id": "ID.BE-01",
+   "text": "[Withdrawn: Incorporated into GV.OC-05]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.BE-02",
+   "text": "[Withdrawn: Incorporated into GV.OC-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.BE-03",
+   "text": "[Withdrawn: Incorporated into GV.OC-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.BE-04",
+   "text": "[Withdrawn: Incorporated into GV.OC-04, GV.OC-05]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.BE-05",
+   "text": "[Withdrawn: Incorporated into GV.OC-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.GV-01",
+   "text": "[Withdrawn: Incorporated into GV.PO, GV.PO-01, GV.PO-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.GV-02",
+   "text": "[Withdrawn: Incorporated into GV.OC-02, GV.RR, GV.RR-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.GV-03",
+   "text": "[Withdrawn: Moved to GV.OC-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.GV-04",
+   "text": "[Withdrawn: Moved to GV.RM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.RM-01",
+   "text": "[Withdrawn: Incorporated into GV.RM-01, GV.RM-06, GV.RR-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.RM-02",
+   "text": "[Withdrawn: Incorporated into GV.RM-02, GV.RM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.RM-03",
+   "text": "[Withdrawn: Moved into GV.RM-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.SC-01",
+   "text": "[Withdrawn: Incorporated into GV.RM-05, GV.SC-01, GV.SC-06, GV.SC-09, GV.SC-10]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.SC-02",
+   "text": "[Withdrawn: Incorporated into GV.OC-02, GV.SC-03, GV.SC-04, GV.SC-07, ID.RA-10]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.SC-03",
+   "text": "[Withdrawn: Moved to GV.SC-05]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.SC-04",
+   "text": "[Withdrawn: Incorporated into GV.SC-07, ID.RA-10]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "ID.SC-05",
+   "text": "[Withdrawn: Incorporated into GV.SC-08, ID.IM-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AA-01",
+   "text": "Identities and credentials for authorized users, services, and hardware are managed by the organization",
+   "sp800_53": [
+    "AC-01",
+    "AC-02",
+    "AC-14",
+    "IA-01",
+    "IA-02",
+    "IA-03",
+    "IA-04",
+    "IA-05",
+    "IA-06",
+    "IA-07",
+    "IA-08",
+    "IA-09",
+    "IA-10",
+    "IA-11"
+   ],
+   "iso27001_annex_a": [
+    "5.15",
+    "5.18",
+    "8.2",
+    "8.5"
+   ]
+  },
+  {
+   "id": "PR.AA-02",
+   "text": "Identities are proofed and bound to credentials based on the context of interactions",
+   "sp800_53": [
+    "IA-12"
+   ],
+   "iso27001_annex_a": [
+    "8.2",
+    "8.3",
+    "8.5"
+   ]
+  },
+  {
+   "id": "PR.AA-03",
+   "text": "Users, services, and hardware are authenticated",
+   "sp800_53": [
+    "AC-07",
+    "AC-12",
+    "IA-02",
+    "IA-03",
+    "IA-05",
+    "IA-07",
+    "IA-08",
+    "IA-09",
+    "IA-10",
+    "IA-11"
+   ],
+   "iso27001_annex_a": [
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "8.5"
+   ]
+  },
+  {
+   "id": "PR.AA-04",
+   "text": "Identity assertions are protected, conveyed, and verified",
+   "sp800_53": [
+    "IA-13"
+   ],
+   "iso27001_annex_a": [
+    "5.16"
+   ]
+  },
+  {
+   "id": "PR.AA-05",
+   "text": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties",
+   "sp800_53": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-05",
+    "AC-06",
+    "AC-10",
+    "AC-16",
+    "AC-17",
+    "AC-18",
+    "AC-19",
+    "AC-24",
+    "IA-13"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.14",
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "5.3",
+    "8.18",
+    "8.2",
+    "8.3",
+    "8.5"
+   ]
+  },
+  {
+   "id": "PR.AA-06",
+   "text": "Physical access to assets is managed, monitored, and enforced commensurate with risk",
+   "sp800_53": [
+    "PE-02",
+    "PE-03",
+    "PE-04",
+    "PE-05",
+    "PE-06",
+    "PE-08",
+    "PE-18",
+    "PE-19",
+    "PE-20"
+   ],
+   "iso27001_annex_a": [
+    "7.1",
+    "7.12",
+    "7.2",
+    "7.3",
+    "7.4"
+   ]
+  },
+  {
+   "id": "PR.AT-01",
+   "text": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind",
+   "sp800_53": [
+    "AT-02",
+    "AT-03"
+   ],
+   "iso27001_annex_a": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "PR.AT-02",
+   "text": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind",
+   "sp800_53": [
+    "AT-03"
+   ],
+   "iso27001_annex_a": [
+    "5.2",
+    "6.3"
+   ]
+  },
+  {
+   "id": "PR.AT-03",
+   "text": "[Withdrawn: Incorporated into PR.AT-01, PR.AT-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AT-04",
+   "text": "[Withdrawn: Incorporated into PR.AT-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AT-05",
+   "text": "[Withdrawn: Incorporated into PR.AT-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-01",
+   "text": "The confidentiality, integrity, and availability of data-at-rest are protected",
+   "sp800_53": [
+    "CA-03",
+    "CP-09",
+    "MP-08",
+    "SC-04",
+    "SC-07",
+    "SC-12",
+    "SC-13",
+    "SC-28",
+    "SC-32",
+    "SC-39",
+    "SC-43",
+    "SI-03",
+    "SI-04",
+    "SI-07"
+   ],
+   "iso27001_annex_a": [
+    "5.1",
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "7.10",
+    "7.7",
+    "8.17",
+    "8.19",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4",
+    "8.7",
+    "8.8"
+   ]
+  },
+  {
+   "id": "PR.DS-02",
+   "text": "The confidentiality, integrity, and availability of data-in-transit are protected",
+   "sp800_53": [
+    "AU-16",
+    "CA-03",
+    "SC-04",
+    "SC-07",
+    "SC-08",
+    "SC-11",
+    "SC-12",
+    "SC-13",
+    "SC-16",
+    "SC-40",
+    "SC-43",
+    "SI-03",
+    "SI-04",
+    "SI-07"
+   ],
+   "iso27001_annex_a": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.17",
+    "8.2",
+    "8.20",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  },
+  {
+   "id": "PR.DS-03",
+   "text": "[Withdrawn: Incorporated into ID.AM-08, PR.PS-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-04",
+   "text": "[Withdrawn: Moved to PR.IR-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-05",
+   "text": "[Withdrawn: Incorporated into PR.DS-01, PR.DS-02, PR.DS-10]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-06",
+   "text": "[Withdrawn: Incorporated into PR.DS-01, DE.CM-09]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-07",
+   "text": "[Withdrawn: Incorporated into PR.IR-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-08",
+   "text": "[Withdrawn: Incorporated into ID.RA-09, DE.CM-09]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.DS-10",
+   "text": "The confidentiality, integrity, and availability of data-in-use are protected",
+   "sp800_53": [
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AU-09",
+    "AU-13",
+    "CA-03",
+    "CP-09",
+    "SA-08",
+    "SC-04",
+    "SC-07",
+    "SC-11",
+    "SC-13",
+    "SC-24",
+    "SC-32",
+    "SC-39",
+    "SC-40",
+    "SC-43",
+    "SI-03",
+    "SI-04",
+    "SI-07",
+    "SI-10",
+    "SI-16"
+   ],
+   "iso27001_annex_a": [
+    "5.10",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.3",
+    "6.1",
+    "6.2",
+    "6.5",
+    "8.17",
+    "8.2",
+    "8.22",
+    "8.26",
+    "8.3",
+    "8.4"
+   ]
+  },
+  {
+   "id": "PR.DS-11",
+   "text": "Backups of data are created, protected, maintained, and tested",
+   "sp800_53": [
+    "CP-06",
+    "CP-09"
+   ],
+   "iso27001_annex_a": [
+    "8.13"
+   ]
+  },
+  {
+   "id": "PR.PS-01",
+   "text": "Configuration management practices are established and applied",
+   "sp800_53": [
+    "CM-01",
+    "CM-02",
+    "CM-03",
+    "CM-04",
+    "CM-05",
+    "CM-06",
+    "CM-07",
+    "CM-08",
+    "CM-09",
+    "CM-10",
+    "CM-11"
+   ],
+   "iso27001_annex_a": [
+    "8.9"
+   ]
+  },
+  {
+   "id": "PR.PS-02",
+   "text": "Software is maintained, replaced, and removed commensurate with risk",
+   "sp800_53": [
+    "CM-11",
+    "MA-03(06)",
+    "SA-10(01)",
+    "SI-02",
+    "SI-07"
+   ],
+   "iso27001_annex_a": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "PR.PS-03",
+   "text": "Hardware is maintained, replaced, and removed commensurate with risk",
+   "sp800_53": [
+    "CM-07(09)",
+    "SA-10(03)",
+    "SC-03(01)",
+    "SC-39(01)",
+    "SC-49",
+    "SC-51"
+   ],
+   "iso27001_annex_a": [
+    "5.9"
+   ]
+  },
+  {
+   "id": "PR.PS-04",
+   "text": "Log records are generated and made available for continuous monitoring",
+   "sp800_53": [
+    "AU-02",
+    "AU-03",
+    "AU-06",
+    "AU-07",
+    "AU-11",
+    "AU-12",
+    "SA-15(13)"
+   ],
+   "iso27001_annex_a": [
+    "8.15",
+    "8.17"
+   ]
+  },
+  {
+   "id": "PR.PS-05",
+   "text": "Installation and execution of unauthorized software are prevented",
+   "sp800_53": [
+    "CM-07(02)",
+    "CM-07(04)",
+    "CM-07(05)",
+    "SC-34"
+   ],
+   "iso27001_annex_a": [
+    "8.19"
+   ]
+  },
+  {
+   "id": "PR.PS-06",
+   "text": "Secure software development practices are integrated, and their performance is monitored throughout the software development life cycle",
+   "sp800_53": [
+    "SA-03",
+    "SA-08",
+    "SA-10",
+    "SA-11",
+    "SA-15",
+    "SA-15(13)",
+    "SA-17",
+    "SA-24"
+   ],
+   "iso27001_annex_a": [
+    "8.25",
+    "8.28"
+   ]
+  },
+  {
+   "id": "PR.IR-01",
+   "text": "Networks and environments are protected from unauthorized logical access and usage",
+   "sp800_53": [
+    "AC-03",
+    "AC-04",
+    "SC-04",
+    "SC-05",
+    "SC-07"
+   ],
+   "iso27001_annex_a": [
+    "8.20",
+    "8.21",
+    "8.22"
+   ]
+  },
+  {
+   "id": "PR.IR-02",
+   "text": "The organization's technology assets are protected from environmental threats",
+   "sp800_53": [
+    "CP-02",
+    "PE-09",
+    "PE-10",
+    "PE-11",
+    "PE-12",
+    "PE-13",
+    "PE-14",
+    "PE-15",
+    "PE-18",
+    "PE-23"
+   ],
+   "iso27001_annex_a": [
+    "7.5"
+   ]
+  },
+  {
+   "id": "PR.IR-03",
+   "text": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations",
+   "sp800_53": [
+    "CP",
+    "IR",
+    "SA-08",
+    "SA-24",
+    "SC-06",
+    "SC-24",
+    "SC-36",
+    "SC-39",
+    "SI-13"
+   ],
+   "iso27001_annex_a": [
+    "5.29",
+    "8.14"
+   ]
+  },
+  {
+   "id": "PR.IR-04",
+   "text": "Adequate resource capacity to ensure availability is maintained",
+   "sp800_53": [
+    "CP-06",
+    "CP-07",
+    "CP-08",
+    "PM-03",
+    "PM-09"
+   ],
+   "iso27001_annex_a": [
+    "8.6"
+   ]
+  },
+  {
+   "id": "PR.AC-01",
+   "text": "[Withdrawn: Incorporated into PR.AA-01, PR.AA-05]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-02",
+   "text": "[Withdrawn: Moved to PR.AA-06]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-03",
+   "text": "[Withdrawn: Incorporated into PR.AA-03, PR.AA-05, PR.IR-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-04",
+   "text": "[Withdrawn: Moved to PR.AA-05]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-05",
+   "text": "[Withdrawn: Incorporated into PR.IR-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-06",
+   "text": "[Withdrawn: Moved to PR.AA-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.AC-07",
+   "text": "[Withdrawn: Moved to PR.AA-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-01",
+   "text": "[Withdrawn: Incorporated into PR.PS-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-02",
+   "text": "[Withdrawn: Incorporated into ID.AM-08, PR.PS-06]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-03",
+   "text": "[Withdrawn: Incorporated into PR.PS-01, ID.RA-07]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-04",
+   "text": "[Withdrawn: Moved to PR.DS-11]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-05",
+   "text": "[Withdrawn: Moved to PR.IR-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-06",
+   "text": "[Withdrawn: Incorporated into ID.AM-08]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-07",
+   "text": "[Withdrawn: Incorporated into ID.IM, ID.IM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-08",
+   "text": "[Withdrawn: Moved to ID.IM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-09",
+   "text": "[Withdrawn: Moved to ID.IM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-10",
+   "text": "[Withdrawn: Incorporated into ID.IM-02, ID.IM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-11",
+   "text": "[Withdrawn: Moved to GV.RR-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.IP-12",
+   "text": "[Withdrawn: Incorporated into ID.RA-01, PR.PS-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.MA-01",
+   "text": "[Withdrawn: Incorporated into ID.AM-08, PR.PS-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.MA-02",
+   "text": "[Withdrawn: Incorporated into ID.AM-08, PR.PS-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.PT-01",
+   "text": "[Withdrawn: Incorporated into PR.PS-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.PT-02",
+   "text": "[Withdrawn: Incorporated into PR.DS-01, PR.PS-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.PT-03",
+   "text": "[Withdrawn: Incorporated into PR.PS-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.PT-04",
+   "text": "[Withdrawn: Incorporated into PR.AA-06, PR.IR-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "PR.PT-05",
+   "text": "[Withdrawn: Moved to PR.IR-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.CM-01",
+   "text": "Networks and network services are monitored to find potentially adverse events",
+   "sp800_53": [
+    "AC-02",
+    "AU-12",
+    "CA-07",
+    "CM-03",
+    "SC-05",
+    "SC-07",
+    "SI-04"
+   ],
+   "iso27001_annex_a": [
+    "8.16"
+   ]
+  },
+  {
+   "id": "DE.CM-02",
+   "text": "The physical environment is monitored to find potentially adverse events",
+   "sp800_53": [
+    "CA-07",
+    "PE-03",
+    "PE-06",
+    "PE-20"
+   ],
+   "iso27001_annex_a": [
+    "7.4"
+   ]
+  },
+  {
+   "id": "DE.CM-03",
+   "text": "Personnel activity and technology usage are monitored to find potentially adverse events",
+   "sp800_53": [
+    "AC-02",
+    "AU-12",
+    "AU-13",
+    "CA-07",
+    "CM-10",
+    "CM-11"
+   ],
+   "iso27001_annex_a": [
+    "7.4",
+    "8.16"
+   ]
+  },
+  {
+   "id": "DE.CM-04",
+   "text": "[Withdrawn: Incorporated into DE.CM-01, DE.CM-09]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.CM-05",
+   "text": "[Withdrawn: Incorporated into DE.CM-01, DE.CM-09]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.CM-06",
+   "text": "External service provider activities and services are monitored to find potentially adverse events",
+   "sp800_53": [
+    "CA-07",
+    "PS-07",
+    "SA-04",
+    "SA-09",
+    "SI-04"
+   ],
+   "iso27001_annex_a": [
+    "5.22",
+    "8.16"
+   ]
+  },
+  {
+   "id": "DE.CM-07",
+   "text": "[Withdrawn: Incorporated into DE.CM-01, DE.CM-03, DE.CM-06, DE.CM-09]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.CM-08",
+   "text": "[Withdrawn: Incorporated into ID.RA-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.CM-09",
+   "text": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events",
+   "sp800_53": [
+    "AC-04",
+    "AC-09",
+    "AU-12",
+    "CA-07",
+    "CM-03",
+    "CM-06",
+    "CM-10",
+    "CM-11",
+    "SC-34",
+    "SC-35",
+    "SI-04",
+    "SI-07"
+   ],
+   "iso27001_annex_a": [
+    "8.16"
+   ]
+  },
+  {
+   "id": "DE.AE-01",
+   "text": "[Withdrawn: Incorporated into ID.AM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.AE-02",
+   "text": "Potentially adverse events are analyzed to better understand associated activities",
+   "sp800_53": [
+    "AU-06",
+    "CA-07",
+    "IR-04",
+    "SI-04"
+   ],
+   "iso27001_annex_a": [
+    "5.24",
+    "5.25"
+   ]
+  },
+  {
+   "id": "DE.AE-03",
+   "text": "Information is correlated from multiple sources",
+   "sp800_53": [
+    "AU-06",
+    "CA-07",
+    "IR-04",
+    "IR-05",
+    "IR-08",
+    "PM-16",
+    "SI-04"
+   ],
+   "iso27001_annex_a": [
+    "8.15",
+    "8.16"
+   ]
+  },
+  {
+   "id": "DE.AE-04",
+   "text": "The estimated impact and scope of adverse events are understood",
+   "sp800_53": [
+    "PM-09",
+    "PM-11",
+    "PM-18",
+    "PM-28",
+    "PM-30"
+   ],
+   "iso27001_annex_a": [
+    "5.25"
+   ]
+  },
+  {
+   "id": "DE.AE-05",
+   "text": "[Withdrawn: Moved to DE.AE-08]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.AE-06",
+   "text": "Information on adverse events is provided to authorized staff and tools",
+   "sp800_53": [
+    "IR-04",
+    "PM-15",
+    "PM-16",
+    "RA-04",
+    "RA-10"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "DE.AE-07",
+   "text": "Cyber threat intelligence and other contextual information are integrated into the analysis",
+   "sp800_53": [
+    "PM-16",
+    "RA-03",
+    "RA-10"
+   ],
+   "iso27001_annex_a": [
+    "5.7"
+   ]
+  },
+  {
+   "id": "DE.AE-08",
+   "text": "Incidents are declared when adverse events meet the defined incident criteria",
+   "sp800_53": [
+    "IR-04",
+    "IR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.25",
+    "5.26"
+   ]
+  },
+  {
+   "id": "DE.DP-01",
+   "text": "[Withdrawn: Incorporated into GV.RR-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.DP-02",
+   "text": "[Withdrawn: Incorporated into DE.AE]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.DP-03",
+   "text": "[Withdrawn: Incorporated into ID.IM-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.DP-04",
+   "text": "[Withdrawn: Incorporated into DE.AE-06]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "DE.DP-05",
+   "text": "[Withdrawn: Incorporated into ID.IM, ID.IM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.MA-01",
+   "text": "The incident response plan is executed in coordination with relevant third parties once an incident is declared",
+   "sp800_53": [
+    "IR-06",
+    "IR-07",
+    "IR-08",
+    "SR-03",
+    "SR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26",
+    "5.27",
+    "5.28"
+   ]
+  },
+  {
+   "id": "RS.MA-02",
+   "text": "Incident reports are triaged and validated",
+   "sp800_53": [
+    "IR-04",
+    "IR-05",
+    "IR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.24",
+    "5.26",
+    "5.27",
+    "5.28",
+    "6.8"
+   ]
+  },
+  {
+   "id": "RS.MA-03",
+   "text": "Incidents are categorized and prioritized",
+   "sp800_53": [
+    "IR-04",
+    "IR-05",
+    "IR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.25"
+   ]
+  },
+  {
+   "id": "RS.MA-04",
+   "text": "Incidents are escalated or elevated as needed",
+   "sp800_53": [
+    "IR-04",
+    "IR-05",
+    "IR-06",
+    "IR-07"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RS.MA-05",
+   "text": "The criteria for initiating incident recovery are applied",
+   "sp800_53": [
+    "IR-04",
+    "IR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.25"
+   ]
+  },
+  {
+   "id": "RS.AN-01",
+   "text": "[Withdrawn: Incorporated into RS.MA-02]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.AN-02",
+   "text": "[Withdrawn: Incorporated into RS.MA-02, RS.MA-03, RS.MA-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.AN-03",
+   "text": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident",
+   "sp800_53": [
+    "AU-07",
+    "IR-04",
+    "SI-02(07)"
+   ],
+   "iso27001_annex_a": [
+    "5.25",
+    "5.27"
+   ]
+  },
+  {
+   "id": "RS.AN-04",
+   "text": "[Withdrawn: Moved to RS.MA-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.AN-05",
+   "text": "[Withdrawn: Moved to ID.RA-08]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.AN-06",
+   "text": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved",
+   "sp800_53": [
+    "AU-07",
+    "IR-04",
+    "IR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.28"
+   ]
+  },
+  {
+   "id": "RS.AN-07",
+   "text": "Incident data and metadata are collected, and their integrity and provenance are preserved",
+   "sp800_53": [
+    "AU-07",
+    "IR-04",
+    "IR-06"
+   ],
+   "iso27001_annex_a": [
+    "5.28"
+   ]
+  },
+  {
+   "id": "RS.AN-08",
+   "text": "An incident's magnitude is estimated and validated",
+   "sp800_53": [
+    "IR-04",
+    "IR-08",
+    "RA-03",
+    "RA-07"
+   ],
+   "iso27001_annex_a": [
+    "5.25"
+   ]
+  },
+  {
+   "id": "RS.CO-01",
+   "text": "[Withdrawn: Incorporated into PR.AT-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.CO-02",
+   "text": "Internal and external stakeholders are notified of incidents",
+   "sp800_53": [
+    "IR-04",
+    "IR-06",
+    "IR-07",
+    "SR-03",
+    "SR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RS.CO-03",
+   "text": "Information is shared with designated internal and external stakeholders",
+   "sp800_53": [
+    "IR-04",
+    "IR-06",
+    "IR-07",
+    "SR-03",
+    "SR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RS.CO-04",
+   "text": "[Withdrawn: Incorporated into RS.MA-01, RS.MA-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.CO-05",
+   "text": "[Withdrawn: Incorporated into RS.CO-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.MI-01",
+   "text": "Incidents are contained",
+   "sp800_53": [
+    "IR-04"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RS.MI-02",
+   "text": "Incidents are eradicated",
+   "sp800_53": [
+    "IR-04"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RS.MI-03",
+   "text": "[Withdrawn: Incorporated into ID.RA-06]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.RP-01",
+   "text": "[Withdrawn: Incorporated into RS.MA-01]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.IM-01",
+   "text": "[Withdrawn: Incorporated into ID.IM-03, ID.IM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RS.IM-02",
+   "text": "[Withdrawn: Incorporated into ID.IM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RC.RP-01",
+   "text": "The recovery portion of the incident response plan is executed once initiated from the incident response process",
+   "sp800_53": [
+    "CP-10",
+    "IR-04",
+    "IR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RC.RP-02",
+   "text": "Recovery actions are selected, scoped, prioritized, and performed",
+   "sp800_53": [
+    "CP-10",
+    "IR-04",
+    "IR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RC.RP-03",
+   "text": "The integrity of backups and other restoration assets is verified before using them for restoration",
+   "sp800_53": [
+    "CP-02",
+    "CP-04",
+    "CP-09"
+   ],
+   "iso27001_annex_a": [
+    "8.13"
+   ]
+  },
+  {
+   "id": "RC.RP-04",
+   "text": "Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms",
+   "sp800_53": [
+    "IR-01",
+    "IR-08",
+    "PM-08",
+    "PM-09",
+    "PM-11"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "RC.RP-05",
+   "text": "The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed",
+   "sp800_53": [
+    "CP-10"
+   ],
+   "iso27001_annex_a": [
+    "5.26"
+   ]
+  },
+  {
+   "id": "RC.RP-06",
+   "text": "The end of incident recovery is declared based on criteria, and incident-related documentation is completed",
+   "sp800_53": [
+    "IR-04",
+    "IR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.27",
+    "8.13"
+   ]
+  },
+  {
+   "id": "RC.CO-01",
+   "text": "[Withdrawn: Incorporated into RC.CO-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RC.CO-02",
+   "text": "[Withdrawn: Incorporated into RC.CO-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RC.CO-03",
+   "text": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders",
+   "sp800_53": [
+    "IR-04",
+    "IR-06",
+    "SR-08"
+   ],
+   "iso27001_annex_a": [
+    "5.28"
+   ]
+  },
+  {
+   "id": "RC.CO-04",
+   "text": "Public updates on incident recovery are shared using approved methods and messaging",
+   "sp800_53": [
+    "CP-02",
+    "IR-04"
+   ],
+   "iso27001_annex_a": [
+    "None"
+   ]
+  },
+  {
+   "id": "RC.IM-01",
+   "text": "[Withdrawn: Incorporated into ID.IM-03, ID.IM-04]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  },
+  {
+   "id": "RC.IM-02",
+   "text": "[Withdrawn: Incorporated into ID.IM-03]",
+   "sp800_53": [],
+   "iso27001_annex_a": []
+  }
+ ]
+}

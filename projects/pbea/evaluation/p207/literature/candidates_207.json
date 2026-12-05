@@ -1,0 +1,202 @@
+[
+ {
+  "key": "forrest1996sense",
+  "source": "doi",
+  "doi": "10.1109/SECPRI.1996.502675",
+  "expect": "A sense of self for Unix processes",
+  "category": "detection"
+ },
+ {
+  "key": "hofmeyr1998syscalls",
+  "source": "doi",
+  "doi": "10.3233/JCS-980109",
+  "expect": "Intrusion detection using sequences of system calls",
+  "category": "detection"
+ },
+ {
+  "key": "wright2003lsm",
+  "source": "doi",
+  "doi": "10.1109/FITS.2003.1264934",
+  "expect": "Linux security modules: general security support for the linux kernel",
+  "category": "mac"
+ },
+ {
+  "key": "loscocco2001selinux",
+  "source": "page",
+  "url": "https://www.usenix.org/legacy/publications/library/proceedings/usenix01/freenix01/loscocco.html",
+  "expect": "Integrating Flexible Support for Security Policies into the Linux Operating System",
+  "category": "mac",
+  "howpublished": "Proceedings of the FREENIX Track: 2001 USENIX Annual Technical Conference",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "Loscocco, Peter",
+   "Smalley, Stephen"
+  ],
+  "title_override": "Integrating Flexible Support for Security Policies into the Linux Operating System",
+  "year_override": 2001,
+  "bibtype": "misc"
+ },
+ {
+  "key": "apparmor2026docs",
+  "source": "page",
+  "url": "https://docs.kernel.org/admin-guide/LSM/apparmor.html",
+  "expect": "AppArmor",
+  "category": "mac",
+  "howpublished": "Linux kernel documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{The kernel development community}"
+  ],
+  "title_override": "AppArmor",
+  "year_override": 2026
+ },
+ {
+  "key": "bpflsm2026docs",
+  "source": "page",
+  "url": "https://docs.kernel.org/bpf/prog_lsm.html",
+  "expect": "LSM BPF Programs",
+  "category": "mac",
+  "howpublished": "Linux kernel documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{The kernel development community}"
+  ],
+  "title_override": "LSM BPF Programs",
+  "year_override": 2026
+ },
+ {
+  "key": "tetragon2026docs",
+  "source": "page",
+  "url": "https://tetragon.io/docs/",
+  "expect": "Tetragon",
+  "category": "ebpf",
+  "howpublished": "Project documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Tetragon project}"
+  ],
+  "title_override": "Tetragon Documentation",
+  "year_override": 2026
+ },
+ {
+  "key": "kubearmor2026docs",
+  "source": "page",
+  "url": "https://docs.kubearmor.io/kubearmor",
+  "expect": "KubeArmor",
+  "category": "ebpf",
+  "howpublished": "Project documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{KubeArmor project}"
+  ],
+  "title_override": "KubeArmor Documentation",
+  "year_override": 2026
+ },
+ {
+  "key": "falco2026docs",
+  "source": "page",
+  "url": "https://falco.org/docs/",
+  "expect": "Falco",
+  "category": "detection",
+  "howpublished": "Project documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Falco project}"
+  ],
+  "title_override": "Falco Documentation",
+  "year_override": 2026
+ },
+ {
+  "key": "argocd2026docs",
+  "source": "page",
+  "url": "https://argo-cd.readthedocs.io/en/stable/",
+  "expect": "Argo CD",
+  "category": "gitops",
+  "howpublished": "Project documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Argo Project}"
+  ],
+  "title_override": "Argo CD: Declarative GitOps CD for Kubernetes",
+  "year_override": 2026
+ },
+ {
+  "key": "flux2026docs",
+  "source": "page",
+  "url": "https://fluxcd.io/flux/",
+  "expect": "Flux",
+  "category": "gitops",
+  "howpublished": "Project documentation",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Flux project}"
+  ],
+  "title_override": "Flux Documentation",
+  "year_override": 2026
+ },
+ {
+  "key": "opengitops2026",
+  "source": "page",
+  "url": "https://opengitops.dev/",
+  "expect": "OpenGitOps",
+  "category": "gitops",
+  "howpublished": "CNCF OpenGitOps project",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{OpenGitOps project}"
+  ],
+  "title_override": "OpenGitOps Principles",
+  "year_override": 2026
+ },
+ {
+  "key": "nist2024csf2",
+  "source": "doi",
+  "doi": "10.6028/NIST.CSWP.29",
+  "expect": "The NIST Cybersecurity Framework (CSF) 2.0",
+  "category": "compliance",
+  "institution": "National Institute of Standards and Technology",
+  "number": "NIST CSWP 29"
+ },
+ {
+  "key": "nist2026olir",
+  "source": "page",
+  "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "expect": "Security and Privacy Controls for Information Systems and Organizations",
+  "category": "compliance",
+  "howpublished": "NIST SP 800-53 Rev. 5 supplemental material: Crosswalk 800-53 Rev. 5 to ISO/IEC 27001:2022 (OLIR)",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{National Institute of Standards and Technology}"
+  ],
+  "title_override": "Crosswalk: NIST SP 800-53 Rev. 5 to ISO/IEC 27001:2022 (OLIR)",
+  "year_override": 2026
+ },
+ {
+  "key": "microsoft2026stride",
+  "source": "page",
+  "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats",
+  "expect": "STRIDE",
+  "category": "threat",
+  "howpublished": "Microsoft Learn",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Microsoft}"
+  ],
+  "title_override": "Microsoft Threat Modeling Tool threats (STRIDE)",
+  "year_override": 2026
+ },
+ {
+  "key": "mcp2026spec",
+  "source": "page",
+  "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+  "expect": "Model Context Protocol",
+  "category": "agents",
+  "howpublished": "Specification",
+  "accessed": "2026-12-06",
+  "authors_override": [
+   "{Model Context Protocol project}"
+  ],
+  "title_override": "Model Context Protocol Specification",
+  "year_override": 2025
+ }
+]
