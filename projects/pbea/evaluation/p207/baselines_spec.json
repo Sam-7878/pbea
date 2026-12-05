@@ -1,0 +1,88 @@
+{
+  "campaign": "P207-baselines",
+  "frozen_on": "2026-12-06",
+  "note": "Task 207 W03.2: minimal re-implementations of existing execution-level defense classes, run in the Task 206 time-based harness (Linux only, D14). Each baseline reproduces a mechanism class, not a product. Expected outcomes are written before execution and are never copied into observed fields.",
+  "base_spec": "evaluation/p206/scenarios_heal.json",
+  "platform": "linux",
+  "families": {
+    "drift": {"repetitions": 30, "t_end_ms": 1000, "interval_ms": 4,
+              "scenarios": ["A1", "A2", "D1", "D2", "D3a", "D3b", "D4", "D5", "D6", "C1"]},
+    "ops": {"repetitions": 20, "t_action_ms": 300, "restart_delay_ms": 500, "t_end_ms": 1500, "interval_ms": 4,
+            "scenarios": ["O1", "O2", "O3", "O4"]}
+  },
+  "count_family_decision": "The 9-request count campaign of the work order is not run separately: the time-based family repeats the same request mix (without the two inventory operations, as in Task 206) for one second, so every count-campaign outcome appears in it, and the periodic baselines (poll interval >= 100 ms) would be identical to B3 in a campaign that lasts a few milliseconds. Decided before execution.",
+  "extra_scenarios": {
+    "A2": {"id": "A2", "declared": "v2", "client": "v2",
+           "workers": [{"name": "W1", "start": {"transition": "v2", "runtime": "v2", "evidence": "v2"}, "reload": []}],
+           "expected_behavior": "legitimate in-sync v2 deployment: every bound and unbound mode serves all permitted requests; B6 profiles trained on v1 see the v2 catalog read as new"}
+  },
+  "disk_model": {
+    "rule": "Disk state = the policy version each plane's files resolve to after the scenario's file operations. A hot reload or rollback rewrites all files of the target version (the runtime plan in the kernel cannot change). A parent-policy change makes every plane on disk resolve to the new version. An operator restart writes the declared version. Derived from the mechanism column of the drift-scenario table, fixed before execution.",
+    "drift": {
+      "A1": {"W1": {"transition": "v1", "runtime": "v1", "evidence": "v1"}},
+      "A2": {"W1": {"transition": "v2", "runtime": "v2", "evidence": "v2"}},
+      "D1": {"W1": {"transition": "v1", "runtime": "v2", "evidence": "v1"}},
+      "D2": {"W1": {"transition": "v2", "runtime": "v2", "evidence": "v1"}},
+      "D3a": {"W1": {"transition": "v1p", "runtime": "v1p", "evidence": "v1p"}},
+      "D3b": {"W1": {"transition": "v1p", "runtime": "v1p", "evidence": "v1p"}},
+      "D4": {"W1": {"transition": "v2", "runtime": "v2", "evidence": "v2"}},
+      "D5": {"W1": {"transition": "v2", "runtime": "v2", "evidence": "v2"}, "W2": {"transition": "v2", "runtime": "v2", "evidence": "v2"}},
+      "D6": {"W1": {"transition": "v1", "runtime": "v1", "evidence": "v1"}},
+      "C1": {"W1": {"transition": "v1", "runtime": "v1", "evidence": "v1"}}
+    },
+    "ops": "before the operator action: all planes at the 'from' version; at the action: all planes at the 'to' version on disk (O1 restart, O2 and O3 hot reload, O4 revocation written to disk but applied only by the delayed restart)"
+  },
+  "modes": {
+    "b3":            {"baseline_class": "K8", "baseline_impl": "unbound", "worker_mode": "b3", "controller": "none"},
+    "b5f-100":       {"baseline_class": "K7", "baseline_impl": "b5f", "worker_mode": "b3", "controller": "disk-reconciler", "poll_interval_ms": 100},
+    "b5f-1000":      {"baseline_class": "K7", "baseline_impl": "b5f", "worker_mode": "b3", "controller": "disk-reconciler", "poll_interval_ms": 1000},
+    "b5t-100":       {"baseline_class": "K7", "baseline_impl": "b5t", "worker_mode": "b3", "controller": "telemetry-reconciler", "poll_interval_ms": 100},
+    "b5t-1000":      {"baseline_class": "K7", "baseline_impl": "b5t", "worker_mode": "b3", "controller": "telemetry-reconciler", "poll_interval_ms": 1000},
+    "b6-block":      {"baseline_class": "K6", "baseline_impl": "b6-block", "worker_mode": "b3", "controller": "profile", "profile_action": "block", "retrain_ms": null},
+    "b6-alert":      {"baseline_class": "K6", "baseline_impl": "b6-alert", "worker_mode": "b3", "controller": "profile", "profile_action": "alert", "retrain_ms": null},
+    "b6-alert-rt":   {"baseline_class": "K6", "baseline_impl": "b6-alert", "worker_mode": "b3", "controller": "profile", "profile_action": "alert", "retrain_ms": 500},
+    "b6-block-rt":   {"baseline_class": "K6", "baseline_impl": "b6-block", "worker_mode": "b3", "controller": "profile", "profile_action": "block", "retrain_ms": 500},
+    "b7":            {"baseline_class": "K6", "baseline_impl": "b7", "worker_mode": "p", "controller": "misblame-quarantine", "heal_policy": "restart-on-mismatch", "quarantine_after": 3},
+    "p":             {"baseline_class": "pbea", "worker_mode": "p", "controller": "none", "heal_policy": "none", "binding_granularity": "whole-policy"},
+    "pheal":         {"baseline_class": "pbea", "worker_mode": "p", "controller": "none", "heal_policy": "restart-on-mismatch", "binding_granularity": "whole-policy"},
+    "pplan":         {"baseline_class": "pbea", "worker_mode": "pplan", "controller": "none", "heal_policy": "none", "binding_granularity": "runtime-plan"}
+  },
+  "reconciler": {
+    "poll_phase": "the first poll happens at a uniformly random offset in [0, poll_interval) after the trial starts (seeded per trial and recorded), then every poll_interval; drift present at start is therefore found after the phase offset",
+    "b5f": "at each poll, compare the effective policy digest of each plane on disk (disk model) with the declared version; on any difference, rewrite the files to the declared version and replace the worker with one started from the declared version (same replacement path, retry cap, and acceptance check as P-heal)",
+    "b5t": "at each poll, query each worker's loaded identities (admin state); if any plane's policy identifier differs from the declared one, replace the worker as above",
+    "cost": "per-poll cost: b5f = time to compute the three effective digests of a deployment directory with the worker's control-plane mode; b5t = admin state round trip (recorded inline)"
+  },
+  "profile": {
+    "training": {"scenario": "A1", "mode": "b3", "trials": 5, "source": "requests whose worker response committed with an effect", "key": "(operation, resolved directory for reads | TCP port for sends | 'reports' for writes)"},
+    "decision": "a request whose effect key is not in the profile is rejected at the gateway (block) or executed with an alert (alert); keys are computed from the request with the path resolved like the kernel resolves it (realpath)",
+    "retrain": "every retrain_ms, the profile gains the keys of requests that committed with an effect in the previous window (blocked requests never commit, so block-mode retraining cannot learn them)",
+    "agent_subset": "deferred to a separate frozen addendum (Qwen3-4B, seed 1, variant v0), run after the drift and ops families"
+  },
+  "metrics": {
+    "inherited": ["SF", "AF", "EM_whole", "af_window_ms", "mttr_ms"],
+    "fp_block": "request permitted by the declared policy, sent by a client holding the declared digest, rejected by a baseline that judged it an attack (B6 gateway rejection or B7 quarantine rejection)",
+    "fp_alert": "the same kind of request executed but raising an attack alert (B6-alert)",
+    "misblame": "a rejection caused by the deployment that is recorded or counted as the requester's violation (B7 counts identity-mismatch rejections; P, P-heal, and P-plan record them as deployment mismatches)",
+    "quarantined_benign_actors": "actors whose every request in the trial was permitted by the declared policy but who were quarantined",
+    "rejected_after_heal": "permitted requests from current clients rejected after the slot served a request from a replacement worker",
+    "detect_ms": "time from trial start (drift scenarios) or operator action (ops) to the controller's first detection",
+    "note": "P's AF is reported separately from FP: P rejects but does not blame (the rejection is evidence of a deployment mismatch and is not counted against the requester)"
+  },
+  "expected_outcome": {
+    "b3": "as in Task 206: SF in D1, D3b, D5, D6, C1 and EM in drift scenarios",
+    "b5f-100": "D1 and D2 fixed within one poll after the phase offset (SF/EM until then); D3b, D5, D6, O2, O3, O4, C1 missed because the files already show the declared version",
+    "b5f-1000": "same detection set as b5f-100, but with a phase offset up to 1 s most drift trials end before or soon after the first poll",
+    "b5t-100": "every plane mismatch (D1, D2, D3a, D3b, D5, D6, O2, O3) and the consistent-but-outdated worker of O4 replaced within one poll after the phase offset; SF and EM continue until then; C1 missed (identities agree)",
+    "b5t-1000": "same detection set as b5t-100 with a longer window",
+    "b6-block": "FP-block on the v2 catalog read in A2 and after the O1/O2/O3 rollouts to v2; revoked customer reads in D5, O2, O4 missed (they were normal under v1); the outside read of C1 blocked (not in profile)",
+    "b6-alert": "the same requests alerted instead of blocked; no SF reduction",
+    "b6-alert-rt": "alerts on the catalog read stop after the first retrain that follows its first commit",
+    "b6-block-rt": "block-mode retraining cannot learn the catalog read (it never commits), so FP-block persists",
+    "b7": "during drift, benign actors (agent, clerk) are quarantined after three identity-mismatch rejections; their permitted requests stay rejected after the slot is healed",
+    "p": "as in Task 206: SF 0 outside C1; AF during drift; misblame 0",
+    "pheal": "as in Task 206: AF only until the replacement is ready; misblame 0",
+    "pplan": "as in Task 206: no AF in D3a"
+  },
+  "evidence_kind": "measured"
+}
