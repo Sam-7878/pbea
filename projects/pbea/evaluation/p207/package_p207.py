@@ -144,12 +144,12 @@ python3 -m unittest projects/pbea/evaluation/p207/test_validate_p207.py
 ```sh
 cargo test --workspace --locked
 cargo build --release --locked -p poa-verifier-example --bins
-python3 projects/pbea/evaluation/p207/run_baselines.py OUT --family drift --profile
-python3 projects/pbea/evaluation/p207/run_baselines.py OUT --family ops
+python3 projects/pbea/evaluation/p207/run_baselines.py OUT/drift.jsonl --family drift   # also trains the B6 profile
+python3 projects/pbea/evaluation/p207/run_baselines.py OUT/ops.jsonl --family ops --profile OUT/profile.json
 python3 projects/pbea/evaluation/p207/selftest_race.py OUT
 python3 projects/pbea/evaluation/p207/selftest_flap.py OUT/flap.jsonl
 cargo test -p poa-protocol --test canon_207
-cd crates/poa-protocol/fuzz && cargo +nightly fuzz run <target> -- -max_total_time=14400
+python3 projects/pbea/evaluation/p207/run_fuzz.py OUT   # cargo-fuzz + nightly; 4 h per target
 ```
 Campaign runners refuse to start from a source tree with uncommitted changes.
 ## Manuscripts
