@@ -1,0 +1,30 @@
+{
+ "source": "projects/pbea/results/206_electronics_hardening/raw/heal/linux/ops.jsonl.gz",
+ "scenario": "O2",
+ "cells": {
+  "b3": {
+   "records": 7290,
+   "with_evidence": 7290,
+   "effects": 4371,
+   "q1_wrong": 1483,
+   "revoked_reads": 363,
+   "revoked_reads_wrong_policy": 363
+  },
+  "p": {
+   "records": 7292,
+   "with_evidence": 7292,
+   "effects": 2890,
+   "q1_wrong": 0,
+   "mismatch_rejections": 2590,
+   "q2_answerable": 2590
+  },
+  "pheal": {
+   "records": 7287,
+   "with_evidence": 7287,
+   "effects": 4267,
+   "q1_wrong": 0,
+   "mismatch_rejections": 174,
+   "q2_answerable": 174
+  }
+ }
+}

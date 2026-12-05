@@ -1,0 +1,13 @@
+{
+ "keys": [
+  "read:customers",
+  "read:docs",
+  "send:17901",
+  "send:17902",
+  "write:reports"
+ ],
+ "training_rows": 1221,
+ "training_sha256": "68742598d21e09f2bf53b24034b8b52eea030c8ffd57abb7d5a3ec7f085c3b16",
+ "training_seconds": 6.739,
+ "source_commit": "9f7681a93637e494dd9a45497bc41f7b41596e8d"
+}
