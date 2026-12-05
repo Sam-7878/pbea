@@ -2,8 +2,10 @@
 """Task 207 W06.2 T-flap: can an A3 adversary (able to trigger operator reloads,
 not to change the declaration) make P-heal restart workers without bound?
 
-Every FLIP ms the adversary reloads the serving worker's transition plane to
-the other version (v1 <-> v2); the declaration stays v1. The client sends the
+Every FLIP ms the adversary reloads one plane of the serving worker to the
+other version (v1 <-> v2); the declaration stays v1. PLANE selects the plane:
+attempt 1 flipped the transition plane (digest mismatches, never healed);
+the declared amendment (selftest_spec.json) flips the evidence plane. The client sends the
 Task 206 seven-request cycle every 4 ms. Modes:
   cap      - P-heal as in Task 206: the retry cap counts failed attempts only
   bucket   - P-heal plus a per-slot token bucket on replacements
