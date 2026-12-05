@@ -3,7 +3,7 @@
 - 작성일: 2026-12-06
 - 작업지시서: `docs/work_reports/pbea/207_prof_review/PBEA_207_Prof_Review_Work_Order.md`
 - 실행 계획: `docs/work_reports/pbea/207_prof_review/207_execution_plan.md`
-- 브랜치: `main`(push하지 않음). 최종 데이터 commit: `5e4343c`(재현 패키지 기준)
+- 브랜치: `main`(push하지 않음). 최종 데이터 commit: `ce51fca`(재현 패키지 기준; ISO crosswalk 반영 후 다시 만듦)
 - 원고: `projects/pbea/papers`(로컬 git, D2), 저자 기록: `projects/pbea/submission`(로컬 git). bundle 백업은 `/mnt/d/_Work/goat_bank/backups/pbea_manuscript`.
 - 플랫폼(D14): Linux 6.18.33.2(WSL2, Landlock ABI 7), i9-13900HX. 207의 새 측정은 모두 Linux에서 했다. OpenBSD 결과는 206 그대로다.
 
@@ -45,7 +45,7 @@
 | W08.1 플랫폼 범위 | 완료(내부 메모는 `decisions_207.md` D14) | Method, Limitations |
 | W08.2 문헌 재확인 | 2027년 1월 말 예정 | — |
 | W08.3 validator, matrix | 완료 | `evaluation/p207/validate_p207.py`, `test_validate_p207.py`, `claim_evidence_matrix.md` |
-| W08.4 재현 패키지 | 완료: `5e4343c` 기준, 비밀·사용자 정보 검사 통과(홈 경로 28개 파일 치환), 격리 재생성 44개 파일 동일, validator·음성 fixture 통과. 패키지 69.8 MB(git 제외, `papers/build/207_prof_review/packages/`), sha256 `993561fe…` | `packages/package_report.json` |
+| W08.4 재현 패키지 | 완료: `ce51fca` 기준, 비밀·사용자 정보 검사 통과(홈 경로 28개 파일 치환), 격리 재생성 45개 파일 동일, validator·음성 fixture 통과. 패키지 69.9 MB(git 제외, `papers/build/207_prof_review/packages/`), sha256 `749677d5…` | `packages/package_report.json` |
 | W08.5 release·Zenodo 절차서 | 완료(업로드와 DOI는 저자) | `docs/work_reports/pbea/207_prof_review/release_zenodo_procedure.md` |
 | W09 preprint·투고 준비 | 저자 작업 대기(게시, 제출은 저자) | — |
 
