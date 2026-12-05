@@ -62,6 +62,9 @@ def stage_tree(stage: pathlib.Path, head: str):
     # earlier tasks' delivered packages are not needed to reproduce 207 (and predate the redaction rule)
     for d in (stage / "source/projects/pbea/results").glob("*/packages"):
         shutil.rmtree(d)
+    # generated TeX is git-ignored (*.tex); Task 207 copies the read-only Task 206 tables, so ship them as they are
+    r206 = REPO / "projects/pbea/results/206_electronics_hardening/generated/tex"
+    shutil.copytree(r206, stage / "source/projects/pbea/results/206_electronics_hardening/generated/tex", dirs_exist_ok=True)
     dst = stage / "source/projects/pbea/results" / TAG
     shutil.rmtree(dst, ignore_errors=True)
     shutil.copytree(RES, dst, ignore=lambda d, names: [n for n in names if n == "packages"])
