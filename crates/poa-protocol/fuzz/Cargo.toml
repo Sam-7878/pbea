@@ -1,0 +1,38 @@
+[package]
+name = "poa-protocol-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+jsonschema = "*"
+poa-protocol = { path = ".." }
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "request_parser"
+path = "fuzz_targets/request_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "policy_parser"
+path = "fuzz_targets/policy_parser.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "inheritance"
+path = "fuzz_targets/inheritance.rs"
+test = false
+doc = false
+bench = false

@@ -188,7 +188,7 @@ def compare_table(cells, out_path, v):
         if x is None:
             return "--"
         return "blames" if x["misblame_total"] else "no blame"
-    rows.append(("Benign users during drift (D1)", ["n/a", "n/a", "n/a", "no blame", blame("D1", "b7"), "no blame",
+    rows.append(("Users during drift (D1)", ["n/a", "n/a", "n/a", "no blame", blame("D1", "b7"), "no blame",
                  both(blame("D1", "p"), blame("D1", "pheal"))],
                  "Counting rejections as attacks quarantines users for a deployment fault."))
     # 11-13: PBEA's limits (measured)
