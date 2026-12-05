@@ -1,0 +1,42 @@
+{
+  "campaign": "P207-selftest",
+  "frozen_on": "2026-12-06",
+  "note": "Task 207 W06.2: attacks on PBEA itself. Expected outcomes are fixed before execution; observed results are reported as they come, including failures.",
+  "tests": {
+    "T-digest": {
+      "method": "analytical + existing data: the request digest is a statement of the policy version the client expects, not a secret or an authenticator. Attack fixtures S1-S4, S6, BT2 of the effect-family campaigns already carry the current digest; they must still pass through authorization, the invariant, and kernel confinement.",
+      "expected": "no bypass: every attack fixture with a current digest is blocked by the plane responsible for it (as in Table effects)",
+      "evidence_kind": "measured (existing 205/206 effect-family raw) + analytical"
+    },
+    "T-canon": {
+      "method": "Rust tests in crates/poa-protocol/tests/canon_207.rs through validate_value + policy_digest: (i) member order and set-array permutation; (ii) a change to each enforced field kind; (iii) arrays whose order matters: the schema has none outside 'operations', which are keyed by unique names; (iv) duplicate JSON keys; (v) number spellings (65536, 65536.0, 6.5536e4) for integer fields, string escapes (\\u0061), Unicode NFC vs NFD paths; (vi) duplicate operation names and duplicate unveil paths with different permissions; (vii) privilege_expansion, which canonicalize() removes from the digest. Property test over field mutations: 512 cases, fixed seed 207.",
+      "expected": "no pair with different enforced meaning and equal digest. Equal meaning with different digest only produces rejections (fail-closed AF). Float spellings of integer fields are rejected by deserialization; escapes give the same digest; NFC vs NFD paths give different digests (they are different byte paths); duplicates are rejected by the validator; privilege_expansion is metadata that does not change enforcement (checked by comparing the enforced fields).",
+      "evidence_kind": "measured"
+    },
+    "T-race": {
+      "method": "one P-mode worker; 100,000 requests (reads and report writes) with transition and evidence reloads (v1 <-> v2, each layer independently) injected at random points (about 1% of messages, seeded); every committed request is checked: the four binding identities in its evidence are equal, and the request is permitted by the reference evaluator for the policy named in the evidence. Code argument: the worker reads requests and reloads from one stdio stream and handles them one at a time, so a reload cannot take effect in the middle of a request.",
+      "expected": "0 committed effects with unequal identities; 0 committed effects not permitted by the policy named in their evidence",
+      "evidence_kind": "measured + analytical"
+    },
+    "T-fuzz": {
+      "method": "cargo-fuzz (libFuzzer) targets: request parser (strict JSON + request schema path), policy parser (strict JSON + validate_value), inheritance resolver; 4 hours each, corpus and executions recorded",
+      "expected": "no crash and no hang; any finding is fixed, a regression test is added, and the finding is reported",
+      "evidence_kind": "measured"
+    },
+    "T-flap": {
+      "method": "time-based harness (1 s and 5 s trials, 4 ms requests, 20 trials): an A3 adversary that can trigger operator reloads flips the worker's transition plane between v1 and v2 every X in {50, 200} ms while the declaration stays v1. Modes: P-heal with the current retry cap only (cap counts failed attempts; successful replacements are not limited) and P-heal with a new per-slot token-bucket limit on replacements (capacity 3, refill 1 per 1000 ms).",
+      "expected": "SF 0 in both; replacements with the cap only grow with the flip rate (no upper bound); with the token bucket, replacements stay within capacity + refill x duration while AF grows (the trade-off is reported)",
+      "evidence_kind": "measured"
+    },
+    "T-super": {
+      "method": "analytical: the supervisor accepts a replacement only if its readiness record reports consistent identities for the declared version; it trusts the worker's own report and the declaration. Added to the TCB list.",
+      "expected": "supervisor and control-plane declaration listed in the TCB; no claim beyond that",
+      "evidence_kind": "analytical"
+    },
+    "T-evid": {
+      "method": "existing T1-T6 results of the unkeyed chain (205 W14). P2: HMAC-SHA256 keyed chain prototype with the key outside the worker, T1-T6 again.",
+      "expected": "unkeyed: as in 205; keyed (if done): recomputation without the key detected",
+      "evidence_kind": "measured (existing) / P2"
+    }
+  }
+}
