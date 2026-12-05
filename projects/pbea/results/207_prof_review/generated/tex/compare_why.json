@@ -1,0 +1,15 @@
+{
+ "Over-reservation (S1)": "Writes stay within allowed resources; only the invariant check sees the business rule.",
+ "Symbolic-link escape (BT2)": "Policies see the path string; the kernel follows the link.",
+ "Revoked read via partial rollout (D5)": "Files already show v2; only the kernel plan of W2 is old.",
+ "Revoked read after hot reload (O2)": "Transition plane reloaded, kernel plan kept.",
+ "Inherited policy change (D3b)": "Only the parent file changed; disk resolves to the declared version.",
+ "Rollback without restart (D6)": "Files rolled back; the kernel plan cannot be widened back.",
+ "Evidence naming the wrong policy (D2)": "Logs record what the evidence plane believes.",
+ "Legitimate v2 deployment (A2)": "A profile learned on v1 has never seen the new catalog read.",
+ "Legitimate rollout to v2 (O1)": "Same as A2, after an operator restart.",
+ "Users during drift (D1)": "Counting rejections as attacks quarantines users for a deployment fault.",
+ "Outdated but consistent worker (O4)": "No plane disagrees; only a comparison with the declaration (B5t) sees it.",
+ "Mapper fault (C1)": "Identities agree; a profile that never saw the outside directory blocks it.",
+ "Injected action the policy permits (agent)": "Permitted by the policy; no mechanism sees intent."
+}

@@ -36,10 +36,12 @@ def build(v, r207, out):
         cells = defaultdict(list)
         for r in rows:
             cells[(r["mode"], r["flip_ms"], r["t_end_ms"])].append(r)
-        lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
-                 r"Mode & Flip (ms) & Trial (s) & Flips & Replacements & AF & SF\\", r"\midrule"]
+        lines = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+                 r"Mode & Flip (ms) & Trial (s) & Flips & Replacements & Max. repl. & AF & SF\\", r"\midrule"]
         for (mode, flip, t_end), rs in sorted(cells.items(), key=lambda kv: (kv[0][2], kv[0][1], kv[0][0])):
-            med = lambda k: statistics.median(r[k] for r in rs)  # noqa: E731
+            def med(k, rs=rs):
+                x = statistics.median(r[k] for r in rs)
+                return int(x) if float(x).is_integer() else x
             key = f"st.flap.{mode}.f{flip}.t{t_end // 1000}"
             v[f"{key}.trials"] = fmt(len(rs))
             v[f"{key}.flips"] = fmt(med("flips"))
@@ -49,7 +51,8 @@ def build(v, r207, out):
             v[f"{key}.sf"] = fmt(sum(r["SF"] for r in rs))
             v[f"{key}.missev"] = fmt(sum(r["missing_evidence"] for r in rs))
             lines.append(f"{'token bucket' if mode == 'bucket' else 'retry cap only'} & {flip} & {t_end // 1000} & "
-                         f"{fmt(med('flips'))} & {fmt(med('replacements'))} & {fmt(med('AF'))} & {fmt(sum(r['SF'] for r in rs))}" + r"\\")
+                         f"{fmt(med('flips'))} & {fmt(med('replacements'))} & {fmt(max(r['replacements'] for r in rs))} & "
+                         f"{fmt(med('AF'))} & {fmt(sum(r['SF'] for r in rs))}" + r"\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (out / "selftest_flap.tex").write_text("\n".join(lines) + "\n")
         v["st.flap.sf.total"] = fmt(sum(r["SF"] for r in rows))
