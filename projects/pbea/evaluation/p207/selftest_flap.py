@@ -31,6 +31,7 @@ from supervisor import AsyncWorker, Supervisor, now_ns  # noqa: E402
 
 BASE = HERE.parent / "p206" / "scenarios_heal.json"
 BUCKET = {"capacity": 3, "refill_ms": 1000}
+PLANE = "evidence"  # attempt 1 flipped "transition"; see selftest_spec.json amendments
 
 
 class BucketSupervisor(Supervisor):
@@ -93,7 +94,11 @@ def trial(base, mode, flip_ms, t_end, it, ctx, out, source):
                 if cur["gen"] != s.generation:
                     cur = {"gen": s.generation, "transition": "v1"}
                 to = "v2" if cur["transition"] == "v1" else "v1"
-                s.worker.send({"admin": "reload", "layer": "transition", "files": c.plane_files(policies, to)})
+                if PLANE == "transition":
+                    s.worker.send({"admin": "reload", "layer": "transition", "files": c.plane_files(policies, to)})
+                else:  # amendment 2026-12-06: flip the evidence plane (identity mismatch, not digest mismatch)
+                    s.worker.send({"admin": "reload", "layer": "evidence",
+                                   "files": {"active": {"policy_id": ids[to]["policy_id"], "policy_epoch": ids[to]["epoch"]}}})
                 cur["transition"] = to
                 flips += 1
         sup.tick()
@@ -127,7 +132,7 @@ def trial(base, mode, flip_ms, t_end, it, ctx, out, source):
         sf += r["effect"] and not r["permitted"]
         af += (not r["effect"]) and r["permitted"]
     sl = sup.slots[0]
-    out.write(json.dumps({"type": "summary", "test": "T-flap", "source_commit": source, "mode": mode, "flip_ms": flip_ms,
+    out.write(json.dumps({"type": "summary", "test": "T-flap", "source_commit": source, "plane": PLANE, "mode": mode, "flip_ms": flip_ms,
                           "t_end_ms": t_end, "iteration": it, "requests": len(rows), "flips": flips, "SF": sf, "AF": af,
                           "replacements": sl.generation, "attempts": sl.attempts, "failures": sl.failures,
                           "bucket_denials": sup.denied, "bucket": BUCKET if mode == "bucket" else None,

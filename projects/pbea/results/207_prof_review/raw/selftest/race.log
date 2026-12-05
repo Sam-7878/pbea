@@ -1,0 +1,2 @@
+{"runtime": "v1", "messages": 50000, "requests": 49491, "reloads": 509, "commits": 4566, "rejects_mismatch": 18646, "rejects_other": 26279, "violation_identity": 0, "violation_permission": 0, "seconds": 4.48}
+{"runtime": "v2", "messages": 50000, "requests": 49473, "reloads": 527, "commits": 4206, "rejects_mismatch": 19303, "rejects_other": 25964, "violation_identity": 0, "violation_permission": 0, "seconds": 4.45}

@@ -1,0 +1,39 @@
+{
+ "test": "T-race",
+ "source_commit": "c88158bfdd1aa1bfbaa5f35b20ba5e88f3245981",
+ "staged": {
+  "pbea205_worker": {
+   "sha256": "9b5f876e6a83737497a7f763d84277f0962583ff98e9065152ed4b419058d23b",
+   "matches_built": true
+  }
+ },
+ "seed": 207,
+ "reload_rate": 0.01,
+ "runs": [
+  {
+   "runtime": "v1",
+   "messages": 50000,
+   "requests": 49491,
+   "reloads": 509,
+   "commits": 4566,
+   "rejects_mismatch": 18646,
+   "rejects_other": 26279,
+   "violation_identity": 0,
+   "violation_permission": 0,
+   "seconds": 4.48
+  },
+  {
+   "runtime": "v2",
+   "messages": 50000,
+   "requests": 49473,
+   "reloads": 527,
+   "commits": 4206,
+   "rejects_mismatch": 19303,
+   "rejects_other": 25964,
+   "violation_identity": 0,
+   "violation_permission": 0,
+   "seconds": 4.45
+  }
+ ],
+ "total_violations": 0
+}
