@@ -1,0 +1,24 @@
+# Task 207 start state 2026-12-06T01:18:52+09:00
+HEAD: 5e6a5fcbc1ecb4f8bf6c623f4cec61f3fe5113f8
+origin/main: 5e6a5fcbc1ecb4f8bf6c623f4cec61f3fe5113f8
+branch: main
+## status
+?? projects/pbea/results/207_prof_review/
+## toolchain
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+Python 3.14.4
+6.18.33.2-microsoft-standard-WSL2
+Landlock ABI: 7
+## GPUs
+GPU 0: NVIDIA GeForce RTX 4070 Laptop GPU (UUID: GPU-d85076de-b5c8-b1c8-f901-421545b321fd)
+GPU 1: NVIDIA GeForce RTX 3090 (UUID: GPU-ab53069a-3217-ee09-80f8-748b5fdbd156)
+## Ollama
+ollama version is 0.33.3
+private Ollama 11437 not running
+## OpenBSD
+sam@192.168.1.103: Permission denied (publickey,password,keyboard-interactive).
+## LSMs
+cat: /sys/kernel/security/lsm: No such file or directory
+
+/sys/kernel/btf/vmlinux
