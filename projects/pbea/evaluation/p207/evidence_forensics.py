@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE.parent / "p206"))
 from make_numbers import fmt  # noqa: E402
 from rawio import lines  # noqa: E402
 
-R206 = HERE.parents[2] / "results/206_electronics_hardening"
+R206 = HERE.parents[1] / "results/206_electronics_hardening"
 MODES = ["b3", "p", "pheal"]
 
 

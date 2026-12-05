@@ -17,8 +17,8 @@ sys.path.insert(0, str(HERE.parent / "p205"))
 from make_numbers import fmt  # noqa: E402
 from analyze_baselines import analyze  # noqa: E402
 
-R206 = HERE.parents[2] / "results/206_electronics_hardening"
-R205 = HERE.parents[2] / "results/205_preprint_electronics"
+R206 = HERE.parents[1] / "results/206_electronics_hardening"
+R205 = HERE.parents[1] / "results/205_preprint_electronics"
 MODES = ["b3", "b5f-100", "b5f-1000", "b5t-100", "b5t-1000", "b6-block", "b6-alert", "b6-block-rt", "b6-alert-rt", "b7", "p", "pheal", "pplan"]
 LAB = {"b3": "B3", "b5f-100": "B5f 0.1\\,s", "b5f-1000": "B5f 1\\,s", "b5t-100": "B5t 0.1\\,s", "b5t-1000": "B5t 1\\,s",
        "b6-block": "B6-block", "b6-alert": "B6-alert", "b6-block-rt": "B6-block-rt", "b6-alert-rt": "B6-alert-rt",
@@ -159,13 +159,13 @@ def compare_table(cells, out_path, v):
         pb = both(eff(sc, "p") or "--", eff(sc, "pheal") or "--")
         rows.append((label, ["n/a", "missed" + C, "missed" + C, k7, k6, k8, pb], why))
     # 7: evidence naming the wrong policy (D2)
-    x3, x5f, x5t, xp = (cell(cells, "D2", m) for m in ("b3", "b5f-100", "b5t-100", "p"))
+    x3, x5f, x5t, xp, x6 = (cell(cells, "D2", m) for m in ("b3", "b5f-100", "b5t-100", "p", "b6-alert"))
     def em(x):
         if x is None:
             return "--"
         return "blocked" if x["EM_whole_total"] == 0 else ("late" if x3 and x["EM_whole_total"] < 0.8 * x3["EM_whole_total"] else "missed")
     rows.append(("Evidence naming the wrong policy (D2)", ["n/a", "missed" + C, "missed" + C, both(em(x5f), em(x5t)),
-                 "missed" + C, em(x3), em(xp)], "Logs record what the evidence plane believes."))
+                 em(x6), em(x3), em(xp)], "Logs record what the evidence plane believes."))
     # 8-9: false alarms after a legitimate change (measured)
     def fp(sc, mode):
         x = cell(cells, sc, mode)

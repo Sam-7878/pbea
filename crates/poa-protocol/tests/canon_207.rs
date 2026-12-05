@@ -107,13 +107,17 @@ fn duplicate_unveil_paths_with_different_permissions_are_rejected() {
     assert!(digest(&p).is_err());
 }
 
-/// Exact duplicates in set-like arrays denote the same set: same digest.
+/// Exact duplicates in set-like arrays denote the same set: they must either be rejected (fail-closed)
+/// or give the same digest. (Attempt 1 assumed the second; the schema rejects them: uniqueItems.)
 #[test]
-fn exact_duplicates_in_set_arrays_give_same_digest() {
+fn exact_duplicates_in_set_arrays_are_rejected_or_same_digest() {
     let base = template();
     let mut p = base.clone();
     p["operations"][0]["allowed_actors"] = json!(["agent", "agent", "clerk", "ops"]);
-    assert_eq!(digest(&p).unwrap(), digest(&base).unwrap());
+    match digest(&p) {
+        Err(e) => assert!(e.contains("non-unique"), "unexpected error: {e}"),
+        Ok(d) => assert_eq!(d, digest(&base).unwrap()),
+    }
 }
 
 /// (vii) privilege_expansion is excluded from the digest; it is used only while resolving inheritance
@@ -148,7 +152,7 @@ fn mutate(p: &mut Value, which: usize, n: u64) {
         9 => p["data_constraints"]["maximum_message_bytes"] = json!(1024 + n % 60000),
         10 => p["data_constraints"]["maximum_nesting_depth"] = json!(2 + n % 20),
         11 => p["failure_policy"]["quarantine_threshold"] = json!(4 + n % 50),
-        12 => p["failure_policy"]["repeated_violation"] = json!("reject"),
+        12 => { p["network_policy"]["outbound"].as_array_mut().unwrap().pop(); }
         13 => p["network_policy"]["outbound"][0]["port"] = json!(8000 + n % 1000),
         14 => p["network_policy"]["outbound"][1]["address"] = json!(format!("10.0.{}.2", n % 250)),
         15 => p["network_policy"]["inbound"].as_array_mut().unwrap().push(json!({"protocol":"tcp","address":"127.0.0.1","port": 9000 + n % 500})),
@@ -177,11 +181,13 @@ proptest! {
     fn mutation_after_permutation_still_changes_digest(which in 0usize..19, n in 0u64..1_000_000, seed in any::<u64>()) {
         let base = template();
         let mut p = base.clone();
+        // mutate first (indices refer to the template order), then permute (attempt 1 permuted first,
+        // so index-based mutations sometimes hit a different element with the same value)
+        mutate(&mut p, which, n);
         if seed % 2 == 0 {
             p["operations"].as_array_mut().unwrap().reverse();
             p["process_constraints"]["unveil_paths"].as_array_mut().unwrap().rotate_left(1);
         }
-        mutate(&mut p, which, n);
         if let Ok(d) = digest(&p) {
             prop_assert_ne!(d, digest(&base).unwrap());
         }

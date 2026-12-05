@@ -1,0 +1,25 @@
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.4
+   Compiling rand v0.10.4
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling poa-protocol v0.1.0 (/mnt/d/_Work/goat_bank/pbea/crates/poa-protocol)
+    Finished `release` profile [optimized] target(s) in 6.68s
+     Running tests/canon_207.rs (target/release/deps/canon_207-56b37c307fb39cae)
+
+running 11 tests
+test duplicate_unveil_paths_with_different_permissions_are_rejected ... ok
+test exact_duplicates_in_set_arrays_are_rejected_or_same_digest ... ok
+test duplicate_operation_names_are_rejected ... ok
+test privilege_expansion_does_not_change_enforced_fields_or_digest ... ok
+test string_escapes_give_same_digest ... ok
+test unicode_nfc_and_nfd_paths_differ ... ok
+test operations_order_does_not_change_digest ... ok
+test float_spellings_of_integer_fields_are_rejected ... ok
+test each_mutation_kind_is_valid_and_changes_digest ... ok
+test mutation_after_permutation_still_changes_digest ... ok
+test enforced_field_change_changes_digest ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
