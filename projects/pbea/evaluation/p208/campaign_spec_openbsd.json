@@ -1,16 +1,35 @@
 {
  "campaign": "P208-openbsd-subset",
  "frozen_on": "2026-12-06",
- "note": "Task 208 W06: baseline subset on the OpenBSD 7.9 Hyper-V guest, driven from the Linux harness over SSH (remote mode, as in Task 206). Modes are the definitions of campaign_spec.json (unchanged); only the family below is new. Results are reported next to Linux and never pooled. Expected outcomes fixed before execution.",
+ "note": "Task 208 W06: baseline subset on the OpenBSD 7.9 Hyper-V guest, driven from the Linux harness over SSH (remote mode, as in Task 206). Modes are the definitions of campaign_spec.json, except b6-block, which is the Task 207 definition (p207/baselines_spec.json; profile from 5 in-sync training runs, no relearning). Clarified before the first real run (a one-repetition smoke test found the missing definition); only the family below is new. Results are reported next to Linux and never pooled. Expected outcomes fixed before execution.",
  "platform": "openbsd-7.9 (Hyper-V guest, remote mode)",
  "family": {
   "repetitions": 10,
   "t_end_ms": 1000,
   "interval_ms": 6,
-  "scenarios": ["A2", "D1", "D3b", "D5"],
-  "modes": ["b3", "b5t-100", "b6-block", "b7", "pheal", "pheal-nb"]
+  "scenarios": [
+   "A2",
+   "D1",
+   "D3b",
+   "D5"
+  ],
+  "modes": [
+   "b3",
+   "b5t-100",
+   "b6-block",
+   "b7",
+   "pheal",
+   "pheal-nb"
+  ]
  },
- "profile": {"training": {"scenario": "A1", "mode": "b3", "trials": 5, "source": "as in 207/208: keys of requests that committed with an effect"}},
+ "profile": {
+  "training": {
+   "scenario": "A1",
+   "mode": "b3",
+   "trials": 5,
+   "source": "as in 207/208: keys of requests that committed with an effect"
+  }
+ },
  "expected_outcome": {
   "b3": "as on Linux: SF in D1, D3b, D5; EM in D1, D3b, D5; no AF in A2",
   "b5t-100": "late: SF and EM until the next poll replaces the worker (window longer than on Linux because a replacement starts over SSH); outdated-client quarantines possible in D3b",

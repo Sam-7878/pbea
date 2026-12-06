@@ -45,6 +45,7 @@ OB = json.loads(OB_PATH.read_text())
 SPEC["families"]["openbsd"] = OB["family"]
 BLAME = json.loads(BLAME_PATH.read_text())
 MODES = {**SPEC["modes"], **SPEC["sensitivity_modes"]}
+MODES.update({m: S207["modes"][m] for m in OB["family"]["modes"] if m not in MODES})  # b6-block (207 definition)
 DISK = {**S207["disk_model"]["drift"], "D7": BLAME["new_scenario"]["D7"]["disk_model"]}
 PLANES = ("transition", "runtime", "evidence")
 
