@@ -138,5 +138,35 @@ def build(v, r208, out):
               "Scenario & " + " & ".join(LAB[m] for m in COMB_MODES) + r"\\", r"\midrule", *rows,
               r"\bottomrule", r"\end{tabular}"]
     (out / "combined.tex").write_text("\n".join(lines_) + "\n")
+    # P-heal-nb against P-heal outside the scenarios it was built for (D7, D3b, O1) and outside C1/O4
+    other = [sc for sc in res if sc not in ("D7", "D3b", "O1", "C1", "O4", "D4", "A2")]
+    nb_sf = sum(res[sc]["pheal-nb"]["sf"] for sc in other)
+    nb_em = sum(res[sc]["pheal-nb"]["em"] for sc in other)
+    ratios = [res[sc]["pheal-nb"]["af"] / res[sc]["pheal"]["af"] for sc in other if res[sc]["pheal"]["af"]]
+    v["bl8.nb.other.scenarios"] = ", ".join(sorted(other))
+    v["bl8.nb.other.sf"], v["bl8.nb.other.em"] = fmt(nb_sf), fmt(nb_em)
+    v["bl8.nb.other.afratio.min"], v["bl8.nb.other.afratio.max"] = fmt(min(ratios), 2), fmt(max(ratios), 2)
+    v["bl8.nb.qlegit.total"] = fmt(sum(res[sc]["pheal-nb"]["qlegit"] or 0 for sc in res))
+    v["bl8.nb.broad.total"] = fmt(sum(res[sc]["pheal-nb"]["broad"] or 0 for sc in res))
+    order = ["A2", "D1", "D2", "D3a", "D3b", "D4", "D5", "D6", "D7", "C1", "O1", "O2", "O3", "O4"]
+    modes = ["b3", "b5t-100", "b7", "p", "pheal", "pplan", "pheal-nb", "pheal+b5t-100", "pheal+b5t-1000"]
+    rows = []
+    for sc in [s for s in order if s in res]:
+        cells_ = []
+        for m in modes:
+            r = res[sc].get(m)
+            if r is None:
+                cells_.append("--")
+                continue
+            sup = []
+            if r["oldrej"]:
+                sup.append(f"o{fmt(r['oldrej'])}")
+            if r["qlegit"]:
+                sup.append(f"q{fmt(r['qlegit'])}")
+            cells_.append(f"{fmt(r['sf'])}/{fmt(r['af'])}/{fmt(r['em'])}" + (r"\,\textsuperscript{" + ",".join(sup) + "}" if sup else ""))
+        rows.append(sc + " & " + " & ".join(cells_) + r"\\")
+    lines_ = [r"\begin{tabular}{l" + "r" * len(modes) + "}", r"\toprule",
+              "Scenario & " + " & ".join(LAB[m] for m in modes) + r"\\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]
+    (out / "blame_full.tex").write_text("\n".join(lines_) + "\n")
     done.update({"campaign_cells": sum(len(x) for x in res.values())})
     return done
