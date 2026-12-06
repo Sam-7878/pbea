@@ -42,6 +42,17 @@ import run_chain as rc  # noqa: E402
 import verify_evidence_chain as vc  # noqa: E402
 
 SPEC = HERE / "selftest_spec_208.json"
+
+# The mac travels with each record in the log, but it is not part of the worker's
+# unkeyed record hash (attempt 1 hashed it; see raw/selftest/keyed/attempt1_mac_in_hash).
+_unkeyed_record_hash = vc.record_hash
+
+
+def _record_hash_without_mac(prev, rec):
+    return _unkeyed_record_hash(prev, {k: v for k, v in rec.items() if k != "mac"})
+
+
+vc.record_hash = _record_hash_without_mac  # used by vc.verify and by run_chain.recompute_from (attacker)
 SIGNER = c.REPO / "target/release/evidence_signer"
 P205_CHAIN = json.loads((HERE.parent / "p205/scenarios_chain.json").read_text())
 
