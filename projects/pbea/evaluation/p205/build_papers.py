@@ -78,7 +78,7 @@ def checks(logtext, blg):
         "missing_values": sorted(set(re.findall(r"Missing value ([^\s.]+)", logtext))),
         "author_todo_rendered": "AUTHOR TO CONFIRM" in logtext or None,
         "bibtex_warnings": len(re.findall(r"^Warning--", blg, re.M)),
-        "rerun_needed": "Rerun to get" in logtext,
+        "rerun_needed": "Rerun to get" in logtext or "Label(s) may have changed" in logtext,
     }
 
 
@@ -108,11 +108,17 @@ def main():
             (cwd / f"{job}.{ext}").unlink(missing_ok=True)
         with (RES / "logs" / f"build_{ed.replace('/', '_')}.log").open("w") as log:
             codes = [run(tex_cmd, cwd, log), run(["bibtex", job], cwd, log), run(tex_cmd, cwd, log), run(tex_cmd, cwd, log)]
+            # Task 208 W01.2: rerun until cross-references settle (at most 5 LaTeX passes after bibtex)
+            for _ in range(3):
+                lt = (cwd / f"{job}.log").read_text(errors="replace") if (cwd / f"{job}.log").exists() else ""
+                if "Rerun to get" not in lt and "Label(s) may have changed" not in lt:
+                    break
+                codes.append(run(tex_cmd, cwd, log))
         logtext = (cwd / f"{job}.log").read_text(errors="replace") if (cwd / f"{job}.log").exists() else ""
         blg = (cwd / f"{job}.blg").read_text(errors="replace") if (cwd / f"{job}.blg").exists() else ""
         c = checks(logtext, blg)
         c["exit_codes"] = codes
-        ok = all(x == 0 for x in (codes[0], codes[2], codes[3])) and (cwd / f"{job}.pdf").exists()
+        ok = all(x == 0 for x in (codes[0], *codes[2:])) and (cwd / f"{job}.pdf").exists()
         c["built"] = ok
         if ok:
             shutil.copyfile(cwd / f"{job}.pdf", LOCAL / "output" / f"{pdfname}.pdf")
@@ -121,6 +127,9 @@ def main():
             (cwd / f"{job}.pdf").replace(cwd / f"{pdfname}.pdf")
             m = re.search(r"Pages:\s+(\d+)", pages)
             c["pages"] = int(m.group(1)) if m else None
+            mt = re.search(r"^Title:\s*(.*)$", pages, re.M)
+            c["pdf_title"] = mt.group(1).strip() if mt else ""
+            c["latex_passes"] = len(codes) - 1
         shutil.copyfile(cwd / f"{job}.log", RES / "logs" / f"latex_{ed.replace('/', '_')}.log") if (cwd / f"{job}.log").exists() else None
         summary[ed] = c
     (RES / "logs" / ("build_summary.json" if not os.environ.get("PBEA_EDITIONS") else "build_summary_" + "_".join(EDITIONS.values()) + ".json")).write_text(json.dumps(summary, indent=1) + "\n")

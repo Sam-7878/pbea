@@ -47,6 +47,13 @@ def words_ok(found: str, expect: str) -> bool:
 def crossref(doi: str) -> dict:
     d = json.loads(get("https://api.crossref.org/works/" + urllib.parse.quote(doi)))["message"]
     issued = d.get("issued", {}).get("date-parts", [[None]])[0]
+    if not issued or issued[0] is None:
+        # Task 208 W01.1: some old proceedings records have an empty 'issued' date; the
+        # year is then taken from the event or container name ('created' is the deposit
+        # date and is never used). to_bib() refuses entries that still have no year.
+        names = [(d.get("event") or {}).get("name", "")] + list(d.get("container-title", []))
+        years = [int(y) for n in names for y in re.findall(r"\b(19\d\d|20\d\d)\b", n or "")]
+        issued = [years[0]] if years else None
     return {
         "title": " ".join(re.sub(r"<[^>]+>", "", " ".join(d.get("title", [""]))).split()).rstrip(" :")
         + (": " + " ".join(d["subtitle"]) if d.get("subtitle") else ""),
@@ -115,8 +122,10 @@ def bib_escape(s: str) -> str:
 def to_bib(key: str, c: dict, m: dict) -> str:
     authors = c.get("authors_override") or m.get("authors") or []
     title = c.get("title_override") or bib_escape(m.get("citation_title") or m["title"])
-    fields = {"title": "{{" + title + "}}",
-              "year": str(c.get("year_override") or m.get("year") or "")}
+    year = c.get("year_override") or m.get("year")
+    if not year:
+        raise SystemExit(f"{key}: no publication year in the metadata; set year_override from an official page")
+    fields = {"title": "{{" + title + "}}", "year": str(year)}
     if authors:
         fields["author"] = " and ".join(authors)
     kind = c.get("bibtype")

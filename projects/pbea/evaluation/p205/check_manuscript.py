@@ -17,7 +17,7 @@ PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 OLD = PAPER / "mdpi_revision/main.tex"
 
-INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "work order", "W03", "W04", "afe94eb"]
+INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "Task 206", "Task 207", "Task 208", "work order", "W03", "W04", "afe94eb"]
 HEDGES = [r"\bnot\b", r"\bno\b", r"\bdoes not\b", r"\bcannot\b", r"\bnever\b"]
 LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not attest|not attestation",
                  "evidence not tamper-evident": r"not tamper-evident",
@@ -28,7 +28,7 @@ LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not at
 
 def macros():
     vals = {}
-    for f in ("numbers.tex", "agent_numbers.tex", "numbers_206.tex", "numbers_207.tex"):
+    for f in ("numbers.tex", "agent_numbers.tex", "numbers_206.tex", "numbers_207.tex", "numbers_208.tex"):
         p = RES / "generated/tex" / f
         if p.exists():
             for k, v in re.findall(r"\\csname pbea@([^\\]+)\\endcsname\{(.*)\}$", p.read_text(), re.M):
@@ -134,10 +134,43 @@ def main():
         "numeric_literals_for_review": literals,
         "build": build,
     }
+    # Task 208 W01.2: build hygiene and bibliography lint are failures, not notes
+    fails = []
+    for ed, s in (build or {}).items():
+        if not isinstance(s, dict):
+            continue
+        if s.get("rerun_needed"):
+            fails.append(f"{ed}: LaTeX rerun still needed")
+        if s.get("bibtex_warnings"):
+            fails.append(f"{ed}: {s['bibtex_warnings']} BibTeX warning(s)")
+        if "pdf_title" in s and not s["pdf_title"]:
+            fails.append(f"{ed}: PDF Title empty")
+        for k in ("undefined_references", "undefined_citations", "overfull_hbox"):
+            if s.get(k):
+                fails.append(f"{ed}: {k} = {s[k]}")
+        if s.get("missing_values"):
+            fails.append(f"{ed}: missing values {s['missing_values']}")
+    lint = RES / "qa/bib_lint.json"
+    if lint.exists():
+        le = json.loads(lint.read_text()).get("errors", [])
+        if le:
+            fails.append(f"bib_lint: {len(le)} error(s)")
+    res["bib_lint_errors"] = len(json.loads(lint.read_text()).get("errors", [])) if lint.exists() else None
+    if not res["abstract_ok"]:
+        fails.append("abstract over 200 words")
+    if not res["table_guides_ok"]:
+        fails.append(f"tables without reading guide: {res['table_guides']['missing']}")
+    if res["forbidden_claims_found"]:
+        fails.append(f"forbidden claims: {res['forbidden_claims_found']}")
+    if res["internal_terms_found"]:
+        fails.append(f"internal terms: {res['internal_terms_found']}")
+    res["failures"] = fails
+    res["ok"] = not fails
     (RES / "qa").mkdir(parents=True, exist_ok=True)
     (RES / "qa/manuscript_checks.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k not in ("numeric_literals_for_review", "build", "abstract_text")}, indent=1))
     print("numeric literals to review:", len(literals))
+    print("FAILURES:" if res["failures"] else "all checks passed", *res["failures"], sep="\n  ")
 
 
 if __name__ == "__main__":
