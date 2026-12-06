@@ -34,7 +34,7 @@ def copy_207():
 def main():
     done = {"copied_207_tex": copy_207()}
     values: dict[str, str] = {}
-    for part in ("evidence_fairness", "evidence_blame", "evidence_sens", "evidence_selftest208"):
+    for part in ("evidence_fairness", "evidence_compare", "evidence_blame", "evidence_sens", "evidence_selftest208"):
         mod = HERE / f"{part}.py"
         if mod.exists():
             ns = {"__file__": str(mod), "__name__": part}
