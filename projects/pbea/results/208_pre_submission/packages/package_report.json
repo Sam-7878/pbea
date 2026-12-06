@@ -1,0 +1,75 @@
+{
+ "reproduction": {
+  "path": "projects/pbea/papers/build/208_pre_submission/packages/pbea-208-reproduction.tar.gz",
+  "sha256": "8460384156698faee4bc34acce5a2bae9d3e0cfbefe50820e40950ad12063016",
+  "bytes": 105223338,
+  "source_commit": "39dbd678eb79469d2d8b85de73f2c04c6ab51292"
+ },
+ "scan": {
+  "redacted_files": 31,
+  "leaks": [],
+  "forbidden_paths": [],
+  "clean": true
+ },
+ "redacted_files": [
+  "source/projects/pbea/evaluation/p205/common.py",
+  "source/projects/pbea/results/204_Astra_review/REPRODUCTION.md",
+  "source/projects/pbea/results/204_Astra_review/logs/latex_main.log",
+  "source/projects/pbea/results/204_Astra_review/manifests/isolated_latex_build.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/campaign_openbsd.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/latex_korean.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/205_preprint_electronics/logs/openbsd_tests.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/agent/linux/ollama_server.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/agent/linux_attempt1/ollama_server.log",
+  "source/projects/pbea/results/205_preprint_electronics/raw/binding_v2/openbsd/binding.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/effects/openbsd/effects.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/perf_v2/openbsd/perf.meta.json",
+  "source/projects/pbea/results/205_preprint_electronics/raw/perf_v2/openbsd_attempt1/perf.meta.json",
+  "source/projects/pbea/results/206_electronics_hardening/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/206_electronics_hardening/logs/latex_korean.log",
+  "source/projects/pbea/results/206_electronics_hardening/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/agent_v2/ollama_server_session2.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/agent_v2/preflight/ollama_preflight.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/attempt1_hung_response/drift.meta.json",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/build.log",
+  "source/projects/pbea/results/206_electronics_hardening/raw/heal/openbsd/drift.meta.json",
+  "source/projects/pbea/results/207_prof_review/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/207_prof_review/logs/latex_korean.log",
+  "source/projects/pbea/results/207_prof_review/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/207_prof_review/logs/start_state.txt",
+  "source/projects/pbea/results/208_pre_submission/logs/build_mdpi_electronics.log",
+  "source/projects/pbea/results/208_pre_submission/logs/latex_korean.log",
+  "source/projects/pbea/results/208_pre_submission/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/repository_layout_2026_10_21/latex_build.log"
+ ],
+ "isolated_regeneration": {
+  "commands": [
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p208/make_evidence_208.py",
+    "exit": 0,
+    "tail": "\"cells\": 56\n },\n \"evidence_compare\": {\n  \"compare_k6_sources\": 10\n },\n \"evidence_blame\": {\n  \"existing\": \"ok\",\n  \"campaign_cells\": 126\n },\n \"evidence_sens\": {\n  \"sensitivity\": \"ok\",\n  \"cells\": 70\n },\n \"evidence_selftest208\": {\n  \"flap_transition\": 240,\n  \"keyed_chain\": 210\n },\n \"values_208\": 3380\n}\n"
+   },
+   {
+    "cmd": "<pkg>/projects/pbea/evaluation/p208/validate_p208.py <pkg>/projects/pbea/results/208_pre_submission",
+    "exit": 0,
+    "tail": "{\n \"campaign/drift\": [],\n \"campaign/ops\": [],\n \"campaign/sens-drift\": [],\n \"campaign/sens-ops\": [],\n \"selftest/flap_transition\": [],\n \"selftest/keyed\": [],\n \"recompute\": []\n}\n"
+   },
+   {
+    "cmd": "-m unittest <pkg>/projects/pbea/evaluation/p208/test_validate_p208.py",
+    "exit": 0,
+    "tail": ""
+   },
+   {
+    "cmd": "-m unittest <pkg>/projects/pbea/evaluation/p208/test_supervisor_nb.py",
+    "exit": 0,
+    "tail": ""
+   }
+  ],
+  "files_compared": 54,
+  "differences": [],
+  "identical": true
+ },
+ "manifest_files": 168
+}

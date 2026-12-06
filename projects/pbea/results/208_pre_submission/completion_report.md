@@ -3,7 +3,7 @@
 - 작성일: 2026-12-06
 - 작업지시서: `docs/work_reports/pbea/208/PBEA_208_Pre_Submission_Work_Order.md`
 - 실행 계획: `docs/work_reports/pbea/208/208_execution_plan.md`
-- 브랜치: `main`(이번 작업분은 push하지 않음). 최종 데이터 commit: FINAL_COMMIT
+- 브랜치: `main`(이번 작업분은 push하지 않음). 최종 데이터 commit: `39dbd67`(재현 패키지 기준)
 - 원고: `projects/pbea/papers`(로컬 git). 저자 기록: `projects/pbea/submission`(로컬 git). bundle 백업: `/mnt/d/_Work/goat_bank/backups/pbea_manuscript`.
 - 플랫폼: 208의 새 측정은 Linux 6.18.33.2(WSL2, Landlock ABI 7)에서 했다. OpenBSD 부분집합(W06)은 SSH agent가 없어 하지 못했다.
 
@@ -53,7 +53,7 @@
 | W05 제품 가능 여부 | 확인 완료. 따로 관리하는 계층으로 시나리오를 실행하는 일은 다음 단계(목표 1/16) | `raw/products/feasibility.md` |
 | W06 OpenBSD 부분집합 | **미실행**: OpenBSD SSH agent가 꺼져 있다(키에 passphrase 필요) | — |
 | W07 원고 통합, 읽는 길 | 통합 완료. 읽는 길 후보 목록은 저자 결정(D17) | `docs/work_reports/pbea/208/d17_reading_path_candidates.md` |
-| W08 validator, matrix, 패키지, 절차서 | 완료. 문헌 재확인은 1월 말 예정 | `validate_p208.py`(음성 fixture 9개), `claim_evidence_matrix.md`, `package_p208.py`, `docs/.../208/release_zenodo_procedure.md` |
+| W08 validator, matrix, 패키지, 절차서 | 완료. 패키지는 `39dbd67` 기준, 비밀·사용자 정보 검사 통과(홈 경로 31개 파일 치환), 격리 재생성 54개 파일 동일, validator와 단위 테스트 통과(105 MB, sha256 `84603841…`, git 제외). 문헌 재확인은 1월 말 예정 | `validate_p208.py`(음성 fixture 9개), `claim_evidence_matrix.md`, `package_p208.py`, `docs/.../208/release_zenodo_procedure.md` |
 | W09 게시·투고 | 저자 작업 대기 | — |
 
 ## 3. 편차와 사고(모두 원시 기록 보존)
