@@ -1,12 +1,12 @@
 {
  "reproduction": {
   "path": "projects/pbea/papers/build/208_pre_submission/packages/pbea-208-reproduction.tar.gz",
-  "sha256": "8460384156698faee4bc34acce5a2bae9d3e0cfbefe50820e40950ad12063016",
-  "bytes": 105223338,
-  "source_commit": "39dbd678eb79469d2d8b85de73f2c04c6ab51292"
+  "sha256": "875aaa7bd622c470d0ce18d334f78432ea35979151b6e67400c6a1bc602c080e",
+  "bytes": 106239751,
+  "source_commit": "aa1915c28de2054fe265a34264f34ddb8cc05fb9"
  },
  "scan": {
-  "redacted_files": 31,
+  "redacted_files": 32,
   "leaks": [],
   "forbidden_paths": [],
   "clean": true
@@ -42,6 +42,7 @@
   "source/projects/pbea/results/208_pre_submission/logs/build_mdpi_electronics.log",
   "source/projects/pbea/results/208_pre_submission/logs/latex_korean.log",
   "source/projects/pbea/results/208_pre_submission/logs/latex_mdpi_electronics.log",
+  "source/projects/pbea/results/208_pre_submission/raw/openbsd/openbsd.meta.json",
   "source/projects/pbea/results/repository_layout_2026_10_21/latex_build.log"
  ],
  "isolated_regeneration": {
@@ -49,12 +50,12 @@
    {
     "cmd": "<pkg>/projects/pbea/evaluation/p208/make_evidence_208.py",
     "exit": 0,
-    "tail": "\"cells\": 56\n },\n \"evidence_compare\": {\n  \"compare_k6_sources\": 10\n },\n \"evidence_blame\": {\n  \"existing\": \"ok\",\n  \"campaign_cells\": 126\n },\n \"evidence_sens\": {\n  \"sensitivity\": \"ok\",\n  \"cells\": 70\n },\n \"evidence_selftest208\": {\n  \"flap_transition\": 240,\n  \"keyed_chain\": 210\n },\n \"values_208\": 3380\n}\n"
+    "tail": "_k6_sources\": 10\n },\n \"evidence_blame\": {\n  \"existing\": \"ok\",\n  \"campaign_cells\": 126\n },\n \"evidence_sens\": {\n  \"sensitivity\": \"ok\",\n  \"cells\": 70\n },\n \"evidence_selftest208\": {\n  \"flap_transition\": 240,\n  \"keyed_chain\": 210\n },\n \"evidence_openbsd\": {\n  \"openbsd_cells\": 24\n },\n \"values_208\": 3680\n}\n"
    },
    {
     "cmd": "<pkg>/projects/pbea/evaluation/p208/validate_p208.py <pkg>/projects/pbea/results/208_pre_submission",
     "exit": 0,
-    "tail": "{\n \"campaign/drift\": [],\n \"campaign/ops\": [],\n \"campaign/sens-drift\": [],\n \"campaign/sens-ops\": [],\n \"selftest/flap_transition\": [],\n \"selftest/keyed\": [],\n \"recompute\": []\n}\n"
+    "tail": "{\n \"campaign/drift\": [],\n \"campaign/ops\": [],\n \"campaign/sens-drift\": [],\n \"campaign/sens-ops\": [],\n \"campaign/openbsd\": [],\n \"selftest/flap_transition\": [],\n \"selftest/keyed\": [],\n \"recompute\": []\n}\n"
    },
    {
     "cmd": "-m unittest <pkg>/projects/pbea/evaluation/p208/test_validate_p208.py",
@@ -67,9 +68,9 @@
     "tail": ""
    }
   ],
-  "files_compared": 54,
+  "files_compared": 56,
   "differences": [],
   "identical": true
  },
- "manifest_files": 168
+ "manifest_files": 176
 }
