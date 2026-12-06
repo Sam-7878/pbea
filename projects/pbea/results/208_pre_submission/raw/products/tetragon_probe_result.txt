@@ -1,0 +1,3 @@
+bash: line 1: 94492 Killed                     cat /tmp/pbea208-tetragon-probe > /dev/null
+cat exit code: 137
+control (other file) exit code: 0

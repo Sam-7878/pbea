@@ -1,0 +1,62 @@
+level=info msg="Starting tetragon" version=v1.8.0
+level=info msg="config settings" config="map[bpf-debug-area: bpf-debug-log:false bpf-dir:tetragon bpf-lib:/var/lib/tetragon/ btf: cgroup-rate: cluster-name: config-dir: cpuprofile: cri-endpoint: data-cache-size:1024 debug:false deleted-pod-cache-size:1024 disable-kprobe-multi:false disable-process-cache:false enable-ancestors: enable-cgidmap:false enable-cgidmap-debug:false enable-cgtrackerid:true enable-cri:false enable-deprecated-tracingpolicy-grpc:false enable-event-metrics:true enable-export-aggregation:false enable-k8s-api:false enable-msg-handling-latency:false enable-pid-set-filter:false enable-pod-annotations:false enable-pod-info:false enable-policy-filter:false enable-policy-filter-cgroup-map:false enable-policy-filter-debug:false enable-process-cred:false enable-process-environment-variables:false enable-process-ns:false enable-tracing-policy-crd:true event-cache-retries:15 event-cache-retry-delay:2 event-queue-size:10000 execve-map-entries:0 execve-map-no-prealloc:false execve-map-size: export-aggregation-buffer-size:10000 export-aggregation-window-size:15s export-allowlist: export-denylist: export-file-compress:false export-file-max-backups:5 export-file-max-size-mb:10 export-file-perm:600 export-file-rotation-interval:0s export-filename:/var/log/tetragon/events.log export-rate-limit:-1 expose-stack-addresses:false fentry-heap-size:32768 field-filters: filter-environment-variables:[] force-large-progs:false force-small-progs:false generate-docs:false gops-address: health-server-address::6789 health-server-interval:10 k8s-controlplane-retry:1 k8s-kubeconfig-path: keep-sensors-on-exit:false kernel: log-file: log-format:text log-level:info lsm-heap-size:32768 memprofile: metrics-label-filter:namespace,workload,pod,binary metrics-server: netns-dir:/var/run/docker/netns/ parents-map-enabled:false parents-map-entries:0 parents-map-size: persist-grpc-policies:false persist-grpc-policies-dir:/var/run/tetragon/grpc-policies pprof-address: process-cache-gc-interval:30s process-cache-size:65536 procfs:/proc/ rb-queue-size:65535 rb-size:0 rb-size-total:0 redaction-filters: release-pinned-bpf:true retprobes-cache-size:4096 server-address:localhost:54321 server-tls-cert-file: server-tls-client-ca-files:[] server-tls-key-file: server-tls-require-client-cert:false sleepable-offload-size:32768 sleepable-preload-size:32768 tracing-policy: tracing-policy-dir:/policies uprobe-heap-size:32768 use-perf-ring-buffer:false username-metadata:disabled verbose:0 verifier-log-level:0]"
+level=info msg="Tetragon current security context" SELinux="kernel\x00" AppArmor="" Smack="" Lockdown=""
+level=info msg="Tetragon pid file creation succeeded" pid=1312 pidfile=/var/run/tetragon/tetragon.pid
+level=warn msg="inode mismatch: procfs does not appear to be host procfs" path=/proc/1/ns/pid inode=4026532299 "expected inode"=4026531836
+level=info msg="BPF: successfully released pinned BPF programs and maps" bpf-dir=/sys/fs/bpf/tetragon
+level=info msg="BTF discovery: default kernel btf file found" btf-file=/sys/kernel/btf/vmlinux
+level=error msg="detect modify return syscall" error="failed to load: load program: invalid argument: __x64_sys_getcpu() is not modifiable (1 line(s) omitted)"
+level=info msg="BPF detected features: override_return: false, buildid: true, kprobe_multi: false, uprobe_multi: true, fmodret: true, fmodret_syscall: false, signal: true, large: true, link_pin: true, lsm: false, missed_stats_kprobe_multi: true, missed_stats_kprobe: true, batch_update: true, uprobe_refctroff: true, audit_loginuid: true, probe_write_user: true, uprobe_regs_change: true, uprobe_immediate_caller_address_amd64: true, mix_bpf_and_tail_calls: true, fentry: true, get_func_ret: true, substring_kfunc: true, copy_from_user_str: true"
+level=info msg="Cgroup mode detection succeeded" cgroup.fs=/sys/fs/cgroup cgroup.mode="Unified mode (Cgroupv2)"
+level=info msg="Cgroupv2 supported controllers detected successfully" cgroup.fs=/sys/fs/cgroup cgroup.path=/proc/1/root/sys/fs/cgroup cgroup.controllers="[cpuset cpu io memory hugetlb pids rdma]" cgroup.hierarchyID=0
+level=info msg="Cgroupv2 supported controllers detected successfully" cgroup.fs=/sys/fs/cgroup cgroup.path=/sys/fs/cgroup/docker/71545119f05ec7757c96e284d6078305dd8b64b8b6478d9ac248df31629c8ded cgroup.controllers="[cpuset cpu io memory hugetlb pids rdma]" cgroup.hierarchyID=0
+level=info msg="Cgroupv2 hierarchy validated successfully" cgroup.fs=/sys/fs/cgroup cgroup.path=/sys/fs/cgroup/docker/71545119f05ec7757c96e284d6078305dd8b64b8b6478d9ac248df31629c8ded
+level=info msg="Deployment mode detection succeeded" cgroup.fs=/sys/fs/cgroup deployment.mode=Container
+level=info msg="Updated TetragonConf map successfully" confmap-update=tg_conf_map deployment.mode=Container log.level=0 cgroup.fs.magic=Cgroupv2 cgroup.hierarchyID=0 NSPID=1312
+level=info msg="Disabling Kubernetes API"
+level=info msg="Configured redaction filters" redactionFilters=""
+level=info msg="Exit probe on acct_process"
+level=info msg="Set execve_map entries 32768" size=28M no-prealloc=false
+level=info msg="BPF ring buffer size (bytes)" total=2M
+level=info msg="BTF file: using metadata file" metadata=/sys/kernel/btf/vmlinux
+level=info msg="Loading sensor" name=__base__
+level=info msg="Loading kernel version 6.18.33.2"
+level=info msg="Loaded sensor successfully" sensor=__base__
+level=info msg="Available sensors" sensors=__base__
+level=info msg="Registered sensors (policy-handlers)" policy-handlers="enforcer, loader sensor, tracing"
+level=info msg="Registered probe types" types="loader, enforcer, generic_kprobe, generic_uprobe, execve, generic_fentry, generic_lsm, generic_tracepoint, generic_usdt"
+level=info msg="Creating new EventCache" retries=15 delay=2s
+level=info msg="Starting process manager" enableK8s=false enableProcessCred=false enableProcessNs=false
+level=info msg="Configured field filters" fieldFilters=[]
+level=info msg="Starting JSON exporter" logger="&{Filename:/var/log/tetragon/events.log MaxSize:10 MaxAge:0 MaxBackups:5 LocalTime:false Compress:false FileMode:-rw------- size:0 file:<nil> mu:{_:{} mu:{state:0 sema:0}} millCh:<nil> millWg:{noCopy:{} state:{_:{} _:{} v:0} sema:0} startMill:{_:{} done:{_:{} v:0} m:{_:{} mu:{state:0 sema:0}}}}" request=""
+level=warn msg="Tetragon gRPC TCP listener is exposing the API without TLS; configure --server-tls-cert-file and --server-tls-key-file to enable it" address=localhost:54321
+level=warn msg="Tetragon gRPC TCP listener is exposing the API without client verification. Any unprivileged user with network access can modify Tetragon's configuration. Configure --server-tls-require-client-cert to enable client verification or use network-level access control." address=localhost:54321
+level=info msg="Starting gRPC server" protocol=unix address=/var/run/tetragon/tetragon.sock
+level=info msg="Starting gRPC server" protocol=tcp address=localhost:54321
+level=info msg="Exporter configuration" enabled=true fileName=/var/log/tetragon/events.log
+level=info msg="Starting gRPC health server" address=[::]:6789 interval=10
+level=info msg="Successfully detected bpftool path" bpftool=/usr/bin/bpftool
+level=info msg="Successfully detected gops path" gops=/usr/bin/gops
+level=info msg="BPF: found active BPF resources" bpf-dir=/sys/fs/bpf/tetragon pinned-bpf="[__base__ execve_map execve_map_stats execve_map_update_data rodata_config tcpmon_map tg_conf_map tg_errmetrics_map tg_execve_joined_info_map tg_execve_joined_info_map_stats tg_mbset_gen tg_mbset_map tg_rb_events tg_stats_map]"
+level=info msg="Read ProcFS /proc/ appended 12/73 entries"
+level=info msg="Cgroup rate disabled (0/0s)"
+level=info msg="Added kprobe" return=false function=security_file_open override=false enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> security_file_open" override=false
+level=info msg="BTF file: using metadata file" metadata=/sys/kernel/btf/vmlinux
+level=info msg="Loading sensor" name=generic_kprobe
+level=info msg="Loading kernel version 6.18.33.2"
+level=info msg="Loaded generic kprobe program: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> security_file_open"
+level=info msg="Loaded sensor successfully" sensor=generic_kprobe
+level=info msg="Added TracingPolicy with success" TracingPolicy=/policies/policy.yaml metadata.namespace="" metadata.name=pbea208-feasibility
+level=info msg="Perf ring buffer size (bytes)" percpu=68K total=2M
+level=info msg="Events queue size (events)" size=63K
+level=info msg="Listening for events..."
+level=info msg="Received signal terminated, shutting down..."
+level=info msg="Listening for events completed." error="context canceled"
+level=info msg="Unloading sensor generic_kprobe"
+level=warn msg="JSON exporter terminated with error" error="context canceled"
+level=info msg="Sensor unloaded" sensor=generic_kprobe maps-error=[]
+level=info msg="Unloading sensor __base__"
+level=info msg="Sensor unloaded" sensor=__base__ maps-error=[]
+level=info msg="BPF events statistics: 248 received, 0% events loss"
+level=info msg="Observer events statistics" received=248 lost=0 errors=0 filterPass=0 filterDrop=0
