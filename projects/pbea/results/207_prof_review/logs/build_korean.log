@@ -1,5 +1,8 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-scussion' on page 3 undefined on input line 18.
+e 3 undefined on input line 18.
+
+
+LaTeX Warning: Reference `sec:discussion' on page 3 undefined on input line 18.
 
 
 ) (../korean/sections/related.tex
@@ -732,7 +735,7 @@ Package rerunfilecheck Warning: File `main.out' has changed.
  717 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 74 attribute, 58 glue_spe
 c, 38 attribute_list, 2 write nodes
-   avail lists: 1:2,2:29256,3:2680,4:94,5:409,6:231,7:12917,8:41,9:1691,10:40,1
+   avail lists: 1:3,2:29256,3:2680,4:94,5:409,6:231,7:12917,8:41,9:1691,10:40,1
 1:686
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
@@ -743,24 +746,23 @@ onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
-hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></usr/share/texmf/fon
-ts/opentype/public/lm/lmroman17-regular.otf></tmp/pbea-tex-tree/usr/share/fonts
-/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-mi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-sy9.pfb>
-Output written on main.pdf (30 pages, 596981 bytes).
+hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></tmp/pbea-tex-tree/u
+sr/share/fonts/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy9.pfb>
+Output written on main.pdf (30 pages, 594762 bytes).
 Transcript written on main.log.
 
 
@@ -780,7 +782,8 @@ Warning--empty author in nist2024csf2
 
 exit=0
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-sys.cfg))
+sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
 (./main.out) (./main.out)
 
 LaTeX Font Warning: Font shape `TU/NanumMyeongjo(0)/m/it' undefined
@@ -1452,24 +1455,23 @@ onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
-hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></usr/share/texmf/fon
-ts/opentype/public/lm/lmroman17-regular.otf></tmp/pbea-tex-tree/usr/share/fonts
-/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-mi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-sy9.pfb>
-Output written on main.pdf (35 pages, 648408 bytes).
+hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></tmp/pbea-tex-tree/u
+sr/share/fonts/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy9.pfb>
+Output written on main.pdf (35 pages, 646207 bytes).
 Transcript written on main.log.
 
 
@@ -1775,24 +1777,23 @@ onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
-hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></usr/share/texmf/fon
-ts/opentype/public/lm/lmroman17-regular.otf></tmp/pbea-tex-tree/usr/share/fonts
-/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-mi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-sy9.pfb>
-Output written on main.pdf (35 pages, 653780 bytes).
+hare/texmf/fonts/opentype/public/lm/lmroman12-regular.otf></tmp/pbea-tex-tree/u
+sr/share/fonts/truetype/nanum/NanumMyeongjo.ttf></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+mi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmsy9.pfb>
+Output written on main.pdf (35 pages, 651574 bytes).
 Transcript written on main.log.
 
 

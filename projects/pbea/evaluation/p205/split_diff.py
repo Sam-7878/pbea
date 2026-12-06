@@ -66,8 +66,9 @@ def bag(ws):
 
 
 def main():
-    a = words(LOCAL / "output/PBEA_preprint.pdf")
-    b = words(LOCAL / "output/PBEA_electronics.pdf")
+    n = re.match(r"\d+", LOCAL.name).group(0)
+    a = words(LOCAL / f"output/pbea_{n}_preprint.pdf")
+    b = words(LOCAL / f"output/pbea_{n}_electronics.pdf")
     ba, bb = bag(a), bag(b)
     only_a, only_b = ba - bb, bb - ba
     lines = ["Source split check (W01.7)", "",

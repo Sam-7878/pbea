@@ -13,7 +13,10 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[4]
 LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 dpi = sys.argv[1] if len(sys.argv) > 1 else "60"
-for pdf, ed in (("PBEA_preprint.pdf", "qa_preprints"), ("PBEA_electronics.pdf", "qa_electronics"), ("PBEA_preprint_ko.pdf", "qa_korean")):
+import re  # noqa: E402
+N = re.match(r"\d+", os.environ.get("PBEA_TASK", "205_preprint_electronics")).group(0)
+for pdf, ed in ((f"pbea_{N}_preprint.pdf", "qa_preprints"), (f"pbea_{N}_electronics.pdf", "qa_electronics"),
+                (f"pbea_{N}_korean.pdf", "qa_korean")):
     src = LOCAL / "output" / pdf
     if not src.exists():
         continue

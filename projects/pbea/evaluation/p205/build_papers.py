@@ -24,11 +24,14 @@ PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 # Rendered manuscripts stay in the git-ignored papers/build folder (not pushed to GitHub).
 LOCAL = REPO / "projects/pbea/papers/build" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
-EDITIONS = {"preprints": "PBEA_preprint", "mdpi_electronics": "PBEA_electronics", "korean": "PBEA_preprint_ko"}
+# Output PDFs carry the task number and edition (e.g. pbea_207_korean.pdf), not "main".
+TASKNO = re.match(r"\d+", os.environ.get("PBEA_TASK", "205_preprint_electronics")).group(0)
+EDITIONS = {"preprints": f"pbea_{TASKNO}_preprint", "mdpi_electronics": f"pbea_{TASKNO}_electronics",
+            "korean": f"pbea_{TASKNO}_korean"}
 # Task 206: Supplementary Materials (cross-referenced with xr) are built before
 # and again after the editions when the folder exists.
 if (PAPER / "supplement/main.tex").exists():
-    EDITIONS = {"supplement": "PBEA_supplement", **EDITIONS}
+    EDITIONS = {"supplement": f"pbea_{TASKNO}_supplement", **EDITIONS}
 # PBEA_EDITIONS="dir:pdfname,..." builds other edition folders (e.g. frozen snapshots) instead.
 if os.environ.get("PBEA_EDITIONS"):
     EDITIONS = dict(x.split(":", 1) for x in os.environ["PBEA_EDITIONS"].split(","))
@@ -114,6 +117,8 @@ def main():
         if ok:
             shutil.copyfile(cwd / f"{job}.pdf", LOCAL / "output" / f"{pdfname}.pdf")
             pages = subprocess.run(["pdfinfo", str(cwd / f"{job}.pdf")], capture_output=True, text=True).stdout
+            # keep no anonymous main.pdf next to the sources: the same file under its distinct name
+            (cwd / f"{job}.pdf").replace(cwd / f"{pdfname}.pdf")
             m = re.search(r"Pages:\s+(\d+)", pages)
             c["pages"] = int(m.group(1)) if m else None
         shutil.copyfile(cwd / f"{job}.log", RES / "logs" / f"latex_{ed.replace('/', '_')}.log") if (cwd / f"{job}.log").exists() else None

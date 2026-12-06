@@ -41,7 +41,7 @@
 | W06.4 회복력 표 | 완료 | `tab:resilience` |
 | W06.5 사고 재구성 | 완료(새 측정 없음) | `generated/forensics_o2.json`, `tab:forensics` |
 | W06.6 AI·데이터 보호 서술 | 완료 | Discussion 첫 절, Method, Data Availability |
-| W07 통합과 쉬운 문장 | 완료(제목은 저자 선택 대기) | 네 판 PDF: `papers/build/207_prof_review/output/` |
+| W07 통합과 쉬운 문장 | 완료. 제목 확정(D11, 2026-12-06): "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree" | 네 판 PDF: `papers/build/207_prof_review/output/pbea_207_{preprint,electronics,korean,supplement}.pdf`(각 판 폴더에도 같은 이름으로 남음) |
 | W08.1 플랫폼 범위 | 완료(내부 메모는 `decisions_207.md` D14) | Method, Limitations |
 | W08.2 문헌 재확인 | 2027년 1월 말 예정 | — |
 | W08.3 validator, matrix | 완료 | `evaluation/p207/validate_p207.py`, `test_validate_p207.py`, `claim_evidence_matrix.md` |
@@ -60,7 +60,7 @@
 
 ## 4. 남은 일과 저자 결정이 필요한 점
 
-- **저자 결정**: D3–D5(저자, 소속, 연구비, AI 공개 최종 확인), D11 제목(후보 셋은 `decisions_207.md`), D13 사전 문의 발송(초안 `submission/presubmission_inquiry_draft.md`, 244단어).
+- **저자 결정**: D3–D5(저자, 소속, 연구비, AI 공개 최종 확인), D13 사전 문의 발송(초안 제목 갱신함)(초안 `submission/presubmission_inquiry_draft.md`, 244단어).
 - **저자 작업**: GitHub push와 release, Zenodo DOI(preprint 게시 때 진행하기로 함), preprint v1 게시(2027-02-02 전후), Electronics 투고(2027-02-05~10).
 - **예정**: 2027년 1월 말 문헌 재확인(W08.2), preprint 게시일을 `\PBEAPreprintDate`에 입력, DOI 반영 후 `--final` 빌드.
 - **선택 항목(미실행)**: W03.4 제품 실행(AppArmor·Tetragon 등; WSL2에는 securityfs가 없음), B6 agent 부분집합(GPU), T-evid P2(keyed chain), ISMS-P 대응.

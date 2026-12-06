@@ -16,7 +16,7 @@ Claims and their evidence: [claim_evidence_matrix.md](claim_evidence_matrix.md) 
 | `generated/` | `baselines_{drift,ops}.json`, `forensics_o2.json`, `compliance_csf2.json`, `tex/` (tables and `numbers_207.tex`; the 206 tables are copied unchanged) |
 | `qa/manuscript_checks.json` | abstract length, missing macros, internal terms, table reading guides, forbidden claims |
 | `packages/`, `manifests/` | reproduction package report and SHA-256 manifest |
-| `projects/pbea/papers/build/207_prof_review/output/` | built PDFs (local only, not committed) |
+| `projects/pbea/papers/build/207_prof_review/output/` | built PDFs `pbea_207_{preprint,electronics,korean,supplement}.pdf` (local only, not committed) |
 
 The 204–206 results folders and their raw data are read-only; Task 207 reads the 206 ops corpus for the
 forensics re-analysis and copies the 206 generated tables.
