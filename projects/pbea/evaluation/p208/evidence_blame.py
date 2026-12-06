@@ -26,6 +26,11 @@ COMB_SCEN = ["O4", "D1", "D5", "D7", "C1"]
 COMB_MODES = ["pheal", "b5t-100", "pheal+b5t-100", "pheal+b5t-1000"]
 
 
+def hdr(a, b):
+    """two-line right-aligned column header"""
+    return r"\begin{tabular}[b]{@{}r@{}}" + a + r"\\" + b + r"\end{tabular}"
+
+
 def t(mode):
     return mode.replace("-", "").replace("+", "x")
 
@@ -124,7 +129,8 @@ def build(v, r208, out):
                             f"{fmt(r['broad'])} & {fmt(r['qdep'])}/{fmt(r['qold'])} & {num(r['mttr'], 1)}" + r"\\")
         rows.append(r"\addlinespace")
     lines_ = [r"\begin{tabular}{llrrrrr}", r"\toprule",
-              r"Scenario & Mode & SF/AF/EM & Outdated-client rejections & Deployment strikes & Quarantined (dep./old) & MTTR (ms)\\",
+              r"Scenario & Mode & SF/AF/EM & " + hdr("Outdated-client", "rejections") + " & " + hdr("Deployment", "strikes") + " & "
+              + hdr("Quarantined", "(dep./old)") + " & " + hdr("MTTR", "(ms)") + r"\\",
               r"\midrule", *rows[:-1], r"\bottomrule", r"\end{tabular}"]
     (out / "blame.tex").write_text("\n".join(lines_) + "\n")
     rows = []
