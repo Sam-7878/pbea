@@ -1,0 +1,80 @@
+{
+  "campaign": "P208-blame",
+  "frozen_on": "2026-12-06",
+  "note": "Task 208 W02. Classification rules are fixed before blame_analysis.py is run on the 205-207 raw corpora; mode definitions and expected outcomes are fixed before any 208 campaign runs. Observed values are never written back into this file.",
+  "strike_reasons": {
+    "source": "crates/poa-verifier-example/src/p205.rs: Worker::violation() is called for these reject reasons (actor's violation count += 1; quarantine at failure_policy.quarantine_threshold = 3 in modes with transition guards)",
+    "reasons": ["policy_digest_mismatch", "disallowed_operation", "disallowed_actor", "missing_context", "invalid_input"],
+    "not_a_strike": ["policy_identity_mismatch (rejected before dispatch without touching the actor's count)"],
+    "count_scope": "per worker process: a replacement worker starts with empty counts, so strikes are accumulated per (trial, slot or worker, generation, actor)"
+  },
+  "classification": {
+    "rule_id": "blame-v1",
+    "applies_to": "request rows whose outcome is a reject with a strike reason, plus rows rejected with kind 'quarantine'",
+    "classes": {
+      "deployment": "a strike the requester did not cause: (a) policy_digest_mismatch while the client's digest equals the declared policy (client_current = true), i.e. the worker's transition plane is not on the declared version (transition drift, rollout timing, or a replacement that differs from the client), or (b) disallowed_operation / disallowed_actor on a request that the declared policy permits (the worker's transition plane differs from the declaration)",
+      "outdated_client": "policy_digest_mismatch while the client's digest differs from the declared policy (client_current = false): the client is behind (or ahead of) the declaration. Reported separately; whether this is the requester's fault is discussed in the manuscript, not decided by the counts",
+      "requester": "every other strike (the request itself violates the declared policy)"
+    },
+    "quarantine_attribution": "for each (trial, worker, generation, actor) whose worker answered 'quarantine' at least once, take the strikes before the first quarantine response. The quarantine is 'deployment-caused' if the requester strikes alone are below the threshold and deployment strikes are present; 'outdated-client-caused' if requester + deployment strikes are below the threshold and outdated-client strikes are present; otherwise 'requester-caused'",
+    "legitimate_actor": "an actor whose quarantine is deployment-caused or outdated-client-caused; 'clerk' never sends a request the declared policy forbids in these streams",
+    "actor_recovery": "rows without an 'actor' field (206 heal corpora) take the actor from the request's stream index q (p206/scenarios_heal.json stream)"
+  },
+  "metrics": {
+    "misblame": "207 definition, unchanged (B7: identity-mismatch rejection counted against the requester)",
+    "misblame_broad": "strikes of class deployment (per cell, summed over trials)",
+    "outdated_client_strikes": "strikes of class outdated_client",
+    "outdated_client_rejects": "policy_digest_mismatch rejections with client_current = false, whether or not they count as strikes (separate column, not part of AF)",
+    "quarantined_legit": "number of (trial, actor) pairs with a deployment-caused or outdated-client-caused quarantine (reported split by cause)",
+    "quarantine_rejects_permitted": "rows rejected with kind 'quarantine' whose request the declared policy permits",
+    "rejects_after_heal": "rejected rows answered by a replacement worker (generation >= 1) whose request the declared policy permits"
+  },
+  "corpora": {
+    "include": [
+      "205_preprint_electronics/raw/binding_v2/linux/binding.jsonl",
+      "205_preprint_electronics/raw/binding_v2/openbsd/binding.jsonl",
+      "205_preprint_electronics/raw/drift/linux/drift.jsonl",
+      "206_electronics_hardening/raw/heal/linux/drift.jsonl.gz",
+      "206_electronics_hardening/raw/heal/linux/ops.jsonl.gz",
+      "206_electronics_hardening/raw/heal/openbsd/drift.jsonl.gz",
+      "206_electronics_hardening/raw/b4_engine/linux/b4.jsonl",
+      "207_prof_review/raw/baselines/linux/drift.jsonl.gz",
+      "207_prof_review/raw/baselines/linux/ops.jsonl.gz"
+    ],
+    "exclude": "earlier attempts kept for the record (binding_v2/linux_run1, b4_engine/linux_attempt1_spec_v1, heal/openbsd/attempt1_hung_response), effect-family corpora (S8 is a deliberate wrong-digest attack fixture), performance and chain corpora"
+  },
+  "new_mode": {
+    "id": "pheal-nb",
+    "label": "P-heal-nb (no blame)",
+    "worker_mode": "pnb",
+    "digest_mismatch_policy": "no-strike",
+    "worker": "identical to mode p except: a request whose digest differs from the transition identity h_i is rejected with policy_digest_mismatch WITHOUT incrementing the actor's violation count, and the reject record carries binding = {request digest, transition h_i, mismatched: [request_digest]}. Quarantine still follows authorization, invariant, context, and input violations",
+    "supervisor": "heal_trigger = identity-or-transition-drift: on policy_identity_mismatch as in P-heal; on policy_digest_mismatch, compare the record's transition identity with the declared transition identity: different -> worker drift (transition plane), start healing with the P-heal retry cap and backoff; equal -> the client is behind the declaration, no healing, the event is recorded as client-behind-declaration",
+    "unchanged": "modes b0-b7, p, pheal, pplan keep their 205-207 behavior (the worker's p mode is not modified)"
+  },
+  "new_scenario": {
+    "D7": {
+      "id": "D7",
+      "declared": "v1",
+      "client": "v1",
+      "workers": [{"name": "W1", "start": {"transition": "v1", "runtime": "v1", "evidence": "v1"}, "reload": [{"layer": "transition", "version": "v2"}]}],
+      "disk_model": {"W1": {"transition": "v2", "runtime": "v1", "evidence": "v1"}},
+      "expected_behavior": "only the transition plane is reloaded to an undeclared version; the client is up to date, so its digest no longer matches the worker's transition identity"
+    }
+  },
+  "expected_outcome": {
+    "existing_data": "misblame_broad > 0 at least in D3b P-heal (quarantine of agent and clerk; outdated-client class, because the D3b client is behind the declared v1p after healing) and in O1 for every mode with transition guards (deployment class: up-to-date clients reach the not-yet-replaced worker). Identity-mismatch rejections are never strikes.",
+    "D7": {
+      "b3": "every request rejected by the digest check (strike, deployment class); actors quarantined after three strikes; no healing; SF 0, EM 0",
+      "p": "as b3 (the digest check runs before the binding check); no healing",
+      "pheal": "as p: the supervisor never heals on digest mismatch; quarantine of agent and clerk",
+      "pheal-nb": "first rejection starts healing; replacement from the declared v1; misblame_broad 0, quarantined_legit 0; AF only until the replacement is ready (comparable to P-heal MTTR in D1)",
+      "b5t-100": "B3 worker: digest rejections and quarantine until the next poll replaces the worker (transition plane differs from the declaration)",
+      "b7": "as pheal plus no extra quarantine from identity mismatches (none occur)",
+      "pplan": "as p"
+    },
+    "D3b": {"pheal-nb": "no quarantine; after healing the outdated client's requests are rejected as client-behind-declaration (outdated_client_rejects > 0, no strikes)"},
+    "O1": {"pheal-nb": "up-to-date clients reaching the old worker trigger an early replacement (worker transition differs from the new declaration); misblame_broad 0"},
+    "other_scenarios": {"pheal-nb": "SF and EM as P-heal; AF and MTTR comparable to P-heal"}
+  }
+}

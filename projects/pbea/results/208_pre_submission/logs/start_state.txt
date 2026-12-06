@@ -1,0 +1,31 @@
+# Task 208 start state 2026-12-06T12:23:36+09:00
+HEAD: e3054b4cfb721461524ddbda948595f31f7b30c6
+origin/main: e3054b4cfb721461524ddbda948595f31f7b30c6 (after git fetch; local ahead by 0 commits)
+note: the work order (written 2026-12-06 ~09:20) saw origin/main = c87e18f with local 3 ahead; by the start of 208 the author had pushed, so origin/main = local main.
+branch: main
+## status
+?? projects/pbea/results/208_pre_submission/
+## papers (local git)
+70318bb 207 D11: final title (EN/KO); ignore task-named edition PDFs
+ D korean/pbea_main.kr.pdf
+## submission (local git)
+c771dea 207 D11: final title recorded; inquiry draft title
+## toolchain
+rustc 1.99.0 (b940084d7 2026-09-28)
+cargo 1.99.0 (5f94df478 2026-08-27)
+rustc 1.102.0-nightly (61893d563 2026-12-04)
+cargo-fuzz 0.13.2
+Python 3.14.4
+6.18.33.2-microsoft-standard-WSL2
+Landlock ABI: 7
+BTF: /sys/kernel/btf/vmlinux
+LSM list: cat: /sys/kernel/security/lsm: No such file or directory
+## GPUs
+GPU 0: NVIDIA GeForce RTX 4070 Laptop GPU (UUID: GPU-d85076de-b5c8-b1c8-f901-421545b321fd)
+GPU 1: NVIDIA GeForce RTX 3090 (UUID: GPU-ab53069a-3217-ee09-80f8-748b5fdbd156)
+## Ollama
+ollama version is 0.33.3
+## OpenBSD SSH
+agent socket ~/.ssh/agent/pbea205.sock: Error connecting to agent: Connection refused
+direct key: USER@192.168.1.103: Permission denied (publickey,password,keyboard-interactive).
+-> W06 (OpenBSD subset) waits until the author starts the ssh-agent with the key (the key needs its passphrase).
