@@ -1,0 +1,1 @@
+Attempt 1 (kept): the MAC was stored inside each record and was then included in the unkeyed record hash, so every log failed verification, including untampered ones (T0). The harness was fixed to exclude the mac field from the unkeyed hash, as the worker defines it; attempt 2 is the valid run.

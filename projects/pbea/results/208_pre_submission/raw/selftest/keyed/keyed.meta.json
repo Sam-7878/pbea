@@ -1,0 +1,18 @@
+{
+  "campaign": "P208-keyed-chain",
+  "source_commit": "f60320b0e3d4738ca319e20c4695abe179a4ea89",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "spec_sha256": "67002d6cb812fa994e5a1a5da9e8f203ff4c91b4f2721525781fa3f0ab2eb6e4",
+  "p205_chain_spec_sha256": "1ff954a07e49fa9f01d2e681eba6d10edf0405a6606bb453ee75a796f8234df2",
+  "signer_sha256": "ce50b709dd1aefefe4ebe2ba6ede0b0f71271e6b173ee4fe3ff7b6a2e48839b6",
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "89082720cfd34b916a01d24c3d03f55de9c44a8f80aed2d0fe06341da6ead3a8",
+      "matches_built": true
+    },
+    "p205_bench": {
+      "sha256": "b44b1d3a36908c5f7cdea69d65930c7f8043b7d703dd5547ff01c8d08294e918",
+      "matches_built": true
+    }
+  }
+}

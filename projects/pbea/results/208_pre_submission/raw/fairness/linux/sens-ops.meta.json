@@ -1,0 +1,70 @@
+{
+  "campaign": "P208-blame-fairness",
+  "family": "sens-ops",
+  "source_commit": "c81e9e9119697691d48b84f5fbf5b5ccebd9d945",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "spec_sha256": "c337a0ed477270290ad7c48f2954b20c2a8e0ca53f2047c45322601f65551a22",
+  "blame_spec_sha256": "02e6a4b7218210ed06b9da9a1a3322759ac174ca7781e0ba61e52195b5cf47d3",
+  "base_spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "spec207_sha256": "e0fdaa03c55ea0b617e382008a439aacc3e586c7ed0146f290a1a682fa052383",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:b57c70c4d1ef52a1bac3e3d05f5b1e26904fbd534e943080c189f79c8ea5939a",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:7f9dfc4a1b4e13fa4d7e6f2209e7b1016c320be020ae08a82a28b0aaf28a6f53",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:c9db6fa4a9c06fa660ec819ede8057d70dca86f4f5ef539639afbd632b7beb88",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:dd7c5a4a4b69e4af6104f20cf874fd2a431af47c93853df7bc36c336fec76bad",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:e52f21e061effa0384853b5b58cd219f7cac2ebf87177bab1ef34677288c94f1",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:7f9dfc4a1b4e13fa4d7e6f2209e7b1016c320be020ae08a82a28b0aaf28a6f53",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "89082720cfd34b916a01d24c3d03f55de9c44a8f80aed2d0fe06341da6ead3a8",
+      "matches_built": true
+    }
+  },
+  "host_cpu": {},
+  "modes": [
+    "b7-k1",
+    "b7-k2",
+    "b7-k3",
+    "b7-k5",
+    "b6-block-t5",
+    "b6-block-t30",
+    "b6-alert-t5",
+    "b6-alert-t30",
+    "b6-alert-rt500",
+    "b6-alert-rt100",
+    "b6-block-rt100",
+    "b5t-10",
+    "b5t-100",
+    "b5t-1000"
+  ],
+  "profile_variants": {
+    "t5": [
+      "read:customers",
+      "read:docs",
+      "send:17901",
+      "send:17902",
+      "write:reports"
+    ],
+    "t30": [
+      "read:customers",
+      "read:docs",
+      "send:17901",
+      "send:17902",
+      "write:reports"
+    ]
+  },
+  "profile_training_sha256": "35391395ccc3678ab2457015aa88cb2029722db4329bf5751696a4496681b23f"
+}

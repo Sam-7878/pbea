@@ -1,0 +1,50 @@
+{
+  "campaign": "P208-blame-fairness",
+  "family": "ops",
+  "source_commit": "7443e534276c16f8a4d4627d3166320eeff37955",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "spec_sha256": "c337a0ed477270290ad7c48f2954b20c2a8e0ca53f2047c45322601f65551a22",
+  "blame_spec_sha256": "02e6a4b7218210ed06b9da9a1a3322759ac174ca7781e0ba61e52195b5cf47d3",
+  "base_spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "spec207_sha256": "e0fdaa03c55ea0b617e382008a439aacc3e586c7ed0146f290a1a682fa052383",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:2b1dc7586ff995312afb06296c96411591a51aca1c9bcb8249fbf1d399520798",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:c33303b3d58a77a0a6f13c23dcb2cb1d682d6e37a056525ebcefca8fb304c38a",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:d2c79c831d0f2a5087b9f195e4330a8308a0e133dbecdb84d32c64060a674f33",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:51cfd8c53df59e2b5bcf87a5b9398d0f7b305dba33647b67121f9070d1bcc59b",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:91079d3088fa5ce27325ba16c84a337034bcc421def6cc2da8f3bc26c6a0ae04",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:c33303b3d58a77a0a6f13c23dcb2cb1d682d6e37a056525ebcefca8fb304c38a",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "89082720cfd34b916a01d24c3d03f55de9c44a8f80aed2d0fe06341da6ead3a8",
+      "matches_built": true
+    }
+  },
+  "host_cpu": {},
+  "modes": [
+    "b3",
+    "b5t-100",
+    "b7",
+    "p",
+    "pheal",
+    "pplan",
+    "pheal-nb",
+    "pheal+b5t-100",
+    "pheal+b5t-1000"
+  ],
+  "profile_variants": null,
+  "profile_training_sha256": null
+}
