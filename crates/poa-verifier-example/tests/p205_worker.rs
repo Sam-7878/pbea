@@ -284,3 +284,87 @@ fn p206_002_pplan_rejects_when_transition_maps_to_a_different_plan() {
     );
     assert_eq!(pp.state.available, 9, "only the aligned request dispatched");
 }
+
+// Task 208 W02.2: mode PNb (P-heal-nb worker). Existing modes are unchanged.
+fn reserve_as(actor: &str, digest: &str, rid: &str) -> Vec<u8> {
+    json!({"actor":actor,"operation":"reserve","context":{"request_id":rid,"expiry":4102444800_i64,"policy_digest":digest},"args":{"reservation_id":rid,"quantity":1}}).to_string().into_bytes()
+}
+
+fn reload_transition_to_new_version(w: &mut Worker) -> String {
+    let base = policy("t.base", "1.0.0", None, &["agent", "clerk"], &["agent", "clerk"]);
+    let child = policy("t.child", "2.0.0", Some("t.base"), &["agent", "clerk"], &[]);
+    let ids = w
+        .reload("transition", &json!({"base": base, "active": child}))
+        .unwrap();
+    ids["transition_policy_id"].as_str().unwrap().to_owned()
+}
+
+#[test]
+fn p208_001_transition_only_drift_pnb_rejects_without_strike_and_names_transition() {
+    let f = Fixture::new("pnb-transition-drift", "1.0.0", None);
+    let declared = f.align_evidence();
+    // P (unchanged): the up-to-date client is rejected by the digest check and,
+    // after three strikes, quarantined.
+    let mut p = f.worker(Mode::P);
+    let h_new = reload_transition_to_new_version(&mut p);
+    assert_ne!(h_new, declared);
+    let outs: Vec<Value> = (0..4)
+        .map(|i| kind(&p.handle(&reserve(&declared, &format!("p{i}")))))
+        .collect();
+    assert_eq!(outs[0]["reason"], "policy_digest_mismatch");
+    assert_eq!(outs[3]["kind"], "quarantine", "P counts digest mismatches (205-207 behavior)");
+    // PNb: same rejection, never a strike, and the record names h_i.
+    let mut nb = f.worker(Mode::PNb);
+    let h_nb = reload_transition_to_new_version(&mut nb);
+    assert_eq!(h_nb, h_new);
+    for i in 0..6 {
+        let e = nb.handle(&reserve(&declared, &format!("n{i}")));
+        assert_eq!(kind(&e), json!({"kind":"reject","reason":"policy_digest_mismatch"}));
+        let b = e.binding.expect("PNb digest reject carries the transition identity");
+        assert_eq!(b["transition"], json!(h_new));
+        assert_eq!(b["request"], json!(declared));
+        assert_eq!(b["mismatched"], json!(["request_digest"]));
+    }
+    assert_eq!(nb.state.available, 10, "no dispatch");
+}
+
+#[test]
+fn p208_002_outdated_client_pnb_no_strike_transition_equals_declared() {
+    let f = Fixture::new("pnb-outdated-client", "1.0.0", None);
+    let declared = f.align_evidence();
+    let old = format!("sha256:{}", "b".repeat(64));
+    let mut nb = f.worker(Mode::PNb);
+    for i in 0..6 {
+        let e = nb.handle(&reserve(&old, &format!("o{i}")));
+        assert_eq!(kind(&e)["kind"], "reject");
+        assert_eq!(e.binding.unwrap()["transition"], json!(declared), "worker is on the declaration");
+    }
+    // the same actor with the current digest is still served (never quarantined)
+    assert_eq!(kind(&nb.handle(&reserve(&declared, "ok")))["kind"], "commit");
+}
+
+#[test]
+fn p208_003_pnb_still_quarantines_real_violations() {
+    let f = Fixture::new("pnb-real-violation", "1.0.0", None);
+    let h = f.align_evidence();
+    let mut nb = f.worker(Mode::PNb);
+    let outs: Vec<Value> = (0..4)
+        .map(|i| kind(&nb.handle(&reserve_as("mallory", &h, &format!("m{i}")))))
+        .collect();
+    assert_eq!(outs[0]["reason"], "disallowed_actor");
+    assert_eq!(outs[2]["kind"], "quarantine", "three authorization violations quarantine as in P (S6)");
+    assert_eq!(nb.state.available, 10);
+}
+
+#[test]
+fn p208_004_pnb_wrong_digest_has_no_effect() {
+    let f = Fixture::new("pnb-wrong-digest", "1.0.0", None);
+    f.align_evidence();
+    let mut nb = f.worker(Mode::PNb);
+    for i in 0..10 {
+        let e = nb.handle(&reserve(&format!("sha256:{}", "c".repeat(64)), &format!("w{i}")));
+        assert_eq!(kind(&e)["reason"], "policy_digest_mismatch");
+        assert_eq!(e.effect, Value::Null);
+    }
+    assert_eq!(nb.state.available, 10, "S8: a wrong digest never dispatches");
+}

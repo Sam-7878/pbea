@@ -43,6 +43,11 @@ pub enum Mode {
     /// runtime plane by the runtime plan ID that the transition policy maps to.
     #[serde(rename = "pplan")]
     PPlan,
+    /// Task 208: as P, but a request-digest mismatch is not counted against the
+    /// actor (no strike) and its reject record names the worker's transition
+    /// identity, so a supervisor can tell transition drift from an outdated client.
+    #[serde(rename = "pnb")]
+    PNb,
 }
 
 impl Mode {
@@ -54,17 +59,23 @@ impl Mode {
             "b3" => Self::B3,
             "p" => Self::P,
             "pplan" => Self::PPlan,
+            "pnb" => Self::PNb,
             _ => bail!("unknown mode {s}"),
         })
     }
     pub fn transition_guards(self) -> bool {
-        matches!(self, Self::B1 | Self::B3 | Self::P | Self::PPlan)
+        matches!(self, Self::B1 | Self::B3 | Self::P | Self::PPlan | Self::PNb)
     }
     pub fn runtime(self) -> bool {
-        matches!(self, Self::B2 | Self::B3 | Self::P | Self::PPlan)
+        matches!(self, Self::B2 | Self::B3 | Self::P | Self::PPlan | Self::PNb)
     }
     pub fn bound(self) -> bool {
-        matches!(self, Self::P | Self::PPlan)
+        matches!(self, Self::P | Self::PPlan | Self::PNb)
+    }
+    /// Task 208: a request-digest mismatch raises the actor's violation count
+    /// (all modes before 208) or not (PNb).
+    pub fn digest_mismatch_strikes(self) -> bool {
+        self != Self::PNb
     }
     /// Runtime plane compared by runtime plan ID instead of policy digest.
     pub fn plan_granularity(self) -> bool {
@@ -498,6 +509,20 @@ impl Worker {
             }
         };
         if request.context.policy_digest != self.h_i {
+            if !self.mode.digest_mismatch_strikes() {
+                // Task 208 (PNb): the client and the worker's transition plane
+                // disagree; which one is off the declaration is decided by the
+                // supervisor from this record, not held against the actor.
+                *binding = Some(json!({
+                    "request": request.context.policy_digest, "transition": self.h_i,
+                    "runtime": self.h_r, "evidence": self.evidence.policy_id,
+                    "granularity": "whole-policy", "mismatched": ["request_digest"],
+                }));
+                return (
+                    TransitionOutcome::Reject(RejectReason::PolicyDigestMismatch),
+                    none,
+                );
+            }
             return (
                 self.violation(&request.actor, RejectReason::PolicyDigestMismatch),
                 none,

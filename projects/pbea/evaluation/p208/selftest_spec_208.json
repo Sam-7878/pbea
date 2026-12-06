@@ -1,0 +1,22 @@
+{
+  "campaign": "P208-selftest",
+  "frozen_on": "2026-12-06",
+  "note": "Task 208 W02.3(3) and W04. Expected outcomes fixed before execution; observed results are reported as they come.",
+  "tests": {
+    "T-flap-transition": {
+      "method": "the 207 T-flap harness (1 s and 5 s trials, 4 ms requests, flips every 50 or 200 ms, 20 trials per cell) with the attacker flipping the serving worker's TRANSITION plane between v1 and v2 (the 207 attempt-1 condition) while the declaration and the client stay v1. Modes: pheal-cap (worker p, P-heal supervisor, retry cap only; the 207 attempt-1 setting), pheal-nb-cap (worker pnb, NbSupervisor, retry cap only), pheal-nb-bucket (worker pnb, NbSupervisor, token bucket capacity 3, refill 1 per 1000 ms). Unlike 207, every request row is stored (outcome, binding, actor, generation), so strikes and quarantines can be counted with blame_analysis.analyze().",
+      "expected": {
+        "pheal-cap": "no replacement (digest mismatches are never healed); while the plane is on v2 the up-to-date client is rejected and the rejections count as strikes; agent and clerk are quarantined in most trials (deployment class); quarantine persists after the attacker flips back; SF 0",
+        "pheal-nb-cap": "every flip to v2 that reaches a request starts a replacement; replacements grow with the flip rate (no upper bound); no strikes from digest mismatches and no quarantine; SF 0",
+        "pheal-nb-bucket": "replacements bounded by capacity + refill x duration; more AF than pheal-nb-cap; no quarantine; SF 0"
+      },
+      "evidence_kind": "measured"
+    },
+    "T-evid-keyed": {
+      "method": "HMAC-SHA256 chain over evidence records with the key held outside the worker (a separate signer process reached over a pipe); the 205 W14 tamper tests T1-T6 rerun against the keyed chain; per-record cost compared with the unkeyed chain under the same harness",
+      "expected": "modification, deletion, reordering, and recomputation of later hashes without the key are detected; truncation of the tail is still not detected without an external anchor of the last value; per-record cost higher than the unkeyed chain",
+      "evidence_kind": "measured",
+      "status": "optional (W04 P1-selected); run only if time allows before W07"
+    }
+  }
+}

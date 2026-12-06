@@ -1,0 +1,347 @@
+{
+ "campaign": "P208-blame-fairness",
+ "frozen_on": "2026-12-06",
+ "note": "Task 208 W02.3 (P-heal-nb, D7), W03.2 (P-heal + B5t), W03.3 (parameter sensitivity). Specifications and expected outcomes fixed before execution; observed values are never written here. The harness is the Task 207 time-based harness (p207/run_baselines.py) with the additions listed in 'harness_changes'; Task 207 code is not modified.",
+ "base_spec": "p206/scenarios_heal.json + p207/baselines_spec.json (extra scenario A2, disk model)",
+ "blame_spec": "p208/blame_spec.json (rule blame-v1, mode pheal-nb, scenario D7)",
+ "platform": "linux (WSL2); OpenBSD subset is W06, run separately if SSH is available",
+ "families": {
+  "drift": {
+   "repetitions": 30,
+   "t_end_ms": 1000,
+   "interval_ms": 4,
+   "scenarios": [
+    "A2",
+    "D1",
+    "D2",
+    "D3a",
+    "D3b",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "C1"
+   ],
+   "modes": [
+    "b3",
+    "b5t-100",
+    "b7",
+    "p",
+    "pheal",
+    "pplan",
+    "pheal-nb",
+    "pheal+b5t-100",
+    "pheal+b5t-1000"
+   ]
+  },
+  "ops": {
+   "repetitions": 20,
+   "t_action_ms": 300,
+   "restart_delay_ms": 500,
+   "t_end_ms": 1500,
+   "interval_ms": 4,
+   "scenarios": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "modes": [
+    "b3",
+    "b5t-100",
+    "b7",
+    "p",
+    "pheal",
+    "pplan",
+    "pheal-nb",
+    "pheal+b5t-100",
+    "pheal+b5t-1000"
+   ]
+  },
+  "sens-drift": {
+   "repetitions": 30,
+   "t_end_ms": 1000,
+   "interval_ms": 4,
+   "scenarios": [
+    "A2",
+    "D1",
+    "D5"
+   ],
+   "modes": [
+    "b7-k1",
+    "b7-k2",
+    "b7-k3",
+    "b7-k5",
+    "b6-block-t5",
+    "b6-block-t30",
+    "b6-alert-t5",
+    "b6-alert-t30",
+    "b6-alert-rt500",
+    "b6-alert-rt100",
+    "b6-block-rt100",
+    "b5t-10",
+    "b5t-100",
+    "b5t-1000"
+   ]
+  },
+  "sens-ops": {
+   "repetitions": 20,
+   "t_action_ms": 300,
+   "restart_delay_ms": 500,
+   "t_end_ms": 1500,
+   "interval_ms": 4,
+   "scenarios": [
+    "O1",
+    "O4"
+   ],
+   "modes": [
+    "b7-k1",
+    "b7-k2",
+    "b7-k3",
+    "b7-k5",
+    "b6-block-t5",
+    "b6-block-t30",
+    "b6-alert-t5",
+    "b6-alert-t30",
+    "b6-alert-rt500",
+    "b6-alert-rt100",
+    "b6-block-rt100",
+    "b5t-10",
+    "b5t-100",
+    "b5t-1000"
+   ]
+  }
+ },
+ "modes": {
+  "b3": {
+   "baseline_class": "K8",
+   "baseline_impl": "unbound",
+   "worker_mode": "b3",
+   "controller": "none"
+  },
+  "b5t-100": {
+   "baseline_class": "K7",
+   "baseline_impl": "b5t",
+   "worker_mode": "b3",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 100
+  },
+  "b7": {
+   "baseline_class": "K6",
+   "baseline_impl": "b7",
+   "worker_mode": "p",
+   "controller": "misblame-quarantine",
+   "heal_policy": "restart-on-mismatch",
+   "quarantine_after": 3
+  },
+  "p": {
+   "baseline_class": "pbea",
+   "worker_mode": "p",
+   "controller": "none",
+   "heal_policy": "none",
+   "binding_granularity": "whole-policy"
+  },
+  "pheal": {
+   "baseline_class": "pbea",
+   "worker_mode": "p",
+   "controller": "none",
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy"
+  },
+  "pplan": {
+   "baseline_class": "pbea",
+   "worker_mode": "pplan",
+   "controller": "none",
+   "heal_policy": "none",
+   "binding_granularity": "runtime-plan"
+  },
+  "pheal-nb": {
+   "baseline_class": "pbea",
+   "worker_mode": "pnb",
+   "controller": "none",
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy",
+   "supervisor": "nb",
+   "digest_mismatch_policy": "no-strike",
+   "heal_trigger": "identity-or-transition-drift"
+  },
+  "pheal+b5t-100": {
+   "baseline_class": "pbea+K7",
+   "worker_mode": "p",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 100,
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy",
+   "digest_mismatch_policy": "strike"
+  },
+  "pheal+b5t-1000": {
+   "baseline_class": "pbea+K7",
+   "worker_mode": "p",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 1000,
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy",
+   "digest_mismatch_policy": "strike"
+  }
+ },
+ "sensitivity_modes": {
+  "b7-k1": {
+   "baseline_class": "K6",
+   "baseline_impl": "b7",
+   "worker_mode": "p",
+   "controller": "misblame-quarantine",
+   "heal_policy": "restart-on-mismatch",
+   "quarantine_after": 1,
+   "sensitivity_of": "b7"
+  },
+  "b7-k2": {
+   "baseline_class": "K6",
+   "baseline_impl": "b7",
+   "worker_mode": "p",
+   "controller": "misblame-quarantine",
+   "heal_policy": "restart-on-mismatch",
+   "quarantine_after": 2,
+   "sensitivity_of": "b7"
+  },
+  "b7-k3": {
+   "baseline_class": "K6",
+   "baseline_impl": "b7",
+   "worker_mode": "p",
+   "controller": "misblame-quarantine",
+   "heal_policy": "restart-on-mismatch",
+   "quarantine_after": 3,
+   "sensitivity_of": "b7"
+  },
+  "b7-k5": {
+   "baseline_class": "K6",
+   "baseline_impl": "b7",
+   "worker_mode": "p",
+   "controller": "misblame-quarantine",
+   "heal_policy": "restart-on-mismatch",
+   "quarantine_after": 5,
+   "sensitivity_of": "b7"
+  },
+  "b6-block-t5": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-block",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "block",
+   "profile": "t5",
+   "sensitivity_of": "b6"
+  },
+  "b6-block-t30": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-block",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "block",
+   "profile": "t30",
+   "sensitivity_of": "b6"
+  },
+  "b6-alert-t5": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-alert",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "alert",
+   "retrain_ms": null,
+   "profile": "t5",
+   "sensitivity_of": "b6"
+  },
+  "b6-alert-t30": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-alert",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "alert",
+   "retrain_ms": null,
+   "profile": "t30",
+   "sensitivity_of": "b6"
+  },
+  "b6-alert-rt500": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-alert",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "alert",
+   "retrain_ms": 500,
+   "profile": "t5",
+   "sensitivity_of": "b6"
+  },
+  "b6-alert-rt100": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-alert",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "alert",
+   "retrain_ms": 100,
+   "profile": "t5",
+   "sensitivity_of": "b6"
+  },
+  "b6-block-rt100": {
+   "baseline_class": "K6",
+   "baseline_impl": "b6-block",
+   "worker_mode": "b3",
+   "controller": "profile",
+   "profile_action": "block",
+   "retrain_ms": 100,
+   "profile": "t5",
+   "sensitivity_of": "b6"
+  },
+  "b5t-10": {
+   "baseline_class": "K7",
+   "baseline_impl": "b5t",
+   "worker_mode": "b3",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 10,
+   "sensitivity_of": "b5t"
+  },
+  "b5t-100": {
+   "baseline_class": "K7",
+   "baseline_impl": "b5t",
+   "worker_mode": "b3",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 100,
+   "sensitivity_of": "b5t"
+  },
+  "b5t-1000": {
+   "baseline_class": "K7",
+   "baseline_impl": "b5t",
+   "worker_mode": "b3",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 1000,
+   "sensitivity_of": "b5t"
+  }
+ },
+ "profile": {
+  "training": {
+   "scenario": "A1",
+   "mode": "b3",
+   "trials": 30,
+   "source": "as in 207: keys of requests that committed with an effect"
+  },
+  "variants": {
+   "t5": "keys from training trials 1-5 (the 207 setting)",
+   "t30": "keys from all 30 training trials"
+  }
+ },
+ "harness_changes": [
+  "mode pheal-nb: worker mode pnb and supervisor_nb.NbSupervisor (heal on transition drift found from a digest-mismatch record)",
+  "modes pheal+b5t-*: the P-heal worker and supervisor plus the B5t telemetry poll (force_heal on a declared-identity difference)",
+  "scenario D7 (blame_spec.json new_scenario) with its disk model",
+  "B6 profiles t5/t30 from one 30-trial training run in the same code version",
+  "per-request rows keep outcome, binding, slot, and generation as in 207, so blame_analysis.analyze() applies"
+ ],
+ "metrics": "207 metrics (SF, AF, EM, AF window, MTTR, FP-block, FP-alert, misblame, quarantine, rejected-after-heal, detection time, poll cost) plus blame_spec.json metrics (misblame_broad, outdated_client_rejects, quarantined_legit by cause)",
+ "expected_outcome": {
+  "pheal-nb": "first rejection starts healing; replacement from the declared v1; misblame_broad 0, quarantined_legit 0; AF only until the replacement is ready (comparable to P-heal MTTR in D1); D3b: no quarantine, outdated-client rejections continue after healing (no strikes); O1: early replacement on the first up-to-date client's digest mismatch, misblame_broad 0; other scenarios: SF and EM as P-heal, AF comparable",
+  "pheal+b5t-100": "O4: SF falls to about the B5t-100 level (the poll finds the internally consistent old worker); other drift: SF 0 and EM 0 as P-heal, AF comparable to P-heal; C1 still missed (identities agree); D7: as pheal (strikes and quarantine) until the next poll replaces the worker",
+  "pheal+b5t-1000": "as pheal+b5t-100 with a longer O4 window",
+  "b3, b5t-100, b7, p, pheal, pplan": "as in 207 for the shared scenarios; D7: digest rejections counted as strikes, quarantine of agent and clerk, no identity-mismatch healing (B5t-100 replaces at its next poll)",
+  "b7-k*": "lower k quarantines more actors (k=1 or 2 may quarantine clerk in D1); higher k fewer; misblame counts unchanged in definition",
+  "b6-*": "t30 learns the same keys as t5 (A1 is the same in-sync v1 stream), so A2/O1 false blocks stay; retraining every 100 ms lowers alerts faster than 500 ms but block mode still cannot learn (blocked requests never commit); D5 revoked reads stay missed",
+  "b5t-*": "10 ms: smaller SF window and more poll cost (one state query per worker per poll); 1 s: larger window"
+ },
+ "evidence_kind": "measured"
+}
