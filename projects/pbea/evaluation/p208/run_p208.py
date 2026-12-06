@@ -39,6 +39,10 @@ BLAME_PATH = HERE / "blame_spec.json"
 BASE = P206 / "scenarios_heal.json"
 S207 = json.loads((P207 / "baselines_spec.json").read_text())
 SPEC = json.loads(SPEC_PATH.read_text())
+# W06: the OpenBSD subset has its own frozen spec (same mode definitions); campaign_spec.json is not changed
+OB_PATH = HERE / "campaign_spec_openbsd.json"
+OB = json.loads(OB_PATH.read_text())
+SPEC["families"]["openbsd"] = OB["family"]
 BLAME = json.loads(BLAME_PATH.read_text())
 MODES = {**SPEC["modes"], **SPEC["sensitivity_modes"]}
 DISK = {**S207["disk_model"]["drift"], "D7": BLAME["new_scenario"]["D7"]["disk_model"]}
@@ -254,10 +258,10 @@ def scenario_table(base, fam_name):
     return [allsc[i] for i in SPEC["families"][fam_name]["scenarios"]]
 
 
-def train_profiles(base, ctx, out_dir, source, plat):
-    """One 30-trial B6 training run (A1 under B3); t5 = keys of trials 1-5, t30 = all."""
-    tr = SPEC["profile"]["training"]
-    fam = dict(SPEC["families"]["drift"])
+def train_profiles(base, ctx, out_dir, source, plat, fam_name="drift"):
+    """One B6 training run (A1 under B3): Linux 30 trials (t5 = trials 1-5, t30 = all); OpenBSD 5 trials."""
+    tr = OB["profile"]["training"] if fam_name == "openbsd" else SPEC["profile"]["training"]
+    fam = dict(SPEC["families"][fam_name])
     sc = {s["id"]: s for s in base["drift_scenarios"]}[tr["scenario"]]
     path = out_dir / "profile_training.jsonl"
     t = time.time()
@@ -269,7 +273,7 @@ def train_profiles(base, ctx, out_dir, source, plat):
     def keys(upto):
         return sorted({r["effect_key"] for r in rows if r["type"] == "request" and r["iteration"] <= upto
                        and isinstance(r.get("outcome"), dict) and r["outcome"].get("kind") == "commit"})
-    prof = {"variants": {"t5": keys(5), "t30": keys(30)}, "training_rows": sum(r["type"] == "request" for r in rows),
+    prof = {"variants": {"t5": keys(5), "t30": keys(30)} if tr["trials"] >= 30 else {"t5": keys(5)}, "training_rows": sum(r["type"] == "request" for r in rows),
             "training_sha256": sha256(path.read_bytes()), "training_seconds": round(time.time() - t, 3),
             "source_commit": source}
     (out_dir / "profile.json").write_text(json.dumps(prof, indent=1) + "\n")
@@ -291,8 +295,8 @@ def main():
         ["git", "-C", str(c.REPO), "status", "--porcelain", "--", str(HERE), str(P206), str(P207)], text=True).strip())
     if dirty and not a.allow_dirty:
         sys.exit("refusing to run a campaign from a dirty source tree; commit first")
-    if c.REMOTE:
-        sys.exit("run_p208.py runs on Linux (the OpenBSD subset uses its own runner)")
+    if bool(c.REMOTE) != (a.family == "openbsd"):
+        sys.exit("family 'openbsd' runs only in remote mode (PBEA_REMOTE), and the other families only locally")
     source = c.git_head() + ("+dirty" if dirty else "")
     plat = c.platform_string()
     fam = SPEC["families"][a.family]
@@ -316,10 +320,11 @@ def main():
     a.output.parent.mkdir(parents=True, exist_ok=True)
     profile = None
     if any(MODES[x]["controller"] == "profile" for x in modes):
-        profile = json.loads(a.profile.read_text()) if a.profile else train_profiles(base, ctx, a.output.parent, source, plat)
+        profile = json.loads(a.profile.read_text()) if a.profile else train_profiles(base, ctx, a.output.parent, source, plat, a.family)
     a.output.with_suffix(".meta.json").write_text(json.dumps(
         {"campaign": SPEC["campaign"], "family": a.family, "source_commit": source, "platform": plat,
          "spec_sha256": c.sha256(SPEC_PATH.read_bytes()), "blame_spec_sha256": c.sha256(BLAME_PATH.read_bytes()),
+         "openbsd_spec_sha256": c.sha256(OB_PATH.read_bytes()) if a.family == "openbsd" else None, "remote": c.REMOTE,
          "base_spec_sha256": c.sha256(BASE.read_bytes()), "spec207_sha256": c.sha256((P207 / "baselines_spec.json").read_bytes()),
          "identities": ids, "staged": staged, "host_cpu": c.host_cpu(), "modes": modes,
          "profile_variants": profile["variants"] if profile else None,
