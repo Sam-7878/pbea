@@ -308,7 +308,7 @@ def main():
         shutil.rmtree(work)
     work.mkdir(parents=True)
     data = c.make_data_root(work).resolve()
-    policies = c.policy_set(data, "linux")
+    policies = c.policy_set(data, "openbsd" if c.REMOTE else "linux")
     ids = c.identities(work, policies, data)
     ctx = {"data": data, "deps": rh.Deploys(work, policies, ids, data), "ids": ids, "policies": policies,
            "obs": rh.Observer(data)}
