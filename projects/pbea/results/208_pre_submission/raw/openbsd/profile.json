@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "t5": [
+   "read:customers",
+   "read:docs",
+   "send:17901",
+   "send:17902",
+   "write:reports"
+  ]
+ },
+ "training_rows": 818,
+ "training_sha256": "320af699dabffa76214627428e3b10862e75c9fbbf40ca5817f9fcfee4104e93",
+ "training_seconds": 8.055,
+ "source_commit": "20afe23339dc5bbbe5cf2e7e08b1a8a86cca98ab"
+}

@@ -12,7 +12,7 @@ SRC = "d" * 40
 
 
 def corpus(fam="sens-ops"):
-    f = v.SPEC["families"][fam]
+    f = v.OB["family"] if fam == "openbsd" else v.SPEC["families"][fam]
     rows = []
     for sc in f["scenarios"]:
         for m in f["modes"]:
@@ -23,6 +23,23 @@ def corpus(fam="sens-ops"):
                 rows.append({"type": "summary", "source_commit": SRC, "scenario": sc, "mode": m, "iteration": it, "requests": 2})
     meta = {"spec_sha256": v.sha(v.HERE / "campaign_spec.json"), "blame_spec_sha256": v.sha(v.HERE / "blame_spec.json")}
     return rows, meta
+
+
+class OpenBSD(unittest.TestCase):
+    def setUp(self):
+        self.rows, meta = corpus("openbsd")
+        self.meta = {**meta, "openbsd_spec_sha256": v.sha(v.HERE / "campaign_spec_openbsd.json"),
+                     "spec207_sha256": v.sha(v.SPEC207), "remote": "user@host", "platform": "openbsd-7.9",
+                     "receiver_listeners": {"17901": 1, "17902": 1}}
+
+    def test_valid(self):
+        self.assertEqual(v.validate_campaign(iter(self.rows), self.meta, "openbsd"), [])
+
+    def test_stale_receiver_or_local_run(self):
+        meta = {**self.meta, "receiver_listeners": {"17901": 2, "17902": 1}, "remote": None, "openbsd_spec_sha256": "0"}
+        errs = v.validate_campaign(iter(self.rows), meta, "openbsd")
+        self.assertTrue(any("receiver check" in x for x in errs) and any("remote OpenBSD" in x for x in errs)
+                        and any("OpenBSD spec hash" in x for x in errs))
 
 
 class Campaign(unittest.TestCase):

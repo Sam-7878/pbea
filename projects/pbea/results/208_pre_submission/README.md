@@ -11,9 +11,10 @@ Status and open author items: [completion_report.md](completion_report.md). Clai
 | `raw/blame/linux/` | blame and combined-mode campaign: drift A2, D1–D7, C1 × 9 modes × 30; O1–O4 × 9 × 20 (`drift.jsonl.gz`, `ops.jsonl.gz`, meta, logs) |
 | `raw/fairness/linux/` | parameter sensitivity: A2, D1, D5 × 14 variants × 30; O1, O4 × 14 × 20; B6 profiles t5/t30 from one 30-run training (`profile.json`, `profile_training.jsonl.gz`) |
 | `raw/selftest/` | T-flap on the transition plane (`flap_transition.jsonl.gz`, request rows kept); keyed evidence chain (`keyed/`, with random test keys; `keyed/attempt1_mac_in_hash/` = invalid first run, kept) |
+| `raw/openbsd/` | W06 comparison subset on OpenBSD 7.9 (remote mode): A2, D1, D3b, D5 × 6 modes × 10 (`openbsd.jsonl.gz`, meta with the receiver check, B6 `profile.json` from 5 training runs, `run.log`, `cpu_probe.log`) |
 | `raw/products/` | Falco and Tetragon feasibility on WSL2 (commands, image digests, logs, policy) |
 | `raw/cpu_probe.log`, `raw/run_all.log` | load average during the campaigns; order and end times |
-| `generated/` | `blame_existing.json` (205–207 raw), `blame_campaign.json`, `fairness_table.json` (207 raw), `sensitivity.json`, `tex/` (208 tables and `numbers_208.tex`; 205–207 tables copied unchanged) |
+| `generated/` | `blame_existing.json` (205–207 raw), `blame_campaign.json`, `openbsd_campaign.json`, `fairness_table.json` (207 raw), `sensitivity.json`, `tex/` (208 tables and `numbers_208.tex`; 205–207 tables copied unchanged) |
 | `literature/` | bibliography corrections and the URL check behind the access dates |
 | `qa/` | `manuscript_checks.json` (all checks passed), `bib_lint.json` |
 | `packages/`, `manifests/` | reproduction package report and SHA-256 manifest |
@@ -25,7 +26,7 @@ Status and open author items: [completion_report.md](completion_report.md). Clai
 - The 207 reproduction package was built from `ce51fca`, before the final title and the PDF naming rule; the 208 package replaces it for release.
 
 ## Code versions of the 208 campaigns
-Each corpus records one clean source commit (validator-checked): drift `844fb8c`, ops and sens-drift `7443e53`, sens-ops `c81e9e9`, T-flap `b6b5c7e`, keyed chain `f60320b` (attempt 1: `b6b5c7e`). Between `844fb8c` and `b6b5c7e` the only change to files the campaigns use is the new `evidence_signer` binary; the worker binary hash is identical in every meta file.
+Each corpus records one clean source commit (validator-checked): drift `844fb8c`, ops and sens-drift `7443e53`, sens-ops `c81e9e9`, T-flap `b6b5c7e`, keyed chain `f60320b` (attempt 1: `b6b5c7e`), OpenBSD subset `20afe23` (harness change only: stale receiver cleanup and check; the worker source is unchanged and was built on the guest). Between `844fb8c` and `b6b5c7e` the only change to files the campaigns use is the new `evidence_signer` binary; the worker binary hash is identical in every meta file.
 
 ## Regenerate from raw (no special hardware)
 ```sh
@@ -45,4 +46,6 @@ python3 projects/pbea/evaluation/p208/package_p208.py
 cargo test --workspace --locked && cargo build --release --locked -p poa-verifier-example --bins
 bash projects/pbea/evaluation/p208/run_all_208.sh       # writes into $R/raw (about 2.5 h)
 python3 projects/pbea/evaluation/p208/run_keyed_chain.py OUT/keyed
+# OpenBSD subset (remote mode; worker source on the guest, SSH key in an agent)
+PBEA_REMOTE=user@guest PBEA_REMOTE_SRC=/path/on/guest python3 projects/pbea/evaluation/p208/run_p208.py OUT/openbsd.jsonl --family openbsd   # about 7 min
 ```

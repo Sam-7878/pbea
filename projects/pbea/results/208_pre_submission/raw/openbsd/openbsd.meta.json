@@ -1,0 +1,69 @@
+{
+  "campaign": "P208-blame-fairness",
+  "family": "openbsd",
+  "source_commit": "20afe23339dc5bbbe5cf2e7e08b1a8a86cca98ab",
+  "platform": "openbsd-7.9",
+  "spec_sha256": "c337a0ed477270290ad7c48f2954b20c2a8e0ca53f2047c45322601f65551a22",
+  "blame_spec_sha256": "02e6a4b7218210ed06b9da9a1a3322759ac174ca7781e0ba61e52195b5cf47d3",
+  "openbsd_spec_sha256": "97636f821961fe1e2c5b3338d01c9cbbdbe98ff6b6cee04bf25a50411812087b",
+  "remote": "sam@192.168.1.103",
+  "stale_receivers_killed": 0,
+  "receiver_listeners": {
+    "17901": 1,
+    "17902": 1
+  },
+  "base_spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "spec207_sha256": "e0fdaa03c55ea0b617e382008a439aacc3e586c7ed0146f290a1a682fa052383",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:7b038a16d21e1814d39d8c9bf09ff84af73b2a517f7cf27779258a30615e0da9",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:f89d18a6b05df90e851dbe1ac5b8db6f15970f334fda45605390b39e12ca96ca",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:ea67ea372b79f7c773328000646c869e98f2e1a448769e10270e83f535d857fa",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:67dd440491965fe22fcc86b64143b3c307d36f7fceb716057dcc56ad22e560dd",
+      "backend": "openbsd-pledge-unveil-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:2a2721699d4f4eb3b42b91be7b91e303302f9fd0f17d5d2269a73b62f06074f2",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:f89d18a6b05df90e851dbe1ac5b8db6f15970f334fda45605390b39e12ca96ca",
+      "backend": "openbsd-pledge-unveil-v1"
+    }
+  },
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "25c10320f6ea7da890ecb20ebe8352fdb4cc9559b1013f25049bf966581a7871",
+      "matches_built": true,
+      "host": "sam@192.168.1.103",
+      "source_dir": "/home/sam/pbea208-92cd574"
+    }
+  },
+  "host_cpu": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900HX",
+    "nproc": 16,
+    "physmem": 3206479872,
+    "host": "sam@192.168.1.103"
+  },
+  "modes": [
+    "b3",
+    "b5t-100",
+    "b6-block",
+    "b7",
+    "pheal",
+    "pheal-nb"
+  ],
+  "profile_variants": {
+    "t5": [
+      "read:customers",
+      "read:docs",
+      "send:17901",
+      "send:17902",
+      "write:reports"
+    ]
+  },
+  "profile_training_sha256": "320af699dabffa76214627428e3b10862e75c9fbbf40ca5817f9fcfee4104e93"
+}

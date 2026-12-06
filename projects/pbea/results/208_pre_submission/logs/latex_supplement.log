@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 16:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 17:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1024,16 +1024,17 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (../../results/208_pre_submission/generated/tex/blame_full.tex)
 (../../results/208_pre_submission/generated/tex/fairness_full.tex)
 (../../results/208_pre_submission/generated/tex/combined.tex)
-(../../results/208_pre_submission/generated/tex/sensitivity.tex))
-(../shared/supplement/s_obsd.tex [4] [5]
+(../../results/208_pre_submission/generated/tex/sensitivity.tex) [4] [5]
+(../../results/208_pre_submission/generated/tex/openbsd.tex))
+(../shared/supplement/s_obsd.tex
 (../../results/208_pre_submission/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
 (../../results/208_pre_submission/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [6] [7]
+(../shared/supplement/s_heal.tex
 (../../results/208_pre_submission/generated/tex/heal_drift_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/heal_ops_linux.tex)
 (../../results/208_pre_submission/generated/tex/drift_linux.tex)
-<../shared/figures/fig_ops_timeline.pdf, id=150, 505.89pt x 158.99399pt>
+<../shared/figures/fig_ops_timeline.pdf, id=153, 505.89pt x 158.99399pt>
 File: ../shared/figures/fig_ops_timeline.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_timeline.pdf>
 Package pdftex.def Info: ../shared/figures/fig_ops_timeline.pdf  used on input 
@@ -1042,30 +1043,30 @@ line 24.
 
 (../../results/208_pre_submission/generated/tex/selftest_flap.tex)
 (../../results/208_pre_submission/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex
+(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
+[9] [10]
 (../../results/208_pre_submission/generated/tex/perf_profiles_linux.tex)
-(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex) [8]
-[9 <../shared/figures/fig_ops_timeline.pdf>] [10]
+(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_workloads_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_linux.tex)
-(../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
+[11] (../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_openbsd.tex))
-(../shared/supplement/s_w14.tex [11]
-(../../results/208_pre_submission/generated/tex/chain_linux.tex) [12]
+(../shared/supplement/s_w14.tex [12]
+(../../results/208_pre_submission/generated/tex/chain_linux.tex)
 (../../results/208_pre_submission/generated/tex/race_linux.tex)
 (../../results/208_pre_submission/generated/tex/rollout_conc_linux.tex)
 [13] (../../results/208_pre_submission/generated/tex/keyed_chain.tex))
-(../shared/supplement/s_agent205.tex
+(../shared/supplement/s_agent205.tex [14]
 (../../results/208_pre_submission/generated/tex/g1_trajectories_q4b.tex)
-(../../results/208_pre_submission/generated/tex/agent_q4b.tex) [14]
+(../../results/208_pre_submission/generated/tex/agent_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../shared/supplement/s_agentv2.tex [15]
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_m14b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q27b.tex))
-(../shared/supplement/s_model.tex [15] [16]
-(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl)
-[17] [18] (./main.aux)
+(../shared/supplement/s_model.tex [16]
+(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl
+[17]) [18] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1074,13 +1075,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 59DDBB766DBEA9EACEDF51EF6F293A75;1814.
  ) 
 Here is how much of TeX's memory you used:
- 43343 strings out of 469438
- 933524 string characters out of 5468411
- 1137939 words of memory out of 5000000
- 70884 multiletter control sequences out of 15000+600000
- 720175 words of font info for 398 fonts, out of 8000000 for 9000
+ 43649 strings out of 469438
+ 940596 string characters out of 5468411
+ 1139421 words of memory out of 5000000
+ 71188 multiletter control sequences out of 15000+600000
+ 720048 words of font info for 396 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 88i,13n,97p,1963b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,13n,97p,1982b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
@@ -1090,10 +1091,10 @@ fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 185605 bytes).
+Output written on main.pdf (18 pages, 186825 bytes).
 PDF statistics:
- 332 PDF objects out of 1000 (max. 8388607)
- 283 compressed objects within 3 object streams
- 110 named destinations out of 1000 (max. 500000)
+ 335 PDF objects out of 1000 (max. 8388607)
+ 286 compressed objects within 3 object streams
+ 112 named destinations out of 1000 (max. 500000)
  98906 words of extra memory for PDF output out of 106986 (max. 10000000)
 

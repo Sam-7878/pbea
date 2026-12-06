@@ -5,7 +5,7 @@
 - 실행 계획: `docs/work_reports/pbea/208/208_execution_plan.md`
 - 브랜치: `main`(이번 작업분은 push하지 않음). 최종 데이터 commit: `39dbd67`(재현 패키지 기준)
 - 원고: `projects/pbea/papers`(로컬 git). 저자 기록: `projects/pbea/submission`(로컬 git). bundle 백업: `/mnt/d/_Work/goat_bank/backups/pbea_manuscript`.
-- 플랫폼: 208의 새 측정은 Linux 6.18.33.2(WSL2, Landlock ABI 7)에서 했다. OpenBSD 부분집합(W06)은 SSH agent가 없어 하지 못했다.
+- 플랫폼: 208의 새 측정은 Linux 6.18.33.2(WSL2, Landlock ABI 7)에서 했다. OpenBSD 부분집합(W06)은 저자가 SSH 키를 새로 만든 뒤 OpenBSD 7.9 게스트에서 원격 모드로 측정했다(2026-12-06 17:14–17:20, source `20afe23`).
 
 ## 1. 요약
 
@@ -30,6 +30,11 @@
   - 문헌 도구가 연도를 빠뜨리던 원인을 고쳤다.
   - 빌드는 상호 참조가 안정될 때까지 다시 돌고, PDF Title을 넣는다. 점검기는 이런 문제를 실패로 본다.
   - 사전 문의 초안을 207 실측으로 고쳤다(249단어).
+- **OpenBSD 부분집합(W06)**: A2, D1, D3b, D5 × 6개 모드(B3, B5t 0.1 s, B6-block, B7, P-heal, P-heal-nb) × 10회 = 240 trial. 결과는 동결한 예상과 같고, Linux와 같은 양상이다.
+  - P-heal-nb: SF 0, EM 0, 정상 사용자 격리 0건. D3b에서는 strike 없이 오래된 클라이언트 거부 1,512건.
+  - P-heal: D3b에서 오래된 클라이언트 격리 20건(trial마다 2건). MTTR은 두 모드 모두 79–86 ms로, 교체 worker가 SSH로 시작하므로 Linux(약 33 ms)보다 길다.
+  - B6-block은 A2에서 정상 요청 236건을 막고 D3b·D5를 놓쳤다. B7은 D1, D3b, D5의 모든 trial에서 `agent`를 격리했다(D3b·D5는 예상 문구에 없었지만 Linux와 같다).
+  - 측정 전 smoke 시험에서 하네스 문제를 찾아 고쳤다(3절 7번). 원고 7.7절·9.6절(영문·한국어)과 부록 표 S8에 넣었다.
 - **제품 확인(W05, P2)**: Falco의 modern eBPF는 탐지가 되고, Tetragon의 kprobe Sigkill은 강제가 된다. 반환값 변경과 BPF-LSM은 이 커널에서 쓸 수 없다. 표 10의 K5 칸은 여전히 "구성상"이다.
 - **원고 상태**: 네 판 모두 BibTeX 경고 0, rerun 0, 넘치는 줄 0, 정의되지 않은 참조 0, 빠진 수치 0이다. 초록은 199단어다. MDPI판은 40쪽(본문 1–36쪽)이다.
 
@@ -51,7 +56,7 @@
 | W03.4 한계 문단 | 완료(D18 한 줄 포함) | 9.6절 "Comparison baselines" |
 | W04 키 체인 | 완료(첫 실행 무효, 기록 보존) | `crates/.../bin/evidence_signer.rs`, `raw/selftest/keyed/` |
 | W05 제품 가능 여부 | 확인 완료. 따로 관리하는 계층으로 시나리오를 실행하는 일은 다음 단계(목표 1/16) | `raw/products/feasibility.md` |
-| W06 OpenBSD 부분집합 | **미실행**: OpenBSD SSH agent가 꺼져 있다(키에 passphrase 필요) | — |
+| W06 OpenBSD 부분집합 | 완료(240 trial, 예상과 일치, validator 통과) | `evaluation/p208/campaign_spec_openbsd.json`, `raw/openbsd/`, `evidence_openbsd.py`, 부록 표 S8, matrix E66 |
 | W07 원고 통합, 읽는 길 | 통합 완료. 읽는 길 후보 목록은 저자 결정(D17) | `docs/work_reports/pbea/208/d17_reading_path_candidates.md` |
 | W08 validator, matrix, 패키지, 절차서 | 완료. 패키지는 `39dbd67` 기준, 비밀·사용자 정보 검사 통과(홈 경로 31개 파일 치환), 격리 재생성 54개 파일 동일, validator와 단위 테스트 통과(105 MB, sha256 `84603841…`, git 제외). 문헌 재확인은 1월 말 예정 | `validate_p208.py`(음성 fixture 9개), `claim_evidence_matrix.md`, `package_p208.py`, `docs/.../208/release_zenodo_procedure.md` |
 | W09 게시·투고 | 저자 작업 대기 | — |
@@ -64,20 +69,24 @@
 4. **캠페인 commit 혼재**: 캠페인 묶음마다 시작 commit이 다르다(drift `844fb8c` … T-flap `b6b5c7e`). 그 사이 캠페인 관련 파일의 변경은 새 binary `evidence_signer` 하나뿐이고, worker binary 해시는 모두 같다(README).
 5. **실행 중 binary 교체 시도 차단**: 캠페인 도중 키 체인 빠른 시험이 worker binary를 다시 복사하려 했다. "Text file busy"로 실패해 binary는 바뀌지 않았다. 해시와 최근 기록을 확인했다.
 6. **사전 문의 초안 단어 수**: 첫 갱신이 257단어였다. 내용은 그대로 두고 표현을 줄여 249단어로 맞췄다.
+7. **OpenBSD smoke 시험에서 찾은 하네스 문제(본 실행 전 수정, smoke 출력은 데이터가 아님)**:
+   - 실행기에 `b6-block` 정의가 없었다. 명세에 "207 정의를 쓴다"는 설명을 더하고 실행기가 207 정의를 읽게 했다.
+   - Linux 정책 backend(Landlock)가 선택되어 worker가 시작하지 못했다. OpenBSD backend를 쓰도록 고쳤다(`3cd886f`).
+   - A2에서 17901 포트로 보낸 요청이 모든 모드에서 관측되지 않았다(AF 23). 앞서 중단된 smoke 실행 두 번이 게스트에 `nc` 수신기를 남겼고, 그 로그 파일은 이미 지워진 상태였다. OpenBSD `nc`는 `SO_REUSEPORT`로 듣기 때문에 남은 수신기가 연결을 가져갔다. 실행기가 남은 수신기를 정리하고, 포트마다 수신기가 정확히 하나인지 확인한 뒤에만 시작하게 했다(`20afe23`, meta의 `receiver_listeners`). 본 실행은 이 수정 뒤에 시작했다.
+8. **부록 표 번호 이동**: 표 S8(OpenBSD)이 들어가면서 뒤의 부록 표 번호가 하나씩 밀렸다. matrix의 번호(S16 T-flap, S26 키 체인)를 aux에서 다시 확인해 고쳤다.
 
 ## 4. 남은 일과 저자 결정이 필요한 점
 
 - **저자 결정**:
   - D2: 비공개 원격 저장소.
   - D3–D5: 소속, 연구비, AI 공개. 1/16까지 확인.
-  - D13: 사전 문의 발송(12/15 전후).
+  - D13: 사전 문의 발송. 교수님과 논의한 뒤 정함(저자, 2026-12-06).
   - D16: preprint 제출일.
-  - D17: 옮길 후보 번호(후보 목록 참조).
+  - D17: 보류. 38쪽 안팎이면 많지 않다고 보고, 읽어 본 뒤 교수님과 상의해 조정(저자, 2026-12-06). 후보 목록은 그대로 둠.
   - D18: B6 agent 부분집합을 하지 않는 것으로 확정할지. 원고에는 "하지 않았다"는 한 줄을 넣었다.
-- **저자 작업**: OpenBSD SSH agent 시작(W06용), push, release, Zenodo DOI, preprint 게시, 투고.
+- **저자 작업**: push, release, Zenodo DOI, preprint 게시, 투고.
 - **다음 작업(에이전트)**:
   - W05.3: Tetragon을 따로 관리하는 정책 계층으로 두고 D1, D5, D6, O2를 측정한다. 명세를 먼저 동결한다.
-  - W06: SSH가 복구되면 OpenBSD 부분집합을 측정한다.
   - W08.1: 1월 말 문헌 재확인.
   - W09: 제출 패키지와 승인 파일 초안.
   - 선택: P-heal-nb와 B5t의 결합 측정.

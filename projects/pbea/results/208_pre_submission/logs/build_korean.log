@@ -1,9 +1,5 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-n `clarkwilson1987integrity' on page 3 undefined
- on input line 7.
-
-
-Package natbib Warning: Citation `meyer1992contract' on page 3 undefined on inp
+arning: Citation `meyer1992contract' on page 3 undefined on inp
 ut line 7.
 
 
@@ -529,6 +525,10 @@ LaTeX Warning: Reference `tab:binding' on page 15 undefined on input line 32.
 LaTeX Warning: Reference `tab:drift-scenarios' on page 16 undefined on input li
 ne 38.
 
+
+LaTeX Warning: Reference `sec:limitations' on page 16 undefined on input line 4
+1.
+
 [16]) (../korean/sections/results.tex [17]
 
 LaTeX Warning: Reference `tab:effects' on page 18 undefined on input line 4.
@@ -685,11 +685,10 @@ LaTeX Warning: Reference `sec:res-blame' on page 29 undefined on input line 61.
 LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
 61.
 
-[29] [30]
+[29] [30] [31]
 
-LaTeX Warning: Reference `tab:compare' on page 31 undefined on input line 76.
+LaTeX Warning: Reference `tab:compare' on page 32 undefined on input line 76.
 
-[31]
 
 Package natbib Warning: Citation `schear2016keylime' on page 32 undefined on in
 put line 79.
@@ -728,9 +727,9 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 )
 (see the transcript file for additional information)
- 723 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 76 attribute, 58 glue_spe
-c, 39 attribute_list, 2 write nodes
+ 729 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 78 attribute, 58 glue_spe
+c, 40 attribute_list, 2 write nodes
    avail lists: 1:3,2:29098,3:2680,4:113,5:427,6:231,7:13046,8:41,9:1691,10:41,
 11:676
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
@@ -758,7 +757,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (33 pages, 625397 bytes).
+Output written on main.pdf (33 pages, 626262 bytes).
 Transcript written on main.log.
 
 
@@ -1449,7 +1448,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 678241 bytes).
+Output written on main.pdf (39 pages, 679065 bytes).
 Transcript written on main.log.
 
 
@@ -1784,7 +1783,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 684060 bytes).
+Output written on main.pdf (39 pages, 685024 bytes).
 Transcript written on main.log.
 
 

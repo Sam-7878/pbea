@@ -21,7 +21,7 @@
  "missing_value_macros": [],
  "hedges_new": {
   "\\bnot\\b": 159,
-  "\\bno\\b": 72,
+  "\\bno\\b": 74,
   "\\bdoes not\\b": 38,
   "\\bcannot\\b": 28,
   "\\bnever\\b": 21
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 19314,
+ "words_body_new": 19399,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 1,
@@ -46,7 +46,7 @@
  },
  "limitation_repeats_ok": true,
  "table_guides": {
-  "tables": 47,
+  "tables": 48,
   "missing": []
  },
  "table_guides_ok": true,
@@ -210,8 +210,12 @@
    "context": "e measured on both Linux and an OpenBSD~7.9 guest. The operational r"
   },
   {
+   "value": "0.1",
+   "context": "ull and on OpenBSD in a subset: B3, B5t~0.1\\,s, B6-block, B7, P-heal"
+  },
+  {
    "value": "2,",
-   "context": "x only. The Linux results come from WSL~2, which runs a Linux 6.18 "
+   "context": "ession. The Linux results come from WSL~2, which runs a Linux 6.18 "
   },
   {
    "value": "6.18",
@@ -359,7 +363,7 @@
   },
   {
    "value": "30",
-   "context": "n Linux only, with the drift scenarios (30 runs) and O1--O4 (20 run"
+   "context": " ran on Linux with the drift scenarios (30 runs) and O1--O4 (20 run"
   },
   {
    "value": "20",

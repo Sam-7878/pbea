@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 16:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 17:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1709,7 +1709,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
 [22]
-<../shared/figures/fig_ops_heal.pdf, id=697, 462.52798pt x 303.534pt>
+<../shared/figures/fig_ops_heal.pdf, id=698, 462.52798pt x 303.534pt>
 File: ../shared/figures/fig_ops_heal.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_heal.pdf>
 Package pdftex.def Info: ../shared/figures/fig_ops_heal.pdf  used on input line
@@ -1874,13 +1874,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 29D235CEF07B3F5FF4B7B3A581424CF3;11384.
  ) 
 Here is how much of TeX's memory you used:
- 52461 strings out of 469438
- 1110515 string characters out of 5468411
- 1265898 words of memory out of 5000000
- 79496 multiletter control sequences out of 15000+600000
+ 52762 strings out of 469438
+ 1117264 string characters out of 5468411
+ 1267402 words of memory out of 5000000
+ 79797 multiletter control sequences out of 15000+600000
  719766 words of font info for 583 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 127i,17n,124p,2160b,935s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 127i,17n,124p,2204b,935s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk
 > </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0800.375pk>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/
@@ -1891,10 +1891,10 @@ t/fonts/type1/public/mathpazo/fplmri.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/pal
 atino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8
 a.pfb>
-Output written on main.pdf (40 pages, 349887 bytes).
+Output written on main.pdf (40 pages, 350507 bytes).
 PDF statistics:
- 1092 PDF objects out of 1200 (max. 8388607)
- 878 compressed objects within 9 object streams
+ 1093 PDF objects out of 1200 (max. 8388607)
+ 879 compressed objects within 9 object streams
  219 named destinations out of 1000 (max. 500000)
  104940 words of extra memory for PDF output out of 106986 (max. 10000000)
 

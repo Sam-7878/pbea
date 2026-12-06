@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 16:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 17:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -998,7 +998,7 @@ put line 17.
 [18] (../../results/208_pre_submission/generated/tex/b4_linux.tex)
 (../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [19]
 [20]
-<../shared/figures/fig_ops_heal.pdf, id=659, 462.52798pt x 303.534pt>
+<../shared/figures/fig_ops_heal.pdf, id=660, 462.52798pt x 303.534pt>
 File: ../shared/figures/fig_ops_heal.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_heal.pdf>
 Package pdftex.def Info: ../shared/figures/fig_ops_heal.pdf  used on input line
@@ -1031,7 +1031,7 @@ Underfull \hbox (badness 2772) in paragraph at lines 196--202
 ge (XACML) Ver-sion 3.0.  OA-
  []
 
-
+[34]
 Underfull \hbox (badness 7522) in paragraph at lines 284--290
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1049,7 +1049,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 284--290
 x-[]security-[]symposium /
  []
 
-[34] [35]
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1079,13 +1079,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 504--511
 y-[]symposium /
  []
 
-[36]
+[36] [37]
 Underfull \hbox (badness 5741) in paragraph at lines 615--621
 []\T1/ptm/m/n/10.95 (+20) Microsoft.  Mi-crosoft Threat Mod-el-ing Tool threats
  (STRIDE).  Mi-crosoft Learn,
  []
 
-[37]
+
 Underfull \hbox (badness 1838) in paragraph at lines 658--663
 []\T1/ptm/m/n/10.95 (+20) Model Con-text Pro-to-col project.  Model Con-text Pr
 o-to-col Spec-i-fi-ca-tion.  Spec-i-fi-ca-tion,
@@ -1100,13 +1100,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5C5A597731FB2A2BA9D5B1556014AC4C;11347.
  ) 
 Here is how much of TeX's memory you used:
- 43064 strings out of 469438
- 928886 string characters out of 5468411
- 1027215 words of memory out of 5000000
- 70396 multiletter control sequences out of 15000+600000
+ 43365 strings out of 469438
+ 935635 string characters out of 5468411
+ 1028719 words of memory out of 5000000
+ 70697 multiletter control sequences out of 15000+600000
  739645 words of font info for 505 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 88i,15n,97p,2160b,912s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,15n,97p,2207b,912s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
@@ -1115,10 +1115,10 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 292784 bytes).
+Output written on main.pdf (38 pages, 293259 bytes).
 PDF statistics:
- 1000 PDF objects out of 1000 (max. 8388607)
- 825 compressed objects within 9 object streams
+ 1001 PDF objects out of 1200 (max. 8388607)
+ 826 compressed objects within 9 object streams
  209 named destinations out of 1000 (max. 500000)
  108506 words of extra memory for PDF output out of 128383 (max. 10000000)
 

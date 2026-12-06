@@ -1,9 +1,5 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-' on page 2 undefined on inp
-ut line 16.
-
-
-Package natbib Warning: Citation `ross2021sp800160v2' on page 2 undefined on in
+sp800160v2' on page 2 undefined on in
 put line 16.
 
 
@@ -605,7 +601,12 @@ LaTeX Warning: Reference `tab:binding' on page 15 undefined on input line 32.
 LaTeX Warning: Reference `tab:drift-scenarios' on page 15 undefined on input li
 ne 39.
 
-[15] [16]) (../shared/sections/results.tex
+[15]
+
+LaTeX Warning: Reference `sec:limitations' on page 16 undefined on input line 4
+2.
+
+[16]) (../shared/sections/results.tex
 
 LaTeX Warning: Reference `tab:effects' on page 17 undefined on input line 4.
 
@@ -764,11 +765,10 @@ LaTeX Warning: Reference `sec:res-blame' on page 29 undefined on input line 64.
 LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
 64.
 
-[29]
+[29] [30]
 
-LaTeX Warning: Reference `tab:compare' on page 30 undefined on input line 79.
+LaTeX Warning: Reference `tab:compare' on page 31 undefined on input line 79.
 
-[30]
 
 Package natbib Warning: Citation `schear2016keylime' on page 31 undefined on in
 put line 82.
@@ -812,7 +812,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (32 pages, 251702 bytes).
+Output written on main.pdf (32 pages, 252090 bytes).
 Transcript written on main.log.
 
 
@@ -1459,7 +1459,7 @@ Underfull \hbox (badness 1762) in paragraph at lines 135--141
 Underfull \hbox (badness 2772) in paragraph at lines 196--202
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-
+[34]
 Underfull \hbox (badness 7522) in paragraph at lines 284--290
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1471,7 +1471,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 284--290
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[34] [35]
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1491,11 +1491,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 504--511
 Underfull \hbox (badness 10000) in paragraph at lines 504--511
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[36]
+[36] [37]
 Underfull \hbox (badness 5741) in paragraph at lines 615--621
 []\T1/ptm/m/n/10.95 (+20) Microsoft.  Mi-crosoft Threat Mod-el-ing Tool threats
  (STRIDE).  Mi-crosoft Learn,
-[37]
+
 Underfull \hbox (badness 1838) in paragraph at lines 658--663
 []\T1/ptm/m/n/10.95 (+20) Model Con-text Pro-to-col project.  Model Con-text Pr
 o-to-col Spec-i-fi-ca-tion.  Spec-i-fi-ca-tion,
@@ -1522,7 +1522,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 285372 bytes).
+Output written on main.pdf (38 pages, 285941 bytes).
 Transcript written on main.log.
 
 
@@ -1773,7 +1773,7 @@ Underfull \hbox (badness 1762) in paragraph at lines 135--141
 Underfull \hbox (badness 2772) in paragraph at lines 196--202
 []\T1/ptm/m/n/10.95 (+20) OASIS.  eX-ten-si-ble Ac-cess Con-trol Markup Lan-gua
 ge (XACML) Ver-sion 3.0.  OA-
-
+[34]
 Underfull \hbox (badness 7522) in paragraph at lines 284--290
 []\T1/ptm/m/n/10.95 (+20) Niels Provos, Markus Friedl, and Pe-ter Hon-ey-man.  
 Pre-vent-ing Priv-i-lege Es-ca-la-
@@ -1785,7 +1785,7 @@ ty Sym-po-sium (USENIX Se-cu-rity 03)\T1/ptm/m/n/10.95 (+20) , 2003.  URL
 Underfull \hbox (badness 10000) in paragraph at lines 284--290
 []$\T1/pcr/m/n/10.95 https : / / www . usenix . org / conference / 12th-[]useni
 x-[]security-[]symposium /
-[34] [35]
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / usenixsecurity09 / tech
 nical-[]sessions /
@@ -1805,11 +1805,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 504--511
 Underfull \hbox (badness 10000) in paragraph at lines 504--511
 \T1/pcr/m/n/10.95 / / www . usenix . org / conference / 13th-[]usenix-[]securit
 y-[]symposium /
-[36]
+[36] [37]
 Underfull \hbox (badness 5741) in paragraph at lines 615--621
 []\T1/ptm/m/n/10.95 (+20) Microsoft.  Mi-crosoft Threat Mod-el-ing Tool threats
  (STRIDE).  Mi-crosoft Learn,
-[37]
+
 Underfull \hbox (badness 1838) in paragraph at lines 658--663
 []\T1/ptm/m/n/10.95 (+20) Model Con-text Pro-to-col project.  Model Con-text Pr
 o-to-col Spec-i-fi-ca-tion.  Spec-i-fi-ca-tion,
@@ -1823,7 +1823,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 292784 bytes).
+Output written on main.pdf (38 pages, 293259 bytes).
 Transcript written on main.log.
 
 

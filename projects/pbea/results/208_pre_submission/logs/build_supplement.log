@@ -257,16 +257,20 @@ LaTeX Warning: Reference `tab:s-blame-full' on page 4 undefined on input line 4
 4.
 
 (../../results/208_pre_submission/generated/tex/combined.tex)
-(../../results/208_pre_submission/generated/tex/sensitivity.tex))
+(../../results/208_pre_submission/generated/tex/sensitivity.tex)
+
+LaTeX Warning: Reference `tab:s-openbsd' on page 4 undefined on input line 54.
+
+[4] [5] (../../results/208_pre_submission/generated/tex/openbsd.tex))
 (../shared/supplement/s_obsd.tex
 
-LaTeX Warning: Reference `tab:effects-obsd' on page 4 undefined on input line 2
+LaTeX Warning: Reference `tab:effects-obsd' on page 6 undefined on input line 2
 .
 
 
-LaTeX Warning: Reference `tab:mapping' on page 4 undefined on input line 2.
+LaTeX Warning: Reference `tab:mapping' on page 6 undefined on input line 2.
 
-[4] [5] (../../results/208_pre_submission/generated/tex/effects_openbsd.tex)
+(../../results/208_pre_submission/generated/tex/effects_openbsd.tex)
 
 LaTeX Warning: Reference `tab:hist' on page 6 undefined on input line 9.
 
@@ -275,12 +279,12 @@ LaTeX Warning: Reference `tab:hist' on page 6 undefined on input line 9.
 LaTeX Warning: Reference `tab:binding-obsd' on page 6 undefined on input line 1
 7.
 
-(../../results/208_pre_submission/generated/tex/binding_openbsd.tex))
+[6] [7] (../../results/208_pre_submission/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 
-LaTeX Warning: Reference `tab:heal-obsd' on page 6 undefined on input line 2.
+LaTeX Warning: Reference `tab:heal-obsd' on page 8 undefined on input line 2.
 
-[6] [7] (../../results/208_pre_submission/generated/tex/heal_drift_openbsd.tex)
+(../../results/208_pre_submission/generated/tex/heal_drift_openbsd.tex)
 
 LaTeX Warning: Reference `tab:ops-heal' on page 8 undefined on input line 9.
 
@@ -305,15 +309,16 @@ ine 35.
 
 LaTeX Warning: Reference `tab:profiles' on page 8 undefined on input line 2.
 
+[8 <../shared/figures/fig_ops_timeline.pdf>] [9] [10]
 (../../results/208_pre_submission/generated/tex/perf_profiles_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_stages_linux.tex)
 
-LaTeX Warning: Reference `tab:workloads' on page 8 undefined on input line 14.
+LaTeX Warning: Reference `tab:workloads' on page 11 undefined on input line 14.
 
 
-LaTeX Warning: Reference `tab:startup' on page 8 undefined on input line 14.
 
-[8] [9 <../shared/figures/fig_ops_timeline.pdf>] [10]
+LaTeX Warning: Reference `tab:startup' on page 11 undefined on input line 14.
+
 (../../results/208_pre_submission/generated/tex/perf_workloads_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_linux.tex)
 
@@ -328,17 +333,17 @@ LaTeX Warning: Reference `tab:startup-obsd' on page 11 undefined on input line
 Package natbib Warning: Citation `openbsd79unveil' on page 11 undefined on inpu
 t line 26.
 
-(../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
+[11] (../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_openbsd.tex))
-(../shared/supplement/s_w14.tex
+(../shared/supplement/s_w14.tex [12]
 
-LaTeX Warning: Reference `tab:chain' on page 11 undefined on input line 4.
+LaTeX Warning: Reference `tab:chain' on page 13 undefined on input line 4.
 
-[11] (../../results/208_pre_submission/generated/tex/chain_linux.tex)
+(../../results/208_pre_submission/generated/tex/chain_linux.tex)
 
-LaTeX Warning: Reference `tab:race' on page 12 undefined on input line 11.
+LaTeX Warning: Reference `tab:race' on page 13 undefined on input line 11.
 
-[12] (../../results/208_pre_submission/generated/tex/race_linux.tex)
+(../../results/208_pre_submission/generated/tex/race_linux.tex)
 
 LaTeX Warning: Reference `tab:rollconc' on page 13 undefined on input line 18.
 
@@ -347,27 +352,27 @@ LaTeX Warning: Reference `tab:rollconc' on page 13 undefined on input line 18.
 LaTeX Warning: Reference `tab:s-keyed' on page 13 undefined on input line 26.
 
 [13] (../../results/208_pre_submission/generated/tex/keyed_chain.tex))
-(../shared/supplement/s_agent205.tex
+(../shared/supplement/s_agent205.tex [14]
 
-LaTeX Warning: Reference `tab:agent' on page 14 undefined on input line 4.
+LaTeX Warning: Reference `tab:agent' on page 15 undefined on input line 4.
 
 
-LaTeX Warning: Reference `tab:g1' on page 14 undefined on input line 6.
+LaTeX Warning: Reference `tab:g1' on page 15 undefined on input line 6.
 
 (../../results/208_pre_submission/generated/tex/g1_trajectories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_q4b.tex)
 
-LaTeX Warning: Reference `tab:agent2' on page 14 undefined on input line 18.
+LaTeX Warning: Reference `tab:agent2' on page 15 undefined on input line 18.
 
 
-Package natbib Warning: Citation `shi2025progent' on page 14 undefined on input
+Package natbib Warning: Citation `shi2025progent' on page 15 undefined on input
  line 18.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 14 undefined on input
+Package natbib Warning: Citation `wang2026mcppep' on page 15 undefined on input
  line 18.
 
-[14] (../../results/208_pre_submission/generated/tex/agent_secondary.tex))
+(../../results/208_pre_submission/generated/tex/agent_secondary.tex))
 (../shared/supplement/s_agentv2.tex
 
 LaTeX Warning: Reference `tab:s-av2-q4b' on page 15 undefined on input line 2.
@@ -376,10 +381,11 @@ LaTeX Warning: Reference `tab:s-av2-q4b' on page 15 undefined on input line 2.
 LaTeX Warning: Reference `tab:s-av2-q27b' on page 15 undefined on input line 2.
 
 
+[15]
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_m14b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q27b.tex))
-(../shared/supplement/s_model.tex [15] [16]
+(../shared/supplement/s_model.tex [16]
 (../../results/208_pre_submission/generated/tex/model_check.tex)))
 No file main.bbl.
 
@@ -406,7 +412,7 @@ fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
 xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 182377 bytes).
+Output written on main.pdf (18 pages, 183592 bytes).
 Transcript written on main.log.
 
 
@@ -649,56 +655,58 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
 (../../results/208_pre_submission/generated/tex/blame_full.tex)
 (../../results/208_pre_submission/generated/tex/fairness_full.tex)
 (../../results/208_pre_submission/generated/tex/combined.tex)
-(../../results/208_pre_submission/generated/tex/sensitivity.tex))
-(../shared/supplement/s_obsd.tex [4] [5]
+(../../results/208_pre_submission/generated/tex/sensitivity.tex) [4] [5]
+(../../results/208_pre_submission/generated/tex/openbsd.tex))
+(../shared/supplement/s_obsd.tex
 (../../results/208_pre_submission/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
 (../../results/208_pre_submission/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [6] [7]
+(../shared/supplement/s_heal.tex
 (../../results/208_pre_submission/generated/tex/heal_drift_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/heal_ops_linux.tex)
 (../../results/208_pre_submission/generated/tex/drift_linux.tex)
 (../../results/208_pre_submission/generated/tex/selftest_flap.tex)
 (../../results/208_pre_submission/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex
+(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
+[9] [10]
 (../../results/208_pre_submission/generated/tex/perf_profiles_linux.tex)
-(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex) [8]
-[9 <../shared/figures/fig_ops_timeline.pdf>] [10]
+(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_workloads_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_linux.tex)
 
 Package natbib Warning: Citation `openbsd79unveil' on page 11 undefined on inpu
 t line 26.
 
-(../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
+[11] (../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_openbsd.tex))
-(../shared/supplement/s_w14.tex [11]
-(../../results/208_pre_submission/generated/tex/chain_linux.tex) [12]
+(../shared/supplement/s_w14.tex [12]
+(../../results/208_pre_submission/generated/tex/chain_linux.tex)
 (../../results/208_pre_submission/generated/tex/race_linux.tex)
 (../../results/208_pre_submission/generated/tex/rollout_conc_linux.tex)
 [13] (../../results/208_pre_submission/generated/tex/keyed_chain.tex))
-(../shared/supplement/s_agent205.tex
+(../shared/supplement/s_agent205.tex [14]
 (../../results/208_pre_submission/generated/tex/g1_trajectories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_q4b.tex)
 
-Package natbib Warning: Citation `shi2025progent' on page 14 undefined on input
+Package natbib Warning: Citation `shi2025progent' on page 15 undefined on input
  line 18.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 14 undefined on input
+Package natbib Warning: Citation `wang2026mcppep' on page 15 undefined on input
  line 18.
 
-[14] (../../results/208_pre_submission/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../../results/208_pre_submission/generated/tex/agent_secondary.tex))
+(../shared/supplement/s_agentv2.tex [15]
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_m14b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q27b.tex))
-(../shared/supplement/s_model.tex [15] [16]
-(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl)
+(../shared/supplement/s_model.tex [16]
+(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl
+[17])
 
 Package natbib Warning: There were undefined citations.
 
-[17] [18] (./main.aux
+[18] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -712,7 +720,7 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 185936 bytes).
+Output written on main.pdf (18 pages, 187103 bytes).
 Transcript written on main.log.
 
 
@@ -943,50 +951,51 @@ base/8r.enc}]
 (../../results/208_pre_submission/generated/tex/blame_full.tex)
 (../../results/208_pre_submission/generated/tex/fairness_full.tex)
 (../../results/208_pre_submission/generated/tex/combined.tex)
-(../../results/208_pre_submission/generated/tex/sensitivity.tex))
-(../shared/supplement/s_obsd.tex [4] [5]
+(../../results/208_pre_submission/generated/tex/sensitivity.tex) [4] [5]
+(../../results/208_pre_submission/generated/tex/openbsd.tex))
+(../shared/supplement/s_obsd.tex
 (../../results/208_pre_submission/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
 (../../results/208_pre_submission/generated/tex/binding_openbsd.tex))
-(../shared/supplement/s_heal.tex [6] [7]
+(../shared/supplement/s_heal.tex
 (../../results/208_pre_submission/generated/tex/heal_drift_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/heal_ops_linux.tex)
 (../../results/208_pre_submission/generated/tex/drift_linux.tex)
 (../../results/208_pre_submission/generated/tex/selftest_flap.tex)
 (../../results/208_pre_submission/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex
+(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
+[9] [10]
 (../../results/208_pre_submission/generated/tex/perf_profiles_linux.tex)
-(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex) [8]
-[9 <../shared/figures/fig_ops_timeline.pdf>] [10]
+(../../results/208_pre_submission/generated/tex/perf_stages_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_workloads_linux.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_linux.tex)
-(../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
+[11] (../../results/208_pre_submission/generated/tex/perf_profiles_openbsd.tex)
 (../../results/208_pre_submission/generated/tex/perf_startup_openbsd.tex))
-(../shared/supplement/s_w14.tex [11]
-(../../results/208_pre_submission/generated/tex/chain_linux.tex) [12]
+(../shared/supplement/s_w14.tex [12]
+(../../results/208_pre_submission/generated/tex/chain_linux.tex)
 (../../results/208_pre_submission/generated/tex/race_linux.tex)
 (../../results/208_pre_submission/generated/tex/rollout_conc_linux.tex)
 [13] (../../results/208_pre_submission/generated/tex/keyed_chain.tex))
-(../shared/supplement/s_agent205.tex
+(../shared/supplement/s_agent205.tex [14]
 (../../results/208_pre_submission/generated/tex/g1_trajectories_q4b.tex)
-(../../results/208_pre_submission/generated/tex/agent_q4b.tex) [14]
+(../../results/208_pre_submission/generated/tex/agent_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_secondary.tex))
-(../shared/supplement/s_agentv2.tex
+(../shared/supplement/s_agentv2.tex [15]
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q4b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_m14b.tex)
 (../../results/208_pre_submission/generated/tex/agent_v2_categories_q27b.tex))
-(../shared/supplement/s_model.tex [15] [16]
-(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl)
-[17] [18] (./main.aux) )</usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
-nts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
-/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10
-.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.
-pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf
--dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type
-1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
-r8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 185605 bytes).
+(../shared/supplement/s_model.tex [16]
+(../../results/208_pre_submission/generated/tex/model_check.tex))) (./main.bbl
+[17]) [18] (./main.aux) )</usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy1
+0.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/ut
+mr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (18 pages, 186825 bytes).
 Transcript written on main.log.
 
 

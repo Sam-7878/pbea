@@ -27,6 +27,8 @@ for d in ("p205", "p206", "p207", "p208"):
 from rawio import exists, lines, meta_path  # noqa: E402
 
 SPEC = json.loads((HERE / "campaign_spec.json").read_text())
+OB = json.loads((HERE / "campaign_spec_openbsd.json").read_text())
+SPEC207 = HERE.parent / "p207/baselines_spec.json"
 BOOL_FIELDS = ("effect", "permitted", "client_current", "has_evidence")
 
 
@@ -51,7 +53,18 @@ def validate_campaign(rows, meta, fam):
         e.append(f"{name}: spec hash differs from the committed campaign_spec.json")
     if meta.get("blame_spec_sha256") != sha(HERE / "blame_spec.json"):
         e.append(f"{name}: blame spec hash differs from the committed blame_spec.json")
-    f = SPEC["families"][fam]
+    if fam == "openbsd":
+        f = OB["family"]
+        if meta.get("openbsd_spec_sha256") != sha(HERE / "campaign_spec_openbsd.json"):
+            e.append(f"{name}: OpenBSD spec hash differs from the committed campaign_spec_openbsd.json")
+        if meta.get("spec207_sha256") != sha(SPEC207):
+            e.append(f"{name}: Task 207 baseline spec hash (b6-block definition) differs from the committed file")
+        if not meta.get("remote") or "openbsd" not in str(meta.get("platform", "")).lower():
+            e.append(f"{name}: not recorded as a remote OpenBSD run")
+        if meta.get("receiver_listeners") != {"17901": 1, "17902": 1}:
+            e.append(f"{name}: receiver check missing or not one listener per port: {meta.get('receiver_listeners')}")
+    else:
+        f = SPEC["families"][fam]
     exp = Counter({(sc, m): f["repetitions"] for sc in f["scenarios"] for m in f["modes"]})
     summ, srcs, trial_req, reqs, seen = Counter(), set(), {}, Counter(), set()
     dup = shape = noev = False
@@ -137,7 +150,7 @@ def recompute(res):
             if out.read_text() != stored.read_text():
                 e.append("recompute: blame_existing.json differs from a fresh analysis of the 205-207 raw")
     for part, fname in (("evidence_blame", "blame_campaign.json"), ("evidence_sens", "sensitivity.json"),
-                        ("evidence_fairness", "fairness_table.json")):
+                        ("evidence_fairness", "fairness_table.json"), ("evidence_openbsd", "openbsd_campaign.json")):
         stored = res / "generated" / fname
         if not stored.exists():
             continue
@@ -163,6 +176,9 @@ def main():
         p = res / "raw" / sub / "linux" / f"{fam}.jsonl"
         if exists(p):
             report[f"campaign/{fam}"] = validate_campaign(lines(p), json.loads(meta_path(p).read_text()), fam)
+    p = res / "raw/openbsd/openbsd.jsonl"
+    if exists(p):
+        report["campaign/openbsd"] = validate_campaign(lines(p), json.loads(meta_path(p).read_text()), "openbsd")
     p = res / "raw/selftest/flap_transition.jsonl"
     if exists(p):
         report["selftest/flap_transition"] = validate_flap(list(lines(p)))
