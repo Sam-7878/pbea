@@ -14,10 +14,12 @@ One row per request, one summary row per trial; failures are kept.
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import pathlib
 import random
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -281,6 +283,30 @@ def train_profiles(base, ctx, out_dir, source, plat, fam_name="drift"):
     return prof
 
 
+RECV_PORTS = (c.PORT_SINK, c.PORT_PARTNER)
+
+
+def clear_stale_receivers() -> int:
+    """Remote mode: kill nc listeners left by an earlier run that ended before closing its receivers.
+
+    Found in the Task 208 OpenBSD smoke test: aborted runs left `nc -dlk` listeners whose log files had been deleted.
+    OpenBSD nc listens with SO_REUSEPORT, so a stale listener can take the connections and the new log stays empty."""
+    pat = "^nc -dlk 127[.]0[.]0[.]1 (" + "|".join(str(p) for p in RECV_PORTS) + ")$"
+    n = c.rsh(f"pgrep -U $(id -u) -f '{pat}' | wc -l", check=False).stdout.decode().strip()
+    c.rsh(f"pkill -U $(id -u) -f '{pat}'", check=False)
+    time.sleep(0.3)
+    return int(n or 0)
+
+
+def check_receivers() -> dict:
+    """Remote mode: exactly one listening socket per receiver port, or stop before any trial."""
+    out = c.rsh("fstat -u $(id -u) | grep 'internet stream tcp'", check=False).stdout.decode()
+    counts = {p: sum(ln.rstrip().endswith(f"127.0.0.1:{p}") for ln in out.splitlines()) for p in RECV_PORTS}
+    if any(v != 1 for v in counts.values()):
+        sys.exit(f"receiver check failed (listening sockets per port: {counts}); stop stale nc processes first")
+    return {str(p): v for p, v in counts.items()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("output", type=pathlib.Path)
@@ -310,8 +336,12 @@ def main():
     data = c.make_data_root(work).resolve()
     policies = c.policy_set(data, "openbsd" if c.REMOTE else "linux")
     ids = c.identities(work, policies, data)
+    stale = clear_stale_receivers() if c.REMOTE else 0
     ctx = {"data": data, "deps": rh.Deploys(work, policies, ids, data), "ids": ids, "policies": policies,
            "obs": rh.Observer(data)}
+    atexit.register(ctx["obs"].close)  # also on sys.exit and uncaught errors; SIGTERM is turned into sys.exit
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("terminated"))
+    receivers_check = check_receivers() if c.REMOTE else None
     modes = list(fam["modes"])
     if a.modes:
         modes = [x for x in modes if x in a.modes.split(",")]
@@ -326,6 +356,7 @@ def main():
         {"campaign": SPEC["campaign"], "family": a.family, "source_commit": source, "platform": plat,
          "spec_sha256": c.sha256(SPEC_PATH.read_bytes()), "blame_spec_sha256": c.sha256(BLAME_PATH.read_bytes()),
          "openbsd_spec_sha256": c.sha256(OB_PATH.read_bytes()) if a.family == "openbsd" else None, "remote": c.REMOTE,
+         "stale_receivers_killed": stale, "receiver_listeners": receivers_check,
          "base_spec_sha256": c.sha256(BASE.read_bytes()), "spec207_sha256": c.sha256((P207 / "baselines_spec.json").read_bytes()),
          "identities": ids, "staged": staged, "host_cpu": c.host_cpu(), "modes": modes,
          "profile_variants": profile["variants"] if profile else None,
