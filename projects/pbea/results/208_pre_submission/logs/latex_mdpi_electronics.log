@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 15:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 16:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1891,10 +1891,10 @@ t/fonts/type1/public/mathpazo/fplmri.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/pal
 atino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8
 a.pfb>
-Output written on main.pdf (40 pages, 349396 bytes).
+Output written on main.pdf (40 pages, 349887 bytes).
 PDF statistics:
- 1091 PDF objects out of 1200 (max. 8388607)
- 877 compressed objects within 9 object streams
+ 1092 PDF objects out of 1200 (max. 8388607)
+ 878 compressed objects within 9 object streams
  219 named destinations out of 1000 (max. 500000)
  104940 words of extra memory for PDF output out of 106986 (max. 10000000)
 

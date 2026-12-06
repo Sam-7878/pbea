@@ -20,13 +20,13 @@
  "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 156,
+  "\\bnot\\b": 159,
   "\\bno\\b": 72,
   "\\bdoes not\\b": 38,
   "\\bcannot\\b": 28,
   "\\bnever\\b": 21
  },
- "hedges_new_per_1000_words": 16.4,
+ "hedges_new_per_1000_words": 16.5,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 19259,
+ "words_body_new": 19314,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 1,
@@ -252,6 +252,10 @@
   {
    "value": "0.1",
    "context": "indow (D1:   wrong effects against   at 0.1~s; median detection  ~ms"
+  },
+  {
+   "value": "2",
+   "context": "ill action stopped a process on our WSL~2 kernel (return-value ove"
   },
   {
    "value": "5",

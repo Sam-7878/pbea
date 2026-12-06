@@ -1,9 +1,5 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-004ucon' on page 3 undefined on input li
-ne 4.
-
-
-Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
+n `clarkwilson1987integrity' on page 3 undefined
  on input line 7.
 
 
@@ -689,7 +685,11 @@ LaTeX Warning: Reference `sec:res-blame' on page 29 undefined on input line 61.
 LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
 61.
 
-[29] [30] [31]
+[29] [30]
+
+LaTeX Warning: Reference `tab:compare' on page 31 undefined on input line 76.
+
+[31]
 
 Package natbib Warning: Citation `schear2016keylime' on page 32 undefined on in
 put line 79.
@@ -758,7 +758,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (33 pages, 624909 bytes).
+Output written on main.pdf (33 pages, 625397 bytes).
 Transcript written on main.log.
 
 
@@ -1360,15 +1360,15 @@ Underfull \hbox (badness 1953) in paragraph at lines 196--202
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 284--290
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
-[35] [36]
+[36] [37]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
-[37]
+
 Underfull \hbox (badness 4899) in paragraph at lines 504--511
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent J
@@ -1449,7 +1449,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 677626 bytes).
+Output written on main.pdf (39 pages, 678241 bytes).
 Transcript written on main.log.
 
 
@@ -1704,15 +1704,15 @@ Underfull \hbox (badness 1953) in paragraph at lines 196--202
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 284--290
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
-[35] [36]
+[36] [37]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
-[37]
+
 Underfull \hbox (badness 4899) in paragraph at lines 504--511
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent J
@@ -1784,7 +1784,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 683416 bytes).
+Output written on main.pdf (39 pages, 684060 bytes).
 Transcript written on main.log.
 
 

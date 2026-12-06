@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.9.7)  6 DEC 2026 15:58
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.9.7)  6 DEC 2026 16:09
  restricted system commands enabled.
  file:line:error style messages enabled.
 **\input{main.tex}
@@ -1097,19 +1097,19 @@ Underfull \hbox (badness 1953) in paragraph at lines 196--202
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
  []
 
-
+[35]
 Underfull \hbox (badness 10000) in paragraph at lines 284--290
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
  []
 
-[35] [36]
+[36] [37]
 Underfull \hbox (badness 10000) in paragraph at lines 496--502
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/technic
 al-[]sessions/
  []
 
-[37]
+
 Underfull \hbox (badness 4899) in paragraph at lines 504--511
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent Ja
@@ -1204,10 +1204,10 @@ public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
 8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 683416 bytes).
+Output written on main.pdf (39 pages, 684060 bytes).
 
-PDF statistics: 1105 PDF objects out of 1200 (max. 8388607)
- 893 compressed objects within 9 object streams
+PDF statistics: 1106 PDF objects out of 1200 (max. 8388607)
+ 894 compressed objects within 9 object streams
  210 named destinations out of 1000 (max. 131072)
  472 words of extra memory for PDF output out of 10000 (max. 100000000)
 

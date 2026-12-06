@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 15:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 16:08
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1115,10 +1115,10 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (38 pages, 292520 bytes).
+Output written on main.pdf (38 pages, 292784 bytes).
 PDF statistics:
- 999 PDF objects out of 1000 (max. 8388607)
- 824 compressed objects within 9 object streams
+ 1000 PDF objects out of 1000 (max. 8388607)
+ 825 compressed objects within 9 object streams
  209 named destinations out of 1000 (max. 500000)
  108506 words of extra memory for PDF output out of 128383 (max. 10000000)
 
