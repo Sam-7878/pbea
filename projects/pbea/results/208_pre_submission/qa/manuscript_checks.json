@@ -20,13 +20,13 @@
  "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 159,
+  "\\bnot\\b": 166,
   "\\bno\\b": 74,
-  "\\bdoes not\\b": 38,
+  "\\bdoes not\\b": 39,
   "\\bcannot\\b": 28,
   "\\bnever\\b": 21
  },
- "hedges_new_per_1000_words": 16.5,
+ "hedges_new_per_1000_words": 16.3,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 19399,
+ "words_body_new": 20096,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 1,
@@ -264,6 +264,10 @@
   {
    "value": "5",
    "context": "The Linux backend requires Landlock ABI~5. It installs three thing"
+  },
+  {
+   "value": "80",
+   "context": ", an AI system carried out an estimated 80--90\\    \\centering\\input"
   },
   {
    "value": "32",
@@ -736,12 +740,13 @@
     0,
     0,
     0,
+    0,
     0
    ],
    "built": true,
-   "pages": 38,
+   "pages": 40,
    "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
-   "latex_passes": 3
+   "latex_passes": 4
   },
   "mdpi_electronics": {
    "overfull_hbox": 0,
@@ -759,7 +764,7 @@
     0
    ],
    "built": true,
-   "pages": 40,
+   "pages": 42,
    "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
    "latex_passes": 3
   },
@@ -779,7 +784,7 @@
     0
    ],
    "built": true,
-   "pages": 39,
+   "pages": 41,
    "pdf_title": "정책 결합 실행을 통한 인가 이후 보안: 업무 규칙, 프로세스 제한, 감사 기록이 어긋나면 요청을 거부한다",
    "latex_passes": 3
   }

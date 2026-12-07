@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  6 DEC 2026 17:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  7 DEC 2026 09:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -812,6 +812,16 @@ File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 zlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box78
+\pgf@layerboxsaved@background=\box79
+)
 (../../results/208_pre_submission/generated/tex/numbers.tex)
 (../../results/208_pre_submission/generated/tex/agent_numbers.tex)
 (../../results/208_pre_submission/generated/tex/numbers_206.tex)
@@ -909,7 +919,7 @@ File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count365
 \scratchdimen=\dimen316
-\scratchbox=\box78
+\scratchbox=\box80
 \nofMPsegments=\count366
 \nofMParguments=\count367
 \everyMPshowfont=\toks46
@@ -1075,10 +1085,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 59DDBB766DBEA9EACEDF51EF6F293A75;1814.
  ) 
 Here is how much of TeX's memory you used:
- 43649 strings out of 469438
- 940596 string characters out of 5468411
- 1139421 words of memory out of 5000000
- 71188 multiletter control sequences out of 15000+600000
+ 43748 strings out of 469438
+ 943676 string characters out of 5468411
+ 1143004 words of memory out of 5000000
+ 71281 multiletter control sequences out of 15000+600000
  720048 words of font info for 396 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,13n,97p,1982b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s

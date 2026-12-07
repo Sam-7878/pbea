@@ -1,0 +1,44 @@
+[
+ {
+  "key": "fang2024oneday",
+  "source": "arxiv",
+  "arxiv": "2404.08144",
+  "expect": "LLM Agents can Autonomously Exploit One-day Vulnerabilities",
+  "category": "ai-threat"
+ },
+ {
+  "key": "zhu2026zeroday",
+  "source": "doi",
+  "doi": "10.18653/v1/2026.eacl-long.2",
+  "expect": "Teams of LLM Agents can Exploit Zero-Day Vulnerabilities",
+  "category": "ai-threat"
+ },
+ {
+  "key": "ncsc2025ai2027",
+  "source": "page",
+  "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+  "expect": "Impact of AI on cyber threat from now to 2027",
+  "category": "ai-threat",
+  "howpublished": "NCSC assessment, published 7 May 2025",
+  "accessed": "2026-12-07",
+  "year_override": "2025",
+  "authors_override": [
+   "{National Cyber Security Centre}"
+  ],
+  "title_override": "Impact of {AI} on cyber threat from now to 2027"
+ },
+ {
+  "key": "anthropic2025espionage",
+  "source": "page",
+  "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+  "expect": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
+  "category": "ai-threat",
+  "howpublished": "Threat intelligence report, 13 November 2025",
+  "accessed": "2026-12-07",
+  "year_override": "2025",
+  "authors_override": [
+   "{Anthropic}"
+  ],
+  "title_override": "Disrupting the first reported {AI}-orchestrated cyber espionage campaign"
+ }
+]

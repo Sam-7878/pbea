@@ -1,136 +1,105 @@
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-arning: Citation `meyer1992contract' on page 3 undefined on inp
-ut line 7.
 
 
-Package natbib Warning: Citation `schneider2000enforceable' on page 3 undefined
- on input line 7.
-
-
-Package natbib Warning: Citation `ligatti2005edit' on page 3 undefined on input
- line 7.
-
-
-Package natbib Warning: Citation `erlingsson2000sasi' on page 3 undefined on in
-put line 7.
-
-
-Package natbib Warning: Citation `leucker2009rv' on page 3 undefined on input l
-ine 7.
-
-
-Package natbib Warning: Citation `janulevicius2026zoa' on page 3 undefined on i
-nput line 7.
-
-
-Package natbib Warning: Citation `saltzer1975protection' on page 3 undefined on
- input line 10.
-
-
-Package natbib Warning: Citation `lampson1974protection' on page 3 undefined on
- input line 10.
-
-
-Package natbib Warning: Citation `provos2003privsep' on page 3 undefined on inp
+Package natbib Warning: Citation `provos2003privsep' on page 4 undefined on inp
 ut line 10.
 
 
-Package natbib Warning: Citation `watson2010capsicum' on page 3 undefined on in
+Package natbib Warning: Citation `watson2010capsicum' on page 4 undefined on in
 put line 10.
 
 
-Package natbib Warning: Citation `openbsd79pledge' on page 3 undefined on input
+Package natbib Warning: Citation `openbsd79pledge' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `openbsd79unveil' on page 3 undefined on input
+Package natbib Warning: Citation `openbsd79unveil' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `seccomp2026docs' on page 3 undefined on input
+Package natbib Warning: Citation `seccomp2026docs' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `landlock2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `landlock2026docs' on page 4 undefined on inpu
 t line 10.
 
 
-Package natbib Warning: Citation `ghavamnia2020temporal' on page 3 undefined on
+Package natbib Warning: Citation `ghavamnia2020temporal' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `demarinis2020sysfilter' on page 3 undefined o
+Package natbib Warning: Citation `demarinis2020sysfilter' on page 4 undefined o
 n input line 10.
 
 
-Package natbib Warning: Citation `agache2020firecracker' on page 3 undefined on
+Package natbib Warning: Citation `agache2020firecracker' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `young2019gvisor' on page 3 undefined on input
+Package natbib Warning: Citation `young2019gvisor' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `haas2017wasm' on page 3 undefined on input li
+Package natbib Warning: Citation `haas2017wasm' on page 4 undefined on input li
 ne 10.
 
 
-Package natbib Warning: Citation `narayan2020rlbox' on page 3 undefined on inpu
+Package natbib Warning: Citation `narayan2020rlbox' on page 4 undefined on inpu
 t line 10.
 
 
-Package natbib Warning: Citation `souppaya2017containers' on page 3 undefined o
+Package natbib Warning: Citation `souppaya2017containers' on page 4 undefined o
 n input line 10.
 
 
-Package natbib Warning: Citation `jin2024beebox' on page 3 undefined on input l
+Package natbib Warning: Citation `jin2024beebox' on page 4 undefined on input l
 ine 10.
 
 
-Package natbib Warning: Citation `loscocco2001selinux' on page 3 undefined on i
+Package natbib Warning: Citation `loscocco2001selinux' on page 4 undefined on i
 nput line 13.
 
 
-Package natbib Warning: Citation `apparmor2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `apparmor2026docs' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `wright2003lsm' on page 3 undefined on input l
+Package natbib Warning: Citation `wright2003lsm' on page 4 undefined on input l
 ine 13.
 
 
-Package natbib Warning: Citation `bpflsm2026docs' on page 3 undefined on input 
+Package natbib Warning: Citation `bpflsm2026docs' on page 4 undefined on input 
 line 13.
 
 
-Package natbib Warning: Citation `tetragon2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `tetragon2026docs' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `kubearmor2026docs' on page 3 undefined on inp
+Package natbib Warning: Citation `kubearmor2026docs' on page 4 undefined on inp
 ut line 13.
 
 
-Package natbib Warning: Citation `forrest1996sense' on page 3 undefined on inpu
+Package natbib Warning: Citation `forrest1996sense' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `hofmeyr1998syscalls' on page 3 undefined on i
+Package natbib Warning: Citation `hofmeyr1998syscalls' on page 4 undefined on i
 nput line 13.
 
 
-Package natbib Warning: Citation `falco2026docs' on page 3 undefined on input l
+Package natbib Warning: Citation `falco2026docs' on page 4 undefined on input l
 ine 13.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 3 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
 n input line 13.
 
 
-LaTeX Warning: Reference `sec:res-compare' on page 3 undefined on input line 13
+LaTeX Warning: Reference `sec:res-compare' on page 4 undefined on input line 13
 .
 
-[3]
 
 Package natbib Warning: Citation `jana2011txbox' on page 4 undefined on input l
 ine 16.
@@ -143,110 +112,110 @@ Package natbib Warning: Citation `garciamolina1987sagas' on page 4 undefined on
 Package natbib Warning: Citation `krohn2007flume' on page 4 undefined on input 
 line 16.
 
+[4]
 
-Package natbib Warning: Citation `yin2011configerrors' on page 4 undefined on i
+Package natbib Warning: Citation `yin2011configerrors' on page 5 undefined on i
 nput line 19.
 
 
-Package natbib Warning: Citation `xu2015configsurvey' on page 4 undefined on in
+Package natbib Warning: Citation `xu2015configsurvey' on page 5 undefined on in
 put line 19.
 
 
-Package natbib Warning: Citation `xu2015knobs' on page 4 undefined on input lin
+Package natbib Warning: Citation `xu2015knobs' on page 5 undefined on input lin
 e 19.
 
 
-Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 4 undefined 
+Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 5 undefined 
 on input line 19.
 
 
-Package natbib Warning: Citation `opengitops2026' on page 4 undefined on input 
+Package natbib Warning: Citation `opengitops2026' on page 5 undefined on input 
 line 19.
 
 
-Package natbib Warning: Citation `argocd2026docs' on page 4 undefined on input 
+Package natbib Warning: Citation `argocd2026docs' on page 5 undefined on input 
 line 19.
 
 
-Package natbib Warning: Citation `flux2026docs' on page 4 undefined on input li
+Package natbib Warning: Citation `flux2026docs' on page 5 undefined on input li
 ne 19.
 
 
-LaTeX Warning: Reference `sec:res-compare' on page 4 undefined on input line 19
+LaTeX Warning: Reference `sec:res-compare' on page 5 undefined on input line 19
 .
 
 
-Package natbib Warning: Citation `schneier1999auditlogs' on page 4 undefined on
+Package natbib Warning: Citation `schneier1999auditlogs' on page 5 undefined on
  input line 22.
 
 
-Package natbib Warning: Citation `crosby2009tamper' on page 4 undefined on inpu
+Package natbib Warning: Citation `crosby2009tamper' on page 5 undefined on inpu
 t line 22.
 
 
-Package natbib Warning: Citation `sailer2004ima' on page 4 undefined on input l
+Package natbib Warning: Citation `sailer2004ima' on page 5 undefined on input l
 ine 22.
 
 
-Package natbib Warning: Citation `schear2016keylime' on page 4 undefined on inp
+Package natbib Warning: Citation `schear2016keylime' on page 5 undefined on inp
 ut line 22.
 
 
-Package natbib Warning: Citation `torresarias2019intoto' on page 4 undefined on
+Package natbib Warning: Citation `torresarias2019intoto' on page 5 undefined on
  input line 22.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 5 undefined o
 n input line 22.
 
 
-LaTeX Warning: Reference `sec:res-w14' on page 4 undefined on input line 22.
+LaTeX Warning: Reference `sec:res-w14' on page 5 undefined on input line 22.
 
 
-Package natbib Warning: Citation `greshake2023indirect' on page 4 undefined on 
+Package natbib Warning: Citation `greshake2023indirect' on page 5 undefined on 
 input line 25.
 
 
-Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
+Package natbib Warning: Citation `debenedetti2024agentdojo' on page 5 undefined
  on input line 25.
 
 
-Package natbib Warning: Citation `zhan2024injecagent' on page 4 undefined on in
+Package natbib Warning: Citation `zhan2024injecagent' on page 5 undefined on in
 put line 25.
 
 
-Package natbib Warning: Citation `liu2024promptinjection' on page 4 undefined o
+Package natbib Warning: Citation `liu2024promptinjection' on page 5 undefined o
 n input line 25.
 
 
-Package natbib Warning: Citation `ruan2024toolemu' on page 4 undefined on input
+Package natbib Warning: Citation `ruan2024toolemu' on page 5 undefined on input
  line 25.
 
 
-Package natbib Warning: Citation `debenedetti2025camel' on page 4 undefined on 
+Package natbib Warning: Citation `debenedetti2025camel' on page 5 undefined on 
 input line 25.
 
 
-Package natbib Warning: Citation `beurerkellner2025patterns' on page 4 undefine
+Package natbib Warning: Citation `beurerkellner2025patterns' on page 5 undefine
 d on input line 25.
 
 
-Package natbib Warning: Citation `wu2024fsecure' on page 4 undefined on input l
+Package natbib Warning: Citation `wu2024fsecure' on page 5 undefined on input l
 ine 25.
 
 
-Package natbib Warning: Citation `wu2024isolategpt' on page 4 undefined on inpu
+Package natbib Warning: Citation `wu2024isolategpt' on page 5 undefined on inpu
 t line 25.
 
 
-Package natbib Warning: Citation `shi2025progent' on page 4 undefined on input 
+Package natbib Warning: Citation `shi2025progent' on page 5 undefined on input 
 line 25.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 4 undefined on input 
+Package natbib Warning: Citation `wang2026mcppep' on page 5 undefined on input 
 line 25.
 
-[4]
 
 LaTeX Warning: Reference `tab:related' on page 5 undefined on input line 28.
 
@@ -369,16 +338,16 @@ ine 49.
 Package natbib Warning: Citation `janulevicius2026zoa' on page 5 undefined on i
 nput line 49.
 
-) (../korean/sections/model.tex
+[5]) (../korean/sections/model.tex
 
-LaTeX Warning: Reference `tab:attackers' on page 5 undefined on input line 7.
-
-
-LaTeX Warning: Reference `sec:discussion' on page 5 undefined on input line 10.
+LaTeX Warning: Reference `tab:attackers' on page 6 undefined on input line 7.
 
 
+LaTeX Warning: Reference `sec:discussion' on page 6 undefined on input line 10.
 
-LaTeX Warning: Reference `sec:discussion' on page 5 undefined on input line 10.
+
+
+LaTeX Warning: Reference `sec:discussion' on page 6 undefined on input line 10.
 
 
 
@@ -391,326 +360,358 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 \TU/lmr/m/n/9 treated like
 
-LaTeX Warning: Reference `sec:security' on page 5 undefined on input line 23.
+LaTeX Warning: Reference `sec:security' on page 6 undefined on input line 23.
 
 
-LaTeX Warning: Reference `tab:threats' on page 5 undefined on input line 25.
+LaTeX Warning: Reference `tab:threats' on page 6 undefined on input line 25.
 
 
-LaTeX Warning: Reference `fig:threat' on page 5 undefined on input line 27.
+LaTeX Warning: Reference `fig:threat' on page 6 undefined on input line 27.
 
-(../shared/figures/threat_model.tex) [5] [6] [7]
+(../shared/figures/threat_model.tex)
 
-LaTeX Warning: Reference `eq:runtime' on page 8 undefined on input line 42.
+LaTeX Warning: Reference `eq:runtime' on page 6 undefined on input line 42.
 
+[6] [7] [8]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 8 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 9 undefined on input
  line 48.
 
 
-LaTeX Warning: Reference `eq:identity' on page 8 undefined on input line 52.
+LaTeX Warning: Reference `eq:identity' on page 9 undefined on input line 52.
 
 
-LaTeX Warning: Reference `sec:limitations' on page 8 undefined on input line 55
+LaTeX Warning: Reference `sec:limitations' on page 9 undefined on input line 55
 .
 
 ) (../korean/sections/design.tex
 
-LaTeX Warning: Reference `fig:architecture' on page 8 undefined on input line 4
+LaTeX Warning: Reference `fig:architecture' on page 9 undefined on input line 4
 .
 
 (../shared/figures/architecture.tex)
 
-LaTeX Warning: Reference `alg:execution' on page 8 undefined on input line 13.
+LaTeX Warning: Reference `fig:layering' on page 9 undefined on input line 10.
 
 
-LaTeX Warning: Reference `sec:res-blame' on page 8 undefined on input line 13.
+LaTeX Warning: Reference `alg:execution' on page 9 undefined on input line 15.
 
-[8] [9]
 
-LaTeX Warning: Reference `sec:res-binding' on page 10 undefined on input line 3
-3.
+LaTeX Warning: Reference `sec:res-blame' on page 9 undefined on input line 15.
 
-[10]
+[9] [10]
 
-LaTeX Warning: Reference `sec:security' on page 11 undefined on input line 38.
+LaTeX Warning: Reference `sec:res-binding' on page 11 undefined on input line 3
+5.
+
+[11]
+
+LaTeX Warning: Reference `sec:security' on page 12 undefined on input line 40.
 
 ) (../korean/sections/security.tex
 
-LaTeX Warning: Reference `tab:threats' on page 11 undefined on input line 4.
+LaTeX Warning: Reference `tab:threats' on page 12 undefined on input line 4.
 
 
-Package natbib Warning: Citation `microsoft2026stride' on page 11 undefined on 
+Package natbib Warning: Citation `microsoft2026stride' on page 12 undefined on 
 input line 7.
 
 
-LaTeX Warning: Reference `tab:attackers' on page 11 undefined on input line 7.
+LaTeX Warning: Reference `tab:attackers' on page 12 undefined on input line 7.
 
 
-LaTeX Warning: Reference `sec:model' on page 11 undefined on input line 7.
+LaTeX Warning: Reference `sec:model' on page 12 undefined on input line 7.
 
 
-Package natbib Warning: Citation `microsoft2026stride' on page 11 undefined on 
+Package natbib Warning: Citation `microsoft2026stride' on page 12 undefined on 
 input line 7.
 
 
-LaTeX Warning: Reference `tab:attackers' on page 11 undefined on input line 7.
+LaTeX Warning: Reference `tab:attackers' on page 12 undefined on input line 7.
 
 
-LaTeX Warning: Reference `sec:model' on page 11 undefined on input line 7.
+LaTeX Warning: Reference `sec:model' on page 12 undefined on input line 7.
 
 
-LaTeX Warning: Reference `eq:identity' on page 11 undefined on input line 28.
+LaTeX Warning: Reference `eq:identity' on page 12 undefined on input line 28.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 11 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 12 undefined on input line 
 28.
 
 
-LaTeX Warning: Reference `sec:res-blame' on page 11 undefined on input line 28.
+LaTeX Warning: Reference `sec:res-blame' on page 12 undefined on input line 28.
 
 
 
-LaTeX Warning: Reference `alg:execution' on page 11 undefined on input line 32.
+LaTeX Warning: Reference `alg:execution' on page 12 undefined on input line 32.
 
 
-[11] [12]
+[12] [13]
 
-LaTeX Warning: Reference `tab:effects' on page 13 undefined on input line 39.
-
-
-LaTeX Warning: Reference `sec:model' on page 13 undefined on input line 51.
+LaTeX Warning: Reference `tab:effects' on page 14 undefined on input line 39.
 
 
-Package natbib Warning: Citation `lamport2002specifying' on page 13 undefined o
+LaTeX Warning: Reference `sec:model' on page 14 undefined on input line 51.
+
+
+Package natbib Warning: Citation `lamport2002specifying' on page 14 undefined o
 n input line 54.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 13 undefined on input line
+Package natbib Warning: Citation `yu1999tlc' on page 14 undefined on input line
  54.
 
-[13]) (../korean/sections/implementation.tex) (../korean/sections/method.tex
-[14]
+[14]) (../korean/sections/implementation.tex) (../korean/sections/method.tex
+[15]
 
-LaTeX Warning: Reference `eq:identity' on page 15 undefined on input line 7.
+LaTeX Warning: Reference `eq:identity' on page 16 undefined on input line 7.
 
 
-LaTeX Warning: Reference `sec:heal-design' on page 15 undefined on input line 7
+LaTeX Warning: Reference `sec:heal-design' on page 16 undefined on input line 7
 .
 
 
-Package natbib Warning: Citation `opa2026docs' on page 15 undefined on input li
+Package natbib Warning: Citation `opa2026docs' on page 16 undefined on input li
 ne 7.
 
 
-LaTeX Warning: Reference `tab:related' on page 15 undefined on input line 7.
+LaTeX Warning: Reference `tab:related' on page 16 undefined on input line 7.
 
 
-LaTeX Warning: Reference `sec:method-baselines' on page 15 undefined on input l
+LaTeX Warning: Reference `sec:method-baselines' on page 16 undefined on input l
 ine 7.
 
 
-LaTeX Warning: Reference `sec:res-binding' on page 15 undefined on input line 1
+LaTeX Warning: Reference `sec:res-binding' on page 16 undefined on input line 1
 3.
 
 
-LaTeX Warning: Reference `tab:drift-scenarios' on page 15 undefined on input li
+LaTeX Warning: Reference `tab:drift-scenarios' on page 16 undefined on input li
 ne 13.
 
 
-LaTeX Warning: Reference `tab:binding' on page 15 undefined on input line 32.
+LaTeX Warning: Reference `tab:binding' on page 16 undefined on input line 32.
 
-[15]
+[16]
 
-LaTeX Warning: Reference `tab:drift-scenarios' on page 16 undefined on input li
+LaTeX Warning: Reference `tab:drift-scenarios' on page 17 undefined on input li
 ne 38.
 
 
-LaTeX Warning: Reference `sec:limitations' on page 16 undefined on input line 4
+LaTeX Warning: Reference `sec:limitations' on page 17 undefined on input line 4
 1.
 
-[16]) (../korean/sections/results.tex [17]
+[17]) (../korean/sections/results.tex [18]
 
-LaTeX Warning: Reference `tab:effects' on page 18 undefined on input line 4.
+LaTeX Warning: Reference `tab:effects' on page 19 undefined on input line 4.
 
 (../../results/208_pre_submission/generated/tex/effects_linux.tex)
 
-LaTeX Warning: Reference `tab:binding' on page 18 undefined on input line 14.
+LaTeX Warning: Reference `tab:binding' on page 19 undefined on input line 14.
 
-(../../results/208_pre_submission/generated/tex/binding_linux.tex) [18]
+(../../results/208_pre_submission/generated/tex/binding_linux.tex) [19]
 
-LaTeX Warning: Reference `sec:design' on page 19 undefined on input line 23.
+LaTeX Warning: Reference `sec:design' on page 20 undefined on input line 23.
 
 
-LaTeX Warning: Reference `tab:b4' on page 19 undefined on input line 27.
+LaTeX Warning: Reference `tab:b4' on page 20 undefined on input line 27.
 
-(../../results/208_pre_submission/generated/tex/b4_linux.tex) [19]
+(../../results/208_pre_submission/generated/tex/b4_linux.tex) [20]
 
-LaTeX Warning: Reference `tab:heal' on page 20 undefined on input line 35.
+LaTeX Warning: Reference `tab:heal' on page 21 undefined on input line 35.
 
 (../../results/208_pre_submission/generated/tex/heal_drift_linux.tex)
 
-LaTeX Warning: Reference `tab:blame' on page 20 undefined on input line 40.
+LaTeX Warning: Reference `tab:blame' on page 21 undefined on input line 40.
 
 
-LaTeX Warning: Reference `fig:ops-heal' on page 20 undefined on input line 46.
+LaTeX Warning: Reference `fig:ops-heal' on page 21 undefined on input line 46.
 
-[20] (../korean/sections/results_blame.tex
+[21] (../korean/sections/results_blame.tex
 
-LaTeX Warning: Reference `sec:design' on page 21 undefined on input line 2.
+LaTeX Warning: Reference `sec:design' on page 22 undefined on input line 2.
 
 (../../results/208_pre_submission/generated/tex/blame.tex)
 
-LaTeX Warning: Reference `tab:blame' on page 21 undefined on input line 9.
+LaTeX Warning: Reference `tab:blame' on page 22 undefined on input line 9.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 21 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 22 undefined on input line 
 9.
 
-) [21] [22<../shared/figures/fig_ops_heal.pdf>] [23]
+) [22] [23<../shared/figures/fig_ops_heal.pdf>] [24]
 
-Package natbib Warning: Citation `openbsd79unveil' on page 24 undefined on inpu
+Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 57.
 
 (../korean/sections/results_agent_v2.tex
 
-LaTeX Warning: Reference `tab:agent-v2' on page 24 undefined on input line 2.
+LaTeX Warning: Reference `tab:agent-v2' on page 25 undefined on input line 2.
 
 (../../results/208_pre_submission/generated/tex/agent_v2_summary.tex)
 
-LaTeX Warning: Reference `sec:res-heal' on page 24 undefined on input line 13.
+LaTeX Warning: Reference `sec:res-heal' on page 25 undefined on input line 13.
 
-[24]) (../korean/sections/results_compare.tex
+[25]) (../korean/sections/results_compare.tex
 
-LaTeX Warning: Reference `tab:compare' on page 25 undefined on input line 2.
-
-
-LaTeX Warning: Reference `tab:related' on page 25 undefined on input line 2.
+LaTeX Warning: Reference `tab:compare' on page 26 undefined on input line 2.
 
 
-LaTeX Warning: Reference `sec:method-baselines' on page 25 undefined on input l
+LaTeX Warning: Reference `tab:related' on page 26 undefined on input line 2.
+
+
+LaTeX Warning: Reference `sec:method-baselines' on page 26 undefined on input l
 ine 2.
 
-[25] (../../results/208_pre_submission/generated/tex/compare.tex)
+[26] (../../results/208_pre_submission/generated/tex/compare.tex)
 
-LaTeX Warning: Reference `tab:b4' on page 26 undefined on input line 7.
-
-
-LaTeX Warning: Reference `tab:effects' on page 26 undefined on input line 9.
+LaTeX Warning: Reference `tab:b4' on page 27 undefined on input line 7.
 
 
-LaTeX Warning: Reference `sec:res-blame' on page 26 undefined on input line 11.
+LaTeX Warning: Reference `tab:effects' on page 27 undefined on input line 9.
 
 
-[26]
+LaTeX Warning: Reference `sec:res-blame' on page 27 undefined on input line 11.
 
-LaTeX Warning: Reference `tab:fairness' on page 27 undefined on input line 15.
+
+[27]
+
+LaTeX Warning: Reference `tab:fairness' on page 28 undefined on input line 15.
 
 (../../results/208_pre_submission/generated/tex/fairness.tex)
 
-LaTeX Warning: Reference `sec:res-cost' on page 27 undefined on input line 22.
+LaTeX Warning: Reference `sec:res-cost' on page 28 undefined on input line 22.
 
 )
 
-LaTeX Warning: Reference `sec:self-attacks' on page 27 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 28 undefined on input line 
 66.
 
 ) (../korean/sections/discussion.tex
 
-LaTeX Warning: Reference `sec:forensics' on page 27 undefined on input line 4.
-
-[27]
-
-LaTeX Warning: Reference `tab:resilience' on page 28 undefined on input line 6.
-
-
-
-Package natbib Warning: Citation `ross2021sp800160v2' on page 28 undefined on i
-nput line 6.
-
-
-LaTeX Warning: Reference `tab:effects' on page 28 undefined on input line 24.
-
-
-LaTeX Warning: Reference `sec:self-attacks' on page 28 undefined on input line 
-24.
-
-
-LaTeX Warning: Reference `tab:compliance' on page 28 undefined on input line 28
-.
-
-
-Package natbib Warning: Citation `nist2020sp80053r5' on page 28 undefined on in
-put line 28.
-
-
-Package natbib Warning: Citation `nist2024csf2' on page 28 undefined on input l
-ine 28.
-
-
-Package natbib Warning: Citation `nist2026olir' on page 28 undefined on input l
-ine 28.
+LaTeX Warning: Reference `sec:forensics' on page 28 undefined on input line 4.
 
 [28]
 
-Package natbib Warning: Citation `kent2006sp80092' on page 29 undefined on inpu
-t line 46.
-
-
-Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
-ine 47.
-
-
-Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
-ine 47.
-
-
-LaTeX Warning: Reference `tab:forensics' on page 29 undefined on input line 50.
+LaTeX Warning: Reference `tab:resilience' on page 29 undefined on input line 6.
 
 
 
-LaTeX Warning: Reference `sec:limitations' on page 29 undefined on input line 5
-0.
+Package natbib Warning: Citation `ross2021sp800160v2' on page 29 undefined on i
+nput line 6.
+
+
+LaTeX Warning: Reference `tab:effects' on page 29 undefined on input line 24.
 
 
 LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
+24.
+
+
+LaTeX Warning: Reference `tab:compliance' on page 29 undefined on input line 28
+.
+
+
+Package natbib Warning: Citation `nist2020sp80053r5' on page 29 undefined on in
+put line 28.
+
+
+Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
+ine 28.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
+ine 28.
+
+[29]
+
+Package natbib Warning: Citation `kent2006sp80092' on page 30 undefined on inpu
+t line 46.
+
+
+Package natbib Warning: Citation `nist2024csf2' on page 30 undefined on input l
+ine 47.
+
+
+Package natbib Warning: Citation `nist2026olir' on page 30 undefined on input l
+ine 47.
+
+
+LaTeX Warning: Reference `tab:forensics' on page 30 undefined on input line 50.
+
+
+
+LaTeX Warning: Reference `sec:limitations' on page 30 undefined on input line 5
+0.
+
+
+LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line 
 50.
 
 (../../results/208_pre_submission/generated/tex/forensics_o2.tex)
 
-LaTeX Warning: Reference `sec:res-blame' on page 29 undefined on input line 61.
+LaTeX Warning: Reference `sec:res-blame' on page 30 undefined on input line 61.
 
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line 
 61.
 
-[29] [30] [31]
+[30] [31] [32]
 
-LaTeX Warning: Reference `tab:compare' on page 32 undefined on input line 76.
+LaTeX Warning: Reference `tab:compare' on page 33 undefined on input line 76.
 
 
-Package natbib Warning: Citation `schear2016keylime' on page 32 undefined on in
+Package natbib Warning: Citation `schear2016keylime' on page 33 undefined on in
 put line 79.
 
 
-Package natbib Warning: Citation `mcp2026spec' on page 32 undefined on input li
+Package natbib Warning: Citation `mcp2026spec' on page 33 undefined on input li
 ne 79.
+
+
+LaTeX Warning: Reference `fig:layering' on page 33 undefined on input line 82.
+
+
+LaTeX Warning: Reference `sec:res-binding' on page 33 undefined on input line 8
+2.
+
+
+LaTeX Warning: Reference `sec:res-compare' on page 33 undefined on input line 8
+2.
+
+
+LaTeX Warning: Reference `fig:layering' on page 33 undefined on input line 82.
+
+
+LaTeX Warning: Reference `sec:res-blame' on page 33 undefined on input line 82.
+
+
+
+LaTeX Warning: Reference `sec:res-agent' on page 33 undefined on input line 86.
+
+
+
+LaTeX Warning: Reference `sec:model' on page 33 undefined on input line 86.
 
 ) (../korean/sections/conclusion.tex
 
-LaTeX Warning: Reference `sec:future-orchestration' on page 32 undefined on inp
+LaTeX Warning: Reference `sec:renewal' on page 33 undefined on input line 2.
+
+
+LaTeX Warning: Reference `sec:future-orchestration' on page 33 undefined on inp
 ut line 2.
 
-)) [32]
+)) [33]
 
-LaTeX Warning: Reference `sec:method' on page 33 undefined on input line 63.
+LaTeX Warning: Reference `sec:method' on page 34 undefined on input line 63.
 
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
 
-[33] (./main.aux)
+[34] [35] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -727,17 +728,17 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 )
 (see the transcript file for additional information)
- 729 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 78 attribute, 58 glue_spe
-c, 40 attribute_list, 2 write nodes
-   avail lists: 1:3,2:29098,3:2680,4:113,5:427,6:231,7:13046,8:41,9:1691,10:41,
+ 753 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 86 attribute, 58 glue_spe
+c, 44 attribute_list, 2 write nodes
+   avail lists: 1:3,2:29098,3:2769,4:113,5:427,6:230,7:13046,8:41,9:1673,10:41,
 11:676
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
-public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an8-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></
-usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texmf/f
-onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
+mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf><
+/usr/share/texmf/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
@@ -757,7 +758,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (33 pages, 626262 bytes).
+Output written on main.pdf (35 pages, 643354 bytes).
 Transcript written on main.log.
 
 
@@ -771,75 +772,75 @@ Database file #1: ../references_208.bib
 
 exit=0
 $ lualatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-ackage natbib Warning: Citation `xu2015configsurvey' on page 1 undefined on in
-put line 2.
+survey' on page 2 undefined on in
+put line 9.
 
 
-Package natbib Warning: Citation `xu2015knobs' on page 1 undefined on input lin
-e 2.
+Package natbib Warning: Citation `xu2015knobs' on page 2 undefined on input lin
+e 9.
 
 
-Package natbib Warning: Citation `greshake2023indirect' on page 1 undefined on 
-input line 2.
+Package natbib Warning: Citation `greshake2023indirect' on page 2 undefined on 
+input line 9.
 
 
-Package natbib Warning: Citation `debenedetti2024agentdojo' on page 1 undefined
- on input line 2.
+Package natbib Warning: Citation `debenedetti2024agentdojo' on page 2 undefined
+ on input line 9.
 
 
-Package natbib Warning: Citation `hardy1988confused' on page 1 undefined on inp
-ut line 2.
+Package natbib Warning: Citation `hardy1988confused' on page 2 undefined on inp
+ut line 9.
 
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
 
 Package natbib Warning: Citation `openbsd79pledge' on page 2 undefined on input
- line 4.
+ line 11.
 
 
 Package natbib Warning: Citation `openbsd79unveil' on page 2 undefined on input
- line 4.
+ line 11.
 
 
 Package natbib Warning: Citation `landlock2026docs' on page 2 undefined on inpu
-t line 4.
+t line 11.
 
 
 Package natbib Warning: Citation `seccomp2026docs' on page 2 undefined on input
- line 4.
+ line 11.
 
 
 Package natbib Warning: Citation `saltzer1975protection' on page 2 undefined on
- input line 4.
+ input line 11.
 
 
 Package natbib Warning: Citation `park2004ucon' on page 2 undefined on input li
-ne 6.
+ne 13.
 
 
 Package natbib Warning: Citation `jana2011txbox' on page 2 undefined on input l
-ine 6.
+ine 13.
 
 
 Package natbib Warning: Citation `watson2010capsicum' on page 2 undefined on in
-put line 6.
+put line 13.
 
 
 Package natbib Warning: Citation `cutler2024cedar' on page 2 undefined on input
- line 6.
+ line 13.
+
+[2]
+
+Package natbib Warning: Citation `nist2020sp80053r5' on page 3 undefined on inp
+ut line 18.
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 11.
+Package natbib Warning: Citation `nist2020sp80053r5' on page 3 undefined on inp
+ut line 23.
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 2 undefined on inp
-ut line 16.
+Package natbib Warning: Citation `ross2021sp800160v2' on page 3 undefined on in
+put line 23.
 
-
-Package natbib Warning: Citation `ross2021sp800160v2' on page 2 undefined on in
-put line 16.
-
-[2]) (../korean/sections/related.tex
+) (../korean/sections/related.tex
 
 Package natbib Warning: Citation `rose2020zta' on page 3 undefined on input lin
 e 4.
@@ -888,139 +889,139 @@ t line 4.
 Package natbib Warning: Citation `park2004ucon' on page 3 undefined on input li
 ne 4.
 
+[3]
 
-Package natbib Warning: Citation `clarkwilson1987integrity' on page 3 undefined
+Package natbib Warning: Citation `clarkwilson1987integrity' on page 4 undefined
  on input line 7.
 
 
-Package natbib Warning: Citation `meyer1992contract' on page 3 undefined on inp
+Package natbib Warning: Citation `meyer1992contract' on page 4 undefined on inp
 ut line 7.
 
 
-Package natbib Warning: Citation `schneider2000enforceable' on page 3 undefined
+Package natbib Warning: Citation `schneider2000enforceable' on page 4 undefined
  on input line 7.
 
 
-Package natbib Warning: Citation `ligatti2005edit' on page 3 undefined on input
+Package natbib Warning: Citation `ligatti2005edit' on page 4 undefined on input
  line 7.
 
 
-Package natbib Warning: Citation `erlingsson2000sasi' on page 3 undefined on in
+Package natbib Warning: Citation `erlingsson2000sasi' on page 4 undefined on in
 put line 7.
 
 
-Package natbib Warning: Citation `leucker2009rv' on page 3 undefined on input l
+Package natbib Warning: Citation `leucker2009rv' on page 4 undefined on input l
 ine 7.
 
 
-Package natbib Warning: Citation `janulevicius2026zoa' on page 3 undefined on i
+Package natbib Warning: Citation `janulevicius2026zoa' on page 4 undefined on i
 nput line 7.
 
 
-Package natbib Warning: Citation `saltzer1975protection' on page 3 undefined on
+Package natbib Warning: Citation `saltzer1975protection' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `lampson1974protection' on page 3 undefined on
+Package natbib Warning: Citation `lampson1974protection' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `provos2003privsep' on page 3 undefined on inp
+Package natbib Warning: Citation `provos2003privsep' on page 4 undefined on inp
 ut line 10.
 
 
-Package natbib Warning: Citation `watson2010capsicum' on page 3 undefined on in
+Package natbib Warning: Citation `watson2010capsicum' on page 4 undefined on in
 put line 10.
 
 
-Package natbib Warning: Citation `openbsd79pledge' on page 3 undefined on input
+Package natbib Warning: Citation `openbsd79pledge' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `openbsd79unveil' on page 3 undefined on input
+Package natbib Warning: Citation `openbsd79unveil' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `seccomp2026docs' on page 3 undefined on input
+Package natbib Warning: Citation `seccomp2026docs' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `landlock2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `landlock2026docs' on page 4 undefined on inpu
 t line 10.
 
 
-Package natbib Warning: Citation `ghavamnia2020temporal' on page 3 undefined on
+Package natbib Warning: Citation `ghavamnia2020temporal' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `demarinis2020sysfilter' on page 3 undefined o
+Package natbib Warning: Citation `demarinis2020sysfilter' on page 4 undefined o
 n input line 10.
 
 
-Package natbib Warning: Citation `agache2020firecracker' on page 3 undefined on
+Package natbib Warning: Citation `agache2020firecracker' on page 4 undefined on
  input line 10.
 
 
-Package natbib Warning: Citation `young2019gvisor' on page 3 undefined on input
+Package natbib Warning: Citation `young2019gvisor' on page 4 undefined on input
  line 10.
 
 
-Package natbib Warning: Citation `haas2017wasm' on page 3 undefined on input li
+Package natbib Warning: Citation `haas2017wasm' on page 4 undefined on input li
 ne 10.
 
 
-Package natbib Warning: Citation `narayan2020rlbox' on page 3 undefined on inpu
+Package natbib Warning: Citation `narayan2020rlbox' on page 4 undefined on inpu
 t line 10.
 
 
-Package natbib Warning: Citation `souppaya2017containers' on page 3 undefined o
+Package natbib Warning: Citation `souppaya2017containers' on page 4 undefined o
 n input line 10.
 
 
-Package natbib Warning: Citation `jin2024beebox' on page 3 undefined on input l
+Package natbib Warning: Citation `jin2024beebox' on page 4 undefined on input l
 ine 10.
 
 
-Package natbib Warning: Citation `loscocco2001selinux' on page 3 undefined on i
+Package natbib Warning: Citation `loscocco2001selinux' on page 4 undefined on i
 nput line 13.
 
 
-Package natbib Warning: Citation `apparmor2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `apparmor2026docs' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `wright2003lsm' on page 3 undefined on input l
+Package natbib Warning: Citation `wright2003lsm' on page 4 undefined on input l
 ine 13.
 
 
-Package natbib Warning: Citation `bpflsm2026docs' on page 3 undefined on input 
+Package natbib Warning: Citation `bpflsm2026docs' on page 4 undefined on input 
 line 13.
 
 
-Package natbib Warning: Citation `tetragon2026docs' on page 3 undefined on inpu
+Package natbib Warning: Citation `tetragon2026docs' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `kubearmor2026docs' on page 3 undefined on inp
+Package natbib Warning: Citation `kubearmor2026docs' on page 4 undefined on inp
 ut line 13.
 
 
-Package natbib Warning: Citation `forrest1996sense' on page 3 undefined on inpu
+Package natbib Warning: Citation `forrest1996sense' on page 4 undefined on inpu
 t line 13.
 
 
-Package natbib Warning: Citation `hofmeyr1998syscalls' on page 3 undefined on i
+Package natbib Warning: Citation `hofmeyr1998syscalls' on page 4 undefined on i
 nput line 13.
 
 
-Package natbib Warning: Citation `falco2026docs' on page 3 undefined on input l
+Package natbib Warning: Citation `falco2026docs' on page 4 undefined on input l
 ine 13.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 3 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
 n input line 13.
 
-[3]
 
 Package natbib Warning: Citation `jana2011txbox' on page 4 undefined on input l
 ine 16.
@@ -1033,103 +1034,103 @@ Package natbib Warning: Citation `garciamolina1987sagas' on page 4 undefined on
 Package natbib Warning: Citation `krohn2007flume' on page 4 undefined on input 
 line 16.
 
+[4]
 
-Package natbib Warning: Citation `yin2011configerrors' on page 4 undefined on i
+Package natbib Warning: Citation `yin2011configerrors' on page 5 undefined on i
 nput line 19.
 
 
-Package natbib Warning: Citation `xu2015configsurvey' on page 4 undefined on in
+Package natbib Warning: Citation `xu2015configsurvey' on page 5 undefined on in
 put line 19.
 
 
-Package natbib Warning: Citation `xu2015knobs' on page 4 undefined on input lin
+Package natbib Warning: Citation `xu2015knobs' on page 5 undefined on input lin
 e 19.
 
 
-Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 4 undefined 
+Package natbib Warning: Citation `chatziamanetoglou2023cm' on page 5 undefined 
 on input line 19.
 
 
-Package natbib Warning: Citation `opengitops2026' on page 4 undefined on input 
+Package natbib Warning: Citation `opengitops2026' on page 5 undefined on input 
 line 19.
 
 
-Package natbib Warning: Citation `argocd2026docs' on page 4 undefined on input 
+Package natbib Warning: Citation `argocd2026docs' on page 5 undefined on input 
 line 19.
 
 
-Package natbib Warning: Citation `flux2026docs' on page 4 undefined on input li
+Package natbib Warning: Citation `flux2026docs' on page 5 undefined on input li
 ne 19.
 
 
-Package natbib Warning: Citation `schneier1999auditlogs' on page 4 undefined on
+Package natbib Warning: Citation `schneier1999auditlogs' on page 5 undefined on
  input line 22.
 
 
-Package natbib Warning: Citation `crosby2009tamper' on page 4 undefined on inpu
+Package natbib Warning: Citation `crosby2009tamper' on page 5 undefined on inpu
 t line 22.
 
 
-Package natbib Warning: Citation `sailer2004ima' on page 4 undefined on input l
+Package natbib Warning: Citation `sailer2004ima' on page 5 undefined on input l
 ine 22.
 
 
-Package natbib Warning: Citation `schear2016keylime' on page 4 undefined on inp
+Package natbib Warning: Citation `schear2016keylime' on page 5 undefined on inp
 ut line 22.
 
 
-Package natbib Warning: Citation `torresarias2019intoto' on page 4 undefined on
+Package natbib Warning: Citation `torresarias2019intoto' on page 5 undefined on
  input line 22.
 
 
-Package natbib Warning: Citation `owaspAppSensorRevision' on page 4 undefined o
+Package natbib Warning: Citation `owaspAppSensorRevision' on page 5 undefined o
 n input line 22.
 
 
-Package natbib Warning: Citation `greshake2023indirect' on page 4 undefined on 
+Package natbib Warning: Citation `greshake2023indirect' on page 5 undefined on 
 input line 25.
 
 
-Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
+Package natbib Warning: Citation `debenedetti2024agentdojo' on page 5 undefined
  on input line 25.
 
 
-Package natbib Warning: Citation `zhan2024injecagent' on page 4 undefined on in
+Package natbib Warning: Citation `zhan2024injecagent' on page 5 undefined on in
 put line 25.
 
 
-Package natbib Warning: Citation `liu2024promptinjection' on page 4 undefined o
+Package natbib Warning: Citation `liu2024promptinjection' on page 5 undefined o
 n input line 25.
 
 
-Package natbib Warning: Citation `ruan2024toolemu' on page 4 undefined on input
+Package natbib Warning: Citation `ruan2024toolemu' on page 5 undefined on input
  line 25.
 
 
-Package natbib Warning: Citation `debenedetti2025camel' on page 4 undefined on 
+Package natbib Warning: Citation `debenedetti2025camel' on page 5 undefined on 
 input line 25.
 
 
-Package natbib Warning: Citation `beurerkellner2025patterns' on page 4 undefine
+Package natbib Warning: Citation `beurerkellner2025patterns' on page 5 undefine
 d on input line 25.
 
 
-Package natbib Warning: Citation `wu2024fsecure' on page 4 undefined on input l
+Package natbib Warning: Citation `wu2024fsecure' on page 5 undefined on input l
 ine 25.
 
 
-Package natbib Warning: Citation `wu2024isolategpt' on page 4 undefined on inpu
+Package natbib Warning: Citation `wu2024isolategpt' on page 5 undefined on inpu
 t line 25.
 
 
-Package natbib Warning: Citation `shi2025progent' on page 4 undefined on input 
+Package natbib Warning: Citation `shi2025progent' on page 5 undefined on input 
 line 25.
 
 
-Package natbib Warning: Citation `wang2026mcppep' on page 4 undefined on input 
+Package natbib Warning: Citation `wang2026mcppep' on page 5 undefined on input 
 line 25.
 
-[4]
 
 Package natbib Warning: Citation `rose2020zta' on page 5 undefined on input lin
 e 49.
@@ -1246,7 +1247,7 @@ ine 49.
 Package natbib Warning: Citation `janulevicius2026zoa' on page 5 undefined on i
 nput line 49.
 
-) (../korean/sections/model.tex
+[5]) (../korean/sections/model.tex
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 []|\TU/lmr/m/n/9 Ef-fects in
 
@@ -1255,71 +1256,70 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 \TU/lmr/m/n/9 treated like
-(../shared/figures/threat_model.tex) [5] [6] [7]
+(../shared/figures/threat_model.tex) [6] [7] [8]
 
-Package natbib Warning: Citation `rundgren2020jcs' on page 8 undefined on input
+Package natbib Warning: Citation `rundgren2020jcs' on page 9 undefined on input
  line 48.
 
-) (../korean/sections/design.tex (../shared/figures/architecture.tex) [8]
-[9] [10]) (../korean/sections/security.tex
+) (../korean/sections/design.tex (../shared/figures/architecture.tex) [9]
+[10] [11]) (../korean/sections/security.tex
 
-Package natbib Warning: Citation `microsoft2026stride' on page 11 undefined on 
+Package natbib Warning: Citation `microsoft2026stride' on page 12 undefined on 
 input line 7.
 
 
-Package natbib Warning: Citation `microsoft2026stride' on page 11 undefined on 
+Package natbib Warning: Citation `microsoft2026stride' on page 12 undefined on 
 input line 7.
 
-[11] [12]
+[12] [13]
 
-Package natbib Warning: Citation `lamport2002specifying' on page 13 undefined o
+Package natbib Warning: Citation `lamport2002specifying' on page 14 undefined o
 n input line 54.
 
 
-Package natbib Warning: Citation `yu1999tlc' on page 13 undefined on input line
+Package natbib Warning: Citation `yu1999tlc' on page 14 undefined on input line
  54.
 
-[13]) (../korean/sections/implementation.tex) (../korean/sections/method.tex
-[14]
+[14]) (../korean/sections/implementation.tex) (../korean/sections/method.tex
+[15]
 
-Package natbib Warning: Citation `opa2026docs' on page 15 undefined on input li
+Package natbib Warning: Citation `opa2026docs' on page 16 undefined on input li
 ne 7.
 
-[15] [16]) (../korean/sections/results.tex [17]
+[16] [17]) (../korean/sections/results.tex [18]
 (../../results/208_pre_submission/generated/tex/effects_linux.tex)
-(../../results/208_pre_submission/generated/tex/binding_linux.tex) [18]
-(../../results/208_pre_submission/generated/tex/b4_linux.tex) [19]
-(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [20]
+(../../results/208_pre_submission/generated/tex/binding_linux.tex) [19]
+(../../results/208_pre_submission/generated/tex/b4_linux.tex) [20]
+(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [21]
 (../korean/sections/results_blame.tex
-(../../results/208_pre_submission/generated/tex/blame.tex)) [21] [22<../shared/
-figures/fig_ops_heal.pdf>] [23]
+(../../results/208_pre_submission/generated/tex/blame.tex)) [22] [23<../shared/
+figures/fig_ops_heal.pdf>] [24]
 
-Package natbib Warning: Citation `openbsd79unveil' on page 24 undefined on inpu
+Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 57.
 
 (../korean/sections/results_agent_v2.tex
-(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [24])
-(../korean/sections/results_compare.tex [25]
-(../../results/208_pre_submission/generated/tex/compare.tex) [26]
+(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [25])
+(../korean/sections/results_compare.tex
+(../../results/208_pre_submission/generated/tex/compare.tex) [26] [27]
 (../../results/208_pre_submission/generated/tex/fairness.tex)))
-(../korean/sections/discussion.tex [27]
+(../korean/sections/discussion.tex [28]
 
-Package natbib Warning: Citation `ross2021sp800160v2' on page 28 undefined on i
+Package natbib Warning: Citation `ross2021sp800160v2' on page 29 undefined on i
 nput line 6.
 
 
-Package natbib Warning: Citation `nist2020sp80053r5' on page 28 undefined on in
+Package natbib Warning: Citation `nist2020sp80053r5' on page 29 undefined on in
 put line 28.
 
 
-Package natbib Warning: Citation `nist2024csf2' on page 28 undefined on input l
+Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
 ine 28.
 
 
-Package natbib Warning: Citation `nist2026olir' on page 28 undefined on input l
+Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 28.
 
-[28]
 
 Package natbib Warning: Citation `kent2006sp80092' on page 29 undefined on inpu
 t line 46.
@@ -1332,82 +1332,82 @@ ine 47.
 Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 47.
 
-(../../results/208_pre_submission/generated/tex/forensics_o2.tex) [29] [30]
-[31]
+[29] [30] (../../results/208_pre_submission/generated/tex/forensics_o2.tex)
+[31] [32]
 
-Package natbib Warning: Citation `schear2016keylime' on page 32 undefined on in
+Package natbib Warning: Citation `schear2016keylime' on page 33 undefined on in
 put line 79.
 
 
-Package natbib Warning: Citation `mcp2026spec' on page 32 undefined on input li
+Package natbib Warning: Citation `mcp2026spec' on page 33 undefined on input li
 ne 79.
 
-) (../korean/sections/conclusion.tex)) [32] (./main.bbl [33]
-Underfull \hbox (badness 1057) in paragraph at lines 135--141
+) (../korean/sections/conclusion.tex)) [33] (./main.bbl [34] [35]
+Underfull \hbox (badness 1057) in paragraph at lines 167--173
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[34]
-Underfull \hbox (badness 6141) in paragraph at lines 196--202
+
+Underfull \hbox (badness 6141) in paragraph at lines 228--234
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
  (\TU/lmr/m/n/10.95 XACML\TU/NanumMyeongjo(0)/m/it/10.95 ) \TU/lmr/m/n/10.95 Ve
 r-sion 3\TU/NanumMyeongjo(0)/m/it/10.95 .\TU/lmr/m/n/10.95 0\TU/NanumMyeongjo(0
 )/m/it/10.95 .
 
-Underfull \hbox (badness 1953) in paragraph at lines 196--202
+Underfull \hbox (badness 1953) in paragraph at lines 228--234
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-[35]
-Underfull \hbox (badness 10000) in paragraph at lines 284--290
+[36]
+Underfull \hbox (badness 10000) in paragraph at lines 316--322
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
-[36] [37]
-Underfull \hbox (badness 10000) in paragraph at lines 496--502
+[37] [38]
+Underfull \hbox (badness 10000) in paragraph at lines 528--534
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
 
-Underfull \hbox (badness 4899) in paragraph at lines 504--511
+Underfull \hbox (badness 4899) in paragraph at lines 536--543
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent J
 aeger\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 and Leen-dert van Door
 n\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 De-
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 sign and Im-ple-men-ta-tion of a TCG-based In-tegrity Mea-sur
 e-ment Ar-chi-tec-
 
-Underfull \hbox (badness 7221) in paragraph at lines 504--511
+Underfull \hbox (badness 7221) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 ture\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 In \
 TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
 10.95 (\TU/lmr/m/it/10.95 USENIX Se-cu-rity 04\TU/NanumMyeongjo(0)/m/it/10.95 )
 , \TU/lmr/m/n/10.95 2004\TU/NanumMyeongjo(0)/m/it/10.95 .
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 URL []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/1
 3th-[]usenix-[]security-[]symposium/
 
-Underfull \hbox (badness 2158) in paragraph at lines 504--511
+Underfull \hbox (badness 2158) in paragraph at lines 536--543
 \TU/lmtt/m/n/10.95 design-[]and-[]implementation-[]tcg-[]based-[]integrity-[]me
 asurement$[]\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 Ac-cessed\TU/N
 anumMyeongjo(0)/m/it/10.95 : \TU/lmr/m/n/10.95 2026-
-[38]
-Underfull \hbox (badness 1565) in paragraph at lines 615--621
+[39]
+Underfull \hbox (badness 1565) in paragraph at lines 647--653
 []\TU/lmr/m/n/10.95 Mi-crosoft\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10
 .95 Mi-crosoft Threat Mod-el-ing Tool threats \TU/NanumMyeongjo(0)/m/it/10.95 (
 \TU/lmr/m/n/10.95 STRIDE\TU/NanumMyeongjo(0)/m/it/10.95 ).  \TU/lmr/m/n/10.95 M
 i-crosoft Learn\TU/NanumMyeongjo(0)/m/it/10.95 ,
 
-Underfull \hbox (badness 10000) in paragraph at lines 615--621
+Underfull \hbox (badness 10000) in paragraph at lines 647--653
 \TU/lmr/m/n/10.95 2026\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL 
 []$\TU/lmtt/m/n/10.95 https://learn.microsoft.com/en-[]us/azure/security/develo
 p/
-)
+[40])
 
 Package natbib Warning: There were undefined citations.
 
-[39] (./main.aux
+[41] (./main.aux
 
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
@@ -1416,19 +1416,22 @@ Package natbib Warning: Citation(s) may have changed.
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 )
 (see the transcript file for additional information)
- 1155 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 172 attribute, 58 glue_sp
-ec, 87 attribute_list, 2 write, 24 pdf_action nodes
-   avail lists: 1:2,2:28943,3:2720,4:113,5:428,6:209,7:13124,8:123,9:1691,10:41
-,11:676
+ 1215 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 186 attribute, 58 glue_sp
+ec, 94 attribute_list, 2 write, 27 pdf_action nodes
+   avail lists: 1:1,2:33131,3:2662,4:109,5:428,6:205,7:13909,8:123,9:1681,10:41
+,11:674
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
-public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an8-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></
-usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texmf/f
-onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
+mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf><
+/usr/share/texmf/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
@@ -1448,7 +1451,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 679065 bytes).
+Output written on main.pdf (41 pages, 700027 bytes).
 Transcript written on main.log.
 
 
@@ -1640,6 +1643,10 @@ code.tex)
 zlibrarypositioning.code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibrarycalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfit.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex)
 (../../results/208_pre_submission/generated/tex/numbers.tex)
 (../../results/208_pre_submission/generated/tex/agent_numbers.tex)
 (../../results/208_pre_submission/generated/tex/numbers_206.tex)
@@ -1657,9 +1664,10 @@ zlibrarycalc.code.tex)
 LaTeX Font Warning: Font shape `TU/NanumMyeongjo(0)/m/it' undefined
 (Font)              using `TU/NanumMyeongjo(0)/m/n' instead on input line 57.
 
-(../korean/body.tex (../korean/sections/introduction.tex [1{/var/lib/texmf/font
-s/map/pdftex/updmap/pdftex.map}] [2]) (../korean/sections/related.tex [3]
-[4]) (../korean/sections/model.tex
+(../korean/body.tex (../korean/sections/introduction.tex
+(../shared/figures/layering.tex) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdft
+ex.map}] [2]) (../korean/sections/related.tex [3] [4] [5])
+(../korean/sections/model.tex
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 []|\TU/lmr/m/n/9 Ef-fects in
 
@@ -1668,102 +1676,102 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 \TU/lmr/m/n/9 treated like
-(../shared/figures/threat_model.tex) [5] [6] [7])
-(../korean/sections/design.tex (../shared/figures/architecture.tex) [8]
-[9] [10]) (../korean/sections/security.tex [11] [12] [13])
-(../korean/sections/implementation.tex) (../korean/sections/method.tex [14]
-[15] [16]) (../korean/sections/results.tex [17]
+(../shared/figures/threat_model.tex) [6] [7] [8])
+(../korean/sections/design.tex (../shared/figures/architecture.tex) [9]
+[10] [11]) (../korean/sections/security.tex [12] [13] [14])
+(../korean/sections/implementation.tex) (../korean/sections/method.tex [15]
+[16] [17]) (../korean/sections/results.tex [18]
 (../../results/208_pre_submission/generated/tex/effects_linux.tex)
-(../../results/208_pre_submission/generated/tex/binding_linux.tex) [18]
-(../../results/208_pre_submission/generated/tex/b4_linux.tex) [19]
-(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [20]
+(../../results/208_pre_submission/generated/tex/binding_linux.tex) [19]
+(../../results/208_pre_submission/generated/tex/b4_linux.tex) [20]
+(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [21]
 (../korean/sections/results_blame.tex
-(../../results/208_pre_submission/generated/tex/blame.tex)) [21] [22<../shared/
-figures/fig_ops_heal.pdf>] [23] (../korean/sections/results_agent_v2.tex
-(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [24])
-(../korean/sections/results_compare.tex [25]
-(../../results/208_pre_submission/generated/tex/compare.tex) [26]
+(../../results/208_pre_submission/generated/tex/blame.tex)) [22] [23<../shared/
+figures/fig_ops_heal.pdf>] [24] (../korean/sections/results_agent_v2.tex
+(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [25])
+(../korean/sections/results_compare.tex
+(../../results/208_pre_submission/generated/tex/compare.tex) [26] [27]
 (../../results/208_pre_submission/generated/tex/fairness.tex)))
-(../korean/sections/discussion.tex [27] [28]
-(../../results/208_pre_submission/generated/tex/forensics_o2.tex) [29] [30]
-[31]) (../korean/sections/conclusion.tex)) [32] (./main.bbl [33]
-Underfull \hbox (badness 1057) in paragraph at lines 135--141
+(../korean/sections/discussion.tex [28] [29] [30]
+(../../results/208_pre_submission/generated/tex/forensics_o2.tex) [31] [32])
+(../korean/sections/conclusion.tex)) [33] (./main.bbl [34] [35]
+Underfull \hbox (badness 1057) in paragraph at lines 167--173
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
-[34]
-Underfull \hbox (badness 6141) in paragraph at lines 196--202
+
+Underfull \hbox (badness 6141) in paragraph at lines 228--234
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
  (\TU/lmr/m/n/10.95 XACML\TU/NanumMyeongjo(0)/m/it/10.95 ) \TU/lmr/m/n/10.95 Ve
 r-sion 3\TU/NanumMyeongjo(0)/m/it/10.95 .\TU/lmr/m/n/10.95 0\TU/NanumMyeongjo(0
 )/m/it/10.95 .
 
-Underfull \hbox (badness 1953) in paragraph at lines 196--202
+Underfull \hbox (badness 1953) in paragraph at lines 228--234
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
-[35]
-Underfull \hbox (badness 10000) in paragraph at lines 284--290
+[36]
+Underfull \hbox (badness 10000) in paragraph at lines 316--322
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
-[36] [37]
-Underfull \hbox (badness 10000) in paragraph at lines 496--502
+[37] [38]
+Underfull \hbox (badness 10000) in paragraph at lines 528--534
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/techni
 cal-[]sessions/
 
-Underfull \hbox (badness 4899) in paragraph at lines 504--511
+Underfull \hbox (badness 4899) in paragraph at lines 536--543
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent J
 aeger\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 and Leen-dert van Door
 n\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 De-
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 sign and Im-ple-men-ta-tion of a TCG-based In-tegrity Mea-sur
 e-ment Ar-chi-tec-
 
-Underfull \hbox (badness 7221) in paragraph at lines 504--511
+Underfull \hbox (badness 7221) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 ture\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 In \
 TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
 10.95 (\TU/lmr/m/it/10.95 USENIX Se-cu-rity 04\TU/NanumMyeongjo(0)/m/it/10.95 )
 , \TU/lmr/m/n/10.95 2004\TU/NanumMyeongjo(0)/m/it/10.95 .
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 URL []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/1
 3th-[]usenix-[]security-[]symposium/
 
-Underfull \hbox (badness 2158) in paragraph at lines 504--511
+Underfull \hbox (badness 2158) in paragraph at lines 536--543
 \TU/lmtt/m/n/10.95 design-[]and-[]implementation-[]tcg-[]based-[]integrity-[]me
 asurement$[]\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 Ac-cessed\TU/N
 anumMyeongjo(0)/m/it/10.95 : \TU/lmr/m/n/10.95 2026-
-[38]
-Underfull \hbox (badness 1565) in paragraph at lines 615--621
+[39]
+Underfull \hbox (badness 1565) in paragraph at lines 647--653
 []\TU/lmr/m/n/10.95 Mi-crosoft\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10
 .95 Mi-crosoft Threat Mod-el-ing Tool threats \TU/NanumMyeongjo(0)/m/it/10.95 (
 \TU/lmr/m/n/10.95 STRIDE\TU/NanumMyeongjo(0)/m/it/10.95 ).  \TU/lmr/m/n/10.95 M
 i-crosoft Learn\TU/NanumMyeongjo(0)/m/it/10.95 ,
 
-Underfull \hbox (badness 10000) in paragraph at lines 615--621
+Underfull \hbox (badness 10000) in paragraph at lines 647--653
 \TU/lmr/m/n/10.95 2026\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL 
 []$\TU/lmtt/m/n/10.95 https://learn.microsoft.com/en-[]us/azure/security/develo
 p/
-) [39] (./main.aux)
+[40]) [41] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 )
 (see the transcript file for additional information)
- 1155 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 172 attribute, 58 glue_sp
-ec, 87 attribute_list, 2 write, 24 pdf_action nodes
-   avail lists: 1:2,2:28941,3:2758,4:113,5:428,6:236,7:13108,8:123,9:1804,10:41
-,11:676
+ 1215 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 186 attribute, 58 glue_sp
+ec, 94 attribute_list, 2 write, 27 pdf_action nodes
+   avail lists: 1:4,2:33187,3:2663,4:109,5:428,6:252,7:13909,8:123,9:1794,10:41
+,11:674
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
-mf/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/
-public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
-an8-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></
-usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texmf/f
-onts/opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/p
+mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
+an10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf><
+/usr/share/texmf/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/p
 ublic/lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/
 NanumMyeongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regul
 ar.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/s
@@ -1783,7 +1791,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 685024 bytes).
+Output written on main.pdf (41 pages, 705559 bytes).
 Transcript written on main.log.
 
 

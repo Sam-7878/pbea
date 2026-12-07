@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.9.7)  6 DEC 2026 17:25
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian)  (format=lualatex 2026.9.7)  7 DEC 2026 09:54
  restricted system commands enabled.
  file:line:error style messages enabled.
 **\input{main.tex}
@@ -848,6 +848,16 @@ File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 zlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 )
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box72
+\pgf@layerboxsaved@background=\box73
+)
 (../../results/208_pre_submission/generated/tex/numbers.tex)
 (../../results/208_pre_submission/generated/tex/agent_numbers.tex)
 (../../results/208_pre_submission/generated/tex/numbers_206.tex)
@@ -972,7 +982,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count371
 \scratchdimen=\dimen316
-\scratchbox=\box72
+\scratchbox=\box74
 \nofMPsegments=\count372
 \nofMParguments=\count373
 \everyMPshowfont=\toks44
@@ -1017,7 +1027,13 @@ LaTeX Font Info:    Font shape `TU/NanumMyeongjo(0)/bx/n' in size <14.4> not av
 ailable
 (Font)              Font shape `TU/NanumMyeongjo(0)/b/n' tried instead on input
  line 1.
- [1
+
+(../shared/figures/layering.tex
+LaTeX Font Info:    Font shape `TU/NanumMyeongjo(0)/bx/n' in size <9> not avail
+able
+(Font)              Font shape `TU/NanumMyeongjo(0)/b/n' tried instead on input
+ line 11.
+) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]) (../korean/sections/r
 elated.tex
@@ -1025,8 +1041,8 @@ LaTeX Font Info:    Font shape `TU/NanumMyeongjo(0)/bx/n' in size <12> not avai
 lable
 (Font)              Font shape `TU/NanumMyeongjo(0)/b/n' tried instead on input
  line 3.
- [3]
-[4]) (../korean/sections/model.tex
+ [3] [4] [5])
+(../korean/sections/model.tex
 Underfull \hbox (badness 10000) in paragraph at lines 22--22
 []|\TU/lmr/m/n/9 Ef-fects in
  []
@@ -1041,48 +1057,43 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 \TU/lmr/m/n/9 treated like
  []
 
-(../shared/figures/threat_model.tex) [5] [6] [7])
-(../korean/sections/design.tex (../shared/figures/architecture.tex
-LaTeX Font Info:    Font shape `TU/NanumMyeongjo(0)/bx/n' in size <9> not avail
-able
-(Font)              Font shape `TU/NanumMyeongjo(0)/b/n' tried instead on input
- line 20.
-) [8]
-[9]
+(../shared/figures/threat_model.tex) [6] [7] [8])
+(../korean/sections/design.tex (../shared/figures/architecture.tex) [9]
+[10]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 16.
- [10]) (../korean/sections/security.tex [11] [12] [13])
-(../korean/sections/implementation.tex) (../korean/sections/method.tex [14]
-[15] [16]) (../korean/sections/results.tex [17]
+put line 18.
+ [11]) (../korean/sections/security.tex [12] [13] [14])
+(../korean/sections/implementation.tex) (../korean/sections/method.tex [15]
+[16] [17]) (../korean/sections/results.tex [18]
 (../../results/208_pre_submission/generated/tex/effects_linux.tex)
-(../../results/208_pre_submission/generated/tex/binding_linux.tex) [18]
-(../../results/208_pre_submission/generated/tex/b4_linux.tex) [19]
-(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex) [20]
-<../shared/figures/fig_ops_heal.pdf, id=695, 462.528pt x 303.534pt>
+(../../results/208_pre_submission/generated/tex/binding_linux.tex) [19]
+(../../results/208_pre_submission/generated/tex/b4_linux.tex) [20]
+(../../results/208_pre_submission/generated/tex/heal_drift_linux.tex)
+<../shared/figures/fig_ops_heal.pdf, id=715, 462.528pt x 303.534pt>
 File: ../shared/figures/fig_ops_heal.pdf Graphic file (type pdf)
 <use ../shared/figures/fig_ops_heal.pdf>
 Package luatex.def Info: ../shared/figures/fig_ops_heal.pdf  used on input line
  49.
 (luatex.def)             Requested size: 460.935pt x 302.50504pt.
-
+ [21]
 (../korean/sections/results_blame.tex
-(../../results/208_pre_submission/generated/tex/blame.tex)) [21] [22<../shared/f
-igures/fig_ops_heal.pdf>] [23] (../korean/sections/results_agent_v2.tex
-(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [24])
-(../korean/sections/results_compare.tex [25]
-(../../results/208_pre_submission/generated/tex/compare.tex) [26]
+(../../results/208_pre_submission/generated/tex/blame.tex)) [22] [23<../shared/f
+igures/fig_ops_heal.pdf>] [24] (../korean/sections/results_agent_v2.tex
+(../../results/208_pre_submission/generated/tex/agent_v2_summary.tex) [25])
+(../korean/sections/results_compare.tex
+(../../results/208_pre_submission/generated/tex/compare.tex) [26] [27]
 (../../results/208_pre_submission/generated/tex/fairness.tex)))
-(../korean/sections/discussion.tex [27] [28]
-(../../results/208_pre_submission/generated/tex/forensics_o2.tex) [29] [30]
-[31]) (../korean/sections/conclusion.tex)) [32] (./main.bbl [33]
-Underfull \hbox (badness 1057) in paragraph at lines 135--141
+(../korean/sections/discussion.tex [28] [29] [30]
+(../../results/208_pre_submission/generated/tex/forensics_o2.tex) [31] [32])
+(../korean/sections/conclusion.tex)) [33] (./main.bbl [34] [35]
+Underfull \hbox (badness 1057) in paragraph at lines 167--173
 \TU/lmr/m/it/10.95 Se-cu-rity 10\TU/NanumMyeongjo(0)/m/it/10.95 ), \TU/lmr/m/n/
 10.95 2010\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt/
 m/n/10.95 https://www.usenix.org/conference/usenixsecurity10/
  []
 
-[34]
-Underfull \hbox (badness 6141) in paragraph at lines 196--202
+
+Underfull \hbox (badness 6141) in paragraph at lines 228--234
 []\TU/lmr/m/n/10.95 OA-SIS\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 
 eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
  (\TU/lmr/m/n/10.95 XACML\TU/NanumMyeongjo(0)/m/it/10.95 ) \TU/lmr/m/n/10.95 Ver
@@ -1091,39 +1102,39 @@ eX-ten-si-ble Ac-cess Con-trol Markup Lan-guage \TU/NanumMyeongjo(0)/m/it/10.95
  []
 
 
-Underfull \hbox (badness 1953) in paragraph at lines 196--202
+Underfull \hbox (badness 1953) in paragraph at lines 228--234
 \TU/lmr/m/n/10.95 OA-SIS Stan-dard\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n
 /10.95 2013\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL []$\TU/lmtt
 /m/n/10.95 https://docs.oasis-[]open.org/xacml/3.0/xacml-[]3.
  []
 
-[35]
-Underfull \hbox (badness 10000) in paragraph at lines 284--290
+[36]
+Underfull \hbox (badness 10000) in paragraph at lines 316--322
 \TU/lmtt/m/n/10.95 conference/12th-[]usenix-[]security-[]symposium/preventing-[
 ]privilege-[]escalation$[]\TU/NanumMyeongjo(0)/m/it/10.95 .
  []
 
-[36] [37]
-Underfull \hbox (badness 10000) in paragraph at lines 496--502
+[37] [38]
+Underfull \hbox (badness 10000) in paragraph at lines 528--534
 []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/usenixsecurity09/technic
 al-[]sessions/
  []
 
 
-Underfull \hbox (badness 4899) in paragraph at lines 504--511
+Underfull \hbox (badness 4899) in paragraph at lines 536--543
 []\TU/lmr/m/n/10.95 Reiner Sailer\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/
 10.95 Xi-aolan Zhang\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 Trent Ja
 eger\TU/NanumMyeongjo(0)/m/it/10.95 , \TU/lmr/m/n/10.95 and Leen-dert van Doorn\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 De-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 sign and Im-ple-men-ta-tion of a TCG-based In-tegrity Mea-sure
 -ment Ar-chi-tec-
  []
 
 
-Underfull \hbox (badness 7221) in paragraph at lines 504--511
+Underfull \hbox (badness 7221) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 ture\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 In \
 TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
 10.95 (\TU/lmr/m/it/10.95 USENIX Se-cu-rity 04\TU/NanumMyeongjo(0)/m/it/10.95 ),
@@ -1131,32 +1142,32 @@ TU/lmr/m/it/10.95 13th USENIX Se-cu-rity Sym-po-sium \TU/NanumMyeongjo(0)/m/it/
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 504--511
+Underfull \hbox (badness 10000) in paragraph at lines 536--543
 \TU/lmr/m/n/10.95 URL []$\TU/lmtt/m/n/10.95 https://www.usenix.org/conference/13
 th-[]usenix-[]security-[]symposium/
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 504--511
+Underfull \hbox (badness 2158) in paragraph at lines 536--543
 \TU/lmtt/m/n/10.95 design-[]and-[]implementation-[]tcg-[]based-[]integrity-[]mea
 surement$[]\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 Ac-cessed\TU/Na
 numMyeongjo(0)/m/it/10.95 : \TU/lmr/m/n/10.95 2026-
  []
 
-[38]
-Underfull \hbox (badness 1565) in paragraph at lines 615--621
+[39]
+Underfull \hbox (badness 1565) in paragraph at lines 647--653
 []\TU/lmr/m/n/10.95 Mi-crosoft\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10
 .95 Mi-crosoft Threat Mod-el-ing Tool threats \TU/NanumMyeongjo(0)/m/it/10.95 (\TU/lmr/m/n/10.95 STRIDE\TU/NanumMyeongjo(0)/m/it/10.95 ).  \TU/lmr/m/n/10.95 Mi-crosoft Learn\TU/NanumMyeongjo(0)/m/it/10.95 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 615--621
+Underfull \hbox (badness 10000) in paragraph at lines 647--653
 \TU/lmr/m/n/10.95 2026\TU/NanumMyeongjo(0)/m/it/10.95 .  \TU/lmr/m/n/10.95 URL 
 []$\TU/lmtt/m/n/10.95 https://learn.microsoft.com/en-[]us/azure/security/develop
 /
  []
 
-) [39] (./main.aux)
+[40]) [41] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1166,26 +1177,26 @@ L3 programming layer <2026-01-19>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5760B9F89591E0D2C14FDDE10F55AE6A;8307.
+(rerunfilecheck)             Checksum: 83E6A26EED239C85342E1D8742CA3EEB;8517.
 )
 
 Here is how much of LuaTeX's memory you used:
- 43448 strings out of 476103
- 195336,1144653 words of node,token memory allocated
- 1155 words of node memory still in use:
-   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 172 attribute, 58 glue_spe
-c, 87 attribute_list, 2 write, 24 pdf_action nodes
-   avail lists: 1:2,2:28941,3:2758,4:113,5:428,6:236,7:13108,8:123,9:1804,10:41,
-11:676
- 64833 multiletter control sequences out of 65536+600000
+ 43721 strings out of 476103
+ 244182,1144653 words of node,token memory allocated
+ 1215 words of node memory still in use:
+   6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 186 attribute, 58 glue_spe
+c, 94 attribute_list, 2 write, 27 pdf_action nodes
+   avail lists: 1:4,2:33187,3:2663,4:109,5:428,6:252,7:13909,8:123,9:1794,10:41,
+11:674
+ 65078 multiletter control sequences out of 65536+600000
  89 fonts using 80079095 bytes
- 95i,15n,94p,2437b,946s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 95i,15n,94p,2437b,1049s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/texm
-f/fonts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/pu
-blic/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8
--bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr/
-share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf></usr/share/texmf/fonts/
-opentype/public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/
+f/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/pu
+blic/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman1
+0-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman8-regular.otf></usr
+/share/texmf/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texmf/fon
+ts/opentype/public/lm/lmroman9-bold.otf></usr/share/texmf/fonts/opentype/public/
 lm/lmroman12-bold.otf></tmp/pbea-tex-tree/usr/share/fonts/truetype/nanum/NanumMy
 eongjoBold.ttf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf><
 /usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/texm
@@ -1204,10 +1215,10 @@ public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy
 8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (39 pages, 685024 bytes).
+Output written on main.pdf (41 pages, 705559 bytes).
 
-PDF statistics: 1108 PDF objects out of 1200 (max. 8388607)
- 896 compressed objects within 9 object streams
- 210 named destinations out of 1000 (max. 131072)
- 472 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1156 PDF objects out of 1200 (max. 8388607)
+ 938 compressed objects within 10 object streams
+ 218 named destinations out of 1000 (max. 131072)
+ 480 words of extra memory for PDF output out of 10000 (max. 100000000)
 

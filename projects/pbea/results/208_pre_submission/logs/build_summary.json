@@ -32,12 +32,13 @@
    0,
    0,
    0,
+   0,
    0
   ],
   "built": true,
-  "pages": 38,
+  "pages": 40,
   "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
-  "latex_passes": 3
+  "latex_passes": 4
  },
  "mdpi_electronics": {
   "overfull_hbox": 0,
@@ -55,7 +56,7 @@
    0
   ],
   "built": true,
-  "pages": 40,
+  "pages": 42,
   "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
   "latex_passes": 3
  },
@@ -75,7 +76,7 @@
    0
   ],
   "built": true,
-  "pages": 39,
+  "pages": 41,
   "pdf_title": "\uc815\ucc45 \uacb0\ud569 \uc2e4\ud589\uc744 \ud1b5\ud55c \uc778\uac00 \uc774\ud6c4 \ubcf4\uc548: \uc5c5\ubb34 \uaddc\uce59, \ud504\ub85c\uc138\uc2a4 \uc81c\ud55c, \uac10\uc0ac \uae30\ub85d\uc774 \uc5b4\uae0b\ub098\uba74 \uc694\uccad\uc744 \uac70\ubd80\ud55c\ub2e4",
   "latex_passes": 3
  }
