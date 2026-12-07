@@ -1,0 +1,19 @@
+[package]
+name = "stats-benchmark"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "stats_benchmark"
+path = "src/main.rs"
+
+[dependencies]
+cosmwasm-std = { workspace = true }
+cw-multi-test = { workspace = true }
+drone-common = { workspace = true }
+drone-actor-contract = { path = "../../contracts/drone_actor_contract" }
+open-banking-monolith = { path = "../../contracts/open_banking_monolith" }
+drone-swarm-monolith = { path = "../../contracts/drone_swarm_monolith" }
+sha2 = { workspace = true }
+hex = { workspace = true }
+ed25519-zebra = "4.0.3"

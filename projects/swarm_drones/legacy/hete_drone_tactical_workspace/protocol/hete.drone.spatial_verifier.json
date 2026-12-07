@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.drone.spatial_verifier",
+  "version": "2.0.0",
+  "domain": "poa_drone_system",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE Drone Spatial Verifier. NFZ 및 작전 반경 이탈 좌표 검증 전담.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "공간 좌표 검증기는 TCP 통신 및 standard I/O만 사용하며 파일시스템 접근은 일체 금지함."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "drone_geofence_nfz_boundary_400_600"
+    ]
+  }
+}

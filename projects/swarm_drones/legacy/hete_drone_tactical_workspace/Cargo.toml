@@ -1,0 +1,27 @@
+[workspace]
+members = [
+    "contracts/drone_actor_contract",
+    "contracts/open_banking_monolith",
+    "contracts/drone_swarm_monolith",
+    "packages/drone-common",
+    "bin/drone_facade",
+    "bin/stats_benchmark",
+]
+resolver = "2"
+
+[workspace.dependencies]
+cosmwasm-std = "2.2"
+cosmwasm-schema = "2.2"
+cw-storage-plus = "2.0"
+cw2 = "2.0"
+schemars = "0.8"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+thiserror = "2.0"
+sha2 = "0.10"
+hkdf = { version = "0.12", default-features = false }
+hmac = { version = "0.12", default-features = false }
+hex = "0.4"
+cw-multi-test = "2.3"
+tokio = { version = "1.35", features = ["full"] }
+drone-common = { path = "./packages/drone-common" }
+hete-core = { path = "../hete_core/rust_core" }

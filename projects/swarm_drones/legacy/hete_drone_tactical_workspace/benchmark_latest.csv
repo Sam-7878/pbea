@@ -1,0 +1,23 @@
+scenario,n,mean_us,std_dev_us,median_us,p50_us,p95_us,p99_us,ci95_lower_us,ci95_upper_us,min_us,max_us
+POA_Drone_total,1500,57.60,10.67,55.00,55.00,73.00,102.02,57.06,58.14,52,273
+POA_Drone_facade,1500,16.82,3.21,16.00,16.00,21.00,30.01,16.66,16.98,15,81
+POA_Drone_execute,1500,31.15,5.89,30.00,30.00,40.00,56.01,30.86,31.45,28,150
+POA_Drone_reconcile,1500,9.62,1.63,9.00,9.00,12.00,16.00,9.54,9.70,9,42
+POA_Banking_total,1500,75.58,23.42,72.00,72.00,93.00,137.01,74.39,76.76,67,756
+POA_Banking_facade,1500,20.77,6.54,20.00,20.00,26.00,38.00,20.44,21.10,18,211
+POA_Banking_execute,1500,42.61,13.34,41.00,41.00,53.00,78.00,41.94,43.29,38,430
+POA_Banking_reconcile,1500,12.20,3.58,12.00,12.00,15.00,21.01,12.02,12.38,11,115
+Baseline_Banking_total,1500,32.72,5.06,32.00,32.00,39.00,52.01,32.46,32.97,29,114
+Baseline_Banking_facade,1500,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,0
+Baseline_Banking_execute,1500,32.72,5.06,32.00,32.00,39.00,52.01,32.46,32.97,29,114
+Baseline_Banking_reconcile,1500,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,0
+Baseline_Drone_total,1500,38.48,8.64,37.00,37.00,47.00,58.00,38.04,38.92,36,281
+Baseline_Drone_facade,1500,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,0
+Baseline_Drone_execute,1500,38.48,8.64,37.00,37.00,47.00,58.00,38.04,38.92,36,281
+Baseline_Drone_reconcile,1500,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,0
+
+# LOC Comparison (Table 4: Code Architecture Metrics)
+component,total_loc,validation_total_loc,validation_dup_loc,dup_ratio_pct,adapter_loc,core_loc
+POA_drone_actor_contract,646,89,0,0.0,87,1245
+Baseline_B2_open_banking_monolith,347,187,134,71.7,0,0
+Baseline_B2_drone_swarm_monolith,398,203,147,72.4,0,0

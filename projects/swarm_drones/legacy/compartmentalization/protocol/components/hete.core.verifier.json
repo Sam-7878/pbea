@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.core.verifier",
+  "version": "2.0.0",
+  "domain": "core_security_layer",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE 핵심 검증 데몬. Banking DID, Voting TEE/AnonCreds, Drone Geofencing 검증을 수행. TCP JSON 소켓만 사용하며 파일 시스템 접근 없음.",
+
+  "identity_and_certification": {
+    "actor_did_prefix": "did:hete:",
+    "required_attestation": "none",
+    "tls_version": "TLS_1.3",
+    "allowed_issuers": ["did:hete:gov:root_ca"],
+    "did_derivation_invariant": "sha256(key1|key2) == key3"
+  },
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "verifier는 TCP 소켓으로 수신하고 응답만 하므로 파일 I/O 권한이 불필요. inet(소켓)+stdio(출력)만으로 완전한 기능 수행 가능. 파일 시스템은 null lock으로 완전 차단."
+  },
+
+  "network_segmentation": {
+    "inbound": [
+      {
+        "allowed_origin_cidr": "192.168.1.0/24",
+        "port": 50051,
+        "protocol": "TCP_JSON_RPC",
+        "description": "WSL2 Ubuntu 데이터 레이어로부터 수신하는 검증 요청 (Banking DID, Voting ZKP, Drone Telemetry)"
+      }
+    ],
+    "outbound": []
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "did_three_key_derivation_integrity",
+      "credential_status_must_be_active",
+      "tee_attestation_non_empty",
+      "anoncreds_proof_non_empty",
+      "voting_nullifier_unique_per_session_and_voter",
+      "voting_trusted_roots_list_non_empty",
+      "voting_trusted_issuers_list_non_empty",
+      "drone_geofence_nfz_boundary_400_600",
+      "drone_geofence_oob_boundary_0_1000_z_0_500"
+    ],
+    "embedded_components": [
+      {
+        "component_id": "hete.crypto.did_verify",
+        "integrity_hash": "sha256:derive(sha256(key1+key2)) == key3"
+      },
+      {
+        "component_id": "hete.crypto.tee_attestation_verify",
+        "integrity_hash": "sha256:non_empty_attestation_and_trusted_roots"
+      },
+      {
+        "component_id": "hete.crypto.anoncreds_zkp_verify",
+        "integrity_hash": "sha256:non_empty_proof_and_trusted_issuers"
+      },
+      {
+        "component_id": "hete.drone.geofence_policy",
+        "integrity_hash": "sha256:nfz=[400,600]x[400,600] oob=[0,1000]x[0,1000]x[0,500]"
+      },
+      {
+        "component_id": "hete.voting.nullifier_lifecycle",
+        "integrity_hash": "sha256:derive_nullifier(key2_public|vote_session_id)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[package]
+name = "drone-facade"
+version = "0.1.0"
+edition = "2021"
+description = "Tactical MAVLink 2 Gateway Facade daemon for Swarm Drone system"
+
+[[bin]]
+name = "drone-facade"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = "1.0"
+sha2 = { workspace = true }
+hex = { workspace = true }
+drone-common = { path = "../../packages/drone-common" }
+hete-core = { path = "../../../hete_core/rust_core" }
+axum = "0.7"

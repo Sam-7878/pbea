@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schema.hete.io/v2/protocol.json",
+  "title": "HETE Protocol Specification Schema",
+  "description": "POA/ZTA 통합 마이크로 컴포넌트 보안 명세 스키마 (Process, Network, Data, Identity 4대 Segmentation 축 포함)",
+  "type": "object",
+  "required": ["$schema", "protocol_id", "version", "domain"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "protocol_id": {
+      "type": "string",
+      "description": "컴포넌트를 고유 식별하는 역방향 도메인 형식 ID (예: hete.core.verifier)"
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "domain": {
+      "type": "string",
+      "description": "비즈니스 도메인 분류 (예: financial_regulatory_compliance, judicial_warrant, tactical_drone)"
+    },
+    "extends": {
+      "type": "string",
+      "description": "상위 공통 보안 명세의 protocol_id. 상속받아 기본값을 오버라이드 가능."
+    },
+    "composition_mode": {
+      "type": "string",
+      "enum": ["standalone", "inheritance_only", "inheritance_and_embedding"],
+      "default": "standalone"
+    },
+    "identity_and_certification": {
+      "type": "object",
+      "description": "DID 기반 행위자 자격 및 인증서 요구사항",
+      "properties": {
+        "actor_did_prefix": {
+          "type": "string",
+          "description": "허용할 DID 접두사 패턴 (예: did:hete:kftc:)"
+        },
+        "required_attestation": {
+          "type": "string",
+          "enum": ["none", "software_tee", "hardware_tee_enclave_approved"],
+          "default": "none"
+        },
+        "tls_version": {
+          "type": "string",
+          "enum": ["TLS_1.2", "TLS_1.3", "mTLS_1.3"],
+          "default": "TLS_1.3"
+        },
+        "allowed_issuers": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "신뢰할 수 있는 인증서 발급자 DID 목록"
+        },
+        "did_derivation_invariant": {
+          "type": "string",
+          "description": "DID 유도 불변식 규칙 코드 (예: sha256(key1|key2) == key3)"
+        }
+      }
+    },
+    "process_segmentation": {
+      "type": "object",
+      "description": "OpenBSD 전용 커널 레벨 프로세스 격리 사양 (pledge/unveil)",
+      "properties": {
+        "os_target": {
+          "type": "string",
+          "enum": ["openbsd", "linux", "any"],
+          "default": "openbsd"
+        },
+        "pledge_promises": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["stdio", "inet", "rpath", "wpath", "cpath", "dpath", "tmppath", "dns", "getpw", "sendfd", "recvfd", "flock", "unix", "error", "proc", "exec", "id", "prot_exec", "ps", "vminfo", "route", "wroute", "audio", "video", "bpf", "tape", "tty", "pf", "mcast", "chown", "settime", "drm"]
+          },
+          "description": "런타임에 pledge()에 전달할 시스템 콜 약속 배열"
+        },
+        "unveil_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "permissions"],
+            "properties": {
+              "path": { "type": "string" },
+              "permissions": {
+                "type": "string",
+                "pattern": "^[rwcx]+$",
+                "description": "r=읽기, w=쓰기, c=생성, x=실행"
+              }
+            }
+          },
+          "description": "접근 허용할 파일시스템 경로 목록. 이 목록 외의 모든 경로는 존재하지 않는 것으로 처리됨."
+        },
+        "enforce_strict_lock": {
+          "type": "boolean",
+          "default": true,
+          "description": "true이면 unveil 목록 적용 후 unveil(NULL,NULL)을 호출하여 파일 테이블을 완전히 잠금"
+        },
+        "sandbox_phase": {
+          "type": "string",
+          "enum": ["post_bind", "post_config_load", "pre_main_loop"],
+          "default": "post_bind",
+          "description": "샌드박스를 적용할 생명주기 단계"
+        }
+      }
+    },
+    "network_segmentation": {
+      "type": "object",
+      "description": "허용할 인바운드/아웃바운드 네트워크 정책",
+      "properties": {
+        "inbound": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "allowed_origin_cidr": { "type": "string" },
+              "port": { "type": "integer" },
+              "protocol": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "outbound": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "destination_cidr": { "type": "string" },
+              "port": { "type": "integer" },
+              "protocol": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "data_format_and_processing": {
+      "type": "object",
+      "description": "입출력 데이터 포맷 및 불변식 규칙",
+      "properties": {
+        "input_format": {
+          "type": "string",
+          "enum": ["JSON_Canonical_VP", "JSON_Raw", "ProtoBuf", "MessagePack"],
+          "default": "JSON_Canonical_VP"
+        },
+        "schema_validation_required": { "type": "boolean", "default": true },
+        "immutable_invariants": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "반드시 유지되어야 할 도메인 불변식 코드명 목록"
+        },
+        "embedded_components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "component_id": { "type": "string" },
+              "integrity_hash": { "type": "string", "description": "sha256: 접두사 포함" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

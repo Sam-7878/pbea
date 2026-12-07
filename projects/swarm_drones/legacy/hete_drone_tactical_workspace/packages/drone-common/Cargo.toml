@@ -1,0 +1,17 @@
+[package]
+name = "drone-common"
+version = "0.1.0"
+edition = "2021"
+description = "Common types, cryptographic utility, and protocols for HETE Tactical Drone system"
+
+[dependencies]
+cosmwasm-std = { workspace = true }
+cosmwasm-schema = { workspace = true }
+schemars = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+sha2 = { workspace = true }
+hkdf = { workspace = true }
+hmac = { workspace = true }
+hex = { workspace = true }
+hete-core = { path = "../../../hete_core/rust_core" }

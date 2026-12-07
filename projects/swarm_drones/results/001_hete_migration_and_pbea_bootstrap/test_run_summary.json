@@ -1,0 +1,129 @@
+{
+  "all_passed": true,
+  "policies": [
+    {
+      "protocol_id": "hete.swarm_drones.base",
+      "policy_digest": "sha256:bc1cf1a3b25de5c5c6a964f77114b416de94c93755868269cf7822c117cb6f63",
+      "openbsd_pledge": "cpath inet rpath stdio wpath",
+      "openbsd_unveil_count": 3,
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "protocol_id": "hete.swarm_drones.consensus_verifier",
+      "policy_digest": "sha256:a9af6129e93afc4843ac739a08cc7dc211c34033593f1406908162fee15b7eb3",
+      "openbsd_pledge": "inet rpath stdio",
+      "openbsd_unveil_count": 1,
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "protocol_id": "hete.swarm_drones.kinematics_verifier",
+      "policy_digest": "sha256:5b8341c12af87cd4c00b43ed375fcfdfe22accf3356b00cf33ca2cf382a6f253",
+      "openbsd_pledge": "stdio",
+      "openbsd_unveil_count": 0,
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "protocol_id": "hete.swarm_drones.spatial_verifier",
+      "policy_digest": "sha256:94cad976e05fea46a0c71e099639ed86bb55ef760912c3819ae0dafeb31ad661",
+      "openbsd_pledge": "inet stdio",
+      "openbsd_unveil_count": 0,
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "protocol_id": "hete.swarm_drones.tactical_executor",
+      "policy_digest": "sha256:f021752ceabd497ad0e3bd90e36b42010e4184331d0061ba12f04cff8e17fd1d",
+      "openbsd_pledge": "cpath rpath stdio wpath",
+      "openbsd_unveil_count": 2,
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1_POLICY_AND_SANDBOX",
+      "title": "Policy Inheritance, Canonical Digest & Privilege Escalation Rejection",
+      "passed": true,
+      "detail": "loaded=5 policies, unapproved_exec_escalation_rejected=true"
+    },
+    {
+      "id": "S2_HKDF_DID_AND_POP",
+      "title": "20-Drone HKDF-SHA256 3-Key DID & PoP Onboarding",
+      "passed": true,
+      "detail": "drones=20, total_swarm_ammo=2000, bad_did_outcome=Reject(DisallowedActor)"
+    },
+    {
+      "id": "S3_MAVLINK2_AND_REPLAY_WINDOW",
+      "title": "MAVLink2 Signature & IPsec 64-Packet Sliding Replay Window",
+      "passed": true,
+      "detail": "reorder=Commit, dup=Reject(InvariantViolation(\"InvalidNonce: duplicate packet nonce 11\")), too_old=Reject(InvariantViolation(\"InvalidNonce: packet nonce 36 is below cutoff 37\")), bad_sig_escalated=Quarantine(RepeatedPolicyViolation)"
+    },
+    {
+      "id": "S4_SPATIAL_GEOFENCE_AND_SCALING",
+      "title": "Spatial Geofence/NFZ Enforcement & Symmetric Coordinate Scaling",
+      "passed": true,
+      "detail": "normal=Commit, nfz=Reject(InvariantViolation(\"GeofencingViolation: Inside No-Fly Zone (NFZ)\")), oob=Reject(InvariantViolation(\"GeofencingViolation: Position out of bounds\")), sym_scaled=(-37566500, 37566500)"
+    },
+    {
+      "id": "S5_KINEMATICS_AND_CONSENSUS",
+      "title": "Kinematics Network Isolation & Consensus Unveil Enforcement",
+      "passed": true,
+      "detail": "kin_ok=Commit, kin_bad=Reject(InvariantViolation(\"KINEMATICS VIOLATION: pitch_ok=false, roll_ok=true, yaw_ok=true, acc_ok=true\")), con_ok=Commit, unveil_denied=Reject(InvariantViolation(\"UnveilPathDenied: /etc/shadow\")), leader_quarantined=Quarantine(RepeatedPolicyViolation), kin_no_net=true"
+    },
+    {
+      "id": "S6_WEAPON_EFFECT_GUARD_AND_AMMO",
+      "title": "Two-Phase EffectGuard Weapon Actuation & Double-Entry Ammo Invariant",
+      "passed": true,
+      "detail": "fire_ok=Commit, eff_reconciled=true, remaining=7, expended=3"
+    },
+    {
+      "id": "S7_AI_AGENT_RISK_QUARANTINE",
+      "title": "AI Agent RiskEvidence Quarantine & Zero Cross-Contamination",
+      "passed": true,
+      "detail": "evil_quarantine=Quarantine(RiskEvidenceThreshold), evil_status=Quarantined, good_after=Commit, good_status=Active"
+    },
+    {
+      "id": "S8_CQRS_WRAP_UP_AND_COMPARTMENTALIZATION",
+      "title": "CQRS Mission Wrap-Up Tamper Detection & 4-Worker Compartmentalization",
+      "passed": true,
+      "detail": "queued=10, wrap_ok=Commit, wrap_tampered=Reject(InvariantViolation(\"MismatchedLedgerBalance\")), isolation=4/4"
+    }
+  ]
+}

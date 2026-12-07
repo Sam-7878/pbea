@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.drone.verifier",
+  "version": "2.0.0",
+  "domain": "poa_drone_system",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE Drone Telemetry 검증 컴포넌트. No-Fly Zone(NFZ)과 Out-of-Bounds(OOB) 경계 조건을 물리적/커널 레벨로 격리하여 검증. TCP JSON 소켓만 사용하며 파일 시스템 접근 없음.",
+
+  "identity_and_certification": {
+    "actor_did_prefix": "did:roka:gcs:",
+    "required_attestation": "none",
+    "tls_version": "TLS_1.3",
+    "allowed_issuers": ["did:roka:root_ca"],
+    "did_derivation_invariant": "none"
+  },
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "Drone verifier는 TCP 소켓으로 telemetry 검증 요청을 수신하고 JSON 응답만 반환. 파일 I/O 전혀 불필요. inet(소켓)+stdio(출력)만으로 완전한 기능 수행 가능. 파일 시스템은 null lock으로 완전 차단하여 내부 침입 시에도 중요 파일 노출 및 무단 탈취 불가."
+  },
+
+  "network_segmentation": {
+    "inbound": [
+      {
+        "allowed_origin_cidr": "192.168.1.0/24",
+        "port": 50051,
+        "protocol": "TCP_JSON_RPC",
+        "description": "WSL2 Ubuntu drone_facade 레이어로부터 수신하는 Telemetry 검증 요청"
+      }
+    ],
+    "outbound": []
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "drone_geofence_nfz_boundary_400_600",
+      "drone_geofence_oob_boundary_0_1000_z_0_500"
+    ],
+    "embedded_components": [
+      {
+        "component_id": "hete.drone.geofence_policy",
+        "integrity_hash": "sha256:nfz=[400,600]x[400,600] oob=[0,1000]x[0,1000]x[0,500]"
+      }
+    ]
+  }
+}

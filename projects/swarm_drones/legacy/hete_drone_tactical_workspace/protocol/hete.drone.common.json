@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.drone.common",
+  "version": "2.0.0",
+  "domain": "poa_drone_system",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "Ubuntu WSL2에서 실행되는 Drone 공통 및 Facade 모듈. SwarmBox Telemetry 수집, MAVLink2 서명 검증 및 OpenBSD verifier로의 ZTA 검증 위임을 담당.",
+
+  "identity_and_certification": {
+    "actor_did_prefix": "did:roka:gcs:",
+    "required_attestation": "none",
+    "tls_version": "TLS_1.3",
+    "allowed_issuers": ["did:roka:root_ca"],
+    "did_derivation_invariant": "derive_drone_service_key=sha256('DRONE_SERVICE_KEY_V1|'|secret|'|'|gov_hash)"
+  },
+
+  "process_segmentation": {
+    "os_target": "linux",
+    "pledge_promises": [],
+    "unveil_restrictions": [
+      { "path": "/mnt/d/_Work/goat_bank/hete/security", "permissions": "r" },
+      { "path": "d:/_Work/goat_bank/hete/security", "permissions": "r" }
+    ],
+    "enforce_strict_lock": false,
+    "sandbox_phase": "post_config_load",
+    "rationale": "Ubuntu 환경에서는 pledge/unveil 미지원. drone_facade는 open_bsd_connection.json 설정파일 읽기가 필요하므로 해당 경로를 명세에 기록."
+  },
+
+  "network_segmentation": {
+    "inbound": [
+      {
+        "allowed_origin_cidr": "0.0.0.0/0",
+        "port": 8080,
+        "protocol": "HTTP",
+        "description": "외부 모니터링 및 컨트롤 패널 연결용 Axum HTTP OpenAPI 포트"
+      }
+    ],
+    "outbound": [
+      {
+        "destination_cidr": "192.168.1.103/32",
+        "port": 50051,
+        "protocol": "TCP_JSON_RPC",
+        "description": "OpenBSD verifier로 Telemetry geofence 검증 위임"
+      }
+    ]
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Raw",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "drone_service_key_must_be_derived_securely",
+      "mavlink2_signature_validation",
+      "swarm_reconciliation_total_supply_match"
+    ],
+    "embedded_components": [
+      {
+        "component_id": "hete.drone.verifier",
+        "integrity_hash": "sha256:tcp_json_socket_delegation_50051"
+      },
+      {
+        "component_id": "hete.crypto.drone_key_derive",
+        "integrity_hash": "sha256:sha256('DRONE_SERVICE_KEY_V1|'|secret|'|'|gov_hash)"
+      },
+      {
+        "component_id": "hete.crypto.mavlink2_sign_verify",
+        "integrity_hash": "sha256:verify_signature(mavlink_packet, secret_key)"
+      }
+    ]
+  }
+}

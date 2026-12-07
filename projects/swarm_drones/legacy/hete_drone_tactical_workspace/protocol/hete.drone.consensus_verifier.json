@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.drone.consensus_verifier",
+  "version": "2.0.0",
+  "domain": "poa_drone_system",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE Drone Consensus Verifier. 분산 메시망 리더 선출 및 합의 검증. 지정된 인증서 경로만 허용.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet", "rpath"],
+    "unveil_restrictions": [
+      { "path": "/etc/hete/certs", "permissions": "r" },
+      { "path": "/home/sam/hete_rust_core/certs", "permissions": "r" }
+    ],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "합의 검증기는 리더 검증용 로컬 피어 인증서가 존재하는 경로만 읽기 허용(unveil)하고, 그 외의 파일시스템 접근은 일체 차단합니다."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "consensus_leader_did_signature_valid"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "fixture_version": "1.0.0",
+  "description": "Deterministic synthetic Swarm Drones tactical scenarios migrated from hete_drone_tactical_workspace and compartmentalization tests",
+  "base_clock_sec": 1719662000,
+  "domain_id": "TACTICAL_DRONE",
+  "epoch": 20260718,
+  "chain_id": "hete-tactical-1",
+  "contract_address": "hete1swarmdroneactorcontract0001",
+  "gateway_id": "tactical-gateway",
+  "gateway_hmac_secret": "SYNTHETIC_GATEWAY_HMAC_SECRET_2026",
+  "mavlink_secret": "SYNTHETIC_MAVLINK2_SECRET_2026",
+  "swarm_formation": {
+    "drone_count": 20,
+    "unit_code": "301-BATTALION",
+    "initial_ammo_per_drone": 100,
+    "expected_total_ammo": 2000,
+    "mission_battery": 88,
+    "link_id": "LINK-01"
+  },
+  "spatial_scenarios": {
+    "normal_coords": { "x": 100, "y": 100, "z": 50 },
+    "nfz_coords": { "x": 500, "y": 500, "z": 100 },
+    "oob_coords": { "x": 1200, "y": 100, "z": 50 },
+    "negative_lat_sample": -37.5665,
+    "positive_lat_sample": 37.5665,
+    "coord_scale": 1000000
+  },
+  "kinematics_scenarios": {
+    "valid": { "pitch": 10.0, "roll": 10.0, "yaw": 180.0, "acceleration": 5.0 },
+    "invalid_pitch": { "pitch": 50.0, "roll": 10.0, "yaw": 180.0, "acceleration": 5.0 }
+  },
+  "consensus_scenarios": {
+    "valid_leader_did": "did:roka:gcs:leader-01",
+    "invalid_leader_did": "did:rogue:node-99",
+    "consensus_signature": "sig_mesh_leader_round_42",
+    "allowed_cert_path": "/etc/hete/certs/mesh_ca.pem",
+    "forbidden_cert_path": "/etc/shadow"
+  },
+  "weapon_effect_guard": {
+    "withdraw_amount": 3,
+    "excessive_amount": 5000,
+    "recharge_amount": 25,
+    "block_height": 100,
+    "finality_depth": 2,
+    "finality_signature_hex": "76616c69645f66696e616c6974795f70726f6f66",
+    "actuator_receipt": "actuator-ack-001"
+  },
+  "agent_attack_risk": {
+    "risk_evidence": {
+      "category": "anomaly_signal",
+      "severity_bps": 9500,
+      "confidence_bps": 9200,
+      "occurrences": 3,
+      "source": "pattern_detector",
+      "observed_at_ms": 1719662000000,
+      "correlation_id": "ai-agent-prompt-injection-001"
+    }
+  },
+  "cqrs_bulk_test": {
+    "drone_reg": "ROK-CQRS-001",
+    "hardware_uuid": "hw-cqrs-001",
+    "initial_ammo": 50,
+    "fire_count": 10,
+    "ammo_per_fire": 2,
+    "expected_remaining_ammo": 30,
+    "expected_total_ammo": 50,
+    "tampered_remaining_ammo": 999
+  }
+}

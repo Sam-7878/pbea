@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "asset", "operation", "context", "payload"],
+  "properties": {
+    "actor": { "type": "string", "minLength": 1 },
+    "asset": { "type": "string", "minLength": 1 },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "register_drone",
+        "verify_mission",
+        "check_spatial",
+        "verify_kinematics",
+        "verify_consensus",
+        "withdraw_weapon",
+        "deposit_energy",
+        "mission_wrap_up"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "expiry",
+        "policy_digest",
+        "api_scope",
+        "request_timestamp",
+        "rate_limit_counter"
+      ],
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "expiry": { "type": "integer", "minimum": 0 },
+        "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "api_scope": { "type": "string", "minLength": 1 },
+        "request_timestamp": { "type": "integer", "minimum": 0 },
+        "rate_limit_counter": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gov_hash": { "type": "string", "minLength": 1 },
+        "hardware_uuid": { "type": "string", "minLength": 1 },
+        "service_key": { "type": "string", "minLength": 1 },
+        "domain_id": { "type": "string", "minLength": 1 },
+        "epoch": { "type": "integer", "minimum": 0 },
+        "drone_type": { "type": "string", "enum": ["Recon", "Strike", "Gcs"] },
+        "initial_ammo": { "type": "integer", "minimum": 0 },
+        "pop_challenge_hex": { "type": "string", "pattern": "^[0-9a-fA-F]+$" },
+        "pop_response_hex": { "type": "string", "pattern": "^[0-9a-fA-F]+$" },
+
+        "nonce": { "type": "integer", "minimum": 1 },
+        "session_token": { "type": "integer", "minimum": 0 },
+        "battery": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "mavlink_header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["system_id", "message_id", "link_id", "timestamp", "signature"],
+          "properties": {
+            "system_id": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "message_id": { "type": "integer", "minimum": 0 },
+            "link_id": { "type": "string", "minLength": 1 },
+            "timestamp": { "type": "integer", "minimum": 0 },
+            "signature": { "type": "string", "minLength": 1 }
+          }
+        },
+        "msg_payload": { "type": "string" },
+        "secret_key": { "type": "string" },
+
+        "position_x": { "type": "integer" },
+        "position_y": { "type": "integer" },
+        "position_z": { "type": "integer" },
+        "requester_did": { "type": "string", "minLength": 1 },
+
+        "pitch": { "type": "number" },
+        "roll": { "type": "number" },
+        "yaw": { "type": "number" },
+        "acceleration": { "type": "number" },
+
+        "leader_did": { "type": "string", "minLength": 1 },
+        "consensus_signature": { "type": "string" },
+        "cert_read_path": { "type": "string", "minLength": 1 },
+
+        "amount": { "type": "integer", "minimum": 0 },
+        "weapon_signature_hex": { "type": "string", "pattern": "^[0-9a-fA-F]+$" },
+        "command_expires_at": { "type": "integer", "minimum": 0 },
+        "effect_id": { "type": "string", "minLength": 1 },
+        "chain_id": { "type": "string", "minLength": 1 },
+        "contract_address": { "type": "string", "minLength": 1 },
+        "block_height": { "type": "integer", "minimum": 0 },
+        "finality_depth": { "type": "integer", "minimum": 0 },
+        "finality_signature_hex": { "type": "string", "pattern": "^[0-9a-fA-F]+$" },
+        "actuator_receipt": { "type": "string", "minLength": 1 },
+
+        "mission_id": { "type": "string", "minLength": 1 },
+        "expected_total_ammo": { "type": "integer", "minimum": 0 },
+        "expected_remaining_ammo": { "type": "integer", "minimum": 0 },
+        "end_timestamp": { "type": "integer", "minimum": 0 },
+
+        "risk_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "severity_bps",
+            "confidence_bps",
+            "occurrences",
+            "source",
+            "observed_at_ms",
+            "correlation_id"
+          ],
+          "properties": {
+            "category": {
+              "enum": [
+                "replay_attack",
+                "geofence_violation",
+                "authentication_failure",
+                "policy_escalation",
+                "fraud_signal",
+                "anomaly_signal"
+              ]
+            },
+            "severity_bps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "confidence_bps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "occurrences": { "type": "integer", "minimum": 1 },
+            "source": {
+              "enum": [
+                "replay_window",
+                "geofence_engine",
+                "authentication_verifier",
+                "policy_validator",
+                "pattern_detector",
+                "external_oracle"
+              ]
+            },
+            "observed_at_ms": { "type": "integer", "minimum": 0 },
+            "correlation_id": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        }
+      }
+    }
+  }
+}

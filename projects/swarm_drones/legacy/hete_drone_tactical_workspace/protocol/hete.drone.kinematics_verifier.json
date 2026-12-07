@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.drone.kinematics_verifier",
+  "version": "2.0.0",
+  "domain": "poa_drone_system",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE Drone Kinematics Verifier. 물리 비행 임계값 및 무장 발사 권한 검증. 네트워크 권한 차단.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "역학 검증기는 파이프 IPC(stdio)를 통해서만 마스터와 데이터를 송수신하며, 네트워크(inet) 및 파일시스템 권한을 차단하여 외부 해킹 통로를 원천 격리함."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "kinematics_pitch_roll_yaw_limits",
+      "kinematics_tactical_payload_authorized"
+    ]
+  }
+}

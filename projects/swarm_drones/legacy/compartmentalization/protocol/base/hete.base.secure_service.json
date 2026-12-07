@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.base.secure_service",
+  "version": "1.0.0",
+  "domain": "base",
+  "composition_mode": "standalone",
+  "description": "모든 HETE 마이크로 컴포넌트가 상속하는 기본 보안 명세. 최소한의 stdio+inet만 허용하며 파일 시스템은 완전 차단.",
+
+  "identity_and_certification": {
+    "actor_did_prefix": "did:hete:",
+    "required_attestation": "none",
+    "tls_version": "TLS_1.3",
+    "allowed_issuers": [],
+    "did_derivation_invariant": "sha256(key1|key2) == key3"
+  },
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind"
+  },
+
+  "network_segmentation": {
+    "inbound": [],
+    "outbound": []
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [],
+    "embedded_components": []
+  }
+}

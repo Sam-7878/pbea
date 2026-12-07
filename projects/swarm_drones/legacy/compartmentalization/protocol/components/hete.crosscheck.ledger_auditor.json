@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.crosscheck.ledger_auditor",
+  "version": "2.0.0",
+  "domain": "cross_domain_audit",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE 종합 장부 대조(Cross-Check) 감사 엔진. 3대 도메인의 해시 트레일을 읽기 전용으로 수집하여 결정론적 교차 대조를 수행. 쓰기 권한 완전 차단으로 감사자가 장부를 절대 오염시킬 수 없는 비잔틴 요새화 구조.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "rpath"],
+    "unveil_restrictions": [
+      { "path": "/var/hete/ledger", "permissions": "r" },
+      { "path": "/var/hete/voting_ledger", "permissions": "r" },
+      { "path": "/var/hete/audit_hashes", "permissions": "r" },
+      { "path": "/home/sam/hete_rust_core/ledger", "permissions": "r" },
+      { "path": "/home/sam/hete_rust_core/voting_ledger", "permissions": "r" },
+      { "path": "/home/sam/hete_rust_core/audit_hashes", "permissions": "r" }
+    ],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "감사 엔진은 오직 각 도메인의 해시 트레일 파일을 읽기 전용으로만 접근하며, 쓰기·네트워크·생성 권한이 일체 차단됩니다. 장부 오염이 물리적으로 불가능한 Air-gapped Audit Chain 구현."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "cross_domain_hash_chain_integrity",
+      "domain_label_consistency",
+      "byzantine_forgery_detection"
+    ]
+  }
+}
