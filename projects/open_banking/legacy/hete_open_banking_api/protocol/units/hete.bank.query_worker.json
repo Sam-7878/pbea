@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.bank.query_worker",
+  "version": "2.0.0",
+  "domain": "open_banking_api",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE 뱅킹 잔액 및 거래내역 조회 워커. 외부망 차단 및 파일 읽기 전용.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "rpath"],
+    "unveil_restrictions": [
+      { "path": "/var/hete/db/readonly", "permissions": "r" },
+      { "path": "/home/sam/hete_rust_core/db/readonly", "permissions": "r" }
+    ],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "조회 워커는 DB 읽기 및 stdio만 사용하고 네트워크 통신은 전면 차단합니다."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "banking_read_only_inquiry"
+    ]
+  }
+}

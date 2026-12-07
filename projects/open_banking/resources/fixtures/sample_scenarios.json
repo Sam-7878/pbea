@@ -1,0 +1,75 @@
+{
+  "fixture_version": "1.0.0",
+  "description": "Deterministic synthetic KFTC Open Banking scenarios migrated from hete_open_banking_api",
+  "base_clock_sec": 1719662000,
+  "bank_code_std": "097",
+  "currency": "KRW",
+  "actors": {
+    "institution": {
+      "rrn": "inst_gov_hash",
+      "origin_address": "Seoul, South Korea",
+      "wallet_uuid": "inst_wallet_uuid",
+      "actor_type": "Institution"
+    },
+    "primary_user": {
+      "rrn": "800101-1234567",
+      "origin_address": "Seoul, South Korea",
+      "wallet_uuid": "8fbc9234-789a-4123-bcde-56789abcdef0",
+      "actor_type": "User",
+      "account_num": "555-555-555",
+      "owner_name": "홍길동",
+      "initial_balance": 10000
+    },
+    "merchant": {
+      "rrn": "merchant_gov_hash",
+      "origin_address": "Yongin, South Korea",
+      "wallet_uuid": "merchant_wallet_uuid",
+      "actor_type": "User",
+      "account_num": "merchant-account-888",
+      "owner_name": "가맹점 계정"
+    }
+  },
+  "scenario_a_gcoin": {
+    "municipality_account": "municipality-account-999",
+    "initial_mint": 10000,
+    "per_user_distribution": 2000,
+    "user_count": 3,
+    "merchant_payment": 1500,
+    "burn_amount": 500,
+    "expected_final_supply": 9500
+  },
+  "scenario_b_savings_lockup": {
+    "locked_account": "locked-deposit-acc-123",
+    "liquid_account": "liquid-target-acc-456",
+    "initial_locked_balance": 5000,
+    "unlock_timestamp": 1719665000,
+    "premature_timestamp": 1719664900,
+    "mature_timestamp": 1719665100,
+    "withdraw_amount": 1000
+  },
+  "scenario_c_loan_risk": {
+    "bank_pool_account": "bank-pool-acc-000",
+    "bank_pool_balance": 100000,
+    "user_loan_account": "user-loan-acc-111",
+    "user_debt_account": "user-debt-acc-999",
+    "loan_amount": 3000,
+    "risk_evidence": {
+      "category": "anomaly_signal",
+      "severity_bps": 9500,
+      "confidence_bps": 9200,
+      "occurrences": 3,
+      "source": "pattern_detector",
+      "observed_at_ms": 1719662000000,
+      "correlation_id": "loan-anomaly-debt-3000"
+    }
+  },
+  "cqrs_bulk_test": {
+    "total_transfers": 105,
+    "even_withdraw_amount": 10,
+    "odd_deposit_amount": 5,
+    "expected_user_balance": 9730,
+    "expected_inst_balance": 50270,
+    "expected_total_supply": 60000,
+    "tampered_user_balance": 8000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.bank.kftc_gateway_relay",
+  "version": "2.0.0",
+  "domain": "open_banking_api",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 금결원 대외망 릴레이 프록시. 인터넷 통신 허용 및 파일시스템 전체 차단(Null Lock).",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "inet", "rpath"],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "릴레이 유닛은 대외 금융결제원 OpenAPI와 통신하므로 inet은 열어두되 파일시스템 전체를 완벽하게 차단합니다."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "kftc_mtls_connection_established"
+    ]
+  }
+}

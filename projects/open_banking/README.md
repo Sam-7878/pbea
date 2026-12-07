@@ -1,5 +1,69 @@
-# Open banking derivative project
+# Open Banking Derivative Project (PBEA)
 
-Reserved project namespace built on the repository's shared PBEA framework. No new banking implementation or customer-data experiment is asserted by this directory.
+KFTC Open Banking API service refactored onto the repository's shared **Policy-Bound Execution Architecture (PBEA)** framework (`poa-core`, `poa-protocol`, `poa-sandbox`).
 
-Store reusable project-only code/resources in appropriately named project subdirectories and every task's data, reports and pictures under `results/<task>/`. Do not fork the shared crates or use a permanent project branch. See [repository layout](../README.md).
+Originally started as `hete_open_banking_api` inside `D:\_Work\goat_bank\hete`, the Open Banking source, protocol specs, architecture documents, and 2026 work reports have been migrated here as a standalone derivative project under `projects/open_banking/` following the [shared repository layout](../README.md).
+
+---
+
+## 1. Directory Structure
+
+```text
+projects/open_banking/
+├── README.md                          # This guide
+├── docs/
+│   ├── architecture/                  # Original HETE & OpenBSD Zero-Trust architecture docs
+│   └── work_reports_hete_2026/        # Historical 2026 reports (300–304, 311, 314, 318)
+├── legacy/                            # Read-only verbatim snapshots from hete (provenance)
+│   ├── hete_open_banking_api/         # Original actor_contract, crypto_utils, openapi_facade, v2 protocols
+│   ├── compartmentalization/          # Original worker bins, attack tests, v2 protocol base
+│   └── open_banking_monolith/         # Baseline B2 monolithic contract
+├── resources/
+│   ├── schemas/                       # JSON Schema (open-banking-transition-request.json)
+│   ├── protocol/                      # PBEA v1 policy inheritance tree (base + 3 workers)
+│   └── fixtures/                      # Deterministic synthetic KFTC test vectors
+├── pbea_open_banking/                 # Active PBEA-refactored Open Banking Rust crate & test app
+│   ├── Cargo.toml
+│   ├── src/
+│   │   ├── identity.rs                # 3-Key DID derivation (gov_hash + wallet_uuid -> service_key)
+│   │   ├── kftc.rs                    # KFTC AACO operations, context & response types
+│   │   ├── ledger.rs                  # Double-entry ledger + CQRS OLAP mirror
+│   │   ├── policy.rs                  # PBEA v1 inheritance resolver & Linux/OpenBSD sandbox plans
+│   │   ├── engine.rs                  # RiskAwareAacoHooks 5-stage kernel & quarantine escalation
+│   │   └── main.rs                    # 7-scenario CLI verification application
+│   └── tests/
+│       └── pbea_open_banking_e2e.rs   # Unit & E2E integration tests
+└── results/
+    └── 001_hete_migration_and_pbea_bootstrap/  # SHA-256 manifest, test JSON & migration report
+```
+
+---
+
+## 2. PBEA Architecture Mapping
+
+| Legacy `hete` Component | PBEA Replacement (`pbea_open_banking`) |
+|---|---|
+| `hete-core` ad-hoc traits (`AtomicStateEngine`, `OlapEventStreamer`) | `poa_core::RiskAwareAacoHooks` 5-stage kernel (`authorize` → `validate` → `mutate_candidate` → `reconcile` → `commit`) |
+| `hete-protocol.schema.json` v2 specs | `poa-protocol` v1 (`hete.open_banking.base` → `query_worker`, `transfer_executor`, `kftc_gateway_relay`) with RFC 8785 JCS + SHA-256 digest binding |
+| `hete_core::sandbox` stub | `poa_sandbox::LinuxBackend` (Landlock v5 + seccomp) and `poa_sandbox::mapper` (OpenBSD `pledge`/`unveil` plan, including Null Lock `/`) |
+| `actor_contract` double-entry ledger & CQRS mock | `BankingLedgerState` candidate clone-on-mutate + `reconcile` supply & OLAP verification |
+
+---
+
+## 3. Building and Testing (WSL2 Ubuntu 26.04.1)
+
+Per `D:\_Work\goat_bank\dev_env.md`, run Cargo commands in Ubuntu WSL2 with `/home/sam/.cargo/bin` on `PATH`:
+
+```powershell
+wsl.exe -d Ubuntu --cd /mnt/d/_Work/goat_bank/pbea/projects/open_banking/pbea_open_banking `
+  env PATH=/home/sam/.cargo/bin:/mnt/d/_Work/goat_bank/.venv_cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin `
+  bash -c "cargo fmt -- --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo run -- --report-out ../results/001_hete_migration_and_pbea_bootstrap/test_run_summary.json"
+```
+
+Keep shared framework verification intact from repository root:
+
+```powershell
+wsl.exe -d Ubuntu --cd /mnt/d/_Work/goat_bank/pbea `
+  env PATH=/home/sam/.cargo/bin:/mnt/d/_Work/goat_bank/.venv_cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin `
+  bash -c "cargo test --workspace --locked && /mnt/d/_Work/goat_bank/.venv_cuda/bin/python -m unittest projects/pbea/evaluation/mdpi_revision/test_layout.py"
+```

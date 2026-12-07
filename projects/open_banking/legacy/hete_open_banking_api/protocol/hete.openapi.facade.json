@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.openapi.facade",
+  "version": "2.0.0",
+  "domain": "financial_regulatory_compliance",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "Ubuntu WSL2에서 실행되는 KFTC Open Banking API Facade. 설정파일을 읽어 OpenBSD verifier에 ZTA 검증을 위임하며 HTTP REST 요청을 처리함.",
+
+  "identity_and_certification": {
+    "actor_did_prefix": "did:hete:kftc:",
+    "required_attestation": "none",
+    "tls_version": "TLS_1.3",
+    "allowed_issuers": ["did:hete:gov:kftc_root_ca"],
+    "did_derivation_invariant": "sha256(reg_no|birth_date) == key2; sha256(key1|employee_id) == key3"
+  },
+
+  "process_segmentation": {
+    "os_target": "linux",
+    "pledge_promises": [],
+    "unveil_restrictions": [],
+    "enforce_strict_lock": false,
+    "sandbox_phase": "post_config_load",
+    "rationale": "Ubuntu 환경에서는 pledge/unveil 미지원. 대신 process isolation은 Docker 컨테이너 또는 systemd 서비스 격리로 대체 권장."
+  },
+
+  "network_segmentation": {
+    "inbound": [
+      {
+        "allowed_origin_cidr": "0.0.0.0/0",
+        "port": 3000,
+        "protocol": "HTTP_REST",
+        "description": "외부 클라이언트로부터의 KFTC OpenAPI 요청 수신"
+      }
+    ],
+    "outbound": [
+      {
+        "destination_cidr": "192.168.1.103/32",
+        "port": 50051,
+        "protocol": "TCP_JSON_RPC",
+        "description": "OpenBSD verifier로 ZTA 검증 위임 (DID, Context, Voting, Drone)"
+      }
+    ]
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Raw",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "jwt_token_must_be_valid",
+      "request_counter_rate_limit_30_per_window",
+      "balance_double_entry_checksum_zero",
+      "olap_event_graph_delta_non_negative_weight"
+    ],
+    "embedded_components": [
+      {
+        "component_id": "hete.crypto.jwt_hmac_verify",
+        "integrity_hash": "sha256:HS256(JWT_SECRET, header.payload) == signature"
+      },
+      {
+        "component_id": "hete.core.verifier",
+        "integrity_hash": "sha256:tcp_json_socket_delegation"
+      }
+    ]
+  }
+}

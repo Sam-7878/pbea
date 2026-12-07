@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.hete.io/v2/protocol.json",
+  "protocol_id": "hete.bank.transfer_executor",
+  "version": "2.0.0",
+  "domain": "open_banking_api",
+  "extends": "hete.base.secure_service",
+  "composition_mode": "inheritance_and_embedding",
+  "description": "OpenBSD 상에서 실행되는 HETE 뱅킹 이체 실행 워커. 복식 부기 원장 기록 갱신 및 DID 서명 검증. 외부망 차단.",
+
+  "process_segmentation": {
+    "os_target": "openbsd",
+    "pledge_promises": ["stdio", "rpath", "wpath", "cpath"],
+    "unveil_restrictions": [
+      { "path": "/var/hete/ledger", "permissions": "rwc" },
+      { "path": "/home/sam/hete_rust_core/ledger", "permissions": "rwc" }
+    ],
+    "enforce_strict_lock": true,
+    "sandbox_phase": "post_bind",
+    "rationale": "이체 실행기는 로컬 원장 기록 수정 및 stdio만 사용하고 네트워크 통신은 전면 차단합니다."
+  },
+
+  "data_format_and_processing": {
+    "input_format": "JSON_Canonical_VP",
+    "schema_validation_required": true,
+    "immutable_invariants": [
+      "double_entry_bookkeeping_checksum_zero",
+      "did_three_key_derivation_integrity"
+    ]
+  }
+}

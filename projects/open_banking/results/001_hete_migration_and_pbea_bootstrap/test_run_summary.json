@@ -1,0 +1,109 @@
+{
+  "all_passed": true,
+  "policies": [
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "cpath inet rpath stdio wpath",
+      "openbsd_unveil_count": 3,
+      "policy_digest": "sha256:f18f912795ea560224cdbe81db89e93ba5e0a7b02c4a4ad93803e15ca2ac801e",
+      "protocol_id": "hete.open_banking.base",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "inet rpath stdio",
+      "openbsd_unveil_count": 0,
+      "policy_digest": "sha256:335b01b91e5cdcacec4009acab6d29565a0beb4d04da825bda93ac3fc544354c",
+      "protocol_id": "hete.open_banking.kftc_gateway_relay",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "rpath stdio",
+      "openbsd_unveil_count": 1,
+      "policy_digest": "sha256:dcee15235ae20b65b55e8e93a4333551ee7ebb0cc20dc666438ba90aea58133f",
+      "protocol_id": "hete.open_banking.query_worker",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "cpath rpath stdio wpath",
+      "openbsd_unveil_count": 2,
+      "policy_digest": "sha256:19bcbc664337e0f8b3d5c4f80429c3d9b9b3fdd1941a439d165398983cb273b2",
+      "protocol_id": "hete.open_banking.transfer_executor",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "detail": "loaded=4 policies, unapproved_exec_escalation_rejected=true",
+      "id": "S1_POLICY_AND_SANDBOX",
+      "passed": true,
+      "title": "Policy Inheritance, Canonical Digest & Privilege Escalation Rejection"
+    },
+    {
+      "detail": "bad_did_rejected=true, valid=Commit, bad_digest=Reject(PolicyDigestMismatch), rate_limit=Reject(InvariantViolation(\"rate_limit_exceeded\"))",
+      "id": "S2_ZTA_DID_AND_CONTEXT",
+      "passed": true,
+      "title": "3-Key DID Integrity, Digest Binding & Context Window Enforcement"
+    },
+    {
+      "detail": "final_total_supply=9500, expected=9500",
+      "id": "S3_GCOIN_CIRCULATION",
+      "passed": true,
+      "title": "Scenario A: Local Currency (G-Coin) Issuance, Payment & Burn Invariant"
+    },
+    {
+      "detail": "premature=Reject(InvariantViolation(\"AssetLocked until 1719665000\")), mature=Commit, liquid_balance=1000",
+      "id": "S4_SAVINGS_LOCKUP",
+      "passed": true,
+      "title": "Scenario B: Fixed-Deposit Temporal Lock-Up Enforcement"
+    },
+    {
+      "detail": "loan=Commit, quarantine=Quarantine(RiskEvidenceThreshold), followup=Quarantine(RepeatedPolicyViolation)",
+      "id": "S5_LOAN_RISK_QUARANTINE",
+      "passed": true,
+      "title": "Scenario C: Loan Provisioning & PBEA RiskEvidence Quarantine"
+    },
+    {
+      "detail": "queued=105, flushed=105, user=9730, inst=50270, recon_ok=Commit, tampered=Reject(InvariantViolation(\"MismatchedLedgerBalance\"))",
+      "id": "S6_CQRS_RECONCILIATION",
+      "passed": true,
+      "title": "CQRS OLAP Queue Buffering (105 Tx) & Reconciliation Tamper Detection"
+    },
+    {
+      "detail": "query_blocks_withdraw=Reject(DisallowedOperation), transfer_blocks_relay=Reject(DisallowedOperation), transfer_denies_inet=true, relay_ok=Commit, relay_blocks_withdraw=Reject(DisallowedOperation), relay_null_lock=true",
+      "id": "S7_COMPARTMENTALIZATION",
+      "passed": true,
+      "title": "Compartmentalized Worker Isolation & Null-Lock Sandbox Plans"
+    }
+  ]
+}

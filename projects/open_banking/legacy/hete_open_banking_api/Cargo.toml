@@ -1,0 +1,7 @@
+[workspace]
+members = [
+    "openapi_facade",
+    "actor_contract",
+    "crypto_utils",
+]
+resolver = "2"

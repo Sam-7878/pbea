@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "asset", "operation", "context", "payload"],
+  "properties": {
+    "actor": { "type": "string", "minLength": 1 },
+    "asset": { "type": "string", "minLength": 1 },
+    "operation": {
+      "type": "string",
+      "enum": [
+        "real_name_inquiry",
+        "balance_inquiry",
+        "withdraw_transfer",
+        "deposit_transfer",
+        "burn_stablecoin",
+        "settlement_reconcile",
+        "kftc_relay"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "expiry",
+        "policy_digest",
+        "api_scope",
+        "request_timestamp",
+        "rate_limit_counter"
+      ],
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "expiry": { "type": "integer", "minimum": 0 },
+        "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "api_scope": { "type": "string", "minLength": 1 },
+        "request_timestamp": { "type": "integer", "minimum": 0 },
+        "rate_limit_counter": { "type": "integer", "minimum": 1, "maximum": 1000000 }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bank_code_std": { "type": "string", "minLength": 1 },
+        "account_num": { "type": "string", "minLength": 1 },
+        "counterparty_account": { "type": "string", "minLength": 1 },
+        "amount": { "type": "integer", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "requester_did": { "type": "string", "minLength": 1 },
+        "gov_hash": { "type": "string", "minLength": 1 },
+        "wallet_uuid": { "type": "string", "minLength": 1 },
+        "tran_dtime": { "type": "string", "minLength": 1 },
+        "settlement_date": { "type": "string", "minLength": 1 },
+        "expected_total_supply": { "type": "integer", "minimum": 0 },
+        "kftc_payload": { "type": "string" },
+        "risk_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "severity_bps",
+            "confidence_bps",
+            "occurrences",
+            "source",
+            "observed_at_ms",
+            "correlation_id"
+          ],
+          "properties": {
+            "category": {
+              "enum": [
+                "replay_attack",
+                "geofence_violation",
+                "authentication_failure",
+                "policy_escalation",
+                "fraud_signal",
+                "anomaly_signal"
+              ]
+            },
+            "severity_bps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "confidence_bps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "occurrences": { "type": "integer", "minimum": 1 },
+            "source": {
+              "enum": [
+                "replay_window",
+                "geofence_engine",
+                "authentication_verifier",
+                "policy_validator",
+                "pattern_detector",
+                "external_oracle"
+              ]
+            },
+            "observed_at_ms": { "type": "integer", "minimum": 0 },
+            "correlation_id": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        }
+      }
+    }
+  }
+}
