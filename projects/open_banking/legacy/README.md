@@ -14,6 +14,6 @@ Active PBEA-based development lives in `../pbea_open_banking/` and `../resources
 | `compartmentalization/protocol/` | `hete/hete_core/protocol/` | Legacy v2 protocol schema and base/component specs |
 | `open_banking_monolith/` | `hete/hete_drone_tactical_workspace/contracts/open_banking_monolith/` | Monolithic CosmWasm baseline contract (Baseline B2) |
 
-Related architecture notes and 2026 work reports (`300`–`304`, `311`, `314`, `318`) were copied to `../docs/architecture/` and `../docs/work_reports_hete_2026/`.
+Related shared HETE architecture notes and 2026 Open Banking work reports (`300`–`304`, `311`, `314`, `318`) are located in `../../../docs/architecture/hete/` and `../../../docs/work_reports/open_banking/2026/`.
 
 Byte-for-byte integrity hashes are recorded in `../results/001_hete_migration_and_pbea_bootstrap/migration_manifest.sha256`.

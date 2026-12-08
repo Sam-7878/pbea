@@ -2,40 +2,44 @@
 
 Swarm Drones tactical control service refactored onto the repository's shared **Policy-Bound Execution Architecture (PBEA)** framework (`poa-core`, `poa-protocol`, `poa-sandbox`).
 
-Originally started across `hete_drone_tactical_workspace/` and `hete_core/` inside `D:\_Work\goat_bank\hete`, the Swarm Drones source code, legacy v2 protocols, benchmark CSVs, architecture documents, and 2026 work reports have been migrated here as a standalone derivative project under `projects/swarm_drones/` following the [shared repository layout](../README.md).
+Originally started across `hete_drone_tactical_workspace/` and `hete_core/` inside `D:\_Work\goat_bank\hete`, the Swarm Drones source code, legacy v2 protocols, benchmark CSVs, architecture documents, and 2026 work reports have been migrated into the `pbea` repository following the [shared repository layout](../README.md). See [SWARM_DRONES_ARCHITECTURE.md](../../docs/architecture/swarm_drones/SWARM_DRONES_ARCHITECTURE.md) for the full architecture specification.
 
 ---
 
 ## 1. Directory Structure
 
 ```text
-projects/swarm_drones/
-├── README.md                          # This guide
+pbea/
 ├── docs/
-│   ├── architecture/                  # Original HETE & OpenBSD Zero-Trust architecture docs
-│   └── work_reports_hete_2026/        # Historical 2026 reports (306–309, 313, 316, 317)
-├── legacy/                            # Read-only verbatim snapshots from hete (provenance)
-│   ├── hete_drone_tactical_workspace/ # Original drone-common, actor_contract, monolith, facade, benchmark_latest.csv, v2 protocols
-│   └── compartmentalization/          # Original spatial/kinematics/consensus verifiers, tests, v2 protocol base
-├── resources/
-│   ├── schemas/                       # JSON Schema (swarm-drones-transition-request.json)
-│   ├── protocol/                      # PBEA v1 policy inheritance tree (base + 4 workers)
-│   └── fixtures/                      # Deterministic synthetic Swarm Drones test vectors
-├── pbea_swarm_drones/                 # Active PBEA-refactored Swarm Drones Rust crate & test app
-│   ├── Cargo.toml
-│   ├── src/
-│   │   ├── crypto.rs                  # Pure-Rust RFC 2104 HMAC-SHA256, RFC 5869 HKDF-SHA256 3-Key DID, PoP, MAVLink2 & weapon sigs
-│   │   ├── replay.rs                  # IPsec RFC 4302/4303 64-packet sliding replay window
-│   │   ├── effect_guard.rs            # Two-phase Commit-Proof-Before-Actuate EffectRecord FSM
-│   │   ├── domain.rs                  # Drone types, ZTA lifecycle, spatial/NFZ & kinematics validators
-│   │   ├── ledger.rs                  # Double-entry ammo ledger + CQRS OLAP mirror
-│   │   ├── policy.rs                  # PBEA v1 inheritance resolver & Linux/OpenBSD sandbox plans
-│   │   ├── engine.rs                  # RiskAwareAacoHooks 5-stage kernel & quarantine escalation
-│   │   └── main.rs                    # 8-scenario CLI verification application
-│   └── tests/
-│       └── pbea_swarm_drones_e2e.rs   # E2E integration tests
-└── results/
-    └── 001_hete_migration_and_pbea_bootstrap/  # SHA-256 manifest, test JSON & migration report
+│   ├── architecture/
+│   │   ├── hete/                      # Shared legacy HETE & OpenBSD Zero-Trust architecture docs
+│   │   └── swarm_drones/
+│   │       └── SWARM_DRONES_ARCHITECTURE.md  # Swarm Drones PBEA architecture specification
+│   └── work_reports/swarm_drones/2026/       # Historical 2026 reports (306–309, 313, 316, 317)
+└── projects/swarm_drones/
+    ├── README.md                      # This guide
+    ├── legacy/                        # Read-only verbatim snapshots from hete (provenance)
+    │   ├── hete_drone_tactical_workspace/ # Original drone-common, actor_contract, monolith, facade, benchmark_latest.csv, v2 protocols
+    │   └── compartmentalization/      # Original spatial/kinematics/consensus verifiers, tests, v2 protocol base
+    ├── resources/
+    │   ├── schemas/                   # JSON Schema (swarm-drones-transition-request.json)
+    │   ├── protocol/                  # PBEA v1 policy inheritance tree (base + 4 workers)
+    │   └── fixtures/                  # Deterministic synthetic Swarm Drones test vectors
+    ├── pbea_swarm_drones/             # Active PBEA-refactored Swarm Drones Rust crate & test app
+    │   ├── Cargo.toml
+    │   ├── src/
+    │   │   ├── crypto.rs              # Pure-Rust RFC 2104 HMAC-SHA256, RFC 5869 HKDF-SHA256 3-Key DID, PoP, MAVLink2 & weapon sigs
+    │   │   ├── replay.rs              # IPsec RFC 4302/4303 64-packet sliding replay window
+    │   │   ├── effect_guard.rs        # Two-phase Commit-Proof-Before-Actuate EffectRecord FSM
+    │   │   ├── domain.rs              # Drone types, ZTA lifecycle, spatial/NFZ & kinematics validators
+    │   │   ├── ledger.rs              # Double-entry ammo ledger + CQRS OLAP mirror
+    │   │   ├── policy.rs              # PBEA v1 inheritance resolver & Linux/OpenBSD sandbox plans
+    │   │   ├── engine.rs              # RiskAwareAacoHooks 5-stage kernel & quarantine escalation
+    │   │   └── main.rs                # 8-scenario CLI verification application
+    │   └── tests/
+    │       └── pbea_swarm_drones_e2e.rs   # E2E integration tests
+    └── results/
+        └── 001_hete_migration_and_pbea_bootstrap/  # SHA-256 manifest, test JSON & migration report
 ```
 
 ---

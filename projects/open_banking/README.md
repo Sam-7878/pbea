@@ -2,39 +2,43 @@
 
 KFTC Open Banking API service refactored onto the repository's shared **Policy-Bound Execution Architecture (PBEA)** framework (`poa-core`, `poa-protocol`, `poa-sandbox`).
 
-Originally started as `hete_open_banking_api` inside `D:\_Work\goat_bank\hete`, the Open Banking source, protocol specs, architecture documents, and 2026 work reports have been migrated here as a standalone derivative project under `projects/open_banking/` following the [shared repository layout](../README.md).
+Originally started as `hete_open_banking_api` inside `D:\_Work\goat_bank\hete`, the Open Banking source, protocol specs, architecture documents, and 2026 work reports have been migrated into the `pbea` repository following the [shared repository layout](../README.md). See [OPEN_BANKING_ARCHITECTURE.md](../../docs/architecture/open_banking/OPEN_BANKING_ARCHITECTURE.md) for the full architecture specification.
 
 ---
 
 ## 1. Directory Structure
 
 ```text
-projects/open_banking/
-├── README.md                          # This guide
+pbea/
 ├── docs/
-│   ├── architecture/                  # Original HETE & OpenBSD Zero-Trust architecture docs
-│   └── work_reports_hete_2026/        # Historical 2026 reports (300–304, 311, 314, 318)
-├── legacy/                            # Read-only verbatim snapshots from hete (provenance)
-│   ├── hete_open_banking_api/         # Original actor_contract, crypto_utils, openapi_facade, v2 protocols
-│   ├── compartmentalization/          # Original worker bins, attack tests, v2 protocol base
-│   └── open_banking_monolith/         # Baseline B2 monolithic contract
-├── resources/
-│   ├── schemas/                       # JSON Schema (open-banking-transition-request.json)
-│   ├── protocol/                      # PBEA v1 policy inheritance tree (base + 3 workers)
-│   └── fixtures/                      # Deterministic synthetic KFTC test vectors
-├── pbea_open_banking/                 # Active PBEA-refactored Open Banking Rust crate & test app
-│   ├── Cargo.toml
-│   ├── src/
-│   │   ├── identity.rs                # 3-Key DID derivation (gov_hash + wallet_uuid -> service_key)
-│   │   ├── kftc.rs                    # KFTC AACO operations, context & response types
-│   │   ├── ledger.rs                  # Double-entry ledger + CQRS OLAP mirror
-│   │   ├── policy.rs                  # PBEA v1 inheritance resolver & Linux/OpenBSD sandbox plans
-│   │   ├── engine.rs                  # RiskAwareAacoHooks 5-stage kernel & quarantine escalation
-│   │   └── main.rs                    # 7-scenario CLI verification application
-│   └── tests/
-│       └── pbea_open_banking_e2e.rs   # Unit & E2E integration tests
-└── results/
-    └── 001_hete_migration_and_pbea_bootstrap/  # SHA-256 manifest, test JSON & migration report
+│   ├── architecture/
+│   │   ├── hete/                      # Shared legacy HETE & OpenBSD Zero-Trust architecture docs
+│   │   └── open_banking/
+│   │       └── OPEN_BANKING_ARCHITECTURE.md  # Open Banking PBEA architecture specification
+│   └── work_reports/open_banking/2026/       # Historical 2026 reports (300–304, 311, 314, 318)
+└── projects/open_banking/
+    ├── README.md                      # This guide
+    ├── legacy/                        # Read-only verbatim snapshots from hete (provenance)
+    │   ├── hete_open_banking_api/     # Original actor_contract, crypto_utils, openapi_facade, v2 protocols
+    │   ├── compartmentalization/      # Original worker bins, attack tests, v2 protocol base
+    │   └── open_banking_monolith/     # Baseline B2 monolithic contract
+    ├── resources/
+    │   ├── schemas/                   # JSON Schema (open-banking-transition-request.json)
+    │   ├── protocol/                  # PBEA v1 policy inheritance tree (base + 3 workers)
+    │   └── fixtures/                  # Deterministic synthetic KFTC test vectors
+    ├── pbea_open_banking/             # Active PBEA-refactored Open Banking Rust crate & test app
+    │   ├── Cargo.toml
+    │   ├── src/
+    │   │   ├── identity.rs            # 3-Key DID derivation (gov_hash + wallet_uuid -> service_key)
+    │   │   ├── kftc.rs                # KFTC AACO operations, context & response types
+    │   │   ├── ledger.rs              # Double-entry ledger + CQRS OLAP mirror
+    │   │   ├── policy.rs              # PBEA v1 inheritance resolver & Linux/OpenBSD sandbox plans
+    │   │   ├── engine.rs              # RiskAwareAacoHooks 5-stage kernel & quarantine escalation
+    │   │   └── main.rs                # 7-scenario CLI verification application
+    │   └── tests/
+    │       └── pbea_open_banking_e2e.rs   # Unit & E2E integration tests
+    └── results/
+        └── 001_hete_migration_and_pbea_bootstrap/  # SHA-256 manifest, test JSON & migration report
 ```
 
 ---
