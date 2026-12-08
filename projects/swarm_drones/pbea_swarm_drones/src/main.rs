@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use std::time::Instant;
 
 use anyhow::Context;
 use poa_core::{QuarantineReason, RejectReason, TransitionOutcome};
@@ -12,11 +13,12 @@ use poa_protocol::{PolicyRepository, load_and_validate, load_schema};
 use serde::{Deserialize, Serialize};
 
 use pbea_swarm_drones::{
-    DroneCredential, DroneStatus, DroneType, EffectStatus, LoadedWorkerPolicy, Mavlink2Header,
-    RequestContext, SwarmDronesPbeaEngine, SwarmOperation, SwarmPayload, SwarmRequest,
-    canonical_weapon_command, compute_drone_gov_hash, derive_drone_service_key_hkdf,
-    generate_mavlink2_signature, load_swarm_drones_policies, scale_coordinate,
-    sign_weapon_command_hmac,
+    BindingMode, BlameClass, ChainVerifyError, DroneCredential, DroneStatus, DroneType,
+    EffectStatus, EvidenceSigner, ExternalHmacSigner, FastBindingStatus, LoadedWorkerPolicy,
+    Mavlink2Header, RequestContext, RequestPathProfile, SwarmDronesPbeaEngine, SwarmOperation,
+    SwarmPayload, SwarmPlaneSet, SwarmRequest, canonical_weapon_command, compute_drone_gov_hash,
+    derive_drone_service_key_hkdf, generate_mavlink2_signature, load_swarm_drones_policies,
+    query_o2_forensics, scale_coordinate, sign_weapon_command_hmac,
 };
 
 #[derive(Debug, Serialize)]
@@ -38,10 +40,21 @@ struct PolicySummary {
 }
 
 #[derive(Debug, Serialize)]
+struct Phase2PerfMetrics {
+    corpus_iters: usize,
+    legacy_mean_us: f64,
+    optimized_mean_us: f64,
+    speedup_ratio: f64,
+    binding_check_ns: f64,
+    equivalence_passed: bool,
+}
+
+#[derive(Debug, Serialize)]
 struct RunSummary {
     all_passed: bool,
     policies: Vec<PolicySummary>,
     scenarios: Vec<ScenarioReport>,
+    phase2_perf: Phase2PerfMetrics,
 }
 
 #[derive(Debug, Deserialize)]
@@ -1070,6 +1083,639 @@ fn run_scenario_8_cqrs_and_compartmentalization(
     }
 }
 
+fn copy_three_plane_temp_tree(repo_root: &Path) -> PathBuf {
+    let src_root = repo_root.join("projects/swarm_drones/resources/protocol");
+    let tmp = std::env::temp_dir().join(format!("pbea_swarm_p2_{}", uuid::Uuid::new_v4()));
+    for sub in ["transition", "runtime", "evidence"] {
+        std::fs::create_dir_all(tmp.join(sub)).expect("create temp sub");
+    }
+    for entry in std::fs::read_dir(src_root.join("transition")).expect("read transition dir") {
+        let path = entry.expect("entry").path();
+        if path.is_file() {
+            let name = path.file_name().expect("file name");
+            std::fs::copy(&path, tmp.join("transition").join(name)).expect("copy transition");
+            std::fs::copy(&path, tmp.join("runtime").join(name)).expect("copy runtime");
+        }
+    }
+    std::fs::copy(
+        src_root.join("evidence/active_identity.json"),
+        tmp.join("evidence/active_identity.json"),
+    )
+    .expect("copy evidence");
+    tmp
+}
+
+fn run_p2_1_drift_containment(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = copy_three_plane_temp_tree(repo_root);
+    let proto_schema = repo_root.join("protocol/schema/poa-protocol-v1.schema.json");
+    let req_schema = repo_root
+        .join("projects/swarm_drones/resources/schemas/swarm-drones-transition-request.json");
+
+    let exec_planes = SwarmPlaneSet::load_three_planes(
+        &proto_schema,
+        &tmp,
+        "hete.swarm_drones.tactical_executor",
+        BindingMode::Bound,
+    )
+    .unwrap();
+    let con_planes = SwarmPlaneSet::load_three_planes(
+        &proto_schema,
+        &tmp,
+        "hete.swarm_drones.consensus_verifier",
+        BindingMode::Bound,
+    )
+    .unwrap();
+
+    let mut exec = SwarmDronesPbeaEngine::from_plane_set(
+        exec_planes,
+        &req_schema,
+        fx.base_clock_sec,
+        &fx.chain_id,
+        &fx.contract_address,
+        Box::new(ExternalHmacSigner::new(b"P2_1_KEY".to_vec(), "p2-1-exec")),
+    )
+    .unwrap();
+    exec.state
+        .set_gateway_secret(&fx.gateway_id, &fx.gateway_hmac_secret);
+
+    let mut con = SwarmDronesPbeaEngine::from_plane_set(
+        con_planes,
+        &req_schema,
+        fx.base_clock_sec,
+        &fx.chain_id,
+        &fx.contract_address,
+        Box::new(ExternalHmacSigner::new(b"P2_1_KEY".to_vec(), "p2-1-con")),
+    )
+    .unwrap();
+
+    let (sk, reg_res) =
+        register_drone_via_kernel(&mut exec, fx, "ROK-DRIFT-01", "hw-drift-01", 20, 1);
+
+    // Mutate transition + evidence to v2 (narrowing unveil_paths) while runtime stays at v1.
+    let exec_path = tmp.join("transition/hete.swarm_drones.tactical_executor.json");
+    let mut exec_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&exec_path).unwrap()).unwrap();
+    exec_json["process_constraints"]["unveil_paths"] =
+        serde_json::json!([{ "path": "/var/hete/drone_ledger", "permissions": "rwc" }]);
+    std::fs::write(&exec_path, serde_json::to_vec_pretty(&exec_json).unwrap()).unwrap();
+    exec.reload_transition(
+        &tmp.join("transition"),
+        "hete.swarm_drones.tactical_executor",
+    )
+    .unwrap();
+    let exec_v2 = exec.policy_digest.clone();
+
+    let con_path = tmp.join("transition/hete.swarm_drones.consensus_verifier.json");
+    let mut con_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&con_path).unwrap()).unwrap();
+    con_json["operations"][4]["allowed_actors"] = serde_json::json!(["swarm-mesh-leader"]);
+    std::fs::write(&con_path, serde_json::to_vec_pretty(&con_json).unwrap()).unwrap();
+    con.reload_transition(
+        &tmp.join("transition"),
+        "hete.swarm_drones.consensus_verifier",
+    )
+    .unwrap();
+    let con_v2 = con.policy_digest.clone();
+
+    let ev_path = tmp.join("evidence/active_identity.json");
+    let mut ev_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&ev_path).unwrap()).unwrap();
+    ev_json["protocols"]["hete.swarm_drones.tactical_executor"]["policy_id"] =
+        serde_json::json!(exec_v2);
+    ev_json["protocols"]["hete.swarm_drones.consensus_verifier"]["policy_id"] =
+        serde_json::json!(con_v2);
+    std::fs::write(&ev_path, serde_json::to_vec_pretty(&ev_json).unwrap()).unwrap();
+    exec.reload_evidence(&tmp.join("evidence"), "hete.swarm_drones.tactical_executor")
+        .unwrap();
+    con.reload_evidence(
+        &tmp.join("evidence"),
+        "hete.swarm_drones.consensus_verifier",
+    )
+    .unwrap();
+
+    let expires_at = fx.base_clock_sec + 60;
+    let make_weapon = |nonce: u64, digest: &str| {
+        let cmd = canonical_weapon_command(
+            &fx.chain_id,
+            &fx.contract_address,
+            &fx.gateway_id,
+            &sk,
+            2,
+            nonce,
+            expires_at,
+        );
+        let sig = sign_weapon_command_hmac(&fx.gateway_hmac_secret, &cmd);
+        SwarmRequest {
+            actor: fx.gateway_id.clone(),
+            asset: sk.clone(),
+            operation: SwarmOperation::WithdrawWeapon,
+            context: make_ctx(digest, "strike_control", fx.base_clock_sec, nonce as u32),
+            payload: SwarmPayload {
+                service_key: Some(sk.clone()),
+                amount: Some(2),
+                nonce: Some(nonce),
+                epoch: Some(fx.epoch),
+                command_expires_at: Some(expires_at),
+                weapon_signature_hex: Some(sig),
+                effect_id: Some(format!("eff_drift_{nonce}")),
+                finality_signature_hex: Some(fx.weapon_effect_guard.finality_signature_hex.clone()),
+                actuator_receipt: Some(format!("ack_{nonce}")),
+                ..Default::default()
+            },
+        }
+    };
+
+    // Unbound (B3) permits execution despite runtime skew (demonstrating SF).
+    exec.set_binding_mode(BindingMode::Unbound);
+    let unbound_sf = send_req(&mut exec, &make_weapon(1, &exec_v2));
+
+    // Bound (P) rejects both withdraw_weapon and verify_consensus with PolicyIdentityMismatch("runtime").
+    exec.set_binding_mode(BindingMode::Bound);
+    let bound_weapon = send_req(&mut exec, &make_weapon(2, &exec_v2));
+    let bound_con = send_req(
+        &mut con,
+        &SwarmRequest {
+            actor: "swarm-mesh-leader".into(),
+            asset: "mesh-round-99".into(),
+            operation: SwarmOperation::VerifyConsensus,
+            context: make_ctx(&con_v2, "consensus_verify", fx.base_clock_sec, 1),
+            payload: SwarmPayload {
+                leader_did: Some(fx.consensus_scenarios.valid_leader_did.clone()),
+                consensus_signature: Some(fx.consensus_scenarios.consensus_signature.clone()),
+                cert_read_path: Some(fx.consensus_scenarios.allowed_cert_path.clone()),
+                ..Default::default()
+            },
+        },
+    );
+
+    let no_blocked_effect = !exec.state.effects.contains_key("eff_drift_2");
+    let ammo_preserved = exec.state.drones[&sk].remaining_ammo == 18;
+    let _ = std::fs::remove_dir_all(&tmp);
+
+    let passed = reg_res == TransitionOutcome::Commit
+        && unbound_sf == TransitionOutcome::Commit
+        && bound_weapon
+            == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()))
+        && bound_con
+            == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()))
+        && no_blocked_effect
+        && ammo_preserved;
+
+    ScenarioReport {
+        id: "P2_1_DRIFT_CONTAINMENT",
+        title: "Phase 2 P2-1: D1/D5/D6 Runtime Drift Containment & EffectRecord Gate",
+        passed,
+        detail: format!(
+            "unbound_sf={unbound_sf:?}, bound_weapon={bound_weapon:?}, bound_con={bound_con:?}, blocked_effect_absent={no_blocked_effect}"
+        ),
+    }
+}
+
+fn run_p2_2_pplan_continuity(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = copy_three_plane_temp_tree(repo_root);
+    let proto_schema = repo_root.join("protocol/schema/poa-protocol-v1.schema.json");
+    let req_schema = repo_root
+        .join("projects/swarm_drones/resources/schemas/swarm-drones-transition-request.json");
+
+    let planes = SwarmPlaneSet::load_three_planes(
+        &proto_schema,
+        &tmp,
+        "hete.swarm_drones.spatial_verifier",
+        BindingMode::Bound,
+    )
+    .unwrap();
+    let mut engine = SwarmDronesPbeaEngine::from_plane_set(
+        planes,
+        &req_schema,
+        fx.base_clock_sec,
+        &fx.chain_id,
+        &fx.contract_address,
+        Box::new(ExternalHmacSigner::new(
+            b"P2_2_KEY".to_vec(),
+            "p2-2-spatial",
+        )),
+    )
+    .unwrap();
+
+    // D3a: change only check_spatial allowed_actors (kernel plan unchanged).
+    let sp_path = tmp.join("transition/hete.swarm_drones.spatial_verifier.json");
+    let mut sp_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&sp_path).unwrap()).unwrap();
+    sp_json["operations"][2]["allowed_actors"] =
+        serde_json::json!(["drone-facade", "tactical-gateway"]);
+    std::fs::write(&sp_path, serde_json::to_vec_pretty(&sp_json).unwrap()).unwrap();
+    engine
+        .reload_transition(
+            &tmp.join("transition"),
+            "hete.swarm_drones.spatial_verifier",
+        )
+        .unwrap();
+    let v2 = engine.policy_digest.clone();
+
+    let ev_path = tmp.join("evidence/active_identity.json");
+    let mut ev_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&ev_path).unwrap()).unwrap();
+    ev_json["protocols"]["hete.swarm_drones.spatial_verifier"]["policy_id"] = serde_json::json!(v2);
+    std::fs::write(&ev_path, serde_json::to_vec_pretty(&ev_json).unwrap()).unwrap();
+    engine
+        .reload_evidence(&tmp.join("evidence"), "hete.swarm_drones.spatial_verifier")
+        .unwrap();
+
+    let make_spatial = |digest: &str, counter: u32| SwarmRequest {
+        actor: "drone-facade".into(),
+        asset: "ROK-SPATIAL-P2".into(),
+        operation: SwarmOperation::CheckSpatial,
+        context: make_ctx(digest, "recon_inquiry", fx.base_clock_sec, counter),
+        payload: SwarmPayload {
+            position_x: Some(fx.spatial_scenarios.normal_coords.x),
+            position_y: Some(fx.spatial_scenarios.normal_coords.y),
+            position_z: Some(fx.spatial_scenarios.normal_coords.z),
+            ..Default::default()
+        },
+    };
+
+    let bound_rejects = send_req(&mut engine, &make_spatial(&v2, 1));
+    engine.set_binding_mode(BindingMode::PlanBound);
+    let pplan_d3a_commits = send_req(&mut engine, &make_spatial(&v2, 2));
+
+    // D3b: change kernel plan (strip inet from spatial_verifier) -> PlanBound rejects!
+    sp_json["process_constraints"]["pledge_promises"] = serde_json::json!(["stdio"]);
+    std::fs::write(&sp_path, serde_json::to_vec_pretty(&sp_json).unwrap()).unwrap();
+    engine
+        .reload_transition(
+            &tmp.join("transition"),
+            "hete.swarm_drones.spatial_verifier",
+        )
+        .unwrap();
+    let v3 = engine.policy_digest.clone();
+    ev_json["protocols"]["hete.swarm_drones.spatial_verifier"]["policy_id"] = serde_json::json!(v3);
+    std::fs::write(&ev_path, serde_json::to_vec_pretty(&ev_json).unwrap()).unwrap();
+    engine
+        .reload_evidence(&tmp.join("evidence"), "hete.swarm_drones.spatial_verifier")
+        .unwrap();
+
+    let pplan_d3b_rejects = send_req(&mut engine, &make_spatial(&v3, 3));
+    let _ = std::fs::remove_dir_all(&tmp);
+
+    let passed = bound_rejects
+        == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()))
+        && pplan_d3a_commits == TransitionOutcome::Commit
+        && pplan_d3b_rejects
+            == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()));
+
+    ScenarioReport {
+        id: "P2_2_PPLAN_CONTINUITY",
+        title: "Phase 2 P2-2: D3a P-plan Continuity & D3b Kernel Plan Skew Rejection",
+        passed,
+        detail: format!(
+            "bound_d3a={bound_rejects:?}, pplan_d3a={pplan_d3a_commits:?}, pplan_d3b={pplan_d3b_rejects:?}"
+        ),
+    }
+}
+
+fn run_p2_3_pheal_nb(
+    repo_root: &Path,
+    policies: &BTreeMap<String, LoadedWorkerPolicy>,
+    fx: &FixtureRoot,
+) -> ScenarioReport {
+    let exec_policy = &policies["hete.swarm_drones.tactical_executor"];
+    let stale_v2_digest = format!("sha256:{}", "b".repeat(64));
+
+    let build_mission = |sk: &str, digest: &str, nonce: u64, sig_override: Option<String>| {
+        let ts = fx.base_clock_sec as u32;
+        let msg = format!("M_{nonce}");
+        let sig = sig_override.unwrap_or_else(|| {
+            generate_mavlink2_signature(&fx.mavlink_secret, ts, "LINK-NB", &msg)
+        });
+        SwarmRequest {
+            actor: "drone-agent".into(),
+            asset: sk.to_owned(),
+            operation: SwarmOperation::VerifyMission,
+            context: make_ctx(digest, "mission_control", fx.base_clock_sec, nonce as u32),
+            payload: SwarmPayload {
+                service_key: Some(sk.to_owned()),
+                nonce: Some(nonce),
+                session_token: Some(10),
+                battery: Some(92),
+                mavlink_header: Some(Mavlink2Header {
+                    system_id: 1,
+                    message_id: 42,
+                    link_id: "LINK-NB".into(),
+                    timestamp: ts,
+                    signature: sig,
+                }),
+                msg_payload: Some(msg),
+                secret_key: Some(fx.mavlink_secret.clone()),
+                ..Default::default()
+            },
+        }
+    };
+
+    // Baseline (no_blame = false): 3rd digest mismatch permanently quarantines friendly drone!
+    let mut blame_engine = make_engine(exec_policy, repo_root, fx);
+    blame_engine.set_no_blame(false);
+    let (sk_blamed, _) =
+        register_drone_via_kernel(&mut blame_engine, fx, "ROK-FRIENDLY-01", "hw-f1", 20, 1);
+    let mut baseline_outcomes = Vec::new();
+    for i in 1..=3u64 {
+        baseline_outcomes.push(send_req(
+            &mut blame_engine,
+            &build_mission(&sk_blamed, &stale_v2_digest, i, None),
+        ));
+    }
+    let baseline_quarantined =
+        blame_engine.state.drones[&sk_blamed].status == DroneStatus::Quarantined;
+
+    // P-heal-nb (no_blame = true): 5 consecutive mismatches -> 0 quarantines!
+    let mut nb_engine = make_engine(exec_policy, repo_root, fx);
+    nb_engine.set_no_blame(true);
+    let (sk_nb, _) =
+        register_drone_via_kernel(&mut nb_engine, fx, "ROK-FRIENDLY-02", "hw-f2", 20, 1);
+    let v1_digest = nb_engine.policy_digest.clone();
+    let mut nb_all_reject_with_sync_blame = true;
+    for i in 1..=5u64 {
+        let raw = serde_json::to_vec(&build_mission(&sk_nb, &stale_v2_digest, i, None)).unwrap();
+        let res = nb_engine.process_json_bytes(&raw);
+        if res.outcome != TransitionOutcome::Reject(RejectReason::PolicyDigestMismatch)
+            || res.forensic.blame != BlameClass::DeploymentOrSync
+            || res.forensic.bound_identities.transition_digest != v1_digest
+        {
+            nb_all_reject_with_sync_blame = false;
+        }
+    }
+    let friendly_still_active = nb_engine.state.drones[&sk_nb].status == DroneStatus::Active;
+    let recovered_commit = send_req(&mut nb_engine, &build_mission(&sk_nb, &v1_digest, 6, None));
+
+    // Real attack (3 spoofed MAVLink2 signatures) still quarantines!
+    let mut spoof_res = TransitionOutcome::Commit;
+    for i in 7..=9u64 {
+        spoof_res = send_req(
+            &mut nb_engine,
+            &build_mission(&sk_nb, &v1_digest, i, Some("000000000000".into())),
+        );
+    }
+    let attacker_quarantined = nb_engine.state.drones[&sk_nb].status == DroneStatus::Quarantined;
+
+    let passed = baseline_quarantined
+        && matches!(
+            baseline_outcomes[2],
+            TransitionOutcome::Quarantine(QuarantineReason::RepeatedPolicyViolation)
+        )
+        && nb_all_reject_with_sync_blame
+        && friendly_still_active
+        && recovered_commit == TransitionOutcome::Commit
+        && spoof_res == TransitionOutcome::Quarantine(QuarantineReason::RepeatedPolicyViolation)
+        && attacker_quarantined;
+
+    ScenarioReport {
+        id: "P2_3_PHEAL_NB_NO_BLAME",
+        title: "Phase 2 P2-3: P-heal-nb Zero Friendly Quarantines vs Spoof Quarantine",
+        passed,
+        detail: format!(
+            "baseline_quarantined={baseline_quarantined}, friendly_still_active={friendly_still_active}, recovered={recovered_commit:?}, real_attack_quarantined={attacker_quarantined}"
+        ),
+    }
+}
+
+fn run_p2_4_optimized_perf(
+    repo_root: &Path,
+    policies: &BTreeMap<String, LoadedWorkerPolicy>,
+    fx: &FixtureRoot,
+) -> (ScenarioReport, Phase2PerfMetrics) {
+    let spatial_policy = &policies["hete.swarm_drones.spatial_verifier"];
+    let engine = make_engine(spatial_policy, repo_root, fx);
+    let digest = engine.policy_digest.clone();
+
+    let valid_req = SwarmRequest {
+        actor: "drone-facade".into(),
+        asset: "ROK-PERF-01".into(),
+        operation: SwarmOperation::CheckSpatial,
+        context: make_ctx(&digest, "recon_inquiry", fx.base_clock_sec, 1),
+        payload: SwarmPayload {
+            position_x: Some(100),
+            position_y: Some(100),
+            position_z: Some(50),
+            ..Default::default()
+        },
+    };
+    let valid_bytes = serde_json::to_vec(&valid_req).unwrap();
+    let missing_field_bytes = br#"{"actor":"drone-facade","asset":"ROK-PERF-01","operation":"check_spatial","context":{"request_id":"r1","expiry":2000000000,"policy_digest":"sha256:94cad976e05fea46a0c71e099639ed86bb55ef760912c3819ae0dafeb31ad661","api_scope":"recon_inquiry","request_timestamp":1719662000,"rate_limit_counter":1},"payload":{"bad_key":1}}"#.to_vec();
+    let dup_key_bytes = br#"{"actor":"drone-facade","actor":"evil","asset":"ROK-PERF-01","operation":"check_spatial","context":{"request_id":"r1","expiry":2000000000,"policy_digest":"sha256:94cad976e05fea46a0c71e099639ed86bb55ef760912c3819ae0dafeb31ad661","api_scope":"recon_inquiry","request_timestamp":1719662000,"rate_limit_counter":1},"payload":{}}"#.to_vec();
+    let deep_bytes = br#"[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]"#.to_vec();
+
+    let corpus: Vec<&[u8]> = vec![
+        &valid_bytes,
+        &missing_field_bytes,
+        &dup_key_bytes,
+        &deep_bytes,
+    ];
+
+    let mut equivalence_passed = true;
+    for raw in &corpus {
+        let opt_res = engine
+            .compiled_schema()
+            .parse_and_validate_with_profile(raw, RequestPathProfile::Optimized);
+        let leg_res = engine
+            .compiled_schema()
+            .parse_and_validate_with_profile(raw, RequestPathProfile::Legacy);
+        if opt_res != leg_res {
+            equivalence_passed = false;
+        }
+    }
+
+    // Measure Legacy vs Optimized over corpus_iters iterations.
+    let corpus_iters: usize = 10_000;
+    let t_leg = Instant::now();
+    for i in 0..corpus_iters {
+        let raw = corpus[i % corpus.len()];
+        let _ = std::hint::black_box(
+            engine
+                .compiled_schema()
+                .parse_and_validate_with_profile(raw, RequestPathProfile::Legacy),
+        );
+    }
+    let leg_ns = t_leg.elapsed().as_nanos() as f64;
+
+    let t_opt = Instant::now();
+    for i in 0..corpus_iters {
+        let raw = corpus[i % corpus.len()];
+        let _ = std::hint::black_box(
+            engine
+                .compiled_schema()
+                .parse_and_validate_with_profile(raw, RequestPathProfile::Optimized),
+        );
+    }
+    let opt_ns = t_opt.elapsed().as_nanos() as f64;
+
+    // Measure pure 4-way binding check over 1,000,000 iterations.
+    let bind_iters: usize = 1_000_000;
+    let t_bind = Instant::now();
+    for _ in 0..bind_iters {
+        let status = engine
+            .planes
+            .check_binding_fast(std::hint::black_box(&digest));
+        debug_assert_eq!(status, FastBindingStatus::Matched);
+        std::hint::black_box(status);
+    }
+    let bind_ns = t_bind.elapsed().as_nanos() as f64;
+
+    let legacy_mean_us = (leg_ns / corpus_iters as f64) / 1_000.0;
+    let optimized_mean_us = (opt_ns / corpus_iters as f64) / 1_000.0;
+    let speedup_ratio = leg_ns / opt_ns.max(1.0);
+    let binding_check_ns = bind_ns / bind_iters as f64;
+
+    let passed = equivalence_passed && speedup_ratio >= 10.0;
+    let metrics = Phase2PerfMetrics {
+        corpus_iters,
+        legacy_mean_us,
+        optimized_mean_us,
+        speedup_ratio,
+        binding_check_ns,
+        equivalence_passed,
+    };
+    let report = ScenarioReport {
+        id: "P2_4_OPTIMIZED_EQUIV_AND_PERF",
+        title: "Phase 2 P2-4: Compile-Once Optimized Schema Equivalence & 4-Way Binding Speed",
+        passed,
+        detail: format!(
+            "equiv={equivalence_passed}, legacy={legacy_mean_us:.2}us, optimized={optimized_mean_us:.2}us, speedup={speedup_ratio:.1}x, binding={binding_check_ns:.1}ns"
+        ),
+    };
+    (report, metrics)
+}
+
+fn run_p2_5_hmac_and_o2_forensics(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = copy_three_plane_temp_tree(repo_root);
+    let proto_schema = repo_root.join("protocol/schema/poa-protocol-v1.schema.json");
+    let req_schema = repo_root
+        .join("projects/swarm_drones/resources/schemas/swarm-drones-transition-request.json");
+
+    let planes = SwarmPlaneSet::load_three_planes(
+        &proto_schema,
+        &tmp,
+        "hete.swarm_drones.tactical_executor",
+        BindingMode::Bound,
+    )
+    .unwrap();
+    let signer = ExternalHmacSigner::new(b"EXTERNAL_MILITARY_BLACKBOX_KEY".to_vec(), "p2-5");
+    let mut engine = SwarmDronesPbeaEngine::from_plane_set(
+        planes,
+        &req_schema,
+        fx.base_clock_sec,
+        &fx.chain_id,
+        &fx.contract_address,
+        Box::new(signer.clone()),
+    )
+    .unwrap();
+
+    let v1_digest = engine.policy_digest.clone();
+    let (sk, _) = register_drone_via_kernel(&mut engine, fx, "ROK-BLACKBOX-01", "hw-bb-01", 30, 1);
+
+    // Trigger P-heal-nb digest mismatch (recorded with BlameClass::DeploymentOrSync).
+    let stale_digest = format!("sha256:{}", "c".repeat(64));
+    let _ = send_req(
+        &mut engine,
+        &SwarmRequest {
+            actor: fx.gateway_id.clone(),
+            asset: sk.clone(),
+            operation: SwarmOperation::DepositEnergy,
+            context: make_ctx(&stale_digest, "energy_control", fx.base_clock_sec, 1),
+            payload: SwarmPayload {
+                service_key: Some(sk),
+                amount: Some(5),
+                ..Default::default()
+            },
+        },
+    );
+
+    // Trigger runtime plane drift and record PlaneMismatch(["runtime"]).
+    let exec_path = tmp.join("transition/hete.swarm_drones.tactical_executor.json");
+    let mut exec_json: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&exec_path).unwrap()).unwrap();
+    exec_json["process_constraints"]["unveil_paths"] =
+        serde_json::json!([{ "path": "/var/hete/drone_ledger", "permissions": "rwc" }]);
+    std::fs::write(&exec_path, serde_json::to_vec_pretty(&exec_json).unwrap()).unwrap();
+    engine
+        .reload_transition(
+            &tmp.join("transition"),
+            "hete.swarm_drones.tactical_executor",
+        )
+        .unwrap();
+    let v2_digest = engine.policy_digest.clone();
+    let _ = send_req(
+        &mut engine,
+        &SwarmRequest {
+            actor: "mission-auditor".into(),
+            asset: "mission-bb".into(),
+            operation: SwarmOperation::MissionWrapUp,
+            context: make_ctx(&v2_digest, "settlement", fx.base_clock_sec, 2),
+            payload: SwarmPayload {
+                mission_id: Some("mission-bb".into()),
+                ..Default::default()
+            },
+        },
+    );
+
+    let chain_valid = engine.verify_forensic_chain().is_ok();
+
+    // T5: mid-record edit + full hash/MAC recomputation with attacker key.
+    let attacker = ExternalHmacSigner::new(b"ATTACKER_WRONG_KEY".to_vec(), "p2-5");
+    let mut t5 = engine.forensic_log.clone();
+    t5[1].outcome = "commit".into();
+    t5[1].blame = BlameClass::None;
+    for i in 1..t5.len() {
+        if i > 1 {
+            t5[i].prev_mac = t5[i - 1].mac.clone();
+        }
+        t5[i].record_hash = ExternalHmacSigner::compute_record_hash(&t5[i]).unwrap();
+        t5[i].mac = attacker
+            .sign_record(&t5[i].prev_mac, t5[i].seq, &t5[i].record_hash)
+            .unwrap();
+    }
+    let t5_detected = matches!(
+        signer.verify_chain(&t5),
+        Err(ChainVerifyError::InvalidMac { seq: 2 })
+    );
+
+    // T6: forged record insertion at tail.
+    let mut t6 = engine.forensic_log.clone();
+    let mut forged = t6.last().unwrap().clone();
+    forged.seq = (t6.len() as u64) + 1;
+    forged.prev_mac = t6.last().unwrap().mac.clone();
+    forged.outcome = "commit".into();
+    forged.record_hash = ExternalHmacSigner::compute_record_hash(&forged).unwrap();
+    forged.mac = attacker
+        .sign_record(&forged.prev_mac, forged.seq, &forged.record_hash)
+        .unwrap();
+    t6.push(forged);
+    let t6_detected = matches!(
+        signer.verify_chain(&t6),
+        Err(ChainVerifyError::InvalidMac { seq: 4 })
+    );
+
+    let o2 = query_o2_forensics(&engine.forensic_log, &v1_digest);
+    let _ = std::fs::remove_dir_all(&tmp);
+
+    let passed = chain_valid
+        && t5_detected
+        && t6_detected
+        && o2.commits == 1
+        && o2.deployment_or_sync_rejects == 2
+        && o2.false_policy_attributions == 0
+        && o2.disagreeing_plane_counts.get("runtime") == Some(&1)
+        && o2.disagreeing_plane_counts.get("request") == Some(&1);
+
+    ScenarioReport {
+        id: "P2_5_KEYED_HMAC_AND_O2_FORENSICS",
+        title: "Phase 2 P2-5: Keyed HMAC Chain (T5/T6 Detection) & O2 Forensics",
+        passed,
+        detail: format!(
+            "chain_valid={chain_valid}, t5_detected={t5_detected}, t6_detected={t6_detected}, o2_false_attr={}, planes={:?}",
+            o2.false_policy_attributions, o2.disagreeing_plane_counts
+        ),
+    }
+}
+
 fn main() -> anyhow::Result<()> {
     let (repo_root, report_out) = parse_args()?;
     let fixture_path =
@@ -1096,6 +1742,22 @@ fn main() -> anyhow::Result<()> {
         })
         .collect();
 
+    let p2_1 = run_p2_1_drift_containment(&repo_root, &fx);
+    let p2_2 = run_p2_2_pplan_continuity(&repo_root, &fx);
+    let p2_3 = run_p2_3_pheal_nb(&repo_root, &policies, &fx);
+    let (p2_4, phase2_perf) = run_p2_4_optimized_perf(&repo_root, &policies, &fx);
+    let p2_5 = run_p2_5_hmac_and_o2_forensics(&repo_root, &fx);
+    let s9_passed = p2_1.passed && p2_2.passed && p2_3.passed && p2_4.passed && p2_5.passed;
+    let s9 = ScenarioReport {
+        id: "S9_BOUND_COMPOSITION_AND_NO_BLAME",
+        title: "Phase 2 Summary: 4-Way Bound Kernel, P-plan, P-heal-nb, Optimized & Keyed HMAC",
+        passed: s9_passed,
+        detail: format!(
+            "P2_1={}, P2_2={}, P2_3={}, P2_4={}, P2_5={}",
+            p2_1.passed, p2_2.passed, p2_3.passed, p2_4.passed, p2_5.passed
+        ),
+    };
+
     let scenarios = vec![
         run_scenario_1(&repo_root, &policies),
         run_scenario_2_hkdf_swarm(&repo_root, &policies, &fx),
@@ -1105,6 +1767,12 @@ fn main() -> anyhow::Result<()> {
         run_scenario_6_weapon_guard(&repo_root, &policies, &fx),
         run_scenario_7_ai_risk_quarantine(&repo_root, &policies, &fx),
         run_scenario_8_cqrs_and_compartmentalization(&repo_root, &policies, &fx),
+        p2_1,
+        p2_2,
+        p2_3,
+        p2_4,
+        p2_5,
+        s9,
     ];
 
     let all_passed = scenarios.iter().all(|s| s.passed);
@@ -1112,6 +1780,7 @@ fn main() -> anyhow::Result<()> {
         all_passed,
         policies: policy_summaries,
         scenarios,
+        phase2_perf,
     };
 
     println!("=== PBEA Swarm Drones Verification Summary ===");

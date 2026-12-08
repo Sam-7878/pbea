@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "protocols": {
+    "hete.swarm_drones.base": {
+      "policy_id": "sha256:bc1cf1a3b25de5c5c6a964f77114b416de94c93755868269cf7822c117cb6f63",
+      "policy_epoch": "1.0.0"
+    },
+    "hete.swarm_drones.spatial_verifier": {
+      "policy_id": "sha256:94cad976e05fea46a0c71e099639ed86bb55ef760912c3819ae0dafeb31ad661",
+      "policy_epoch": "1.0.0"
+    },
+    "hete.swarm_drones.kinematics_verifier": {
+      "policy_id": "sha256:5b8341c12af87cd4c00b43ed375fcfdfe22accf3356b00cf33ca2cf382a6f253",
+      "policy_epoch": "1.0.0"
+    },
+    "hete.swarm_drones.consensus_verifier": {
+      "policy_id": "sha256:a9af6129e93afc4843ac739a08cc7dc211c34033593f1406908162fee15b7eb3",
+      "policy_epoch": "1.0.0"
+    },
+    "hete.swarm_drones.tactical_executor": {
+      "policy_id": "sha256:f021752ceabd497ad0e3bd90e36b42010e4184331d0061ba12f04cff8e17fd1d",
+      "policy_epoch": "1.0.0"
+    }
+  }
+}

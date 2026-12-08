@@ -9,4 +9,7 @@ Reusable project-level protocol specifications, JSON schemas, and deterministic 
   - `hete.swarm_drones.kinematics_verifier.json`: Flight kinematics worker (`verify_kinematics`), `pledge: ["stdio"]` (no `inet`), Null Lock (`unveil: []`), zero network endpoints.
   - `hete.swarm_drones.consensus_verifier.json`: Mesh leader consensus worker (`verify_consensus`), `pledge: ["stdio", "inet", "rpath"]`, `unveil: ["/etc/hete/certs" (r)]`, inbound `127.0.0.1:50053`.
   - `hete.swarm_drones.tactical_executor.json`: Tactical state/ledger executor (`register_drone`, `verify_mission`, `withdraw_weapon`, `deposit_energy`, `mission_wrap_up`), `pledge: ["stdio", "rpath", "wpath", "cpath"]`, `unveil: ["/var/hete/drone_ledger" (rwc), "/var/hete/drone_audit" (rwc)]`, zero network endpoints.
-- `fixtures/sample_scenarios.json`: Deterministic synthetic test vectors for all 8 Swarm Drones scenarios (no real military or customer data).
+  - `transition/`: Independent Transition Plane (`P_I`) policy files supporting operator Hot Reload (Phase 2).
+  - `runtime/`: Independent Runtime Plane (`P_R`) policy files fixed for worker lifetime (Phase 2).
+  - `evidence/active_identity.json`: Independent Evidence Plane (`h_e`) active policy identity bindings (Phase 2).
+- `fixtures/sample_scenarios.json`: Deterministic synthetic test vectors for all Swarm Drones scenarios (no real military or customer data).

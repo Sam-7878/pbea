@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schema.hete.io/poa/v1.json",
+  "protocol_id": "hete.swarm_drones.base",
+  "version": "1.0.0",
+  "mode": "production",
+  "operations": [
+    {
+      "name": "register_drone",
+      "allowed_actors": ["gcs-commander", "tactical-gateway"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "verify_mission",
+      "allowed_actors": ["tactical-gateway", "drone-agent", "gcs-commander"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "check_spatial",
+      "allowed_actors": ["drone-facade", "tactical-gateway", "gcs-commander"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "verify_kinematics",
+      "allowed_actors": ["drone-facade", "tactical-gateway", "drone-agent"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "verify_consensus",
+      "allowed_actors": ["swarm-mesh-leader", "gcs-commander", "tactical-gateway"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "withdraw_weapon",
+      "allowed_actors": ["gcs-commander", "tactical-gateway"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "deposit_energy",
+      "allowed_actors": ["gcs-commander", "tactical-gateway"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    },
+    {
+      "name": "mission_wrap_up",
+      "allowed_actors": ["mission-auditor", "gcs-commander"],
+      "required_context": ["request_id", "expiry", "policy_digest", "api_scope"]
+    }
+  ],
+  "process_constraints": {
+    "os_backend": "linux",
+    "pledge_promises": ["stdio", "inet", "rpath", "wpath", "cpath"],
+    "unveil_paths": [
+      { "path": "/etc/hete/certs", "permissions": "r" },
+      { "path": "/var/hete/drone_ledger", "permissions": "rwc" },
+      { "path": "/var/hete/drone_audit", "permissions": "rwc" }
+    ],
+    "lock_after_initialization": true
+  },
+  "data_constraints": {
+    "input_schema": "projects/swarm_drones/resources/schemas/swarm-drones-transition-request.json",
+    "maximum_message_bytes": 65536,
+    "canonical_encoding": "JCS",
+    "maximum_nesting_depth": 24
+  },
+  "failure_policy": {
+    "invalid_request": "reject",
+    "policy_violation": "reject",
+    "repeated_violation": "quarantine",
+    "internal_error": "abort",
+    "quarantine_threshold": 3
+  },
+  "network_policy": {
+    "inbound": [
+      { "protocol": "tcp", "address": "127.0.0.1", "port": 8089 },
+      { "protocol": "tcp", "address": "127.0.0.1", "port": 50051 },
+      { "protocol": "tcp", "address": "127.0.0.1", "port": 50053 }
+    ],
+    "outbound": [
+      { "protocol": "tcp", "address": "127.0.0.1", "port": 50051 }
+    ],
+    "dns_enabled": false
+  },
+  "risk_evidence": {
+    "enabled": true,
+    "minimum_occurrences": 2,
+    "minimum_severity_bps": 7000,
+    "minimum_confidence_bps": 8000,
+    "aggregation": "all_thresholds"
+  }
+}

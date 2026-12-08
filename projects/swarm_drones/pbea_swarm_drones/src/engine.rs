@@ -1,4 +1,7 @@
-//! PBEA AACO 5-stage execution engine for Swarm Drones tactical transitions.
+//! PBEA AACO 5-stage execution engine for Swarm Drones tactical transitions,
+//! integrating Phase 2 (Task 208) 4-way policy binding, `P-heal-nb` no-blame
+//! error attribution, `Optimized` compile-once schema validation, `EffectRecord`
+//! binding gate, and external keyed HMAC-SHA256 forensic chains.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
@@ -14,6 +17,9 @@ use poa_protocol::EffectivePolicy;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
+use crate::audit::{
+    BlameClass, ChainVerifyError, EvidenceSigner, ExternalHmacSigner, SwarmForensicRecord,
+};
 use crate::crypto::{
     canonical_weapon_command, verify_mavlink2_signature, verify_weapon_command_hmac,
 };
@@ -22,8 +28,10 @@ use crate::domain::{
     SwarmOperation, SwarmPayload, SwarmRequest, SwarmResponse,
 };
 use crate::ledger::{LedgerError, SwarmLedgerState};
+use crate::planes::{BindingMode, BindingVerdict, BoundIdentities, SwarmPlaneSet};
 use crate::policy::LoadedWorkerPolicy;
 use crate::replay::SlidingReplayWindow;
+use crate::schema::{CompiledSwarmSchema, RequestPathProfile, SchemaError};
 
 const ALLOWED_DRIFT_SEC: u64 = 30;
 const MAX_RATE_LIMIT_PER_WINDOW: u32 = 100;
@@ -33,22 +41,53 @@ pub struct SwarmDronesExecutionResult {
     pub outcome: TransitionOutcome,
     pub response: SwarmResponse,
     pub audit: AuditRecord,
+    pub forensic: SwarmForensicRecord,
 }
 
 pub struct SwarmDronesPbeaEngine {
+    pub planes: SwarmPlaneSet,
     pub policy: EffectivePolicy,
     pub policy_digest: String,
-    max_message_bytes: usize,
-    validator: jsonschema::Validator,
+    compiled_schema: CompiledSwarmSchema,
+    pub profile: RequestPathProfile,
+    pub no_blame: bool,
     quarantine_policy: Option<QuarantinePolicy>,
     pub state: SwarmLedgerState,
     pub violations: BTreeMap<String, u32>,
     pub quarantined_actors: BTreeSet<String>,
     pub audit_log: Vec<AuditRecord>,
+    pub forensic_log: Vec<SwarmForensicRecord>,
+    signer: Box<dyn EvidenceSigner>,
     pub clock_now: u64,
 }
 
+fn build_quarantine_policy(policy: &EffectivePolicy) -> anyhow::Result<Option<QuarantinePolicy>> {
+    policy
+        .risk_evidence
+        .as_ref()
+        .map(|r| {
+            QuarantinePolicy::new(
+                r.enabled,
+                r.minimum_occurrences,
+                BasisPoints::new(r.minimum_severity_bps)?,
+                BasisPoints::new(r.minimum_confidence_bps)?,
+                match r.aggregation {
+                    poa_protocol::RiskEvidenceAggregation::AllThresholds => {
+                        EvidenceAggregation::AllThresholds
+                    }
+                    poa_protocol::RiskEvidenceAggregation::AnyThreshold => {
+                        EvidenceAggregation::AnyThreshold
+                    }
+                },
+            )
+        })
+        .transpose()
+        .map_err(Into::into)
+}
+
 impl SwarmDronesPbeaEngine {
+    /// Phase 1 compatible constructor: initializes an aligned 3-plane set in `BindingMode::Bound`
+    /// with `RequestPathProfile::Optimized` and `no_blame = true` (`P-heal-nb`).
     pub fn from_loaded(
         loaded: &LoadedWorkerPolicy,
         repo_root: &Path,
@@ -56,109 +95,208 @@ impl SwarmDronesPbeaEngine {
         chain_id: impl Into<String>,
         contract_address: impl Into<String>,
     ) -> anyhow::Result<Self> {
-        let schema_path = repo_root.join(&loaded.policy.data_constraints.input_schema);
-        let schema_text = std::fs::read_to_string(&schema_path)
-            .with_context(|| format!("failed to read schema {}", schema_path.display()))?;
-        let schema_val: Value = serde_json::from_str(&schema_text)?;
-        let validator = jsonschema::validator_for(&schema_val)
-            .map_err(|e| anyhow::anyhow!("failed to compile request schema: {e}"))?;
+        let protocol_schema_path = repo_root.join("protocol/schema/poa-protocol-v1.schema.json");
+        let planes = SwarmPlaneSet::from_aligned(loaded, protocol_schema_path, BindingMode::Bound);
+        let request_schema_path = repo_root.join(&loaded.policy.data_constraints.input_schema);
+        let signer = ExternalHmacSigner::new(
+            b"PBEA_SWARM_EXTERNAL_SIGNER_KEY_2026".to_vec(),
+            &loaded.protocol_id,
+        );
+        Self::from_plane_set(
+            planes,
+            &request_schema_path,
+            clock_now,
+            chain_id,
+            contract_address,
+            Box::new(signer),
+        )
+    }
 
-        let quarantine_policy = loaded
-            .policy
-            .risk_evidence
-            .as_ref()
-            .map(|r| {
-                QuarantinePolicy::new(
-                    r.enabled,
-                    r.minimum_occurrences,
-                    BasisPoints::new(r.minimum_severity_bps)?,
-                    BasisPoints::new(r.minimum_confidence_bps)?,
-                    match r.aggregation {
-                        poa_protocol::RiskEvidenceAggregation::AllThresholds => {
-                            EvidenceAggregation::AllThresholds
-                        }
-                        poa_protocol::RiskEvidenceAggregation::AnyThreshold => {
-                            EvidenceAggregation::AnyThreshold
-                        }
-                    },
-                )
-            })
-            .transpose()?;
+    /// Phase 2 constructor accepting an independently loaded `SwarmPlaneSet` and external `EvidenceSigner`.
+    pub fn from_plane_set(
+        planes: SwarmPlaneSet,
+        request_schema_path: &Path,
+        clock_now: u64,
+        chain_id: impl Into<String>,
+        contract_address: impl Into<String>,
+        signer: Box<dyn EvidenceSigner>,
+    ) -> anyhow::Result<Self> {
+        let schema_text = std::fs::read_to_string(request_schema_path)
+            .with_context(|| format!("failed to read schema {}", request_schema_path.display()))?;
+        let schema_val: Value = serde_json::from_str(&schema_text)?;
+        let max_bytes = planes
+            .transition_policy
+            .data_constraints
+            .maximum_message_bytes as usize;
+        let max_depth = planes
+            .transition_policy
+            .data_constraints
+            .maximum_nesting_depth;
+        let compiled_schema =
+            CompiledSwarmSchema::compile_once_with_limits(&schema_val, max_bytes, max_depth)
+                .map_err(|e| anyhow::anyhow!(e))?;
+
+        let quarantine_policy = build_quarantine_policy(&planes.transition_policy)?;
+        let policy = planes.transition_policy.clone();
+        let policy_digest = planes.transition_digest.clone();
 
         Ok(Self {
-            policy: loaded.policy.clone(),
-            policy_digest: loaded.policy_digest.clone(),
-            max_message_bytes: loaded.policy.data_constraints.maximum_message_bytes as usize,
-            validator,
+            planes,
+            policy,
+            policy_digest,
+            compiled_schema,
+            profile: RequestPathProfile::Optimized,
+            no_blame: true,
             quarantine_policy,
             state: SwarmLedgerState::with_chain(chain_id, contract_address),
             violations: BTreeMap::new(),
             quarantined_actors: BTreeSet::new(),
             audit_log: Vec::new(),
+            forensic_log: Vec::new(),
+            signer,
             clock_now,
         })
     }
 
+    pub fn set_binding_mode(&mut self, mode: BindingMode) {
+        self.planes.mode = mode;
+    }
+
+    pub fn set_no_blame(&mut self, no_blame: bool) {
+        self.no_blame = no_blame;
+    }
+
+    pub fn set_request_path_profile(&mut self, profile: RequestPathProfile) {
+        self.profile = profile;
+    }
+
+    pub fn reload_transition(&mut self, dir: &Path, protocol_id: &str) -> Result<(), String> {
+        self.planes.reload_transition(dir, protocol_id)?;
+        self.policy = self.planes.transition_policy.clone();
+        self.policy_digest = self.planes.transition_digest.clone();
+        if let Ok(qp) = build_quarantine_policy(&self.policy) {
+            self.quarantine_policy = qp;
+        }
+        Ok(())
+    }
+
+    pub fn reload_evidence(&mut self, dir: &Path, protocol_id: &str) -> Result<(), String> {
+        self.planes.reload_evidence(dir, protocol_id)
+    }
+
+    pub fn reload_runtime(&mut self, dir: &Path, protocol_id: &str) -> Result<(), String> {
+        self.planes.reload_runtime(dir, protocol_id)
+    }
+
+    pub fn verify_forensic_chain(&self) -> Result<(), ChainVerifyError> {
+        self.signer.verify_chain(&self.forensic_log)
+    }
+
+    pub fn compiled_schema(&self) -> &CompiledSwarmSchema {
+        &self.compiled_schema
+    }
+
+    /// Executes Algorithm 1 + `P-heal-nb` + 5-stage AACO transition + keyed HMAC forensic logging.
     pub fn process_json_bytes(&mut self, raw: &[u8]) -> SwarmDronesExecutionResult {
         let payload_hash = format!("sha256:{}", hex::encode(Sha256::digest(raw)));
 
-        if raw.len() > self.max_message_bytes {
-            let reason = RejectReason::InvalidInput(format!(
-                "message size {} exceeds maximum {}",
-                raw.len(),
-                self.max_message_bytes
-            ));
-            return self.finalize(
-                "unknown",
-                "unknown",
-                None,
-                TransitionOutcome::Reject(reason),
-                None,
-                payload_hash,
-            );
-        }
-
-        let value: Value = match serde_json::from_slice(raw) {
-            Ok(v) => v,
-            Err(e) => {
-                let reason = RejectReason::InvalidInput(format!("malformed json: {e}"));
+        // Stage 0 (Pre-Kernel Gate): size, strict JSON (duplicate-key/depth), schema, deserialize.
+        let req: SwarmRequest = match self
+            .compiled_schema
+            .parse_and_validate_with_profile(raw, self.profile)
+        {
+            Ok(r) => r,
+            Err(err) => {
+                let (actor_hint, op_hint) = best_effort_hints(raw);
+                let reason = RejectReason::InvalidInput(err.to_string());
+                let outcome = match err {
+                    SchemaError::PayloadTooLarge { .. } => TransitionOutcome::Reject(reason),
+                    _ => self.record_policy_violation(&actor_hint, reason),
+                };
+                let identities = self.planes.snapshot_identities("");
                 return self.finalize(
-                    "unknown",
-                    "unknown",
+                    &actor_hint,
                     None,
-                    TransitionOutcome::Reject(reason),
+                    &op_hint,
+                    None,
+                    outcome,
+                    BlameClass::RequesterViolation,
+                    identities,
+                    Vec::new(),
                     None,
                     payload_hash,
                 );
             }
         };
 
-        let actor_hint = value
-            .get("actor")
-            .and_then(Value::as_str)
-            .unwrap_or("unknown")
-            .to_owned();
-        let op_hint = value
-            .get("operation")
-            .and_then(Value::as_str)
-            .unwrap_or("unknown")
+        let target_sk = req
+            .payload
+            .service_key
+            .as_deref()
+            .unwrap_or(req.asset.as_str())
             .to_owned();
 
-        if let Err(err) = self.validator.validate(&value) {
-            let reason = RejectReason::InvalidInput(format!("schema error: {err}"));
-            let outcome = self.record_policy_violation(&actor_hint, reason);
-            return self.finalize(&actor_hint, &op_hint, None, outcome, None, payload_hash);
-        }
-
-        let req: SwarmRequest = match serde_json::from_value(value) {
-            Ok(r) => r,
-            Err(e) => {
-                let reason = RejectReason::InvalidInput(format!("deserialization failed: {e}"));
-                let outcome = self.record_policy_violation(&actor_hint, reason);
-                return self.finalize(&actor_hint, &op_hint, None, outcome, None, payload_hash);
+        // Stage 1 (4-Way Policy Binding Gate): evaluate before any AACO mutation or EffectRecord.
+        let identities = match self.planes.evaluate_binding(&req.context.policy_digest) {
+            BindingVerdict::Matched(ids) => ids,
+            BindingVerdict::PlaneMismatch {
+                identities,
+                disagreeing_planes,
+            } => {
+                let names: Vec<String> = disagreeing_planes
+                    .iter()
+                    .map(|p| p.as_str().to_owned())
+                    .collect();
+                let outcome = TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch(
+                    names.join(","),
+                ));
+                return self.finalize(
+                    &req.actor,
+                    Some(target_sk),
+                    req.operation.as_str(),
+                    None,
+                    outcome,
+                    BlameClass::DeploymentOrSync,
+                    identities,
+                    names,
+                    None,
+                    payload_hash,
+                );
+            }
+            BindingVerdict::DigestMismatch {
+                identities,
+                worker_transition_digest: _,
+            } => {
+                let (outcome, blame) = if self.no_blame {
+                    // P-heal-nb: never blame/quarantine requester on request-digest skew.
+                    (
+                        TransitionOutcome::Reject(RejectReason::PolicyDigestMismatch),
+                        BlameClass::DeploymentOrSync,
+                    )
+                } else {
+                    let escalated = self
+                        .record_policy_violation(&req.actor, RejectReason::PolicyDigestMismatch);
+                    if matches!(escalated, TransitionOutcome::Quarantine(_)) {
+                        self.state.force_quarantine_drone(&target_sk);
+                    }
+                    (escalated, BlameClass::RequesterViolation)
+                };
+                return self.finalize(
+                    &req.actor,
+                    Some(target_sk),
+                    req.operation.as_str(),
+                    None,
+                    outcome,
+                    blame,
+                    identities,
+                    vec!["request".to_owned()],
+                    None,
+                    payload_hash,
+                );
             }
         };
 
+        // Stage 2 (5-Stage AACO Kernel): authorize -> validate -> mutate_candidate -> reconcile -> commit.
         let descriptor = TransitionDescriptor {
             actor: req.actor.clone(),
             asset: req.asset.clone(),
@@ -168,7 +306,7 @@ impl SwarmDronesPbeaEngine {
 
         let mut hooks = SwarmTransitionHooks {
             engine_policy: &self.policy,
-            expected_digest: &self.policy_digest,
+            binding_verified: true,
             quarantined_actors: &self.quarantined_actors,
             clock_now: self.clock_now,
             payload: &req.payload,
@@ -180,34 +318,37 @@ impl SwarmDronesPbeaEngine {
             execute_transition_with_risk(&mut hooks, &descriptor, self.quarantine_policy.as_ref());
         let maybe_resp = hooks.committed_response.take();
 
-        let target_sk = req
-            .payload
-            .service_key
-            .as_deref()
-            .unwrap_or(req.asset.as_str());
-
-        let final_outcome = match result.outcome {
-            TransitionOutcome::Commit => TransitionOutcome::Commit,
+        let (final_outcome, blame) = match result.outcome {
+            TransitionOutcome::Commit => (TransitionOutcome::Commit, BlameClass::None),
             TransitionOutcome::Quarantine(q) => {
                 self.quarantined_actors.insert(req.actor.clone());
-                self.state.force_quarantine_drone(target_sk);
-                TransitionOutcome::Quarantine(q)
+                self.state.force_quarantine_drone(&target_sk);
+                (
+                    TransitionOutcome::Quarantine(q),
+                    BlameClass::RequesterViolation,
+                )
             }
             TransitionOutcome::Reject(reason) => {
                 let escalated = self.record_policy_violation(&req.actor, reason);
                 if matches!(escalated, TransitionOutcome::Quarantine(_)) {
-                    self.state.force_quarantine_drone(target_sk);
+                    self.state.force_quarantine_drone(&target_sk);
                 }
-                escalated
+                (escalated, BlameClass::RequesterViolation)
             }
-            TransitionOutcome::Abort(a) => TransitionOutcome::Abort(a),
+            TransitionOutcome::Abort(a) => {
+                (TransitionOutcome::Abort(a), BlameClass::RequesterViolation)
+            }
         };
 
         self.finalize(
             &req.actor,
+            Some(target_sk),
             req.operation.as_str(),
             maybe_resp,
             final_outcome,
+            blame,
+            identities,
+            Vec::new(),
             result.risk_assessment,
             payload_hash,
         )
@@ -227,18 +368,26 @@ impl SwarmDronesPbeaEngine {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn finalize(
         &mut self,
         actor: &str,
+        drone_service_key: Option<String>,
         operation: &str,
         committed_resp: Option<SwarmResponse>,
         outcome: TransitionOutcome,
+        blame: BlameClass,
+        bound_identities: BoundIdentities,
+        disagreeing_planes: Vec<String>,
         risk_evidence: Option<poa_core::RiskAssessment>,
         payload_hash: String,
     ) -> SwarmDronesExecutionResult {
+        let transition_id = uuid::Uuid::new_v4().to_string();
         let response = committed_resp.unwrap_or_else(|| error_response(&outcome));
+        let effect_record_id = response.effect_id.clone();
+
         let audit = AuditRecord {
-            transition_id: uuid::Uuid::new_v4().to_string(),
+            transition_id: transition_id.clone(),
             protocol_id: self.policy.protocol_id.clone(),
             protocol_version: self.policy.version.clone(),
             policy_digest: self.policy_digest.clone(),
@@ -246,15 +395,65 @@ impl SwarmDronesPbeaEngine {
             operation: operation.to_owned(),
             outcome: outcome.label().to_owned(),
             timestamp: Utc::now(),
-            payload_hash: Some(payload_hash),
+            payload_hash: Some(payload_hash.clone()),
             risk_evidence,
         };
         self.audit_log.push(audit.clone());
+
+        let prev_mac = self
+            .forensic_log
+            .last()
+            .map(|r| r.mac.clone())
+            .unwrap_or_else(|| self.signer.genesis_mac().to_owned());
+        let seq = (self.forensic_log.len() as u64) + 1;
+        let mut forensic = SwarmForensicRecord {
+            seq,
+            transition_id,
+            actor: actor.to_owned(),
+            drone_service_key,
+            operation: operation.to_owned(),
+            outcome: outcome.label().to_owned(),
+            blame,
+            bound_identities,
+            disagreeing_planes,
+            effect_record_id,
+            payload_hash,
+            prev_mac,
+            record_hash: String::new(),
+            mac: String::new(),
+        };
+        forensic.record_hash = ExternalHmacSigner::compute_record_hash(&forensic)
+            .unwrap_or_else(|e| format!("hash_error:{e}"));
+        forensic.mac = self
+            .signer
+            .sign_record(&forensic.prev_mac, forensic.seq, &forensic.record_hash)
+            .unwrap_or_else(|e| format!("mac_error:{e}"));
+        self.forensic_log.push(forensic.clone());
+
         SwarmDronesExecutionResult {
             outcome,
             response,
             audit,
+            forensic,
         }
+    }
+}
+
+fn best_effort_hints(raw: &[u8]) -> (String, String) {
+    if let Ok(v) = serde_json::from_slice::<Value>(raw) {
+        let actor = v
+            .get("actor")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_owned();
+        let op = v
+            .get("operation")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_owned();
+        (actor, op)
+    } else {
+        ("unknown".into(), "unknown".into())
     }
 }
 
@@ -280,7 +479,7 @@ fn error_response(outcome: &TransitionOutcome) -> SwarmResponse {
 
 struct SwarmTransitionHooks<'a> {
     engine_policy: &'a EffectivePolicy,
-    expected_digest: &'a str,
+    binding_verified: bool,
     quarantined_actors: &'a BTreeSet<String>,
     clock_now: u64,
     payload: &'a SwarmPayload,
@@ -306,11 +505,6 @@ impl RiskAwareAacoHooks<String, String, RequestContext, SwarmOperation>
     ) -> Result<(), TransitionFailure> {
         if self.quarantined_actors.contains(&descriptor.actor) {
             return Err(TransitionFailure::Policy(RejectReason::DisallowedActor));
-        }
-        if descriptor.context.policy_digest != self.expected_digest {
-            return Err(TransitionFailure::Policy(
-                RejectReason::PolicyDigestMismatch,
-            ));
         }
 
         let op_name = descriptor.operation.as_str();
@@ -560,6 +754,11 @@ impl RiskAwareAacoHooks<String, String, RequestContext, SwarmOperation>
                 )
             }
             SwarmOperation::WithdrawWeapon => {
+                if !self.binding_verified {
+                    return Err(TransitionFailure::Policy(
+                        RejectReason::PolicyIdentityMismatch("effect_guard_gate".into()),
+                    ));
+                }
                 let amount = self.payload.amount.unwrap_or(0);
                 let nonce = self.payload.nonce.unwrap_or(0);
                 let expires_at = self
