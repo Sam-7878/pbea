@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use pbea_open_banking::{
-    ActorType, BankingOperation, BankingPayload, IdentityCredential, LoadedWorkerPolicy,
-    OpenBankingPbeaEngine, OpenBankingRequest, RequestContext, compute_gov_hash,
-    load_open_banking_policies,
+    ActorType, BankingOperation, BankingPayload, BindingMode, BlameMode, ExecutionProfile,
+    IdentityCredential, LoadedWorkerPolicy, OpenBankingPbeaEngine, OpenBankingRequest, PlaneState,
+    RequestContext, compute_gov_hash, load_open_banking_policies,
 };
 
 #[derive(Debug, Serialize)]
@@ -30,6 +30,7 @@ struct ScenarioReport {
 struct PolicySummary {
     protocol_id: String,
     policy_digest: String,
+    runtime_plan_id: String,
     openbsd_pledge: String,
     openbsd_unveil_count: usize,
     linux_backend: String,
@@ -895,6 +896,433 @@ fn run_scenario_7_compartmentalization(
     }
 }
 
+fn setup_phase2_query_engine(
+    repo_root: &Path,
+    fx: &FixtureRoot,
+    binding_mode: BindingMode,
+    blame_mode: BlameMode,
+    profile: ExecutionProfile,
+) -> (OpenBankingPbeaEngine, String) {
+    let proto = repo_root.join("projects/open_banking/resources/protocol");
+    let planes = PlaneState::load(repo_root, &proto, "hete.open_banking.query_worker").unwrap();
+    let mut engine = OpenBankingPbeaEngine::from_planes(
+        planes,
+        repo_root,
+        fx.base_clock_sec,
+        binding_mode,
+        blame_mode,
+        profile,
+    )
+    .unwrap();
+    let user_gov = compute_gov_hash(
+        &fx.actors.primary_user.rrn,
+        &fx.actors.primary_user.origin_address,
+    );
+    let user_cred = IdentityCredential::new_active(
+        user_gov,
+        fx.actors.primary_user.wallet_uuid.clone(),
+        ActorType::User,
+    );
+    let user_did = user_cred.service_key.clone();
+    engine.state.register_actor(user_cred).unwrap();
+    engine
+        .state
+        .register_account(
+            fx.actors.primary_user.account_num.as_deref().unwrap(),
+            user_did.clone(),
+            fx.actors.primary_user.owner_name.as_deref().unwrap(),
+            fx.actors.primary_user.initial_balance.unwrap(),
+            None,
+        )
+        .unwrap();
+    (engine, user_did)
+}
+
+fn run_p2_1_hot_reload_drift(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let v2_dir =
+        repo_root.join("projects/open_banking/resources/protocol/variants/v2_revoke_user_inquiry");
+    let (mut b3, did_b3) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::Unbound,
+        BlameMode::LegacyDigestCounted,
+        ExecutionProfile::Optimized,
+    );
+    b3.reload_transition_from(&v2_dir).unwrap();
+    b3.reload_evidence_from(&v2_dir).unwrap();
+    let req_b3 = serde_json::to_vec(&OpenBankingRequest {
+        actor: "kftc-openapi-facade".into(),
+        asset: "555-555-555".into(),
+        operation: BankingOperation::BalanceInquiry,
+        context: make_ctx(&b3.policy_digest, "inquiry", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            bank_code_std: Some(fx.bank_code_std.clone()),
+            account_num: Some("555-555-555".into()),
+            requester_did: Some(did_b3),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let (out_b3, _) = b3.process_json_bytes_bound(&req_b3);
+
+    let (mut p, did_p) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::LegacyDigestCounted,
+        ExecutionProfile::Optimized,
+    );
+    p.reload_transition_from(&v2_dir).unwrap();
+    p.reload_evidence_from(&v2_dir).unwrap();
+    let req_p = serde_json::to_vec(&OpenBankingRequest {
+        actor: "kftc-openapi-facade".into(),
+        asset: "555-555-555".into(),
+        operation: BankingOperation::BalanceInquiry,
+        context: make_ctx(&p.policy_digest, "inquiry", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            bank_code_std: Some(fx.bank_code_std.clone()),
+            account_num: Some("555-555-555".into()),
+            requester_did: Some(did_p),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let (out_p, aud_p) = p.process_json_bytes_bound(&req_p);
+
+    let passed = out_b3 == TransitionOutcome::Commit
+        && out_p
+            == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()))
+        && aud_p.disagreeing_planes == vec!["runtime".to_string()]
+        && !aud_p.blame_counted;
+    ScenarioReport {
+        id: "P2-1_HOT_RELOAD_DRIFT",
+        title: "Hot Reload Drift (D5/O2): Unbound SF vs WholePolicy Reject",
+        passed,
+        detail: format!(
+            "unbound={out_b3:?}, whole_policy={out_p:?}, disagreeing_planes={:?}, blame_counted={}",
+            aud_p.disagreeing_planes, aud_p.blame_counted
+        ),
+    }
+}
+
+fn run_p2_2_plan_bound(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let v1p_dir =
+        repo_root.join("projects/open_banking/resources/protocol/variants/v1p_same_plan_ops_only");
+
+    let (mut p, did_p) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::LegacyDigestCounted,
+        ExecutionProfile::Optimized,
+    );
+    p.reload_transition_from(&v1p_dir).unwrap();
+    p.reload_evidence_from(&v1p_dir).unwrap();
+    let req_p = serde_json::to_vec(&OpenBankingRequest {
+        actor: "kftc-openapi-facade".into(),
+        asset: "555-555-555".into(),
+        operation: BankingOperation::BalanceInquiry,
+        context: make_ctx(&p.policy_digest, "inquiry", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            bank_code_std: Some(fx.bank_code_std.clone()),
+            account_num: Some("555-555-555".into()),
+            requester_did: Some(did_p),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let (out_p, _) = p.process_json_bytes_bound(&req_p);
+
+    let (mut pp, did_pp) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::PlanBound,
+        BlameMode::LegacyDigestCounted,
+        ExecutionProfile::Optimized,
+    );
+    pp.reload_transition_from(&v1p_dir).unwrap();
+    pp.reload_evidence_from(&v1p_dir).unwrap();
+    let req_pp = serde_json::to_vec(&OpenBankingRequest {
+        actor: "kftc-openapi-facade".into(),
+        asset: "555-555-555".into(),
+        operation: BankingOperation::BalanceInquiry,
+        context: make_ctx(&pp.policy_digest, "inquiry", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            bank_code_std: Some(fx.bank_code_std.clone()),
+            account_num: Some("555-555-555".into()),
+            requester_did: Some(did_pp),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let (out_pp, aud_pp) = pp.process_json_bytes_bound(&req_pp);
+    let plan_match = aud_pp
+        .identities
+        .as_ref()
+        .is_some_and(|i| i.transition_plan_id == i.runtime_plan_id);
+
+    let passed = out_p
+        == TransitionOutcome::Reject(RejectReason::PolicyIdentityMismatch("runtime".into()))
+        && out_pp == TransitionOutcome::Commit
+        && plan_match;
+    ScenarioReport {
+        id: "P2-2_PLAN_BOUND_D3A",
+        title: "Plan-Bound (D3a): Safe Policy Update with Unchanged Runtime Plan",
+        passed,
+        detail: format!("whole_policy={out_p:?}, plan_bound={out_pp:?}, plan_match={plan_match}"),
+    }
+}
+
+fn run_p2_3_no_blame(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let v2_dir =
+        repo_root.join("projects/open_banking/resources/protocol/variants/v2_revoke_user_inquiry");
+
+    let (mut legacy, did_l) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::LegacyDigestCounted,
+        ExecutionProfile::Optimized,
+    );
+    let v1_digest = legacy.policy_digest.clone();
+    legacy.reload_transition_from(&v2_dir).unwrap();
+    for i in 1..=5 {
+        let req = serde_json::to_vec(&OpenBankingRequest {
+            actor: "kftc-openapi-facade".into(),
+            asset: "555-555-555".into(),
+            operation: BankingOperation::BalanceInquiry,
+            context: make_ctx(&v1_digest, "inquiry", fx.base_clock_sec, i),
+            payload: BankingPayload {
+                account_num: Some("555-555-555".into()),
+                requester_did: Some(did_l.clone()),
+                ..Default::default()
+            },
+        })
+        .unwrap();
+        let _ = legacy.process_json_bytes_bound(&req);
+    }
+
+    let (mut nb, did_nb) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::NoBlame,
+        ExecutionProfile::Optimized,
+    );
+    nb.reload_transition_from(&v2_dir).unwrap();
+    let v2_digest = nb.policy_digest.clone();
+    let mut all_named_worker = true;
+    for i in 1..=5 {
+        let req = serde_json::to_vec(&OpenBankingRequest {
+            actor: "kftc-openapi-facade".into(),
+            asset: "555-555-555".into(),
+            operation: BankingOperation::BalanceInquiry,
+            context: make_ctx(&v1_digest, "inquiry", fx.base_clock_sec, i),
+            payload: BankingPayload {
+                account_num: Some("555-555-555".into()),
+                requester_did: Some(did_nb.clone()),
+                ..Default::default()
+            },
+        })
+        .unwrap();
+        let (out, aud) = nb.process_json_bytes_bound(&req);
+        if out != TransitionOutcome::Reject(RejectReason::PolicyDigestMismatch)
+            || aud.blame_counted
+            || aud.worker_transition_digest.as_deref() != Some(v2_digest.as_str())
+        {
+            all_named_worker = false;
+        }
+    }
+
+    let legacy_quarantined = legacy.quarantined_actors.contains("kftc-openapi-facade");
+    let nb_zero_quarantines = nb.quarantined_actors.is_empty() && nb.violations.is_empty();
+    let passed = legacy_quarantined && nb_zero_quarantines && all_named_worker;
+    ScenarioReport {
+        id: "P2-3_NO_BLAME_D7",
+        title: "No-Blame (P-heal-nb / D7): Zero False Quarantines Under Transition Drift",
+        passed,
+        detail: format!(
+            "legacy_quarantined={legacy_quarantined}, nb_zero_quarantines={nb_zero_quarantines}, worker_digest_recorded={all_named_worker}"
+        ),
+    }
+}
+
+fn run_p2_4_equivalence(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let (mut legacy, did_l) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::NoBlame,
+        ExecutionProfile::Legacy,
+    );
+    let (mut opt, _) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::NoBlame,
+        ExecutionProfile::Optimized,
+    );
+    let digest = legacy.policy_digest.clone();
+    let mut matches = 0usize;
+    for i in 0..100usize {
+        let raw = match i % 4 {
+            0 => serde_json::to_vec(&OpenBankingRequest {
+                actor: "kftc-openapi-facade".into(),
+                asset: "555-555-555".into(),
+                operation: BankingOperation::BalanceInquiry,
+                context: make_ctx(&digest, "inquiry", fx.base_clock_sec, 1),
+                payload: BankingPayload {
+                    account_num: Some("555-555-555".into()),
+                    requester_did: Some(did_l.clone()),
+                    ..Default::default()
+                },
+            })
+            .unwrap(),
+            1 => serde_json::to_vec(&OpenBankingRequest {
+                actor: "kftc-openapi-facade".into(),
+                asset: "555-555-555".into(),
+                operation: BankingOperation::BalanceInquiry,
+                context: make_ctx(
+                    &format!("sha256:{}", "0".repeat(64)),
+                    "inquiry",
+                    fx.base_clock_sec,
+                    1,
+                ),
+                payload: BankingPayload {
+                    account_num: Some("555-555-555".into()),
+                    requester_did: Some(did_l.clone()),
+                    ..Default::default()
+                },
+            })
+            .unwrap(),
+            2 => b"{\"actor\":\"kftc-openapi-facade\",\"actor\":\"dup\"}".to_vec(),
+            _ => serde_json::to_vec(&OpenBankingRequest {
+                actor: "kftc-openapi-facade".into(),
+                asset: "555-555-555".into(),
+                operation: BankingOperation::BalanceInquiry,
+                context: make_ctx(&digest, "inquiry", fx.base_clock_sec, 31),
+                payload: BankingPayload {
+                    account_num: Some("555-555-555".into()),
+                    requester_did: Some(did_l.clone()),
+                    ..Default::default()
+                },
+            })
+            .unwrap(),
+        };
+        let (out_l, aud_l) = legacy.process_json_bytes_bound(&raw);
+        let (out_o, aud_o) = opt.process_json_bytes_bound(&raw);
+        if out_l == out_o
+            && aud_l.core.outcome == aud_o.core.outcome
+            && aud_l.identities == aud_o.identities
+            && aud_l.blame_counted == aud_o.blame_counted
+        {
+            matches += 1;
+        }
+    }
+    let passed = matches == 100 && legacy.state == opt.state && legacy.violations == opt.violations;
+    ScenarioReport {
+        id: "P2-4_EQUIVALENCE",
+        title: "Profile Equivalence: Legacy vs Optimized Across 100-Request Corpus",
+        passed,
+        detail: format!(
+            "matched={matches}/100, state_equal={}",
+            legacy.state == opt.state
+        ),
+    }
+}
+
+fn run_p2_5_fast_path_perf(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let (mut opt, did) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::NoBlame,
+        ExecutionProfile::Optimized,
+    );
+    let (mut legacy, _) = setup_phase2_query_engine(
+        repo_root,
+        fx,
+        BindingMode::WholePolicy,
+        BlameMode::NoBlame,
+        ExecutionProfile::Legacy,
+    );
+    let raw = serde_json::to_vec(&OpenBankingRequest {
+        actor: "kftc-openapi-facade".into(),
+        asset: "555-555-555".into(),
+        operation: BankingOperation::BalanceInquiry,
+        context: make_ctx(&opt.policy_digest, "inquiry", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            bank_code_std: Some(fx.bank_code_std.clone()),
+            account_num: Some("555-555-555".into()),
+            requester_did: Some(did),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+
+    for _ in 0..200 {
+        let _ = std::hint::black_box(opt.process_json_bytes_bound(std::hint::black_box(&raw)));
+    }
+    opt.audit_log.clear();
+    opt.phase2_audit_log.clear();
+
+    let mut opt_ns = Vec::with_capacity(10_000);
+    for _ in 0..10_000 {
+        let t0 = std::time::Instant::now();
+        let res = opt.process_json_bytes_bound(std::hint::black_box(&raw));
+        let dt = t0.elapsed().as_nanos() as u64;
+        std::hint::black_box(res);
+        opt_ns.push(dt);
+    }
+    opt_ns.sort_unstable();
+    let opt_p50_ns = opt_ns[opt_ns.len() / 2];
+
+    let mut leg_ns = Vec::with_capacity(200);
+    for _ in 0..200 {
+        let t0 = std::time::Instant::now();
+        let res = legacy.process_json_bytes_bound(std::hint::black_box(&raw));
+        let dt = t0.elapsed().as_nanos() as u64;
+        std::hint::black_box(res);
+        leg_ns.push(dt);
+    }
+    leg_ns.sort_unstable();
+    let leg_p50_ns = leg_ns[leg_ns.len() / 2];
+
+    let digest = opt.policy_digest.clone();
+    let mut bind_ns = Vec::with_capacity(10_000);
+    for _ in 0..10_000 {
+        let t0 = std::time::Instant::now();
+        let res = opt
+            .planes
+            .verify_binding_fast(std::hint::black_box(&digest), BindingMode::WholePolicy);
+        let dt = t0.elapsed().as_nanos() as u64;
+        let _ = std::hint::black_box(res);
+        bind_ns.push(dt);
+    }
+    bind_ns.sort_unstable();
+    let bind_p50_ns = bind_ns[bind_ns.len() / 2];
+
+    let speedup = leg_p50_ns as f64 / opt_p50_ns as f64;
+    let passed = if cfg!(debug_assertions) {
+        opt_p50_ns < leg_p50_ns
+    } else {
+        opt_p50_ns < 10_000 && bind_p50_ns < 100
+    };
+
+    ScenarioReport {
+        id: "P2-5_FAST_PATH_PERF",
+        title: "Compile-Once & Single-Parse Fast-Path Performance",
+        passed,
+        detail: format!(
+            "legacy_p50={:.2} us, optimized_p50={:.2} us ({speedup:.2}x), verify_binding_p50={} ns, release={}",
+            leg_p50_ns as f64 / 1000.0,
+            opt_p50_ns as f64 / 1000.0,
+            bind_p50_ns,
+            !cfg!(debug_assertions)
+        ),
+    }
+}
+
 fn main() -> anyhow::Result<()> {
     let (repo_root, report_out) = parse_args()?;
     let policies = load_open_banking_policies(&repo_root)?;
@@ -913,6 +1341,11 @@ fn main() -> anyhow::Result<()> {
         run_scenario_5_loan_risk(&repo_root, &policies, &fixture),
         run_scenario_6_cqrs(&repo_root, &policies, &fixture),
         run_scenario_7_compartmentalization(&repo_root, &policies, &fixture),
+        run_p2_1_hot_reload_drift(&repo_root, &fixture),
+        run_p2_2_plan_bound(&repo_root, &fixture),
+        run_p2_3_no_blame(&repo_root, &fixture),
+        run_p2_4_equivalence(&repo_root, &fixture),
+        run_p2_5_fast_path_perf(&repo_root, &fixture),
     ];
 
     let policy_summaries: Vec<PolicySummary> = policies
@@ -920,6 +1353,7 @@ fn main() -> anyhow::Result<()> {
         .map(|p| PolicySummary {
             protocol_id: p.protocol_id.clone(),
             policy_digest: p.policy_digest.clone(),
+            runtime_plan_id: p.runtime_plan_id.clone(),
             openbsd_pledge: p.openbsd_pledge.clone(),
             openbsd_unveil_count: p.policy.process_constraints.unveil_paths.len(),
             linux_backend: p.linux_plan.backend.to_owned(),
@@ -935,9 +1369,10 @@ fn main() -> anyhow::Result<()> {
     println!("=== PBEA Open Banking Test Application ===");
     for p in &policy_summaries {
         println!(
-            "[POLICY] {} | digest={} | pledge=\"{}\" | unveil_paths={} | seccomp_denied={:?}",
+            "[POLICY] {} | digest={} | plan_id={} | pledge=\"{}\" | unveil_paths={} | seccomp_denied={:?}",
             p.protocol_id,
             p.policy_digest,
+            p.runtime_plan_id,
             p.openbsd_pledge,
             p.openbsd_unveil_count,
             p.seccomp_denied

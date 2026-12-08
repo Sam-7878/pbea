@@ -5,12 +5,13 @@ use std::path::Path;
 
 use anyhow::Context;
 use poa_protocol::{
-    EffectivePolicy, PolicyRepository, ProtocolSpec, UnveilPath, canonicalize, load_and_validate,
-    load_schema, policy_digest,
+    EffectivePolicy, PolicyRepository, ProtocolSpec, UnveilPath, canonicalize, canonicalize_value,
+    load_and_validate, load_schema, policy_digest,
 };
 use poa_sandbox::mapper::{pledge_string, unveil_plan};
 use poa_sandbox::{LinuxBackend, LinuxPlan, ProcessConstraintBackend, linux_plan};
 use serde::Serialize;
+use sha2::{Digest, Sha256};
 
 /// Resolved worker policy paired with its canonical SHA-256 digest and OS sandbox plans.
 #[derive(Debug, Clone, Serialize)]
@@ -18,6 +19,7 @@ pub struct LoadedWorkerPolicy {
     pub protocol_id: String,
     pub expansion_audit: Vec<String>,
     pub policy_digest: String,
+    pub runtime_plan_id: String,
     #[serde(skip_serializing)]
     pub canonical_json: String,
     #[serde(skip_serializing)]
@@ -27,23 +29,42 @@ pub struct LoadedWorkerPolicy {
     pub openbsd_unveil: Vec<UnveilPath>,
 }
 
-const PROTOCOL_FILES: &[&str] = &[
+pub const PROTOCOL_FILES: &[&str] = &[
     "hete.open_banking.base.json",
     "hete.open_banking.query_worker.json",
     "hete.open_banking.transfer_executor.json",
     "hete.open_banking.kftc_gateway_relay.json",
 ];
 
+/// Derives a deterministic SHA-256 runtime plan ID over the concrete Linux
+/// Landlock/seccomp plan, OpenBSD `pledge`/`unveil` plan, and lock setting.
+///
+/// Operations, actors, failure policy, and rate limits do not affect this ID,
+/// allowing `BindingMode::PlanBound` (`P-plan`) to accept safe policy updates
+/// whose OS confinement plan is unchanged.
+pub fn derive_runtime_plan_id(policy: &EffectivePolicy) -> anyhow::Result<String> {
+    let plan = linux_plan(&policy.process_constraints, policy.network_policy.as_ref())?;
+    let openbsd_pledge = pledge_string(&policy.process_constraints)?;
+    let openbsd_unveil = unveil_plan(&policy.process_constraints)?;
+    let bytes = canonicalize_value(&(
+        &plan,
+        &openbsd_pledge,
+        &openbsd_unveil,
+        policy.process_constraints.lock_after_initialization,
+    ))?;
+    Ok(format!("sha256:{}", hex::encode(Sha256::digest(bytes))))
+}
+
 /// Loads, schema-validates, resolves inheritance, and validates Linux/OpenBSD sandbox
-/// plans for all Open Banking PBEA protocol specifications under `projects/open_banking/resources/protocol/`.
-pub fn load_open_banking_policies(
+/// plans for all Open Banking PBEA policies in the specified `protocol_dir`.
+pub fn load_policies_from_dir(
     repo_root: &Path,
+    protocol_dir: &Path,
 ) -> anyhow::Result<BTreeMap<String, LoadedWorkerPolicy>> {
     let schema_path = repo_root.join("protocol/schema/poa-protocol-v1.schema.json");
     let schema = load_schema(&schema_path)
         .with_context(|| format!("failed to load protocol schema {}", schema_path.display()))?;
 
-    let protocol_dir = repo_root.join("projects/open_banking/resources/protocol");
     let mut specs: Vec<ProtocolSpec> = Vec::with_capacity(PROTOCOL_FILES.len());
     for file in PROTOCOL_FILES {
         let path = protocol_dir.join(file);
@@ -75,6 +96,7 @@ pub fn load_open_banking_policies(
         )?;
         let openbsd_pledge = pledge_string(&resolved.policy.process_constraints)?;
         let openbsd_unveil = unveil_plan(&resolved.policy.process_constraints)?;
+        let runtime_plan_id = derive_runtime_plan_id(&resolved.policy)?;
 
         resolved_map.insert(
             id.clone(),
@@ -82,6 +104,7 @@ pub fn load_open_banking_policies(
                 protocol_id: id,
                 expansion_audit: resolved.expansion_audit,
                 policy_digest: digest,
+                runtime_plan_id,
                 canonical_json,
                 policy: resolved.policy,
                 linux_plan: plan,
@@ -92,4 +115,28 @@ pub fn load_open_banking_policies(
     }
 
     Ok(resolved_map)
+}
+
+/// Loads and resolves a single `protocol_id` from a plane directory.
+pub fn load_worker_policy_from_dir(
+    repo_root: &Path,
+    protocol_dir: &Path,
+    protocol_id: &str,
+) -> anyhow::Result<LoadedWorkerPolicy> {
+    let mut all = load_policies_from_dir(repo_root, protocol_dir)?;
+    all.remove(protocol_id).with_context(|| {
+        format!(
+            "protocol_id `{protocol_id}` not found in {}",
+            protocol_dir.display()
+        )
+    })
+}
+
+/// Loads all Open Banking PBEA protocol specifications under
+/// `projects/open_banking/resources/protocol/`.
+pub fn load_open_banking_policies(
+    repo_root: &Path,
+) -> anyhow::Result<BTreeMap<String, LoadedWorkerPolicy>> {
+    let protocol_dir = repo_root.join("projects/open_banking/resources/protocol");
+    load_policies_from_dir(repo_root, &protocol_dir)
 }

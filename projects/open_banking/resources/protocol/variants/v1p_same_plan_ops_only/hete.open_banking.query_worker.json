@@ -1,0 +1,132 @@
+{
+    "$schema":  "https://schema.hete.io/poa/v1.json",
+    "protocol_id":  "hete.open_banking.query_worker",
+    "version":  "1.0.1",
+    "extends":  "hete.open_banking.base",
+    "mode":  "production",
+    "operations":  [
+                       {
+                           "name":  "real_name_inquiry",
+                           "allowed_actors":  [
+                                                  "kftc-openapi-facade",
+                                                  "kftc-institution-gw",
+                                                  "kftc-user-agent"
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "balance_inquiry",
+                           "allowed_actors":  [
+                                                  "kftc-openapi-facade",
+                                                  "kftc-institution-gw"
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "withdraw_transfer",
+                           "allowed_actors":  [
+
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "deposit_transfer",
+                           "allowed_actors":  [
+
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "burn_stablecoin",
+                           "allowed_actors":  [
+
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "settlement_reconcile",
+                           "allowed_actors":  [
+
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       },
+                       {
+                           "name":  "kftc_relay",
+                           "allowed_actors":  [
+
+                                              ],
+                           "required_context":  [
+                                                    "request_id",
+                                                    "expiry",
+                                                    "policy_digest",
+                                                    "api_scope"
+                                                ]
+                       }
+                   ],
+    "process_constraints":  {
+                                "os_backend":  "linux",
+                                "pledge_promises":  [
+                                                        "stdio",
+                                                        "rpath"
+                                                    ],
+                                "unveil_paths":  [
+                                                     {
+                                                         "path":  "/var/hete/db/readonly",
+                                                         "permissions":  "r"
+                                                     }
+                                                 ],
+                                "lock_after_initialization":  true
+                            },
+    "data_constraints":  {
+                             "input_schema":  "projects/open_banking/resources/schemas/open-banking-transition-request.json",
+                             "maximum_message_bytes":  65536,
+                             "canonical_encoding":  "JCS",
+                             "maximum_nesting_depth":  24
+                         },
+    "failure_policy":  {
+                           "invalid_request":  "reject",
+                           "policy_violation":  "reject",
+                           "repeated_violation":  "quarantine",
+                           "internal_error":  "abort",
+                           "quarantine_threshold":  4
+                       },
+    "network_policy":  {
+                           "inbound":  [
+
+                                       ],
+                           "outbound":  [
+
+                                        ],
+                           "dns_enabled":  false
+                       }
+}
