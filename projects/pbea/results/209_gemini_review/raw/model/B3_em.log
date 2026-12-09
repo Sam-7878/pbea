@@ -1,0 +1,57 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 15 and seed -5237194468127800683 with 4 workers on 32 cores with 5461MB heap and 64MB offheap memory [pid: 13406] (Linux 6.18.33.2-microsoft-standard-WSL2 amd64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/pbea209-tlc/B3_em/PBEABinding.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PBEABinding
+Starting... (2026-12-09 20:16:43)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Finished computing initial states: 6561 distinct states generated at 2026-12-09 20:16:43.
+Error: Invariant NoEMWhole is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ declared = "v1"
+/\ ops = 0
+/\ emWhole = FALSE
+/\ sfCurrent = FALSE
+/\ emPlan = FALSE
+/\ needlessHeal = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1", r |-> "v1", e |-> "v2", st |-> "serving", att |-> 0] ]
+/\ strikeCurrent = FALSE
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+State 2: <Request line 97, col 6 to line 105, col 43 of module PBEABinding>
+/\ declared = "v1"
+/\ ops = 0
+/\ emWhole = TRUE
+/\ sfCurrent = FALSE
+/\ emPlan = TRUE
+/\ needlessHeal = FALSE
+/\ w = [ s1 |-> [t |-> "v1", r |-> "v1", e |-> "v1", st |-> "serving", att |-> 0],
+  s2 |-> [t |-> "v1", r |-> "v1", e |-> "v2", st |-> "serving", att |-> 0] ]
+/\ strikeCurrent = FALSE
+/\ client = "v1"
+/\ contractBroken = FALSE
+
+7259 states generated, 6842 distinct states found, 6819 states left on queue.
+The depth of the complete state graph search is 2.
+The average outdegree of the complete state graph is 15 (minimum is 12, the maximum 19 and the 95th percentile is 19).
+Finished in 00s at (2026-12-09 20:16:43)

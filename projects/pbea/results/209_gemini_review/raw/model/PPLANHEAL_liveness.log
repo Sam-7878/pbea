@@ -1,0 +1,44 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 123 and seed -8700303326957805398 with 4 workers on 32 cores with 5461MB heap and 64MB offheap memory [pid: 14483] (Linux 6.18.33.2-microsoft-standard-WSL2 amd64, Eclipse Adoptium 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /tmp/pbea209-tlc/PPLANHEAL_liveness/PBEABinding.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module PBEABinding
+Starting... (2026-12-09 20:18:13)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Finished computing initial states: 6561 distinct states generated at 2026-12-09 20:18:13.
+Checking temporal properties for the current state space with 15620 total distinct states at (2026-12-09 20:18:16)
+Finished checking temporal properties in 00s at 2026-12-09 20:18:16
+Progress(3) at 2026-12-09 20:18:16: 603,232 states generated (603,232 s/min), 42,031 distinct states found (42,031 ds/min), 26,417 states left on queue.
+Checking temporal properties for the current state space with 707098 total distinct states at (2026-12-09 20:19:16)
+Finished checking temporal properties in 04s at 2026-12-09 20:19:21
+Progress(12) at 2026-12-09 20:19:21: 14,866,411 states generated (14,263,179 s/min), 722,281 distinct states found (680,250 ds/min), 15,174 states left on queue.
+Progress(13) at 2026-12-09 20:19:21: 15,060,083 states generated, 726,529 distinct states found, 0 states left on queue.
+Checking temporal properties for the complete state space with 726529 total distinct states at (2026-12-09 20:19:21)
+Finished checking temporal properties in 04s at 2026-12-09 20:19:26
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.6E-7
+  based on the actual fingerprints:  val = 2.9E-9
+15060083 states generated, 726529 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 21 and the 95th percentile is 2).
+Finished in 01min 13s at (2026-12-09 20:19:26)

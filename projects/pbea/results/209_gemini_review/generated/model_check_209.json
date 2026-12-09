@@ -1,0 +1,186 @@
+{
+ "runs": [
+  {
+   "part": "regression",
+   "mode": "B3",
+   "check": "sf",
+   "outcome": "violated:NoCurrentSF",
+   "expected": "violated:NoCurrentSF",
+   "matches_expected": true,
+   "distinct_states": 7144,
+   "trace_states": 2
+  },
+  {
+   "part": "regression",
+   "mode": "B3",
+   "check": "em",
+   "outcome": "violated:NoEMWhole",
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "distinct_states": 6842,
+   "trace_states": 2
+  },
+  {
+   "part": "regression",
+   "mode": "P",
+   "check": "safety",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 34749,
+   "trace_states": 0
+  },
+  {
+   "part": "regression",
+   "mode": "P",
+   "check": "liveness",
+   "outcome": "violated:Converges",
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "distinct_states": 34749,
+   "trace_states": 5
+  },
+  {
+   "part": "regression",
+   "mode": "PHEAL",
+   "check": "safety",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 572709,
+   "trace_states": 0
+  },
+  {
+   "part": "regression",
+   "mode": "PHEAL",
+   "check": "liveness",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 572709,
+   "trace_states": 0
+  },
+  {
+   "part": "regression",
+   "mode": "PPLAN",
+   "check": "safety",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 50275,
+   "trace_states": 0
+  },
+  {
+   "part": "regression",
+   "mode": "PPLAN",
+   "check": "em_whole",
+   "outcome": "violated:NoEMWhole",
+   "expected": "violated:NoEMWhole",
+   "matches_expected": true,
+   "distinct_states": 7426,
+   "trace_states": 2
+  },
+  {
+   "part": "regression",
+   "mode": "PPLAN",
+   "check": "liveness",
+   "outcome": "violated:Converges",
+   "expected": "violated:Converges",
+   "matches_expected": true,
+   "distinct_states": 37454,
+   "trace_states": 4
+  },
+  {
+   "part": "regression",
+   "mode": "PPLANHEAL",
+   "check": "safety",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 726529,
+   "trace_states": 0
+  },
+  {
+   "part": "regression",
+   "mode": "PPLANHEAL",
+   "check": "liveness",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 726529,
+   "trace_states": 0
+  },
+  {
+   "part": "new",
+   "mode": "P",
+   "check": "noblame",
+   "outcome": "violated:NoBlameCurrentClient",
+   "expected": "violated:NoBlameCurrentClient",
+   "matches_expected": true,
+   "distinct_states": 6764,
+   "trace_states": 2
+  },
+  {
+   "part": "new",
+   "mode": "PHEAL",
+   "check": "noblame",
+   "outcome": "violated:NoBlameCurrentClient",
+   "expected": "violated:NoBlameCurrentClient",
+   "matches_expected": true,
+   "distinct_states": 6791,
+   "trace_states": 2
+  },
+  {
+   "part": "new",
+   "mode": "PHEALNB",
+   "check": "safety",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 433443,
+   "trace_states": 0
+  },
+  {
+   "part": "new",
+   "mode": "PHEAL",
+   "check": "needless",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 572709,
+   "trace_states": 0
+  },
+  {
+   "part": "new",
+   "mode": "PHEAL",
+   "check": "convergenb",
+   "outcome": "violated:ConvergeNB",
+   "expected": "violated:ConvergeNB",
+   "matches_expected": true,
+   "distinct_states": 51308,
+   "trace_states": 4
+  },
+  {
+   "part": "new",
+   "mode": "PHEALNB",
+   "check": "convergenb",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 433443,
+   "trace_states": 0
+  },
+  {
+   "part": "new",
+   "mode": "PHEALNB",
+   "check": "liveness",
+   "outcome": "pass",
+   "expected": "pass",
+   "matches_expected": true,
+   "distinct_states": 433443,
+   "trace_states": 0
+  }
+ ],
+ "spec_sha256": "19d9a5e41865d331f20741c2925b0b9b75748c00577a0143d98034e3310d9287",
+ "source_commit": "3701d3430e79c57b1cc299a63c81a72540c12ae0"
+}

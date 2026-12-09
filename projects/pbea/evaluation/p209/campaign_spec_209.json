@@ -1,0 +1,66 @@
+{
+ "campaign": "P209-combined-nb",
+ "frozen_on": "2026-12-09",
+ "note": "Task 209 W03: P-heal-nb combined with the B5t state poll, measured against P-heal-nb, P-heal+B5t-100 and B5t-100 in the same campaign (not pooled with the 208 raw). Runner: evaluation/p209/run_p209.py, which reuses the Task 208 trial loop (run_p208.trial) unchanged; the existing mode definitions come from evaluation/p208/campaign_spec.json unchanged. The two new modes add the B5t poll to P-heal-nb exactly as the 208 combined modes add it to P-heal: the poll calls supervisor.force_heal, and start_heal ignores a slot that is not serving, so a poll and a rejection record never replace the same slot at the same time (same guard as in 208). Expected outcomes fixed before execution.",
+ "base_campaign_spec": "evaluation/p208/campaign_spec.json",
+ "platform": "linux (WSL2), Landlock ABI >= 5",
+ "families": {
+  "combined-nb-drift": {
+   "repetitions": 30,
+   "t_end_ms": 1000,
+   "interval_ms": 4,
+   "scenarios": ["A2", "D1", "D3b", "D5", "D7", "C1"],
+   "modes": ["pheal-nb+b5t-100", "pheal-nb+b5t-1000", "pheal-nb", "pheal+b5t-100", "b5t-100"]
+  },
+  "combined-nb-ops": {
+   "repetitions": 20,
+   "t_action_ms": 300,
+   "restart_delay_ms": 500,
+   "t_end_ms": 1500,
+   "interval_ms": 4,
+   "scenarios": ["O4", "O1", "O2"],
+   "modes": ["pheal-nb+b5t-100", "pheal-nb+b5t-1000", "pheal-nb", "pheal+b5t-100", "b5t-100"]
+  }
+ },
+ "modes": {
+  "pheal-nb+b5t-100": {
+   "baseline_class": "pbea+K7",
+   "worker_mode": "pnb",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 100,
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy",
+   "supervisor": "nb",
+   "mode_variant": "pheal-nb+b5t-100",
+   "digest_mismatch_policy": "no-strike",
+   "heal_trigger": "identity-or-transition-drift",
+   "runtime_enforcer": "landlock-seccomp",
+   "runtime_policy_management": "bound",
+   "block_semantics": "reject"
+  },
+  "pheal-nb+b5t-1000": {
+   "baseline_class": "pbea+K7",
+   "worker_mode": "pnb",
+   "controller": "telemetry-reconciler",
+   "poll_interval_ms": 1000,
+   "heal_policy": "restart-on-mismatch",
+   "binding_granularity": "whole-policy",
+   "supervisor": "nb",
+   "mode_variant": "pheal-nb+b5t-1000",
+   "digest_mismatch_policy": "no-strike",
+   "heal_trigger": "identity-or-transition-drift",
+   "runtime_enforcer": "landlock-seccomp",
+   "runtime_policy_management": "bound",
+   "block_semantics": "reject"
+  }
+ },
+ "metrics": "as Task 208 Tables 9 and 12: SF, AF, EM (whole), outdated-client rejections, deployment strikes (misblame_broad), quarantines by cause (deployment / outdated client), MTTR, poll cost; blame rule blame-v1 (evaluation/p208/blame_spec.json, unchanged)",
+ "expected_outcome": {
+  "pheal-nb+b5t-100": "O4: SF falls to about the B5t-100 level (208: B5t-100 129, P-heal+B5t-100 116) and no legitimate user is quarantined; outdated-client rejections occur but are not counted as violations. O1: SF 0, no quarantine, AF comparable to P-heal-nb. O2: SF 0, EM 0, AF comparable to P-heal-nb. D7: SF 0, EM 0, no quarantine, AF at most about P-heal-nb (208: 190). D1, D5: SF 0, EM 0, AF comparable to P-heal-nb. D3b: SF 0, EM 0, no quarantine, outdated-client rejections without strikes. C1: missed as by every mode (equal identities). A2: no failures.",
+  "pheal-nb+b5t-1000": "as pheal-nb+b5t-100, but in O4 SF only falls to about the P-heal+B5t-1000 level (208: 431) because the poll is ten times rarer; no legitimate user quarantined anywhere.",
+  "pheal-nb": "as in 208 (O4 SF about 741, nothing quarantined; D7 AF about 190).",
+  "pheal+b5t-100": "as in 208 (O4 SF about 116 with outdated-client quarantines; D7 deployment quarantines).",
+  "b5t-100": "as in 208 (SF in D1, D3b, D5, O2, O4; quarantines in O1, O4, D3b, D7)."
+ },
+ "evidence_kind": "measured"
+}
