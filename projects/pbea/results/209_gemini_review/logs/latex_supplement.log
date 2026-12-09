@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  9 DEC 2026 20:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  9 DEC 2026 20:28
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1074,9 +1074,9 @@ line 24.
 (../../results/209_gemini_review/generated/tex/agent_v2_categories_q4b.tex)
 (../../results/209_gemini_review/generated/tex/agent_v2_categories_m14b.tex)
 (../../results/209_gemini_review/generated/tex/agent_v2_categories_q27b.tex))
-(../shared/supplement/s_model.tex [16]
-(../../results/209_gemini_review/generated/tex/model_check.tex))) (./main.bbl
-[17]) [18] (./main.aux)
+(../shared/supplement/s_model.tex [16] [17]
+(../../results/209_gemini_review/generated/tex/model_check_209.tex)))
+(./main.bbl [18]) [19] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1085,26 +1085,27 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 59DDBB766DBEA9EACEDF51EF6F293A75;1814.
  ) 
 Here is how much of TeX's memory you used:
- 43756 strings out of 469438
- 943877 string characters out of 5468411
- 1143215 words of memory out of 5000000
- 71286 multiletter control sequences out of 15000+600000
- 720048 words of font info for 396 fonts, out of 8000000 for 9000
+ 43785 strings out of 469438
+ 944696 string characters out of 5468411
+ 1143572 words of memory out of 5000000
+ 71317 multiletter control sequences out of 15000+600000
+ 719918 words of font info for 394 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  88i,13n,97p,1982b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texliv
-e/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
-symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
-xlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 186825 bytes).
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol
+/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (19 pages, 196418 bytes).
 PDF statistics:
- 335 PDF objects out of 1000 (max. 8388607)
- 286 compressed objects within 3 object streams
- 112 named destinations out of 1000 (max. 500000)
+ 345 PDF objects out of 1000 (max. 8388607)
+ 293 compressed objects within 3 object streams
+ 113 named destinations out of 1000 (max. 500000)
  98906 words of extra memory for PDF output out of 106986 (max. 10000000)
 

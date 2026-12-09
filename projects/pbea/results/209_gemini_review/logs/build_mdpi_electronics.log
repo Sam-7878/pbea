@@ -83,9 +83,8 @@ n input line 55.
 Package natbib Warning: Citation `yu1999tlc' on page 15 undefined on input line
  55.
 
-) (../shared/sections/implementation.tex
 
-LaTeX Warning: Reference `LastPage' on page 15 undefined on input line 3.
+LaTeX Warning: Reference `LastPage' on page 15 undefined on input line 56.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -94,32 +93,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[15]
+[15]) (../shared/sections/implementation.tex
 
 Package natbib Warning: Citation `demarinis2020sysfilter' on page 16 undefined 
 on input line 4.
 
 ) (../shared/sections/method.tex
 
-LaTeX Warning: Reference `eq:identity' on page 16 undefined on input line 7.
-
-
-LaTeX Warning: Reference `sec:heal-design' on page 16 undefined on input line 7
-.
-
-
-Package natbib Warning: Citation `opa2026docs' on page 16 undefined on input li
-ne 7.
-
-
-LaTeX Warning: Reference `tab:related' on page 16 undefined on input line 7.
-
-
-LaTeX Warning: Reference `sec:method-baselines' on page 16 undefined on input l
-ine 7.
-
-
-LaTeX Warning: Reference `LastPage' on page 16 undefined on input line 8.
+LaTeX Warning: Reference `LastPage' on page 16 undefined on input line 5.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -130,6 +111,24 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [16]
 
+LaTeX Warning: Reference `eq:identity' on page 17 undefined on input line 7.
+
+
+LaTeX Warning: Reference `sec:heal-design' on page 17 undefined on input line 7
+.
+
+
+Package natbib Warning: Citation `opa2026docs' on page 17 undefined on input li
+ne 7.
+
+
+LaTeX Warning: Reference `tab:related' on page 17 undefined on input line 7.
+
+
+LaTeX Warning: Reference `sec:method-baselines' on page 17 undefined on input l
+ine 7.
+
+
 LaTeX Warning: Reference `sec:res-binding' on page 17 undefined on input line 1
 3.
 
@@ -138,10 +137,7 @@ LaTeX Warning: Reference `tab:drift-scenarios' on page 17 undefined on input li
 ne 13.
 
 
-LaTeX Warning: Reference `tab:binding' on page 17 undefined on input line 32.
-
-
-LaTeX Warning: Reference `LastPage' on page 17 undefined on input line 34.
+LaTeX Warning: Reference `LastPage' on page 17 undefined on input line 14.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -151,6 +147,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
 [17]
+
+LaTeX Warning: Reference `tab:binding' on page 18 undefined on input line 32.
+
 
 LaTeX Warning: Reference `tab:drift-scenarios' on page 18 undefined on input li
 ne 39.
@@ -171,7 +170,7 @@ LaTeX Warning: Reference `sec:limitations' on page 19 undefined on input line 4
 2.
 
 
-LaTeX Warning: Reference `LastPage' on page 19 undefined on input line 51.
+LaTeX Warning: Reference `LastPage' on page 19 undefined on input line 48.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -618,7 +617,7 @@ public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 fplmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb><
 /usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (38 pages, 324219 bytes).
+Output written on main.pdf (38 pages, 324991 bytes).
 Transcript written on main.log.
 
 
@@ -893,10 +892,6 @@ on input line 4.
 
 ) (../shared/sections/method.tex
 
-Package natbib Warning: Citation `opa2026docs' on page 16 undefined on input li
-ne 7.
-
-
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
 (fancyhdr)                \setlength{\headheight}{24.18796pt}.
@@ -904,6 +899,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
 [16]
+
+Package natbib Warning: Citation `opa2026docs' on page 17 undefined on input li
+ne 7.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1186,7 +1185,7 @@ public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 fplmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb><
 /usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (42 pages, 357194 bytes).
+Output written on main.pdf (42 pages, 357917 bytes).
 Transcript written on main.log.
 
 
@@ -1618,7 +1617,7 @@ public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 fplmri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb><
 /usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on main.pdf (42 pages, 364803 bytes).
+Output written on main.pdf (42 pages, 365521 bytes).
 Transcript written on main.log.
 
 

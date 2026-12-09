@@ -1,5 +1,5 @@
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-fined on i
+efined on i
 nput line 4.
 
 
@@ -535,7 +535,7 @@ Package natbib Warning: Citation `yu1999tlc' on page 14 undefined on input line
 Package natbib Warning: Citation `demarinis2020sysfilter' on page 14 undefined 
 on input line 4.
 
-) (../shared/sections/method.tex [14]
+[14]) (../shared/sections/method.tex
 
 LaTeX Warning: Reference `eq:identity' on page 15 undefined on input line 7.
 
@@ -554,15 +554,15 @@ LaTeX Warning: Reference `tab:related' on page 15 undefined on input line 7.
 LaTeX Warning: Reference `sec:method-baselines' on page 15 undefined on input l
 ine 7.
 
+[15]
 
-LaTeX Warning: Reference `sec:res-binding' on page 15 undefined on input line 1
+LaTeX Warning: Reference `sec:res-binding' on page 16 undefined on input line 1
 3.
 
 
-LaTeX Warning: Reference `tab:drift-scenarios' on page 15 undefined on input li
+LaTeX Warning: Reference `tab:drift-scenarios' on page 16 undefined on input li
 ne 13.
 
-[15]
 
 LaTeX Warning: Reference `tab:binding' on page 16 undefined on input line 32.
 
@@ -579,18 +579,19 @@ LaTeX Warning: Reference `sec:limitations' on page 17 undefined on input line 4
 
 LaTeX Warning: Reference `tab:effects' on page 18 undefined on input line 4.
 
-(../../results/209_gemini_review/generated/tex/effects_linux.tex)
+[18] (../../results/209_gemini_review/generated/tex/effects_linux.tex)
 
-LaTeX Warning: Reference `tab:binding' on page 18 undefined on input line 15.
+LaTeX Warning: Reference `tab:binding' on page 19 undefined on input line 15.
 
-[18] (../../results/209_gemini_review/generated/tex/binding_linux.tex)
+(../../results/209_gemini_review/generated/tex/binding_linux.tex)
 
 LaTeX Warning: Reference `sec:design' on page 19 undefined on input line 25.
 
+[19]
 
-LaTeX Warning: Reference `tab:b4' on page 19 undefined on input line 29.
+LaTeX Warning: Reference `tab:b4' on page 20 undefined on input line 29.
 
-[19] (../../results/209_gemini_review/generated/tex/b4_linux.tex)
+(../../results/209_gemini_review/generated/tex/b4_linux.tex)
 
 LaTeX Warning: Reference `tab:heal' on page 20 undefined on input line 38.
 
@@ -598,32 +599,33 @@ LaTeX Warning: Reference `tab:heal' on page 20 undefined on input line 38.
 
 LaTeX Warning: Reference `tab:blame' on page 20 undefined on input line 43.
 
+[20]
 
-LaTeX Warning: Reference `fig:ops-heal' on page 20 undefined on input line 50.
+LaTeX Warning: Reference `fig:ops-heal' on page 21 undefined on input line 50.
 
-[20] [21] (../shared/sections/results_blame.tex
+(../shared/sections/results_blame.tex
 
-LaTeX Warning: Reference `sec:design' on page 22 undefined on input line 2.
+LaTeX Warning: Reference `sec:design' on page 21 undefined on input line 2.
 
+[21] [22 <../shared/figures/fig_ops_heal.pdf>]
 (../../results/209_gemini_review/generated/tex/blame.tex)
 
-LaTeX Warning: Reference `tab:blame' on page 22 undefined on input line 10.
+LaTeX Warning: Reference `tab:blame' on page 23 undefined on input line 10.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 22 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 23 undefined on input line 
 10.
 
-) [22 <../shared/figures/fig_ops_heal.pdf>] [23]
+) [23] [24]
 
-Package natbib Warning: Citation `openbsd79unveil' on page 24 undefined on inpu
+Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 62.
 
 (../shared/sections/results_agent_v2.tex
 
-LaTeX Warning: Reference `tab:agent-v2' on page 24 undefined on input line 2.
+LaTeX Warning: Reference `tab:agent-v2' on page 25 undefined on input line 2.
 
-(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [24]
-[25]
+(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [25]
 
 LaTeX Warning: Reference `sec:res-heal' on page 26 undefined on input line 14.
 
@@ -699,40 +701,41 @@ ine 29.
 Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 29.
 
+[29]
 
-Package natbib Warning: Citation `kent2006sp80092' on page 29 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 30 undefined on inpu
 t line 47.
 
 
-Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2024csf2' on page 30 undefined on input l
 ine 48.
 
 
-Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2026olir' on page 30 undefined on input l
 ine 48.
 
 
-LaTeX Warning: Reference `tab:forensics' on page 29 undefined on input line 52.
+LaTeX Warning: Reference `tab:forensics' on page 30 undefined on input line 52.
 
 
 
-LaTeX Warning: Reference `sec:limitations' on page 29 undefined on input line 5
+LaTeX Warning: Reference `sec:limitations' on page 30 undefined on input line 5
 2.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line 
 52.
 
-[29] [30] (../../results/209_gemini_review/generated/tex/forensics_o2.tex)
+(../../results/209_gemini_review/generated/tex/forensics_o2.tex)
 
-LaTeX Warning: Reference `sec:res-blame' on page 31 undefined on input line 64.
+LaTeX Warning: Reference `sec:res-blame' on page 30 undefined on input line 64.
 
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 31 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line 
 64.
 
-[31]
+[30] [31]
 
 LaTeX Warning: Reference `sec:related' on page 32 undefined on input line 69.
 
@@ -812,7 +815,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (35 pages, 262267 bytes).
+Output written on main.pdf (35 pages, 262897 bytes).
 Transcript written on main.log.
 
 
@@ -826,7 +829,8 @@ Database file #1: ../references_208.bib
 
 exit=0
 $ pdflatex -interaction=nonstopmode -halt-on-error -file-line-error -jobname main \input{main.tex}
-e.tex)
+exlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarycalc.code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
 zlibraryfit.code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
@@ -1400,26 +1404,25 @@ Package natbib Warning: Citation `yu1999tlc' on page 14 undefined on input line
 Package natbib Warning: Citation `demarinis2020sysfilter' on page 14 undefined 
 on input line 4.
 
-) (../shared/sections/method.tex [14]
+[14]) (../shared/sections/method.tex
 
 Package natbib Warning: Citation `opa2026docs' on page 15 undefined on input li
 ne 7.
 
-[15] [16] [17]) (../shared/sections/results.tex
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [18]
+[15] [16] [17]) (../shared/sections/results.tex [18]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
 (../../results/209_gemini_review/generated/tex/binding_linux.tex) [19]
 (../../results/209_gemini_review/generated/tex/b4_linux.tex)
 (../../results/209_gemini_review/generated/tex/heal_drift_linux.tex) [20]
-[21] (../shared/sections/results_blame.tex
-(../../results/209_gemini_review/generated/tex/blame.tex)) [22 <../shared/figur
-es/fig_ops_heal.pdf>] [23]
+(../shared/sections/results_blame.tex [21] [22 <../shared/figures/fig_ops_heal.
+pdf>] (../../results/209_gemini_review/generated/tex/blame.tex)) [23] [24]
 
-Package natbib Warning: Citation `openbsd79unveil' on page 24 undefined on inpu
+Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 62.
 
 (../shared/sections/results_agent_v2.tex
-(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [24]
-[25]) (../shared/sections/results_compare.tex
+(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [25])
+(../shared/sections/results_compare.tex
 (../../results/209_gemini_review/generated/tex/compare.tex) [26] [27]
 (../../results/209_gemini_review/generated/tex/fairness.tex)))
 (../shared/sections/discussion.tex [28]
@@ -1451,7 +1454,7 @@ ine 48.
 Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 48.
 
-[29] [30] (../../results/209_gemini_review/generated/tex/forensics_o2.tex)
+[29] (../../results/209_gemini_review/generated/tex/forensics_o2.tex) [30]
 [31] [32]
 
 Package natbib Warning: Citation `schear2016keylime' on page 33 undefined on in
@@ -1522,11 +1525,7 @@ Package natbib Warning: There were undefined citations.
 Package natbib Warning: Citation(s) may have changed.
 (natbib)                Rerun to get citations correct.
 
-)
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
- )
+) )
 (see the transcript file for additional information)</usr/share/texlive/texmf-d
 ist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/typ
@@ -1536,7 +1535,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 297845 bytes).
+Output written on main.pdf (41 pages, 298575 bytes).
 Transcript written on main.log.
 
 
@@ -1766,22 +1765,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 (../shared/figures/threat_model.tex) [6] [7]) (../shared/sections/design.tex
 [8] (../shared/figures/architecture.tex) [9] [10])
 (../shared/sections/security.tex [11] [12] [13])
-(../shared/sections/implementation.tex) (../shared/sections/method.tex [14]
-[15] [16] [17]) (../shared/sections/results.tex
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [18]
+(../shared/sections/implementation.tex [14]) (../shared/sections/method.tex
+[15] [16] [17]) (../shared/sections/results.tex [18]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
 (../../results/209_gemini_review/generated/tex/binding_linux.tex) [19]
 (../../results/209_gemini_review/generated/tex/b4_linux.tex)
 (../../results/209_gemini_review/generated/tex/heal_drift_linux.tex) [20]
-[21] (../shared/sections/results_blame.tex
-(../../results/209_gemini_review/generated/tex/blame.tex)) [22 <../shared/figur
-es/fig_ops_heal.pdf>] [23] (../shared/sections/results_agent_v2.tex
-(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [24]
-[25]) (../shared/sections/results_compare.tex
+(../shared/sections/results_blame.tex [21] [22 <../shared/figures/fig_ops_heal.
+pdf>] (../../results/209_gemini_review/generated/tex/blame.tex)) [23] [24]
+(../shared/sections/results_agent_v2.tex
+(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [25])
+(../shared/sections/results_compare.tex
 (../../results/209_gemini_review/generated/tex/compare.tex) [26] [27]
 (../../results/209_gemini_review/generated/tex/fairness.tex)))
-(../shared/sections/discussion.tex [28] [29] [30]
-(../../results/209_gemini_review/generated/tex/forensics_o2.tex) [31] [32])
-(../shared/sections/conclusion.tex)) [33] [34] (./main.bbl [35]
+(../shared/sections/discussion.tex [28] [29]
+(../../results/209_gemini_review/generated/tex/forensics_o2.tex) [30] [31]
+[32]) (../shared/sections/conclusion.tex)) [33] [34] (./main.bbl [35]
 Underfull \hbox (badness 1448) in paragraph at lines 167--173
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -1847,7 +1846,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 305382 bytes).
+Output written on main.pdf (41 pages, 306037 bytes).
 Transcript written on main.log.
 
 
@@ -2077,22 +2076,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 (../shared/figures/threat_model.tex) [6] [7]) (../shared/sections/design.tex
 [8] (../shared/figures/architecture.tex) [9] [10])
 (../shared/sections/security.tex [11] [12] [13])
-(../shared/sections/implementation.tex) (../shared/sections/method.tex [14]
-[15] [16] [17]) (../shared/sections/results.tex
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [18]
+(../shared/sections/implementation.tex [14]) (../shared/sections/method.tex
+[15] [16] [17]) (../shared/sections/results.tex [18]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
 (../../results/209_gemini_review/generated/tex/binding_linux.tex) [19]
 (../../results/209_gemini_review/generated/tex/b4_linux.tex)
 (../../results/209_gemini_review/generated/tex/heal_drift_linux.tex) [20]
-[21] (../shared/sections/results_blame.tex
-(../../results/209_gemini_review/generated/tex/blame.tex)) [22 <../shared/figur
-es/fig_ops_heal.pdf>] [23] (../shared/sections/results_agent_v2.tex
-(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [24]
-[25]) (../shared/sections/results_compare.tex
+(../shared/sections/results_blame.tex [21] [22 <../shared/figures/fig_ops_heal.
+pdf>] (../../results/209_gemini_review/generated/tex/blame.tex)) [23] [24]
+(../shared/sections/results_agent_v2.tex
+(../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [25])
+(../shared/sections/results_compare.tex
 (../../results/209_gemini_review/generated/tex/compare.tex) [26] [27]
 (../../results/209_gemini_review/generated/tex/fairness.tex)))
-(../shared/sections/discussion.tex [28] [29] [30]
-(../../results/209_gemini_review/generated/tex/forensics_o2.tex) [31] [32])
-(../shared/sections/conclusion.tex)) [33] [34] (./main.bbl [35]
+(../shared/sections/discussion.tex [28] [29]
+(../../results/209_gemini_review/generated/tex/forensics_o2.tex) [30] [31]
+[32]) (../shared/sections/conclusion.tex)) [33] [34] (./main.bbl [35]
 Underfull \hbox (badness 1448) in paragraph at lines 167--173
 []\T1/ptm/m/n/10.95 (+20) Robert N.M. Wat-son, Jonathan An-der-son, Ben Lau-rie
 , and Kris Ken-n-away.  Cap-sicum:
@@ -2154,7 +2153,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 305382 bytes).
+Output written on main.pdf (41 pages, 306037 bytes).
 Transcript written on main.log.
 
 

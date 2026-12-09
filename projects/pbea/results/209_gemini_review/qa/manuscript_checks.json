@@ -21,10 +21,10 @@
  "missing_value_macros": [],
  "hedges_new": {
   "\\bnot\\b": 173,
-  "\\bno\\b": 76,
+  "\\bno\\b": 78,
   "\\bdoes not\\b": 41,
   "\\bcannot\\b": 28,
-  "\\bnever\\b": 21
+  "\\bnever\\b": 22
  },
  "hedges_new_per_1000_words": 16.6,
  "hedges_204": {
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 20406,
+ "words_body_new": 20562,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 1,
@@ -723,7 +723,7 @@
     0
    ],
    "built": true,
-   "pages": 18,
+   "pages": 19,
    "pdf_title": "Supplementary Materials: Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
    "latex_passes": 3
   },

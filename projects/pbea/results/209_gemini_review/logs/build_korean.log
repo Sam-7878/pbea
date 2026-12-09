@@ -492,11 +492,11 @@ ne 13.
 
 LaTeX Warning: Reference `tab:binding' on page 17 undefined on input line 32.
 
+[17]
 
-LaTeX Warning: Reference `tab:drift-scenarios' on page 17 undefined on input li
+LaTeX Warning: Reference `tab:drift-scenarios' on page 18 undefined on input li
 ne 38.
 
-[17]
 
 LaTeX Warning: Reference `sec:limitations' on page 18 undefined on input line 4
 1.
@@ -505,18 +505,18 @@ LaTeX Warning: Reference `sec:limitations' on page 18 undefined on input line 4
 
 LaTeX Warning: Reference `tab:effects' on page 19 undefined on input line 4.
 
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [19]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
 
-LaTeX Warning: Reference `tab:binding' on page 20 undefined on input line 14.
+LaTeX Warning: Reference `tab:binding' on page 19 undefined on input line 14.
 
-(../../results/209_gemini_review/generated/tex/binding_linux.tex)
+(../../results/209_gemini_review/generated/tex/binding_linux.tex) [19] [20]
 
-LaTeX Warning: Reference `sec:design' on page 20 undefined on input line 23.
+LaTeX Warning: Reference `sec:design' on page 21 undefined on input line 23.
 
 
-LaTeX Warning: Reference `tab:b4' on page 20 undefined on input line 27.
+LaTeX Warning: Reference `tab:b4' on page 21 undefined on input line 27.
 
-[20] (../../results/209_gemini_review/generated/tex/b4_linux.tex)
+(../../results/209_gemini_review/generated/tex/b4_linux.tex)
 
 LaTeX Warning: Reference `tab:heal' on page 21 undefined on input line 35.
 
@@ -524,23 +524,22 @@ LaTeX Warning: Reference `tab:heal' on page 21 undefined on input line 35.
 
 LaTeX Warning: Reference `tab:blame' on page 21 undefined on input line 40.
 
-[21]
 
-LaTeX Warning: Reference `fig:ops-heal' on page 22 undefined on input line 46.
+LaTeX Warning: Reference `fig:ops-heal' on page 21 undefined on input line 46.
 
-(../korean/sections/results_blame.tex
+[21] [22] (../korean/sections/results_blame.tex
 
-LaTeX Warning: Reference `sec:design' on page 22 undefined on input line 2.
+LaTeX Warning: Reference `sec:design' on page 23 undefined on input line 2.
 
 (../../results/209_gemini_review/generated/tex/blame.tex)
 
-LaTeX Warning: Reference `tab:blame' on page 22 undefined on input line 9.
+LaTeX Warning: Reference `tab:blame' on page 23 undefined on input line 9.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 22 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 23 undefined on input line 
 9.
 
-) [22] [23<../shared/figures/fig_ops_heal.pdf>] [24]
+) [23<../shared/figures/fig_ops_heal.pdf>] [24]
 
 Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 57.
@@ -623,31 +622,32 @@ ine 28.
 Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 28.
 
+[29]
 
-Package natbib Warning: Citation `kent2006sp80092' on page 29 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 30 undefined on inpu
 t line 46.
 
 
-Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2024csf2' on page 30 undefined on input l
 ine 47.
 
 
-Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2026olir' on page 30 undefined on input l
 ine 47.
 
 
-LaTeX Warning: Reference `tab:forensics' on page 29 undefined on input line 50.
+LaTeX Warning: Reference `tab:forensics' on page 30 undefined on input line 50.
 
 
 
-LaTeX Warning: Reference `sec:limitations' on page 29 undefined on input line 5
+LaTeX Warning: Reference `sec:limitations' on page 30 undefined on input line 5
 0.
 
 
-LaTeX Warning: Reference `sec:self-attacks' on page 29 undefined on input line 
+LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line 
 50.
 
-[29] (../../results/209_gemini_review/generated/tex/forensics_o2.tex)
+(../../results/209_gemini_review/generated/tex/forensics_o2.tex)
 
 LaTeX Warning: Reference `sec:res-blame' on page 30 undefined on input line 61.
 
@@ -734,8 +734,8 @@ Package rerunfilecheck Warning: File `main.out' has changed.
  747 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 84 attribute, 58 glue_spe
 c, 43 attribute_list, 2 write nodes
-   avail lists: 1:3,2:36352,3:2629,4:120,5:445,6:230,7:15353,8:41,9:1683,10:41,
-11:741
+   avail lists: 1:3,2:31098,3:2656,4:116,5:428,6:230,7:13581,8:41,9:1683,10:41,
+11:683
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -761,7 +761,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (35 pages, 646515 bytes).
+Output written on main.pdf (35 pages, 646989 bytes).
 Transcript written on main.log.
 
 
@@ -1295,13 +1295,13 @@ Package natbib Warning: Citation `opa2026docs' on page 16 undefined on input li
 ne 7.
 
 [16] [17] [18]) (../korean/sections/results.tex
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [19]
-(../../results/209_gemini_review/generated/tex/binding_linux.tex) [20]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
+(../../results/209_gemini_review/generated/tex/binding_linux.tex) [19] [20]
 (../../results/209_gemini_review/generated/tex/b4_linux.tex)
 (../../results/209_gemini_review/generated/tex/heal_drift_linux.tex) [21]
-(../korean/sections/results_blame.tex
-(../../results/209_gemini_review/generated/tex/blame.tex)) [22] [23<../shared/f
-igures/fig_ops_heal.pdf>] [24]
+[22] (../korean/sections/results_blame.tex
+(../../results/209_gemini_review/generated/tex/blame.tex)) [23<../shared/figure
+s/fig_ops_heal.pdf>] [24]
 
 Package natbib Warning: Citation `openbsd79unveil' on page 25 undefined on inpu
 t line 57.
@@ -1328,20 +1328,21 @@ ine 28.
 Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
 ine 28.
 
+[29]
 
-Package natbib Warning: Citation `kent2006sp80092' on page 29 undefined on inpu
+Package natbib Warning: Citation `kent2006sp80092' on page 30 undefined on inpu
 t line 46.
 
 
-Package natbib Warning: Citation `nist2024csf2' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2024csf2' on page 30 undefined on input l
 ine 47.
 
 
-Package natbib Warning: Citation `nist2026olir' on page 29 undefined on input l
+Package natbib Warning: Citation `nist2026olir' on page 30 undefined on input l
 ine 47.
 
-[29] (../../results/209_gemini_review/generated/tex/forensics_o2.tex) [30]
-[31] [32]
+(../../results/209_gemini_review/generated/tex/forensics_o2.tex) [30] [31]
+[32]
 
 Package natbib Warning: Citation `schear2016keylime' on page 33 undefined on in
 put line 79.
@@ -1429,8 +1430,8 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1209 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 184 attribute, 58 glue_sp
 ec, 93 attribute_list, 2 write, 27 pdf_action nodes
-   avail lists: 1:1,2:36177,3:2662,4:120,5:443,6:205,7:15342,8:123,9:1683,10:41
-,11:741
+   avail lists: 1:1,2:30931,3:2688,4:116,5:429,6:205,7:13669,8:123,9:1683,10:41
+,11:683
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -1456,7 +1457,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (41 pages, 703121 bytes).
+Output written on main.pdf (41 pages, 703619 bytes).
 Transcript written on main.log.
 
 
@@ -1687,13 +1688,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 22--22
 [10] [11]) (../korean/sections/security.tex [12] [13] [14])
 (../korean/sections/implementation.tex) (../korean/sections/method.tex [15]
 [16] [17] [18]) (../korean/sections/results.tex
-(../../results/209_gemini_review/generated/tex/effects_linux.tex) [19]
-(../../results/209_gemini_review/generated/tex/binding_linux.tex) [20]
+(../../results/209_gemini_review/generated/tex/effects_linux.tex)
+(../../results/209_gemini_review/generated/tex/binding_linux.tex) [19] [20]
 (../../results/209_gemini_review/generated/tex/b4_linux.tex)
 (../../results/209_gemini_review/generated/tex/heal_drift_linux.tex) [21]
-(../korean/sections/results_blame.tex
-(../../results/209_gemini_review/generated/tex/blame.tex)) [22] [23<../shared/f
-igures/fig_ops_heal.pdf>] [24] (../korean/sections/results_agent_v2.tex
+[22] (../korean/sections/results_blame.tex
+(../../results/209_gemini_review/generated/tex/blame.tex)) [23<../shared/figure
+s/fig_ops_heal.pdf>] [24] (../korean/sections/results_agent_v2.tex
 (../../results/209_gemini_review/generated/tex/agent_v2_summary.tex) [25])
 [26] (../korean/sections/results_compare.tex
 (../../results/209_gemini_review/generated/tex/compare.tex) [27]
@@ -1770,8 +1771,8 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  1209 words of node memory still in use:
    6 hlist, 2 vlist, 2 rule, 2 glue, 4 kern, 1 glyph, 184 attribute, 58 glue_sp
 ec, 93 attribute_list, 2 write, 27 pdf_action nodes
-   avail lists: 1:4,2:36233,3:2674,4:120,5:443,6:232,7:15342,8:123,9:1796,10:41
-,11:741
+   avail lists: 1:4,2:30987,3:2698,4:116,5:429,6:232,7:13669,8:123,9:1796,10:41
+,11:683
 </usr/share/texmf/fonts/opentype/public/lm/lmroman7-regular.otf></usr/share/tex
 mf/fonts/opentype/public/lm/lmroman8-bold.otf></usr/share/texmf/fonts/opentype/
 public/lm/lmroman10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmrom
@@ -1797,7 +1798,7 @@ t/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts
 /type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/cm/cmsy9.pfb>
-Output written on main.pdf (41 pages, 708816 bytes).
+Output written on main.pdf (41 pages, 709349 bytes).
 Transcript written on main.log.
 
 
