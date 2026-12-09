@@ -132,6 +132,57 @@ pub fn load_worker_policy_from_dir(
     })
 }
 
+/// Loads and resolves a single `protocol_id` from in-memory JSON strings (used by
+/// Null-Lock workers that cannot access the filesystem after confinement).
+pub fn load_worker_policy_from_json_strs(
+    schema_json: &str,
+    spec_jsons: &[&str],
+    protocol_id: &str,
+) -> anyhow::Result<LoadedWorkerPolicy> {
+    let schema_val: serde_json::Value = poa_protocol::strict_json::parse(schema_json.as_bytes())
+        .context("failed to parse protocol schema JSON")?;
+    let mut specs: Vec<ProtocolSpec> = Vec::with_capacity(spec_jsons.len());
+    for raw in spec_jsons {
+        let val: serde_json::Value = poa_protocol::strict_json::parse(raw.as_bytes())
+            .context("failed to parse inline protocol spec JSON")?;
+        let spec = poa_protocol::validate_value(&val, &schema_val)
+            .context("failed to validate inline protocol spec")?;
+        specs.push(spec);
+    }
+
+    let repository = PolicyRepository::new(specs);
+    let resolved = repository.resolve(protocol_id).with_context(|| {
+        format!("failed to resolve inline policy inheritance for {protocol_id}")
+    })?;
+    LinuxBackend
+        .validate_policy(&resolved.policy)
+        .with_context(|| format!("LinuxBackend rejected inline policy {protocol_id}"))?;
+
+    let canonical_bytes = canonicalize(&resolved.policy)?;
+    let canonical_json =
+        String::from_utf8(canonical_bytes).context("canonical JSON is not valid UTF-8")?;
+    let digest = policy_digest(&resolved.policy)?;
+    let plan = linux_plan(
+        &resolved.policy.process_constraints,
+        resolved.policy.network_policy.as_ref(),
+    )?;
+    let openbsd_pledge = pledge_string(&resolved.policy.process_constraints)?;
+    let openbsd_unveil = unveil_plan(&resolved.policy.process_constraints)?;
+    let runtime_plan_id = derive_runtime_plan_id(&resolved.policy)?;
+
+    Ok(LoadedWorkerPolicy {
+        protocol_id: protocol_id.to_owned(),
+        expansion_audit: resolved.expansion_audit,
+        policy_digest: digest,
+        runtime_plan_id,
+        canonical_json,
+        policy: resolved.policy,
+        linux_plan: plan,
+        openbsd_pledge,
+        openbsd_unveil,
+    })
+}
+
 /// Loads all Open Banking PBEA protocol specifications under
 /// `projects/open_banking/resources/protocol/`.
 pub fn load_open_banking_policies(

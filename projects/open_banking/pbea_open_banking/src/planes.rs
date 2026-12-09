@@ -128,8 +128,30 @@ impl PlaneState {
     pub fn reload_transition_from(&mut self, dir: &Path, protocol_id: &str) -> Result<(), String> {
         let loaded = load_worker_policy_from_dir(&self.repo_root, dir, protocol_id)
             .map_err(|e| e.to_string())?;
+        self.apply_transition_loaded(dir.to_path_buf(), loaded)
+    }
+
+    /// Hot-reloads the transition plane from in-memory JSON strings (for Null-Lock workers).
+    pub fn reload_transition_inline(
+        &mut self,
+        schema_json: &str,
+        spec_jsons: &[&str],
+        protocol_id: &str,
+    ) -> Result<(), String> {
+        let loaded =
+            crate::policy::load_worker_policy_from_json_strs(schema_json, spec_jsons, protocol_id)
+                .map_err(|e| e.to_string())?;
+        let dir = self.transition_dir.clone();
+        self.apply_transition_loaded(dir, loaded)
+    }
+
+    fn apply_transition_loaded(
+        &mut self,
+        dir: PathBuf,
+        loaded: LoadedWorkerPolicy,
+    ) -> Result<(), String> {
         let plan_id = derive_runtime_plan_id(&loaded.policy).map_err(|e| e.to_string())?;
-        self.transition_dir = dir.to_path_buf();
+        self.transition_dir = dir;
         self.transition_policy = loaded.policy;
         self.transition_digest = loaded.policy_digest;
         self.transition_plan_id = plan_id;
@@ -147,6 +169,20 @@ impl PlaneState {
         let loaded = load_worker_policy_from_dir(&self.repo_root, dir, protocol_id)
             .map_err(|e| e.to_string())?;
         self.evidence_dir = dir.to_path_buf();
+        self.evidence_digest = loaded.policy_digest;
+        Ok(())
+    }
+
+    /// Hot-reloads the evidence plane from in-memory JSON strings (for Null-Lock workers).
+    pub fn reload_evidence_inline(
+        &mut self,
+        schema_json: &str,
+        spec_jsons: &[&str],
+        protocol_id: &str,
+    ) -> Result<(), String> {
+        let loaded =
+            crate::policy::load_worker_policy_from_json_strs(schema_json, spec_jsons, protocol_id)
+                .map_err(|e| e.to_string())?;
         self.evidence_digest = loaded.policy_digest;
         Ok(())
     }

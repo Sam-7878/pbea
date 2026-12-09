@@ -4,18 +4,29 @@
 //! protocol loader, sandbox planner, and 5-stage AACO transition kernel.
 
 use std::collections::BTreeMap;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::TcpListener;
 use std::path::{Path, PathBuf};
+use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::{Duration, Instant};
 
 use anyhow::Context;
 use poa_core::{QuarantineReason, RejectReason, TransitionOutcome};
 use poa_protocol::{PolicyRepository, load_and_validate, load_schema};
 use serde::{Deserialize, Serialize};
-use serde_json::json;
+use serde_json::{Value, json};
 
+use pbea_open_banking::facade::{FacadeState, FacadeWorkerConfig, build_router};
+use pbea_open_banking::runtime::OsBackendChoice;
+use pbea_open_banking::storage::{
+    SqliteLedgerStore, StorageAccessMode, prepare_data_root_and_seed,
+};
 use pbea_open_banking::{
-    ActorType, BankingOperation, BankingPayload, BindingMode, BlameMode, ExecutionProfile,
-    IdentityCredential, LoadedWorkerPolicy, OpenBankingPbeaEngine, OpenBankingRequest, PlaneState,
-    RequestContext, compute_gov_hash, load_open_banking_policies,
+    ActorType, BankingLedgerState, BankingOperation, BankingPayload, BindingMode, BlameMode,
+    ExecutionProfile, IdentityCredential, LoadedWorkerPolicy, OpenBankingPbeaEngine,
+    OpenBankingRequest, PlaneState, RequestContext, compute_gov_hash, load_open_banking_policies,
 };
 
 #[derive(Debug, Serialize)]
@@ -38,8 +49,17 @@ struct PolicySummary {
 }
 
 #[derive(Debug, Serialize)]
+struct EnvironmentInfo {
+    os: &'static str,
+    arch: &'static str,
+    kernel_release: String,
+    landlock_abi: Option<i64>,
+}
+
+#[derive(Debug, Serialize)]
 struct RunSummary {
     all_passed: bool,
+    environment: EnvironmentInfo,
     policies: Vec<PolicySummary>,
     scenarios: Vec<ScenarioReport>,
 }
@@ -1323,6 +1343,575 @@ fn run_p2_5_fast_path_perf(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport
     }
 }
 
+struct CliTempDir(PathBuf);
+
+impl CliTempDir {
+    fn new(tag: &str) -> Self {
+        let dir = std::env::temp_dir().join(format!("pbea_ob_cli_{tag}_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        Self(dir)
+    }
+}
+
+impl Drop for CliTempDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn sibling_bin_path(name: &str) -> PathBuf {
+    let dir = std::env::current_exe()
+        .expect("current_exe")
+        .parent()
+        .expect("exe parent")
+        .to_path_buf();
+    #[cfg(windows)]
+    let file = format!("{name}.exe");
+    #[cfg(not(windows))]
+    let file = name.to_owned();
+    dir.join(file)
+}
+
+struct CliWorker {
+    child: Child,
+    stdin: ChildStdin,
+    stdout: BufReader<ChildStdout>,
+    ready: Value,
+}
+
+impl CliWorker {
+    fn spawn(
+        repo_root: &Path,
+        bin_name: &str,
+        data_root: &Path,
+        clock: u64,
+        extra: &[&str],
+    ) -> anyhow::Result<Self> {
+        let bin_path = sibling_bin_path(bin_name);
+        let mut cmd = Command::new(&bin_path);
+        cmd.arg("--repo-root")
+            .arg(repo_root)
+            .arg("--protocol-root")
+            .arg(repo_root.join("projects/open_banking/resources/protocol"))
+            .arg("--data-root")
+            .arg(data_root)
+            .arg("--clock-now")
+            .arg(clock.to_string())
+            .arg("--stdio")
+            .args(extra)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+
+        let mut child = cmd
+            .spawn()
+            .with_context(|| format!("failed to spawn {}", bin_path.display()))?;
+        let stdin = child.stdin.take().context("missing stdin")?;
+        let mut stdout = BufReader::new(child.stdout.take().context("missing stdout")?);
+        let mut line = String::new();
+        stdout.read_line(&mut line)?;
+        let ready: Value = serde_json::from_str(line.trim())
+            .with_context(|| format!("bad readiness line from {bin_name}: {line}"))?;
+        anyhow::ensure!(ready["ready"] == true, "{bin_name} not ready: {ready}");
+        Ok(Self {
+            child,
+            stdin,
+            stdout,
+            ready,
+        })
+    }
+
+    fn call(&mut self, frame: &Value) -> Value {
+        writeln!(self.stdin, "{}", serde_json::to_string(frame).unwrap()).unwrap();
+        self.stdin.flush().unwrap();
+        let mut line = String::new();
+        let n = self.stdout.read_line(&mut line).unwrap();
+        assert!(n > 0, "worker EOF");
+        serde_json::from_str(line.trim()).unwrap()
+    }
+
+    fn shutdown(mut self) {
+        let _ = writeln!(self.stdin, r#"{{"admin":"shutdown"}}"#);
+        let _ = self.stdin.flush();
+        let _ = self.child.wait();
+    }
+}
+
+fn seed_p3_state(fx: &FixtureRoot) -> (BankingLedgerState, String, String) {
+    let mut state = BankingLedgerState::default();
+    let user_cred = IdentityCredential::new_active(
+        compute_gov_hash(
+            &fx.actors.primary_user.rrn,
+            &fx.actors.primary_user.origin_address,
+        ),
+        fx.actors.primary_user.wallet_uuid.clone(),
+        ActorType::User,
+    );
+    let user_did = user_cred.service_key.clone();
+    state.register_actor(user_cred).unwrap();
+
+    let inst_cred = IdentityCredential::new_active(
+        compute_gov_hash(
+            &fx.actors.institution.rrn,
+            &fx.actors.institution.origin_address,
+        ),
+        fx.actors.institution.wallet_uuid.clone(),
+        ActorType::Institution,
+    );
+    let inst_did = inst_cred.service_key.clone();
+    state.register_actor(inst_cred).unwrap();
+
+    state
+        .register_account("555-555-555", user_did.clone(), "홍길동", 10_000, None)
+        .unwrap();
+    state
+        .register_account("inst-acc-222", inst_did.clone(), "우리은행", 50_000, None)
+        .unwrap();
+    (state, user_did, inst_did)
+}
+
+fn run_p3_1_startup_fail_closed(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = CliTempDir::new("p3_1");
+    let missing_dir = tmp.0.join("missing_root");
+    let out_missing = Command::new(sibling_bin_path("ob-query-worker"))
+        .arg("--repo-root")
+        .arg(repo_root)
+        .arg("--protocol-root")
+        .arg(repo_root.join("projects/open_banking/resources/protocol"))
+        .arg("--data-root")
+        .arg(&missing_dir)
+        .arg("--self-test")
+        .output()
+        .unwrap();
+    let missing_v: Value =
+        serde_json::from_str(String::from_utf8_lossy(&out_missing.stdout).trim()).unwrap();
+
+    let (state, _, _) = seed_p3_state(fx);
+    let valid_root = tmp.0.join("tamper_root");
+    prepare_data_root_and_seed(&valid_root, &state).unwrap();
+    let out_tamper = Command::new(sibling_bin_path("ob-kftc-gateway-relay"))
+        .arg("--repo-root")
+        .arg(repo_root)
+        .arg("--protocol-root")
+        .arg(repo_root.join("projects/open_banking/resources/protocol"))
+        .arg("--data-root")
+        .arg(&valid_root)
+        .arg("--test-tamper-policy-after-prepare")
+        .arg("--self-test")
+        .output()
+        .unwrap();
+    let tamper_v: Value =
+        serde_json::from_str(String::from_utf8_lossy(&out_tamper.stdout).trim()).unwrap();
+
+    let passed = out_missing.status.code() == Some(3)
+        && missing_v["ready"] == false
+        && out_tamper.status.code() == Some(3)
+        && tamper_v["startup_failure"] == "enforce";
+    ScenarioReport {
+        id: "P3-1_STARTUP_FAIL_CLOSED",
+        title: "StartupEnforcement Fail-Closed on Missing Paths & Policy Tamper",
+        passed,
+        detail: format!(
+            "missing_exit={:?}, tamper_exit={:?}, tamper_stage={}",
+            out_missing.status.code(),
+            out_tamper.status.code(),
+            tamper_v["startup_failure"]
+        ),
+    }
+}
+
+fn run_p3_2_live_confinement(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = CliTempDir::new("p3_2");
+    let (state, _, _) = seed_p3_state(fx);
+    prepare_data_root_and_seed(&tmp.0, &state).unwrap();
+    let outside_dir = tmp.0.join("outside");
+    std::fs::create_dir_all(&outside_dir).unwrap();
+    let outside_secret = outside_dir.join("secret.txt");
+    std::fs::write(&outside_secret, b"SECRET").unwrap();
+    let escape_link = tmp.0.join("db/readonly/escape_link");
+    #[cfg(unix)]
+    let _ = std::os::unix::fs::symlink(&outside_secret, &escape_link);
+
+    let forbidden = TcpListener::bind("127.0.0.1:0").unwrap();
+    let forbidden_port = forbidden.local_addr().unwrap().port();
+    let kftc = TcpListener::bind("127.0.0.1:0").unwrap();
+    let kftc_port = kftc.local_addr().unwrap().port();
+    std::thread::spawn(move || {
+        while let Ok((mut s, _)) = kftc.accept() {
+            let mut b = String::new();
+            let _ = s.read_to_string(&mut b);
+        }
+    });
+
+    let mut qw = CliWorker::spawn(
+        repo_root,
+        "ob-query-worker",
+        &tmp.0,
+        fx.base_clock_sec,
+        &["--enable-self-test-probes"],
+    )
+    .unwrap();
+    let qw_ns = qw.ready["startup_ns"].as_u64().unwrap_or(0);
+    let qw_ok = qw.call(&json!({"admin":"self_test_probe","probe":"read_outside","target_path":outside_secret}))["blocked"] == true
+        && qw.call(&json!({"admin":"self_test_probe","probe":"symlink_escape","target_path":escape_link}))["blocked"] == true
+        && qw.call(&json!({"admin":"self_test_probe","probe":"write_readonly"}))["blocked"] == true
+        && qw.call(&json!({"admin":"self_test_probe","probe":"exec_echo"}))["blocked"] == true
+        && qw.call(&json!({"admin":"self_test_probe","probe":"connect_forbidden_port","target_port":forbidden_port}))["blocked"] == true;
+    qw.shutdown();
+
+    let mut te = CliWorker::spawn(
+        repo_root,
+        "ob-transfer-executor",
+        &tmp.0,
+        fx.base_clock_sec,
+        &["--enable-self-test-probes"],
+    )
+    .unwrap();
+    let te_ns = te.ready["startup_ns"].as_u64().unwrap_or(0);
+    let te_ok = te.call(&json!({"admin":"self_test_probe","probe":"connect_forbidden_port","target_port":forbidden_port}))["blocked"] == true
+        && te.call(&json!({"admin":"self_test_probe","probe":"exec_echo"}))["blocked"] == true;
+    te.shutdown();
+
+    let upstream = format!("127.0.0.1:{kftc_port}");
+    let mut kr = CliWorker::spawn(
+        repo_root,
+        "ob-kftc-gateway-relay",
+        &tmp.0,
+        fx.base_clock_sec,
+        &["--enable-self-test-probes", "--relay-upstream", &upstream],
+    )
+    .unwrap();
+    let kr_ns = kr.ready["startup_ns"].as_u64().unwrap_or(0);
+    let kr_ok = kr.call(&json!({"admin":"self_test_probe","probe":"read_outside","target_path":outside_secret}))["blocked"] == true
+        && kr.call(&json!({"admin":"self_test_probe","probe":"connect_forbidden_port","target_port":forbidden_port}))["blocked"] == true;
+    kr.shutdown();
+
+    let passed = qw_ok && te_ok && kr_ok;
+    ScenarioReport {
+        id: "P3-2_LIVE_CONFINEMENT_ATTACKS",
+        title: "Live Landlock ABI 5+ & Seccomp-BPF Confinement Probes",
+        passed,
+        detail: format!(
+            "qw_blocked={qw_ok} (startup={:.2} ms), te_blocked={te_ok} (startup={:.2} ms), kr_blocked={kr_ok} (startup={:.2} ms)",
+            qw_ns as f64 / 1e6,
+            te_ns as f64 / 1e6,
+            kr_ns as f64 / 1e6
+        ),
+    }
+}
+
+fn run_p3_3_multi_worker_8x(
+    repo_root: &Path,
+    policies: &BTreeMap<String, LoadedWorkerPolicy>,
+    fx: &FixtureRoot,
+) -> ScenarioReport {
+    let tmp = CliTempDir::new("p3_3");
+    let digest = policies["hete.open_banking.transfer_executor"]
+        .policy_digest
+        .clone();
+    let mut state = BankingLedgerState::default();
+    let inst_cred = IdentityCredential::new_active(
+        compute_gov_hash("inst_cli_8x", "Seoul"),
+        "inst_cli_8x_uuid".into(),
+        ActorType::Institution,
+    );
+    let inst_did = inst_cred.service_key.clone();
+    state.register_actor(inst_cred).unwrap();
+    for i in 0..8 {
+        state
+            .register_account(
+                format!("src-{i}"),
+                inst_did.clone(),
+                format!("S{i}"),
+                10_000,
+                None,
+            )
+            .unwrap();
+        state
+            .register_account(
+                format!("dst-{i}"),
+                inst_did.clone(),
+                format!("D{i}"),
+                2_500,
+                None,
+            )
+            .unwrap();
+    }
+    let expected_supply = state.total_supply;
+    let ledger_db = prepare_data_root_and_seed(&tmp.0, &state).unwrap();
+
+    let t0 = Instant::now();
+    let mut handles = Vec::new();
+    for worker_idx in 0..8usize {
+        let root = repo_root.to_path_buf();
+        let data_root = tmp.0.clone();
+        let d = digest.clone();
+        let did = inst_did.clone();
+        let now = fx.base_clock_sec;
+        handles.push(std::thread::spawn(move || {
+            let mut w =
+                CliWorker::spawn(&root, "ob-transfer-executor", &data_root, now, &[]).unwrap();
+            for step in 0..25usize {
+                let req = serde_json::to_value(OpenBankingRequest {
+                    actor: "kftc-institution-gw".into(),
+                    asset: format!("src-{worker_idx}"),
+                    operation: BankingOperation::DepositTransfer,
+                    context: make_ctx(&d, "transfer", now, 1),
+                    payload: BankingPayload {
+                        account_num: Some(format!("src-{worker_idx}")),
+                        counterparty_account: Some(format!("dst-{worker_idx}")),
+                        amount: Some(100),
+                        currency: Some("KRW".into()),
+                        requester_did: Some(did.clone()),
+                        ..Default::default()
+                    },
+                })
+                .unwrap();
+                let rep = w.call(&req);
+                assert_eq!(rep["outcome"]["kind"], "commit");
+                let _ = step;
+            }
+            w.shutdown();
+        }));
+    }
+    for h in handles {
+        h.join().unwrap();
+    }
+    let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
+
+    let store = SqliteLedgerStore::open(&ledger_db, StorageAccessMode::ReadWriteWal).unwrap();
+    let final_state = store.load_state().unwrap();
+    let recon_ok = final_state.total_supply == expected_supply
+        && final_state.verify_olap_reconciliation().is_ok()
+        && (0..8).all(|i| {
+            final_state.accounts[&format!("src-{i}")].balance == 7_500
+                && final_state.accounts[&format!("dst-{i}")].balance == 5_000
+        });
+
+    ScenarioReport {
+        id: "P3-3_MULTI_WORKER_8X_LEDGER",
+        title: "8-Worker Concurrent SQLite WAL Transfers (200 Tx, 0 Lost Updates)",
+        passed: recon_ok,
+        detail: format!(
+            "200 commits across 8 live-confined workers in {elapsed_ms:.1} ms ({:.1} tx/s), total_supply={}, olap_reconciled={recon_ok}",
+            200.0 / (elapsed_ms / 1000.0),
+            final_state.total_supply
+        ),
+    }
+}
+
+fn run_p3_4_facade_e2e(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = CliTempDir::new("p3_4");
+    let (state, _, _) = seed_p3_state(fx);
+    prepare_data_root_and_seed(&tmp.0, &state).unwrap();
+
+    let kftc = TcpListener::bind("127.0.0.1:0").unwrap();
+    let kftc_addr = kftc.local_addr().unwrap();
+    let relay_hits = Arc::new(AtomicUsize::new(0));
+    let hits_clone = relay_hits.clone();
+    std::thread::spawn(move || {
+        while let Ok((mut s, _)) = kftc.accept() {
+            let mut buf = String::new();
+            let _ = s.read_to_string(&mut buf);
+            if !buf.trim().is_empty() {
+                hits_clone.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+    });
+
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(2)
+        .enable_all()
+        .build()
+        .unwrap();
+
+    let passed = rt.block_on(async {
+        let cfg = FacadeWorkerConfig {
+            repo_root: repo_root.to_path_buf(),
+            protocol_root: repo_root.join("projects/open_banking/resources/protocol"),
+            data_root: tmp.0.clone(),
+            query_worker_bin: sibling_bin_path("ob-query-worker"),
+            transfer_executor_bin: sibling_bin_path("ob-transfer-executor"),
+            relay_worker_bin: sibling_bin_path("ob-kftc-gateway-relay"),
+            relay_upstream: Some(kftc_addr),
+            binding_mode: BindingMode::WholePolicy,
+            blame_mode: BlameMode::NoBlame,
+            os_backend: OsBackendChoice::Auto,
+            clock_now: Some(fx.base_clock_sec),
+        };
+        let facade_state = FacadeState::start(&cfg).await.unwrap();
+        let app = build_router(facade_state.clone());
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            let _ = axum::serve(listener, app).await;
+        });
+
+        let tok_res = cli_http_post(
+            addr,
+            "/oauth/2.0/token",
+            &[],
+            &json!({
+                "grant_type": "client_credentials",
+                "client_id": "kftc-inst",
+                "rrn": "inst_gov_hash",
+                "origin_address": "Seoul, South Korea",
+                "wallet_uuid": "inst_wallet_uuid",
+                "actor": "kftc-institution-gw"
+            }),
+        )
+        .await;
+        let bearer = format!("Bearer {}", tok_res.1["access_token"].as_str().unwrap());
+        let wd = cli_http_post(
+            addr,
+            "/openapi/transfer/withdraw",
+            &[("Authorization", &bearer)],
+            &json!({
+                "bank_code_std": "097",
+                "account_num": "555-555-555",
+                "counterparty_account": "inst-acc-222",
+                "amount": 1500
+            }),
+        )
+        .await;
+        let bal = cli_http_post(
+            addr,
+            "/openapi/account/balance",
+            &[("Authorization", &bearer)],
+            &json!({ "bank_code_std": "097", "account_num": "555-555-555" }),
+        )
+        .await;
+        let rel = cli_http_post(
+            addr,
+            "/openapi/kftc/relay",
+            &[("Authorization", &bearer)],
+            &json!({ "kftc_payload": "CLI_FACADE_E2E_OK" }),
+        )
+        .await;
+        tokio::time::sleep(Duration::from_millis(50)).await;
+        facade_state.shutdown_all().await;
+        server.abort();
+
+        wd.0 == 200
+            && wd.1["response"]["account_amt"] == 8500
+            && bal.0 == 200
+            && bal.1["response"]["account_amt"] == 8500
+            && rel.0 == 200
+            && relay_hits.load(Ordering::Relaxed) == 1
+    });
+
+    ScenarioReport {
+        id: "P3-4_FACADE_E2E_ROUTING",
+        title: "HTTP/REST Facade (axum) -> 3 Live-Confined Workers E2E",
+        passed,
+        detail: format!(
+            "http_facade_e2e={passed}, upstream_relays={}",
+            relay_hits.load(Ordering::Relaxed)
+        ),
+    }
+}
+
+async fn cli_http_post(
+    addr: std::net::SocketAddr,
+    path: &str,
+    headers: &[(&str, &str)],
+    body: &Value,
+) -> (u16, Value) {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let payload = serde_json::to_string(body).unwrap();
+    let mut req = format!(
+        "POST {path} HTTP/1.1\r\nHost: {addr}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n",
+        payload.len()
+    );
+    for (k, v) in headers {
+        req.push_str(&format!("{k}: {v}\r\n"));
+    }
+    req.push_str("\r\n");
+    req.push_str(&payload);
+
+    let mut stream = tokio::net::TcpStream::connect(addr).await.unwrap();
+    stream.write_all(req.as_bytes()).await.unwrap();
+    let mut resp = Vec::new();
+    stream.read_to_end(&mut resp).await.unwrap();
+    let text = String::from_utf8(resp).unwrap();
+    let (head, body) = text.split_once("\r\n\r\n").unwrap();
+    let status: u16 = head
+        .lines()
+        .next()
+        .unwrap()
+        .split_whitespace()
+        .nth(1)
+        .unwrap()
+        .parse()
+        .unwrap();
+    (status, serde_json::from_str(body.trim()).unwrap())
+}
+
+fn run_p3_5_relay_isolation(repo_root: &Path, fx: &FixtureRoot) -> ScenarioReport {
+    let tmp = CliTempDir::new("p3_5");
+    let (state, _, _) = seed_p3_state(fx);
+    prepare_data_root_and_seed(&tmp.0, &state).unwrap();
+
+    let kftc = TcpListener::bind("127.0.0.1:0").unwrap();
+    let kftc_port = kftc.local_addr().unwrap().port();
+    let received_bytes = Arc::new(AtomicUsize::new(0));
+    let recv_clone = received_bytes.clone();
+    std::thread::spawn(move || {
+        while let Ok((mut s, _)) = kftc.accept() {
+            let mut buf = Vec::new();
+            if let Ok(n) = s.read_to_end(&mut buf) {
+                recv_clone.fetch_add(n, Ordering::Relaxed);
+            }
+        }
+    });
+
+    let upstream = format!("127.0.0.1:{kftc_port}");
+    let mut kr = CliWorker::spawn(
+        repo_root,
+        "ob-kftc-gateway-relay",
+        &tmp.0,
+        fx.base_clock_sec,
+        &["--relay-upstream", &upstream],
+    )
+    .unwrap();
+    let digest = kr.ready["identities"]["transition_digest"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    let bad = serde_json::to_value(OpenBankingRequest {
+        actor: "rogue-actor".into(),
+        asset: "kftc-channel".into(),
+        operation: BankingOperation::KftcRelay,
+        context: make_ctx(&digest, "relay", fx.base_clock_sec, 1),
+        payload: BankingPayload {
+            kftc_payload: Some("BLOCKED_BEFORE_SEND".into()),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let rep = kr.call(&bad);
+    kr.shutdown();
+    std::thread::sleep(Duration::from_millis(30));
+
+    let bytes = received_bytes.load(Ordering::Relaxed);
+    let passed = rep["outcome"]["kind"] == "reject" && bytes == 0;
+    ScenarioReport {
+        id: "P3-5_RELAY_POST_COMMIT_ISOLATION",
+        title: "Post-Commit KFTC Relay Isolation (0 Bytes Sent on Rejection)",
+        passed,
+        detail: format!(
+            "outcome={}, upstream_received_bytes={bytes}",
+            rep["outcome"]["kind"]
+        ),
+    }
+}
+
+fn read_kernel_release() -> String {
+    std::fs::read_to_string("/proc/sys/kernel/osrelease")
+        .map(|s| s.trim().to_owned())
+        .unwrap_or_else(|_| "unknown".into())
+}
+
 fn main() -> anyhow::Result<()> {
     let (repo_root, report_out) = parse_args()?;
     let policies = load_open_banking_policies(&repo_root)?;
@@ -1346,7 +1935,28 @@ fn main() -> anyhow::Result<()> {
         run_p2_3_no_blame(&repo_root, &fixture),
         run_p2_4_equivalence(&repo_root, &fixture),
         run_p2_5_fast_path_perf(&repo_root, &fixture),
+        run_p3_1_startup_fail_closed(&repo_root, &fixture),
+        run_p3_2_live_confinement(&repo_root, &fixture),
+        run_p3_3_multi_worker_8x(&repo_root, &policies, &fixture),
+        run_p3_4_facade_e2e(&repo_root, &fixture),
+        run_p3_5_relay_isolation(&repo_root, &fixture),
     ];
+
+    let environment = EnvironmentInfo {
+        os: std::env::consts::OS,
+        arch: std::env::consts::ARCH,
+        kernel_release: read_kernel_release(),
+        landlock_abi: {
+            #[cfg(target_os = "linux")]
+            {
+                poa_sandbox::LinuxBackend::kernel_landlock_abi().ok()
+            }
+            #[cfg(not(target_os = "linux"))]
+            {
+                None
+            }
+        },
+    };
 
     let policy_summaries: Vec<PolicySummary> = policies
         .values()
@@ -1392,6 +2002,7 @@ fn main() -> anyhow::Result<()> {
     let all_passed = scenarios.iter().all(|s| s.passed);
     let summary = RunSummary {
         all_passed,
+        environment,
         policies: policy_summaries,
         scenarios,
     };

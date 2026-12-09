@@ -10,10 +10,14 @@ use thiserror::Error;
 
 use crate::kftc::OpenBankingRequest;
 
-/// Maximum incoming transition request size (64 KiB).
+/// Default maximum incoming transition request size (64 KiB).
 pub const MAX_MESSAGE_BYTES: usize = 65_536;
-/// Maximum allowed JSON nesting depth.
+/// Default maximum allowed JSON nesting depth.
 pub const MAX_JSON_DEPTH: usize = 16;
+/// Hard safety ceiling on message bytes regardless of policy override.
+pub const HARD_MAX_MESSAGE_BYTES: usize = 16 * 1024 * 1024;
+/// Hard safety ceiling on JSON nesting depth regardless of policy override.
+pub const HARD_MAX_JSON_DEPTH: usize = 64;
 
 /// Request validation execution profile (Legacy per-request compile vs. Optimized compile-once).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -110,6 +114,8 @@ pub fn check_nesting_depth(value: &Value, max_depth: usize) -> Result<usize, Sch
 pub struct CompiledRequestValidator {
     validator: Validator,
     schema_value: Value,
+    max_message_bytes: usize,
+    max_json_depth: usize,
 }
 
 impl CompiledRequestValidator {
@@ -122,7 +128,26 @@ impl CompiledRequestValidator {
         Ok(Self {
             validator,
             schema_value,
+            max_message_bytes: MAX_MESSAGE_BYTES,
+            max_json_depth: MAX_JSON_DEPTH,
         })
+    }
+
+    /// Synchronizes size and nesting-depth bounds from policy `data_constraints`
+    /// while clamping against hard safety ceilings.
+    pub fn set_limits(&mut self, max_message_bytes: usize, max_json_depth: usize) {
+        self.max_message_bytes = max_message_bytes.clamp(1, HARD_MAX_MESSAGE_BYTES);
+        self.max_json_depth = max_json_depth.clamp(1, HARD_MAX_JSON_DEPTH);
+    }
+
+    /// Returns the active maximum message byte limit.
+    pub fn max_message_bytes(&self) -> usize {
+        self.max_message_bytes
+    }
+
+    /// Returns the active maximum JSON nesting depth limit.
+    pub fn max_json_depth(&self) -> usize {
+        self.max_json_depth
     }
 
     /// Reads and compiles the request JSON Schema from disk once at startup.
@@ -151,7 +176,7 @@ impl CompiledRequestValidator {
         raw: &[u8],
         profile: ExecutionProfile,
     ) -> Result<OpenBankingRequest, (SchemaError, ParsedHints)> {
-        if raw.len() > MAX_MESSAGE_BYTES {
+        if raw.len() > self.max_message_bytes {
             return Err((
                 SchemaError::MessageTooLarge(raw.len()),
                 ParsedHints::unknown(),
@@ -164,7 +189,7 @@ impl CompiledRequestValidator {
             )
         })?;
 
-        if let Err(err) = check_nesting_depth(&value, MAX_JSON_DEPTH) {
+        if let Err(err) = check_nesting_depth(&value, self.max_json_depth) {
             let hints = ParsedHints::from_value(&value);
             return Err((err, hints));
         }

@@ -1,0 +1,179 @@
+{
+  "all_passed": true,
+  "environment": {
+    "arch": "x86_64",
+    "kernel_release": "6.18.33.2-microsoft-standard-WSL2",
+    "landlock_abi": 7,
+    "os": "linux"
+  },
+  "policies": [
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "cpath inet rpath stdio wpath",
+      "openbsd_unveil_count": 3,
+      "policy_digest": "sha256:f18f912795ea560224cdbe81db89e93ba5e0a7b02c4a4ad93803e15ca2ac801e",
+      "protocol_id": "hete.open_banking.base",
+      "runtime_plan_id": "sha256:b5dcb93f98f7a9f47915f518f1576e961ebd49c5c3eb5677226107f8e0b55b36",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "inet rpath stdio",
+      "openbsd_unveil_count": 0,
+      "policy_digest": "sha256:335b01b91e5cdcacec4009acab6d29565a0beb4d04da825bda93ac3fc544354c",
+      "protocol_id": "hete.open_banking.kftc_gateway_relay",
+      "runtime_plan_id": "sha256:0a128282ed54849fd404e305f581f95703541c08e02d66d2a3648f60fbe36ec9",
+      "seccomp_denied": [
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "rpath stdio",
+      "openbsd_unveil_count": 1,
+      "policy_digest": "sha256:dcee15235ae20b65b55e8e93a4333551ee7ebb0cc20dc666438ba90aea58133f",
+      "protocol_id": "hete.open_banking.query_worker",
+      "runtime_plan_id": "sha256:934a5e4eee097574332f954c0416dce15c384daa3ab96bf90376c10213561db6",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    },
+    {
+      "linux_backend": "linux-landlock-v5-seccomp-v1",
+      "openbsd_pledge": "cpath rpath stdio wpath",
+      "openbsd_unveil_count": 2,
+      "policy_digest": "sha256:19bcbc664337e0f8b3d5c4f80429c3d9b9b3fdd1941a439d165398983cb273b2",
+      "protocol_id": "hete.open_banking.transfer_executor",
+      "runtime_plan_id": "sha256:f0eaf419415f2e000d87c2200be6861e0e0d4f117288608c5f87e67a4b285659",
+      "seccomp_denied": [
+        "socket(AF_INET)",
+        "socket(AF_INET6)",
+        "socket(AF_UNIX)",
+        "execve",
+        "execveat",
+        "fork",
+        "vfork"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "detail": "loaded=4 policies, unapproved_exec_escalation_rejected=true",
+      "id": "S1_POLICY_AND_SANDBOX",
+      "passed": true,
+      "title": "Policy Inheritance, Canonical Digest & Privilege Escalation Rejection"
+    },
+    {
+      "detail": "bad_did_rejected=true, valid=Commit, bad_digest=Reject(PolicyDigestMismatch), rate_limit=Reject(InvariantViolation(\"rate_limit_exceeded\"))",
+      "id": "S2_ZTA_DID_AND_CONTEXT",
+      "passed": true,
+      "title": "3-Key DID Integrity, Digest Binding & Context Window Enforcement"
+    },
+    {
+      "detail": "final_total_supply=9500, expected=9500",
+      "id": "S3_GCOIN_CIRCULATION",
+      "passed": true,
+      "title": "Scenario A: Local Currency (G-Coin) Issuance, Payment & Burn Invariant"
+    },
+    {
+      "detail": "premature=Reject(InvariantViolation(\"AssetLocked until 1719665000\")), mature=Commit, liquid_balance=1000",
+      "id": "S4_SAVINGS_LOCKUP",
+      "passed": true,
+      "title": "Scenario B: Fixed-Deposit Temporal Lock-Up Enforcement"
+    },
+    {
+      "detail": "loan=Commit, quarantine=Quarantine(RiskEvidenceThreshold), followup=Quarantine(RepeatedPolicyViolation)",
+      "id": "S5_LOAN_RISK_QUARANTINE",
+      "passed": true,
+      "title": "Scenario C: Loan Provisioning & PBEA RiskEvidence Quarantine"
+    },
+    {
+      "detail": "queued=105, flushed=105, user=9730, inst=50270, recon_ok=Commit, tampered=Reject(InvariantViolation(\"MismatchedLedgerBalance\"))",
+      "id": "S6_CQRS_RECONCILIATION",
+      "passed": true,
+      "title": "CQRS OLAP Queue Buffering (105 Tx) & Reconciliation Tamper Detection"
+    },
+    {
+      "detail": "query_blocks_withdraw=Reject(DisallowedOperation), transfer_blocks_relay=Reject(DisallowedOperation), transfer_denies_inet=true, relay_ok=Commit, relay_blocks_withdraw=Reject(DisallowedOperation), relay_null_lock=true",
+      "id": "S7_COMPARTMENTALIZATION",
+      "passed": true,
+      "title": "Compartmentalized Worker Isolation & Null-Lock Sandbox Plans"
+    },
+    {
+      "detail": "unbound=Commit, whole_policy=Reject(PolicyIdentityMismatch(\"runtime\")), disagreeing_planes=[\"runtime\"], blame_counted=false",
+      "id": "P2-1_HOT_RELOAD_DRIFT",
+      "passed": true,
+      "title": "Hot Reload Drift (D5/O2): Unbound SF vs WholePolicy Reject"
+    },
+    {
+      "detail": "whole_policy=Reject(PolicyIdentityMismatch(\"runtime\")), plan_bound=Commit, plan_match=true",
+      "id": "P2-2_PLAN_BOUND_D3A",
+      "passed": true,
+      "title": "Plan-Bound (D3a): Safe Policy Update with Unchanged Runtime Plan"
+    },
+    {
+      "detail": "legacy_quarantined=true, nb_zero_quarantines=true, worker_digest_recorded=true",
+      "id": "P2-3_NO_BLAME_D7",
+      "passed": true,
+      "title": "No-Blame (P-heal-nb / D7): Zero False Quarantines Under Transition Drift"
+    },
+    {
+      "detail": "matched=100/100, state_equal=true",
+      "id": "P2-4_EQUIVALENCE",
+      "passed": true,
+      "title": "Profile Equivalence: Legacy vs Optimized Across 100-Request Corpus"
+    },
+    {
+      "detail": "legacy_p50=97.55 us, optimized_p50=3.07 us (31.82x), verify_binding_p50=20 ns, release=true",
+      "id": "P2-5_FAST_PATH_PERF",
+      "passed": true,
+      "title": "Compile-Once & Single-Parse Fast-Path Performance"
+    },
+    {
+      "detail": "missing_exit=Some(3), tamper_exit=Some(3), tamper_stage=\"enforce\"",
+      "id": "P3-1_STARTUP_FAIL_CLOSED",
+      "passed": true,
+      "title": "StartupEnforcement Fail-Closed on Missing Paths & Policy Tamper"
+    },
+    {
+      "detail": "qw_blocked=true (startup=81.52 ms), te_blocked=true (startup=81.77 ms), kr_blocked=true (startup=82.55 ms)",
+      "id": "P3-2_LIVE_CONFINEMENT_ATTACKS",
+      "passed": true,
+      "title": "Live Landlock ABI 5+ & Seccomp-BPF Confinement Probes"
+    },
+    {
+      "detail": "200 commits across 8 live-confined workers in 251.4 ms (795.6 tx/s), total_supply=100000, olap_reconciled=true",
+      "id": "P3-3_MULTI_WORKER_8X_LEDGER",
+      "passed": true,
+      "title": "8-Worker Concurrent SQLite WAL Transfers (200 Tx, 0 Lost Updates)"
+    },
+    {
+      "detail": "http_facade_e2e=true, upstream_relays=1",
+      "id": "P3-4_FACADE_E2E_ROUTING",
+      "passed": true,
+      "title": "HTTP/REST Facade (axum) -> 3 Live-Confined Workers E2E"
+    },
+    {
+      "detail": "outcome=\"reject\", upstream_received_bytes=0",
+      "id": "P3-5_RELAY_POST_COMMIT_ISOLATION",
+      "passed": true,
+      "title": "Post-Commit KFTC Relay Isolation (0 Bytes Sent on Rejection)"
+    }
+  ]
+}

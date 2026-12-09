@@ -193,7 +193,7 @@ pbea/
 ```powershell
 wsl.exe -d Ubuntu --cd /mnt/d/_Work/goat_bank/pbea/projects/open_banking/pbea_open_banking `
   env PATH=/home/sam/.cargo/bin:/mnt/d/_Work/goat_bank/.venv_cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin `
-  bash -c "cargo fmt -- --check && cargo clippy --all-targets -- -D warnings && cargo test && cargo run -- --report-out ../results/001_hete_migration_and_pbea_bootstrap/test_run_summary.json"
+  bash -c "cargo fmt -- --check && cargo clippy --all-targets -- -D warnings && cargo test -- --test-threads=1 && cargo build --release --bins && cargo run --release --bin pbea-open-banking -- --report-out ../results/003_phase3_multiprocess_and_confinement/test_run_summary.json && cargo bench --no-fail-fast"
 ```
 
 ---
@@ -204,11 +204,17 @@ wsl.exe -d Ubuntu --cd /mnt/d/_Work/goat_bank/pbea/projects/open_banking/pbea_op
 1. **레거시 스냅샷 (`hete` 원본 무수정 복사본)**: [projects/open_banking/legacy/](../../../projects/open_banking/legacy/README.md) (`hete_open_banking_api`, `compartmentalization`, `open_banking_monolith`).
 2. **공용 HETE 아키텍처 문서**: [docs/architecture/hete/](../hete/) (`00_old_system_architecture.md` ~ `05_dsl_uir_architecture.md`, `openbsd_zero_trust_architecture.md`).
 3. **2026 작업 보고서**: `docs/work_reports/open_banking/2026/` (`300-open_api_1_step` ~ `304-open_api_5_step`, `311-open_api_1_to_5_openbsd`, `314-poa_oepn_api_pledge_and_unveil`, `318-banking_compartmentalization`).
-4. **이관 및 부트스트랩 증적**: [migration_manifest.sha256](../../../projects/open_banking/results/001_hete_migration_and_pbea_bootstrap/migration_manifest.sha256), [report.md](../../../projects/open_banking/results/001_hete_migration_and_pbea_bootstrap/report.md).
+4. **Phase 1–3 검증 증적**:
+   - Phase 1 (이관 및 부트스트랩): [migration_manifest.sha256](../../../projects/open_banking/results/001_hete_migration_and_pbea_bootstrap/migration_manifest.sha256), [report.md](../../../projects/open_banking/results/001_hete_migration_and_pbea_bootstrap/report.md).
+   - Phase 2 (Bound-Composition 및 Fast-Path 최적화): [report.md](../../../projects/open_banking/results/002_phase2_binding_and_fastpath/report.md).
+   - Phase 3 (다중 프로세스 물리 분리, Live OS 강제 및 REST Facade): [report.md](../../../projects/open_banking/results/003_phase3_multiprocess_and_confinement/report.md), [test_run_summary.json](../../../projects/open_banking/results/003_phase3_multiprocess_and_confinement/test_run_summary.json).
 
-### 향후 로드맵 (Phase 2+)
-현재 Phase 1은 단일 프로세스 내 `OpenBankingPbeaEngine`을 통한 PBEA 정책·커널·샌드박스 플랜 통합 검증까지 완료된 상태이며, 다음 단계로 아래 작업을 계획하고 있습니다.
-- **실행 평면 물리 분리 및 라이브 OS 강제**: `poa_sandbox::StartupEnforcement` 수명주기를 적용한 HTTP/REST Facade(`axum`) 및 다중 프로세스 워커(`query_worker`, `transfer_executor`, `kftc_gateway_relay`) 구동, OpenBSD 7.9 VM 네이티브 검증.
-- **Bound-Composition 적용**: `poa-verifier-example`의 `RuntimePlan` / `BoundIdentities` 계약($h_q = h_{P_I} = h_{P_R} = h_e$)을 Open Banking 워커 간 RPC에 도입.
-- **영속 원장 및 비교 평가**: SQLite/CosmWasm 등 영속 스토리지 어댑터 연결 및 대조군 Baseline B2([open_banking_monolith](../../../projects/open_banking/legacy/open_banking_monolith/Cargo.toml)) 대비 보안·성능 비교 평가.
-- **클라이언트 통합**: `burde` 저장소(`yongin_pay_frontend`, `local_currency_dex` 등)의 Open Banking 클라이언트 포트 이관 및 연동.
+### 구현 현황 및 향후 로드맵
+- **완료 (Linux/WSL2, `linux-landlock-v5-seccomp-v1`, Landlock ABI 7)**:
+  - **Phase 1**: `hete` 오픈뱅킹 레거시 스냅샷 이관 및 단일 프로세스 `OpenBankingPbeaEngine` 부트스트랩.
+  - **Phase 2**: `RuntimePlan` / `BoundIdentities` 기반 Bound-Composition($h_q = h_{P_I} = h_{P_R} = h_e$) 및 Fast-Path 컴파일·검증 최적화(`fast_path_bench`).
+  - **Phase 3**: SQLite WAL 공유 원장(`storage.rs`), 단일 스레드 `StartupEnforcement` 워커 3종(`ob-query-worker`, `ob-transfer-executor`, `ob-kftc-gateway-relay`), OAuth 2.0/REST `axum` Facade(`ob-api-facade`) 구축 및 17종 시나리오(`S1–S7`, `P2-1–P2-5`, `P3-1–P3-5`) 검증.
+- **예정 (OpenBSD 7.9 네이티브 검증 및 Phase 4–6)**:
+  - **OpenBSD 7.9 네이티브 VM 검증**: `pledge` / `unveil` 기반 실환경 격리 검증 (별도 사용자 승인 후 수행).
+  - **Phase 4–5**: `P-heal-nb` Supervisor, 키 서명 기반 `ob-audit-signer`, LLM 에이전트(RQ4) 및 대조군 Baseline B2([open_banking_monolith](../../../projects/open_banking/legacy/open_banking_monolith/Cargo.toml)) 대비 보안·성능 비교 평가.
+  - **Phase 6 (클라이언트 통합)**: `burde` 저장소(`yongin_pay_frontend`, `local_currency_dex` 등)의 Open Banking 클라이언트 포트 이관 및 연동.

@@ -87,8 +87,18 @@ impl OpenBankingPbeaEngine {
         execution_profile: ExecutionProfile,
     ) -> anyhow::Result<Self> {
         let schema_path = repo_root.join(&planes.transition_policy.data_constraints.input_schema);
-        let validator = CompiledRequestValidator::from_schema_path(&schema_path)
+        let mut validator = CompiledRequestValidator::from_schema_path(&schema_path)
             .with_context(|| format!("failed to compile schema {}", schema_path.display()))?;
+        validator.set_limits(
+            planes
+                .transition_policy
+                .data_constraints
+                .maximum_message_bytes as usize,
+            planes
+                .transition_policy
+                .data_constraints
+                .maximum_nesting_depth,
+        );
         let quarantine_policy = build_quarantine_policy(&planes.transition_policy)?;
         let policy_digest = planes.transition_digest.clone();
 
@@ -110,11 +120,77 @@ impl OpenBankingPbeaEngine {
     }
 
     /// Hot-reloads the transition plane from `dir` and refreshes the engine's
-    /// active digest and quarantine threshold without modifying `runtime_*`.
+    /// active digest, data limits, and quarantine threshold without modifying `runtime_*`.
+    /// Rejects Fail-Closed if `data_constraints.input_schema` changed.
     pub fn reload_transition_from(&mut self, dir: &Path) -> Result<(), String> {
+        let prev_schema = self
+            .planes
+            .transition_policy
+            .data_constraints
+            .input_schema
+            .clone();
         let protocol_id = self.planes.protocol_id.clone();
+        let candidate =
+            crate::policy::load_worker_policy_from_dir(&self.planes.repo_root, dir, &protocol_id)
+                .map_err(|e| e.to_string())?;
+        if candidate.policy.data_constraints.input_schema != prev_schema {
+            return Err(format!(
+                "request schema cannot change on hot reload ({prev_schema} != {})",
+                candidate.policy.data_constraints.input_schema
+            ));
+        }
         self.planes.reload_transition_from(dir, &protocol_id)?;
         self.policy_digest = self.planes.transition_digest.clone();
+        self.validator.set_limits(
+            self.planes
+                .transition_policy
+                .data_constraints
+                .maximum_message_bytes as usize,
+            self.planes
+                .transition_policy
+                .data_constraints
+                .maximum_nesting_depth,
+        );
+        self.quarantine_policy =
+            build_quarantine_policy(&self.planes.transition_policy).map_err(|e| e.to_string())?;
+        Ok(())
+    }
+
+    /// Hot-reloads the transition plane from in-memory JSON strings (for Null-Lock workers).
+    pub fn reload_transition_inline(
+        &mut self,
+        schema_json: &str,
+        spec_jsons: &[&str],
+    ) -> Result<(), String> {
+        let prev_schema = self
+            .planes
+            .transition_policy
+            .data_constraints
+            .input_schema
+            .clone();
+        let protocol_id = self.planes.protocol_id.clone();
+        let candidate =
+            crate::policy::load_worker_policy_from_json_strs(schema_json, spec_jsons, &protocol_id)
+                .map_err(|e| e.to_string())?;
+        if candidate.policy.data_constraints.input_schema != prev_schema {
+            return Err(format!(
+                "request schema cannot change on hot reload ({prev_schema} != {})",
+                candidate.policy.data_constraints.input_schema
+            ));
+        }
+        self.planes
+            .reload_transition_inline(schema_json, spec_jsons, &protocol_id)?;
+        self.policy_digest = self.planes.transition_digest.clone();
+        self.validator.set_limits(
+            self.planes
+                .transition_policy
+                .data_constraints
+                .maximum_message_bytes as usize,
+            self.planes
+                .transition_policy
+                .data_constraints
+                .maximum_nesting_depth,
+        );
         self.quarantine_policy =
             build_quarantine_policy(&self.planes.transition_policy).map_err(|e| e.to_string())?;
         Ok(())
@@ -149,6 +225,14 @@ impl OpenBankingPbeaEngine {
     ) -> (TransitionOutcome, OpenBankingAuditRecord) {
         let (outcome, _resp, ext_audit) = self.process_internal(raw);
         (outcome, ext_audit)
+    }
+
+    /// Executes Algorithm 1 and returns outcome, KFTC response, and extended audit record.
+    pub fn process_json_bytes_with_response(
+        &mut self,
+        raw: &[u8],
+    ) -> (TransitionOutcome, KftcResponse, OpenBankingAuditRecord) {
+        self.process_internal(raw)
     }
 
     fn process_internal(
@@ -378,7 +462,7 @@ impl OpenBankingPbeaEngine {
             transition_id,
             protocol_id: self.planes.transition_policy.protocol_id.clone(),
             protocol_version: self.planes.transition_policy.version.clone(),
-            policy_digest: self.planes.transition_digest.clone(),
+            policy_digest: self.planes.evidence_digest.clone(),
             actor: actor.to_owned(),
             operation: operation.to_owned(),
             outcome: outcome.label().to_owned(),
