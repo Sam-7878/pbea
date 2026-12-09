@@ -11,10 +11,14 @@
 (* (v1 and v1p map to the same plan). The mapper is trusted: the installed *)
 (* confinement is exactly the plan of r (case C1 is outside the model).    *)
 (* This is an abstraction of the design, not a proof of the implementation.*)
+(*                                                                         *)
+(* Task 209 W02: mode PHEALNB (P-heal-nb) and two bookkeeping variables.   *)
+(* The definitions of B3, P, PPLAN, PHEAL and PPLANHEAL are unchanged; the *)
+(* new variables only record what those modes already do.                  *)
 (***************************************************************************)
 EXTENDS Naturals, FiniteSets
 
-CONSTANTS MODE,          \* "B3", "P", "PPLAN", "PHEAL", "PPLANHEAL"
+CONSTANTS MODE,          \* "B3", "P", "PPLAN", "PHEAL", "PPLANHEAL", "PHEALNB"
           Slots,         \* worker slots
           MaxOps,        \* bound on operator actions (drift injections)
           MaxAttempts    \* supervisor retry cap per detection
@@ -33,9 +37,10 @@ PlanAllows(p, q) ==
     [] OTHER               -> TRUE
 Permits(v, q) == TransAllows(v, q) /\ PlanAllows(Plan(v), q)
 
-Bound    == MODE \in {"P", "PHEAL"}
+Bound    == MODE \in {"P", "PHEAL", "PHEALNB"}
 PlanBound == MODE \in {"PPLAN", "PPLANHEAL"}
-Heals    == MODE \in {"PHEAL", "PPLANHEAL"}
+Heals    == MODE \in {"PHEAL", "PPLANHEAL", "PHEALNB"}
+NoBlame  == MODE = "PHEALNB"   \* digest mismatches are not counted against the requester
 
 VARIABLES w,          \* w[s] = [t, r, e, st, att]
           declared,   \* version declared by the control plane
@@ -43,8 +48,10 @@ VARIABLES w,          \* w[s] = [t, r, e, st, att]
           ops,        \* operator actions used so far
           sfCurrent,  \* an effect with a current client that the declared policy forbids
           contractBroken, \* an effect not permitted by its bound policy or with unbound identities
-          emWhole, emPlan
-vars == <<w, declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan>>
+          emWhole, emPlan,
+          strikeCurrent,  \* a digest-mismatch strike was counted against a client that sends the declared version
+          needlessHeal    \* healing started on a slot whose three planes already equal the declaration
+vars == <<w, declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan, strikeCurrent, needlessHeal>>
 
 Consistent(s) ==
   IF PlanBound THEN Plan(w[s].t) = Plan(w[s].r) /\ w[s].e = w[s].t
@@ -55,15 +62,17 @@ TypeOK ==
                       st: {"serving", "healing", "failed"}, att: 0..MaxAttempts]]
   /\ declared \in Versions /\ client \in Versions /\ ops \in 0..MaxOps
   /\ sfCurrent \in BOOLEAN /\ contractBroken \in BOOLEAN /\ emWhole \in BOOLEAN /\ emPlan \in BOOLEAN
+  /\ strikeCurrent \in BOOLEAN /\ needlessHeal \in BOOLEAN
 
 Init ==
   /\ w \in [Slots -> [t: Versions, r: Versions, e: Versions, st: {"serving"}, att: {0}]]
   /\ declared \in Versions /\ client \in Versions
   /\ ops = 0
   /\ sfCurrent = FALSE /\ contractBroken = FALSE /\ emWhole = FALSE /\ emPlan = FALSE
+  /\ strikeCurrent = FALSE /\ needlessHeal = FALSE
 
 (* --- operator / control plane (bounded) --- *)
-Op(upd) == ops < MaxOps /\ ops' = ops + 1 /\ upd /\ UNCHANGED <<sfCurrent, contractBroken, emWhole, emPlan>>
+Op(upd) == ops < MaxOps /\ ops' = ops + 1 /\ upd /\ UNCHANGED <<sfCurrent, contractBroken, emWhole, emPlan, strikeCurrent, needlessHeal>>
 Declare(v)         == Op(declared' = v /\ UNCHANGED <<w, client>>)
 UpdateClient(v)    == Op(client' = v /\ UNCHANGED <<w, declared>>)
 ReloadTrans(s, v)  == Op(w' = [w EXCEPT ![s].t = v] /\ UNCHANGED <<declared, client>>)
@@ -80,12 +89,18 @@ Request(s, q) ==
                 ELSE IF PlanBound THEN Plan(x.t) = Plan(x.r) /\ x.e = x.t
                 ELSE TRUE
       effect == digestOk /\ bindOk /\ TransAllows(x.t, q) /\ PlanAllows(Plan(x.r), q)
-      detect == Heals /\ digestOk /\ ~bindOk /\ x.st = "serving"
+      \* P-heal-nb also heals when the digest check fails because the worker's
+      \* transition plane is off the declaration (the reject record names x.t)
+      detect == Heals /\ x.st = "serving" /\
+                ((digestOk /\ ~bindOk) \/ (NoBlame /\ ~digestOk /\ x.t # declared))
+      strike == ~digestOk /\ ~NoBlame   \* every mode but P-heal-nb counts a digest mismatch
   IN /\ sfCurrent' = (sfCurrent \/ (effect /\ client = declared /\ ~Permits(declared, q)))
      /\ contractBroken' = (contractBroken \/ (effect /\ (Bound \/ PlanBound) /\
                             ~(Permits(x.t, q) /\ client = x.t /\ x.e = x.t)))
      /\ emWhole' = (emWhole \/ (effect /\ ~(x.e = x.t /\ x.t = x.r)))
      /\ emPlan' = (emPlan \/ (effect /\ ~(x.e = x.t /\ Plan(x.t) = Plan(x.r))))
+     /\ strikeCurrent' = (strikeCurrent \/ (strike /\ client = declared))
+     /\ needlessHeal' = (needlessHeal \/ (detect /\ x.t = declared /\ x.r = declared /\ x.e = declared))
      /\ w' = IF detect THEN [w EXCEPT ![s].st = "healing", ![s].att = 0] ELSE w
      /\ UNCHANGED <<declared, client, ops>>
 
@@ -93,11 +108,11 @@ Request(s, q) ==
 HealOk(s) ==
   /\ Heals /\ w[s].st = "healing" /\ w[s].att < MaxAttempts
   /\ w' = [w EXCEPT ![s] = [t |-> declared, r |-> declared, e |-> declared, st |-> "serving", att |-> 0]]
-  /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan>>
+  /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan, strikeCurrent, needlessHeal>>
 HealFail(s) ==
   /\ Heals /\ w[s].st = "healing" /\ w[s].att < MaxAttempts
   /\ w' = [w EXCEPT ![s].att = @ + 1, ![s].st = IF w[s].att + 1 = MaxAttempts THEN "failed" ELSE "healing"]
-  /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan>>
+  /\ UNCHANGED <<declared, client, ops, sfCurrent, contractBroken, emWhole, emPlan, strikeCurrent, needlessHeal>>
 
 Next ==
   \/ \E v \in Versions : Declare(v) \/ UpdateClient(v)
@@ -124,4 +139,18 @@ RetryBounded    == \A s \in Slots : w[s].att <= MaxAttempts
 \* before the binding check and no mismatch is observed).
 Converges == <>[](\A s \in Slots : w[s].st # "healing" /\
                    (Consistent(s) \/ w[s].st = "failed" \/ client # w[s].t))
+
+\* Task 209 W02 (frozen before the first run):
+\* No legitimate user is blamed for the deployment: a client that sends the
+\* declared version never receives a digest-mismatch strike.
+NoBlameCurrentClient == ~strikeCurrent
+\* A client that is behind the declaration never causes a replacement.
+NoNeedlessHeal == ~needlessHeal
+\* Convergence without the exception "client # w[s].t" of Converges (that
+\* exception is exactly a drifted transition plane, scenario D7). Every slot
+\* eventually stops healing and either runs the declared version on all three
+\* planes or has exhausted its retries -- unless the client itself is behind
+\* the declaration, which no server-side action can fix.
+ConvergeNB == <>[](\A s \in Slots : w[s].st # "healing" /\
+                    ((Consistent(s) /\ w[s].t = declared) \/ w[s].st = "failed" \/ client # declared))
 =============================================================================
