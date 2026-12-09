@@ -1,0 +1,45 @@
+# Task 209 start state 2026-12-09T20:12:45+09:00 (recorded after W00 checks; started 2026-12-09 ~19:40 KST)
+HEAD: a44570332816c76a6d884bfaa1097e71e0be507f
+origin/main: a44570332816c76a6d884bfaa1097e71e0be507f (after git fetch; ahead/behind: 0/0)
+branch: main
+## push state by repository
+- PBEA repository (this git): all 208 commits (20afe23, aa1915c, c08cfca, f5e41f2, 7b78c80) are in origin/main. HEAD = origin/main = a445703 at the start of 209.
+- papers (local git, no remote): HEAD at start 5465eb7 (41c6413 W06, 5465eb7 D19 only on this PC) -> not pushed (no remote; D2)
+- submission (local git, no remote): HEAD at start 091e0f6 -> not pushed (no remote; D2)
+## commits after the 208 data/package commit 7b78c80 (derivative projects, D20)
+a445703 docs: add architecture documentation for open banking and swarm drones task 208
+09aa1a6 feat: add Open Banking derivative project with PBEA framework integration
+335f9b5 feat: add swarm drones pbea project implementation and test suite
+1646be3 feat: add open banking project implementation with pbea framework integration
+65f837f docs: add system architecture, open banking, and swarm drone documentation and projects
+fd77b9f feat: add swarm drones project with architecture docs, legacy workspace, and rust engine implementation
+2210f72 feat: add open banking project architecture, legacy implementation, and rust engine codebase
+PBEA paths changed since 7b78c80 (crates, projects/pbea, Cargo.*, docs/work_reports/pbea): 0 files
+## status at start (paths only; derivative-project files are not touched, D20)
+      3 docs/architecture
+      9 projects/open_banking
+      3 projects/pbea
+      1 projects/swarm_drones
+## campaign dirty-tree check scope
+common.git_dirty(): crates, protocol, Cargo.lock, projects/pbea/evaluation/p205; run_p208 adds p206, p207, p208. Derivative-project changes do not block PBEA campaigns.
+## manuscript bundle backups (latest)
+papers-20261207-100020.bundle: 5465eb7
+5465eb7 2026-12-07 10:00:26
+submission-20261207-100020.bundle: 091e0f6
+091e0f6 2026-12-07 10:00:27
+## toolchain
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+Python 3.14.4
+6.18.33.2-microsoft-standard-WSL2
+Landlock ABI: 7 (landlock_create_ruleset version query)
+BTF: /sys/kernel/btf/vmlinux
+Docker version 29.9.3, build 5457199
+TLC: tla2tools.jar sha256 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88 (same as 206); java: openjdk version "21.0.13.1" 2026-11-17 LTS
+LoC tool: tokei/cloc not installed; installing tokei was not permitted on this host -> evaluation/p209/mapper_loc.py (rule stated in its output)
+## OpenBSD SSH
+agent socket ~/.ssh/agent/pbea205.sock: Error connecting to agent: No such file or directory
+-> 209 needs no OpenBSD run (W02-W05 are model / Linux).
+## validator rerun (W00.4, WSL)
+validate_p208.py results/208_pre_submission: all corpora [] (exit 0), real 1m21s; unit tests: 16 OK
+-> the EOFError seen in the 208 review environment (remote mount, symlink) does not occur in WSL.

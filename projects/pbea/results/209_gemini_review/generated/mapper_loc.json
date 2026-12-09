@@ -1,0 +1,37 @@
+{
+ "rule": "non-empty lines not starting with //, excluding #[cfg(test)] modules (no block comments in these files)",
+ "tool": "evaluation/p209/mapper_loc.py (tokei/cloc not available on this host)",
+ "source_commit": "a44570332816c76a6d884bfaa1097e71e0be507f",
+ "files_sha256": {
+  "mapper.rs": "1b4806d62061af535d887ca400113d6e8d655a2bd11ebbd67b4b924d7eff8470",
+  "linux.rs": "bbb8b889f5a5b11ae9ce9ef3f187a1292763e03131dfce447e2e18171191bec9",
+  "openbsd.rs": "6b732cb038c095fdf87eb301911c3298a1247a3a4190926f34f2a023f0dd4a2a"
+ },
+ "per_file_non_test": {
+  "mapper.rs": 57,
+  "linux.rs": 368,
+  "openbsd.rs": 135
+ },
+ "boundaries": {
+  "translation": {
+   "lines": 158,
+   "parts": {
+    "mapper.rs": 57,
+    "linux.rs plan section": 101
+   }
+  },
+  "with_install": {
+   "lines": 560,
+   "parts": {
+    "mapper.rs": 57,
+    "linux.rs": 368,
+    "openbsd.rs": 135
+   }
+  }
+ },
+ "total_lines_all_files": {
+  "mapper.rs": 65,
+  "linux.rs": 494,
+  "openbsd.rs": 154
+ }
+}

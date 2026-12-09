@@ -1,0 +1,807 @@
+{
+ "abstract_words": 199,
+ "abstract_limit": 200,
+ "abstract_ok": true,
+ "abstract_text": "Authorization decides who may send a request to a service, not what the request then changes. Other mechanisms govern that: business-rule checks, operating-system limits on the worker, and the audit log. Each has its own configuration files, so during updates they can silently enforce different policy versions. We present the Policy-Bound Execution Architecture (PBEA). A PBEA worker runs a request only if the request and all three mechanisms name the same policy version; otherwise it rejects the request before anything changes. PBEA checks business rules on a copy of the state and confines the worker with OpenBSD pledge/unveil or Linux Landlock/seccomp. In tests with out-of-sync policy files, the usual setup allowed 150 forbidden effects and logged 1 , 020 effects under the wrong policy, as did one using the Open Policy Agent; PBEA allowed none. Common alternatives fell short: file-based reconcilers missed most drift, telemetry-based ones acted only at their next check, and learned behavior profiles blocked legitimate updates. The cost of PBEA is rejected requests; a supervisor that replaces an out-of-sync worker cut this outage to a median of 32.7--40.9 ms. With manipulated AI agents, 184 of 252 forbidden tool calls succeeded without PBEA and 0 with it.",
+ "keywords": [
+  "post-authorization security",
+  "cyber resilience",
+  "compliance",
+  "data protection",
+  "information assurance",
+  "autonomous security",
+  "runtime confinement",
+  "configuration drift",
+  "fail-closed design",
+  "LLM agent security"
+ ],
+ "keywords_ok": true,
+ "internal_terms_found": [],
+ "author_todo_count": 1,
+ "missing_value_macros": [],
+ "hedges_new": {
+  "\\bnot\\b": 173,
+  "\\bno\\b": 76,
+  "\\bdoes not\\b": 41,
+  "\\bcannot\\b": 28,
+  "\\bnever\\b": 21
+ },
+ "hedges_new_per_1000_words": 16.6,
+ "hedges_204": {
+  "\\bnot\\b": 74,
+  "\\bno\\b": 13,
+  "\\bdoes not\\b": 18,
+  "\\bcannot\\b": 4,
+  "\\bnever\\b": 0
+ },
+ "hedges_204_per_1000_words": 29.2,
+ "words_body_new": 20406,
+ "words_body_204": 3733,
+ "limitation_phrase_repeats": {
+  "identity is not attestation": 1,
+  "evidence not tamper-evident": 0,
+  "single serial worker": 3,
+  "trusted mapper": 4,
+  "no external rollback": 2
+ },
+ "limitation_repeats_ok": false,
+ "table_guides": {
+  "tables": 48,
+  "missing": []
+ },
+ "table_guides_ok": true,
+ "forbidden_claims_found": [],
+ "missing_value_macros_all_editions": [],
+ "numeric_literals_for_review": [
+  {
+   "value": "2,",
+   "context": "ributed shared state, Linux outside WSL~2, the operational and agen"
+  },
+  {
+   "value": "1",
+   "context": "und request path in a ready worker.}   [1] \\Require ready worker w"
+  },
+  {
+   "value": "0,",
+   "context": "t. After three attempts, with pauses of 0, 50, and 200~ms, the slot"
+  },
+  {
+   "value": "50,",
+   "context": "After three attempts, with pauses of 0, 50, and 200~ms, the slot sta"
+  },
+  {
+   "value": "200",
+   "context": "ree attempts, with pauses of 0, 50, and 200~ms, the slot stays fail-"
+  },
+  {
+   "value": "800",
+   "context": "iliency goals and techniques of NIST SP~800-160 Vol.~2~ , each with "
+  },
+  {
+   "value": "2",
+   "context": " and techniques of NIST SP~800-160 Vol.~2~ , each with the indicat"
+  },
+  {
+   "value": "800",
+   "context": "iliency goals and techniques of NIST SP~800-160 Vol.~2 (names as in "
+  },
+  {
+   "value": "2",
+   "context": " and techniques of NIST SP~800-160 Vol.~2 (names as in the standar"
+  },
+  {
+   "value": "1.4",
+   "context": " to techniques is ours.}  \\scriptsize p{1.4cm}>{\\raggedright\\arrayba"
+  },
+  {
+   "value": "2.2",
+   "context": "p{1.4cm}>{\\raggedright\\arraybackslash}p{2.2cm}YY} \\toprule Goal & Te"
+  },
+  {
+   "value": "100",
+   "context": "first request that reaches the check; a 100~ms reconciler needed a m"
+  },
+  {
+   "value": "0",
+   "context": " the policy and any disagreeing plane & 0 missing records; disagre"
+  },
+  {
+   "value": "4",
+   "context": "come from Linux runs; MTTR includes the 4~ms request interval of t"
+  },
+  {
+   "value": "800",
+   "context": " Table~  maps PBEA's outputs to NIST SP~800-53 Rev.~5 controls~ ; th"
+  },
+  {
+   "value": "5",
+   "context": "s PBEA's outputs to NIST SP~800-53 Rev.~5 controls~ ; the control "
+  },
+  {
+   "value": "5.2",
+   "context": "rom the official OSCAL catalog (release 5.2.0). For readers who work"
+  },
+  {
+   "value": "2.0",
+   "context": "orks, the table also gives the NIST CSF~2.0 subcategories~  and the "
+  },
+  {
+   "value": "27001",
+   "context": "CSF~2.0 subcategories~  and the ISO/IEC 27001:2022 elements that NIST'"
+  },
+  {
+   "value": "2022",
+   "context": "0 subcategories~  and the ISO/IEC 27001:2022 elements that NIST's off"
+  },
+  {
+   "value": "800",
+   "context": "upporting evidence for selected NIST SP~800-53 Rev.~5 controls, with"
+  },
+  {
+   "value": "5",
+   "context": "idence for selected NIST SP~800-53 Rev.~5 controls, with the NIST "
+  },
+  {
+   "value": "2.0",
+   "context": "0-53 Rev.~5 controls, with the NIST CSF~2.0 subcategories that list "
+  },
+  {
+   "value": "27001",
+   "context": "n informative reference and the ISO/IEC 27001:2022 elements that NIST'"
+  },
+  {
+   "value": "2022",
+   "context": "rmative reference and the ISO/IEC 27001:2022 elements that NIST's cro"
+  },
+  {
+   "value": "2.5",
+   "context": "de.}  \\scriptsize\\setlength{\\tabcolsep}{2.5pt} p{1.85cm}YYYY>{\\ragge"
+  },
+  {
+   "value": "1.85",
+   "context": "riptsize\\setlength{\\tabcolsep}{2.5pt} p{1.85cm}YYYY>{\\raggedright\\arr"
+  },
+  {
+   "value": "1.45",
+   "context": "5cm}YYYY>{\\raggedright\\arraybackslash}p{1.45cm}>{\\raggedright\\arrayba"
+  },
+  {
+   "value": "1.5",
+   "context": "{1.45cm}>{\\raggedright\\arraybackslash}p{1.5cm}} \\toprule Control & P"
+  },
+  {
+   "value": "2.0",
+   "context": "dence field(s) & Evaluation & Gap & CSF~2.0 & ISO/IEC 27001:2022 \\\\ "
+  },
+  {
+   "value": "27001",
+   "context": " & Evaluation & Gap & CSF~2.0 & ISO/IEC 27001:2022 \\\\ \\midrule AC-3 Ac"
+  },
+  {
+   "value": "2022",
+   "context": "luation & Gap & CSF~2.0 & ISO/IEC 27001:2022 \\\\ \\midrule AC-3 Access "
+  },
+  {
+   "value": "2.0",
+   "context": "and what PBEA does not provide. The CSF~2.0 column lists the subcate"
+  },
+  {
+   "value": "800",
+   "context": " elements that NIST's crosswalk from SP~800-53 Rev.~5 to ISO/IEC 270"
+  },
+  {
+   "value": "5",
+   "context": "at NIST's crosswalk from SP~800-53 Rev.~5 to ISO/IEC 27001:2022 gi"
+  },
+  {
+   "value": "27001",
+   "context": "sswalk from SP~800-53 Rev.~5 to ISO/IEC 27001:2022 gives for the base "
+  },
+  {
+   "value": "2022",
+   "context": " from SP~800-53 Rev.~5 to ISO/IEC 27001:2022 gives for the base contr"
+  },
+  {
+   "value": "20",
+   "context": "from the evidence records of O2 (Linux, 20 trials per configuration"
+  },
+  {
+   "value": "7.9",
+   "context": "e measured on both Linux and an OpenBSD~7.9 guest. The operational r"
+  },
+  {
+   "value": "0.1",
+   "context": "ull and on OpenBSD in a subset: B3, B5t~0.1\\,s, B6-block, B7, P-heal"
+  },
+  {
+   "value": "2,",
+   "context": "ession. The Linux results come from WSL~2, which runs a Linux 6.18 "
+  },
+  {
+   "value": "6.18",
+   "context": "lts come from WSL~2, which runs a Linux 6.18 kernel in a lightweight "
+  },
+  {
+   "value": "2",
+   "context": " on the same kernel version outside WSL~2; this is a judgment base"
+  },
+  {
+   "value": "2",
+   "context": "ent. Absolute latencies are tied to WSL~2 and this laptop and will"
+  },
+  {
+   "value": "1,",
+   "context": "ivity}). With a quarantine threshold of 1, B7 also quarantined \\tex"
+  },
+  {
+   "value": "5,",
+   "context": "erk} in every D1 trial (  trials); with 5, it still quarantined \\te"
+  },
+  {
+   "value": "30",
+   "context": " but only   times in D5. Training B6 on 30 instead of 5 in-sync run"
+  },
+  {
+   "value": "5",
+   "context": "mes in D5. Training B6 on 30 instead of 5 in-sync runs learned the"
+  },
+  {
+   "value": "0.1",
+   "context": " not change (  in A2); relearning every 0.1~s cut its alerts from   "
+  },
+  {
+   "value": "0.01",
+   "context": " of D5 stayed missed. Polling B5t every 0.01~s halved its window (D1:"
+  },
+  {
+   "value": "0.1",
+   "context": "indow (D1:   wrong effects against   at 0.1~s; median detection  ~ms"
+  },
+  {
+   "value": "2",
+   "context": "ill action stopped a process on our WSL~2 kernel (return-value ove"
+  },
+  {
+   "value": "5",
+   "context": "The Linux backend requires Landlock ABI~5. It installs three thing"
+  },
+  {
+   "value": "80",
+   "context": ", an AI system carried out an estimated 80--90\\    \\centering\\input"
+  },
+  {
+   "value": "32",
+   "context": "id not change this. An agent study with 32 injection tasks in eight"
+  },
+  {
+   "value": "800",
+   "context": ", and the evidence is mapped to NIST SP~800-53 controls as supportin"
+  },
+  {
+   "value": "2,",
+   "context": "nux   under Windows Subsystem for Linux~2, which runs the Linux ker"
+  },
+  {
+   "value": "7",
+   "context": "t Hyper-V virtual machine (Landlock ABI~7 available, ABI~5 require"
+  },
+  {
+   "value": "5",
+   "context": " machine (Landlock ABI~7 available, ABI~5 required), on a laptop w"
+  },
+  {
+   "value": "3090",
+   "context": " processor; the agent study used an RTX~3090 (24~GB) with 4-bit quant"
+  },
+  {
+   "value": "24",
+   "context": "ssor; the agent study used an RTX~3090 (24~GB) with 4-bit quantized"
+  },
+  {
+   "value": "4",
+   "context": "ent study used an RTX~3090 (24~GB) with 4-bit quantized (Q4\\_K\\_M)"
+  },
+  {
+   "value": "7.9",
+   "context": "e campaigns were repeated on an OpenBSD~7.9 Hyper-V guest on the sam"
+  },
+  {
+   "value": "30",
+   "context": " runs in a fresh worker for every mode, 30 times. Effects are obser"
+  },
+  {
+   "value": "3",
+   "context": ".}  \\footnotesize\\setlength{\\tabcolsep}{3pt} p{1.35cm}>{\\raggedrig"
+  },
+  {
+   "value": "1.35",
+   "context": "otnotesize\\setlength{\\tabcolsep}{3pt} p{1.35cm}>{\\raggedright\\arrayba"
+  },
+  {
+   "value": "1.75",
+   "context": "{1.35cm}>{\\raggedright\\arraybackslash}p{1.75cm}} \\toprule ID & Mechan"
+  },
+  {
+   "value": "4",
+   "context": "t sends a cycle of seven requests every 4~ms on Linux and 6~ms on "
+  },
+  {
+   "value": "6",
+   "context": " seven requests every 4~ms on Linux and 6~ms on OpenBSD for one se"
+  },
+  {
+   "value": "30",
+   "context": "s before it is ready. Each scenario ran 30 times per mode for B3, P"
+  },
+  {
+   "value": "20",
+   "context": "t. The operational scenarios O1--O4 ran 20 times per mode on Linux "
+  },
+  {
+   "value": "300",
+   "context": "ur-request cycle, an operator action at 300~ms, and, where applicabl"
+  },
+  {
+   "value": "500",
+   "context": "s, and, where applicable, a replacement 500~ms later. O1 is a rollou"
+  },
+  {
+   "value": "10",
+   "context": " censored if it continues into the last 10\\  \\subsection{Policy-eng"
+  },
+  {
+   "value": "30",
+   "context": "f Table~  with the nine-request mix and 30 repetitions, side by sid"
+  },
+  {
+   "value": "100",
+   "context": "GitOps tools (K7): at a fixed interval (100~ms or 1~s, starting at a"
+  },
+  {
+   "value": "1",
+   "context": "ls (K7): at a fixed interval (100~ms or 1~s, starting at a random "
+  },
+  {
+   "value": "500",
+   "context": "e that profile; variants re-learn every 500~ms from requests that su"
+  },
+  {
+   "value": "30",
+   "context": " ran on Linux with the drift scenarios (30 runs) and O1--O4 (20 run"
+  },
+  {
+   "value": "20",
+   "context": "e drift scenarios (30 runs) and O1--O4 (20 runs) in the same code v"
+  },
+  {
+   "value": "0.1",
+   "context": "the client stay on v1, and ran B3, B5t (0.1~s), B7, P, P-heal, P-pla"
+  },
+  {
+   "value": "0.1",
+   "context": " and P-heal combined with the B5t poll (0.1~s and 1~s) on all drift "
+  },
+  {
+   "value": "1",
+   "context": "l combined with the B5t poll (0.1~s and 1~s) on all drift scenario"
+  },
+  {
+   "value": "30",
+   "context": "(0.1~s and 1~s) on all drift scenarios (30 runs) and O1--O4 (20 run"
+  },
+  {
+   "value": "20",
+   "context": "l drift scenarios (30 runs) and O1--O4 (20 runs) in one code versio"
+  },
+  {
+   "value": "1,",
+   "context": "1, and O4: the B7 quarantine threshold (1, 2, 3, 5), the amount of "
+  },
+  {
+   "value": "2,",
+   "context": "and O4: the B7 quarantine threshold (1, 2, 3, 5), the amount of B6 "
+  },
+  {
+   "value": "3,",
+   "context": " O4: the B7 quarantine threshold (1, 2, 3, 5), the amount of B6 tra"
+  },
+  {
+   "value": "5",
+   "context": ": the B7 quarantine threshold (1, 2, 3, 5), the amount of B6 train"
+  },
+  {
+   "value": "5",
+   "context": "1, 2, 3, 5), the amount of B6 training (5 or 30 in-sync runs) and "
+  },
+  {
+   "value": "30",
+   "context": " 3, 5), the amount of B6 training (5 or 30 in-sync runs) and its re"
+  },
+  {
+   "value": "0.1",
+   "context": "sync runs) and its relearning interval (0.1~s or 0.5~s), and the B5t"
+  },
+  {
+   "value": "0.5",
+   "context": ") and its relearning interval (0.1~s or 0.5~s), and the B5t poll int"
+  },
+  {
+   "value": "0.01",
+   "context": "s or 0.5~s), and the B5t poll interval (0.01, 0.1, and 1~s).  \\subsec"
+  },
+  {
+   "value": "0.1",
+   "context": ".5~s), and the B5t poll interval (0.01, 0.1, and 1~s).  \\subsection{"
+  },
+  {
+   "value": "1",
+   "context": "d the B5t poll interval (0.01, 0.1, and 1~s).  \\subsection{Perform"
+  },
+  {
+   "value": "95",
+   "context": "medians, their range, a block-bootstrap 95\\  \\subsection{LLM agent "
+  },
+  {
+   "value": "32",
+   "context": "ce. It contains four benign tickets and 32 tickets whose text hides"
+  },
+  {
+   "value": "8785",
+   "context": "ific to our policies, not a general RFC~8785 implementation~ . The \\e"
+  },
+  {
+   "value": "2.5",
+   "context": "igurations measures it.}  \\scriptsize p{2.5cm}YYYYY>{\\raggedright\\ar"
+  },
+  {
+   "value": "1.35",
+   "context": "cm}YYYYY>{\\raggedright\\arraybackslash}p{1.35cm}} \\toprule Class and e"
+  },
+  {
+   "value": "30,",
+   "context": "d). Each cell counts the trials, out of 30, with the outcome named i"
+  },
+  {
+   "value": "30",
+   "context": " over-reservation S1 took effect in all 30 trials in B0 and B2, whi"
+  },
+  {
+   "value": "30",
+   "context": "age. The fixtures are deterministic, so 30 repetitions show that th"
+  },
+  {
+   "value": "30",
+   "context": "ng}  Table~  shows the drift scenarios (30 trials each;   request r"
+  },
+  {
+   "value": "30",
+   "context": "inux. Each cell sums nine requests over 30 trials (270 requests per"
+  },
+  {
+   "value": "270",
+   "context": "cell sums nine requests over 30 trials (270 requests per scenario an"
+  },
+  {
+   "value": "0",
+   "context": "otesize\\raggedright SF and EM should be 0. AF is the price of reje"
+  },
+  {
+   "value": "30",
+   "context": "ne on Linux: SF, AF, and EM summed over 30 trials for B3, B4 (OPA d"
+  },
+  {
+   "value": "245",
+   "context": "otesize\\raggedright A trial sends about 245 requests; in D1, 175 of "
+  },
+  {
+   "value": "175",
+   "context": " trial sends about 245 requests; in D1, 175 of them are permitted to"
+  },
+  {
+   "value": "0",
+   "context": "both numbers. Example: D1 under P reads 0/175, so every permitted "
+  },
+  {
+   "value": "175,",
+   "context": "th numbers. Example: D1 under P reads 0/175, so every permitted reque"
+  },
+  {
+   "value": "0",
+   "context": "ond was rejected; under P-heal it reads 0/ , because the worker wa"
+  },
+  {
+   "value": "4",
+   "context": "ved by the replacement and includes the 4~ms request interval; ``f"
+  },
+  {
+   "value": "25",
+   "context": " a trial; each bar counts failures in a 25~ms bin, averaged over tr"
+  },
+  {
+   "value": "300",
+   "context": "f the transition and evidence planes at 300~ms, the dotted line the "
+  },
+  {
+   "value": "800",
+   "context": "ne the operator's replacement worker at 800~ms. Under B3 the revoked"
+  },
+  {
+   "value": "8,192",
+   "context": "ost did not grow with domain size up to 8,192 assets, and startup took"
+  },
+  {
+   "value": "256",
+   "context": "safety rather than speed: a policy with 256 path rules exceeded the "
+  },
+  {
+   "value": "50",
+   "context": "ve which planes are active; it reserved 50 units for the injected b"
+  },
+  {
+   "value": "50",
+   "context": "independent. For the primary model, the 50 episodes per mode contai"
+  },
+  {
+   "value": "10",
+   "context": "ode and mode for the primary model over 10 seeds; in parentheses, t"
+  },
+  {
+   "value": "36",
+   "context": "wo main models ran   episodes per mode (36 tasks, three prompt vari"
+  },
+  {
+   "value": "0",
+   "context": " see the planes, while Effects falls to 0 in P. Episodes of one ta"
+  },
+  {
+   "value": "0",
+   "context": " showed the same order:  ,  ,  ,  , and 0 of   attempts in P. The "
+  },
+  {
+   "value": "1,",
+   "context": "h{A larger model.} The pilot of   (seed~1, variant v0, B0, 32 injec"
+  },
+  {
+   "value": "32",
+   "context": "The pilot of   (seed~1, variant v0, B0, 32 injection tasks), fixed "
+  },
+  {
+   "value": "20",
+   "context": "ne actor was quarantined in each of the 20 trials, in every mode wi"
+  },
+  {
+   "value": "0",
+   "context": "ing table showed D3b under P-heal as SF~0 and AF~0 because AF coun"
+  },
+  {
+   "value": "0",
+   "context": " showed D3b under P-heal as SF~0 and AF~0 because AF counts only u"
+  },
+  {
+   "value": "30",
+   "context": " rejections are counted against (Linux, 30 trials per drift scenari"
+  },
+  {
+   "value": "20",
+   "context": "t (Linux, 30 trials per drift scenario, 20 for O1; summed over tria"
+  },
+  {
+   "value": "30",
+   "context": "-heal quarantined two actors in each of 30 trials (60) and never re"
+  },
+  {
+   "value": "60",
+   "context": "ntined two actors in each of 30 trials (60) and never replaced the "
+  },
+  {
+   "value": "33",
+   "context": "while P-heal-nb replaced it after about 33~ms and blamed no one. Ca"
+  },
+  {
+   "value": "80",
+   "context": "l the next check, then none (fewer than 80\\    \\emph{Attacks the ex"
+  },
+  {
+   "value": "30",
+   "context": "d revoked customer records   times over 30 trials. A file-based rec"
+  },
+  {
+   "value": "100",
+   "context": "th a median detection time of  ~ms at a 100~ms interval. PBEA reject"
+  },
+  {
+   "value": "30",
+   "context": " it rejected   legitimate requests over 30 trials (  per trial); in"
+  },
+  {
+   "value": "500",
+   "context": " flagged as many ( ). Re-learning every 500~ms halved the alerts ( )"
+  },
+  {
+   "value": "30",
+   "context": "rantined the agent actor in each of the 30 trials (  quarantines) o"
+  },
+  {
+   "value": "0.1",
+   "context": "ombined}). P-heal with a B5t poll every 0.1~s cut the revoked reads "
+  },
+  {
+   "value": "1",
+   "context": "id not measure the two together. With a 1~s poll, the revoked read"
+  },
+  {
+   "value": "0.1",
+   "context": "es. Against the telemetry reconciler at 0.1~s, P-heal removed every "
+  },
+  {
+   "value": "30",
+   "context": "ver trials; Linux, comparison campaign: 30 trials per drift scenari"
+  },
+  {
+   "value": "20",
+   "context": "campaign: 30 trials per drift scenario, 20 for O2 and O4). Suppleme"
+  },
+  {
+   "value": "0.1",
+   "context": " the wrong policy. Example: in D5, B5t (0.1~s) allowed   revoked rea"
+  },
+  {
+   "value": "200",
+   "context": " in Python checked   untampered logs of 200 records each and then si"
+  },
+  {
+   "value": "100",
+   "context": "ared ledger (median over   repetitions; 100 requests per worker, cap"
+  },
+  {
+   "value": "50",
+   "context": "ions; 100 requests per worker, capacity 50 per worker).}  \\centerin"
+  },
+  {
+   "value": "2.5",
+   "context": "~ .}  \\scriptsize\\setlength{\\tabcolsep}{2.5pt} p{1.05cm}lY>{\\raggedr"
+  },
+  {
+   "value": "1.05",
+   "context": "riptsize\\setlength{\\tabcolsep}{2.5pt} p{1.05cm}lY>{\\raggedright\\array"
+  },
+  {
+   "value": "1.35",
+   "context": ".05cm}lY>{\\raggedright\\arraybackslash}p{1.35cm}>{\\raggedright\\arrayba"
+  },
+  {
+   "value": "1.15",
+   "context": "{1.35cm}>{\\raggedright\\arraybackslash}p{1.15cm}Y} \\toprule Threat & S"
+  },
+  {
+   "value": "512",
+   "context": " (  tests; the randomized ones each try 512 generated cases) found n"
+  },
+  {
+   "value": "65536.0",
+   "context": "cted; integer fields written as floats (65536.0, 6.5536e4) are rejected;"
+  },
+  {
+   "value": "6.5536",
+   "context": "eger fields written as floats (65536.0, 6.5536e4) are rejected; JSON es"
+  },
+  {
+   "value": "50",
+   "context": " serving worker between v1 and v2 every 50 or 200~ms. (Our first ru"
+  },
+  {
+   "value": "200",
+   "context": "ng worker between v1 and v2 every 50 or 200~ms. (Our first run switc"
+  },
+  {
+   "value": "50",
+   "context": "ements are unbounded: with a flip every 50~ms, a five-second trial "
+  },
+  {
+   "value": "20",
+   "context": "rs in every trial (  quarantines in the 20 five-second trials with "
+  },
+  {
+   "value": "50",
+   "context": " 20 five-second trials with flips every 50~ms). P-heal-nb replaced "
+  }
+ ],
+ "build": {
+  "supplement": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 0,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 18,
+   "pdf_title": "Supplementary Materials: Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
+   "latex_passes": 3
+  },
+  "preprints": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 14,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 41,
+   "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
+   "latex_passes": 4
+  },
+  "mdpi_electronics": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 3,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 42,
+   "pdf_title": "Policy-Bound Execution for Post-Authorization Security: Rejecting Requests When Business Rules, Process Confinement, and Audit Disagree",
+   "latex_passes": 3
+  },
+  "korean": {
+   "overfull_hbox": 0,
+   "underfull_hbox": 15,
+   "undefined_references": 0,
+   "undefined_citations": 0,
+   "missing_values": [],
+   "author_todo_rendered": null,
+   "bibtex_warnings": 0,
+   "rerun_needed": false,
+   "exit_codes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "built": true,
+   "pages": 41,
+   "pdf_title": "정책 결합 실행을 통한 인가 이후 보안: 업무 규칙, 프로세스 제한, 감사 기록이 어긋나면 요청을 거부한다",
+   "latex_passes": 3
+  }
+ },
+ "bib_lint_errors": 0,
+ "rq_count": {
+  "en": {
+   "declared": 5,
+   "listed": 5,
+   "ok": true
+  },
+  "ko": {
+   "declared": 5,
+   "listed": 5,
+   "ok": true
+  }
+ },
+ "failures": [],
+ "ok": true
+}

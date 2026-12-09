@@ -17,7 +17,7 @@ PAPER = REPO / "projects/pbea/papers"
 RES = REPO / "projects/pbea/results" / os.environ.get("PBEA_TASK", "205_preprint_electronics")
 OLD = PAPER / "mdpi_revision/main.tex"
 
-INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "Task 206", "Task 207", "Task 208", "work order", "W03", "W04", "afe94eb"]
+INTERNAL = ["Round 1.1", "Astra", "revision source", "Task 204", "Task 205", "Task 206", "Task 207", "Task 208", "Task 209", "work order", "W03", "W04", "afe94eb"]
 HEDGES = [r"\bnot\b", r"\bno\b", r"\bdoes not\b", r"\bcannot\b", r"\bnever\b"]
 LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not attest|not attestation",
                  "evidence not tamper-evident": r"not tamper-evident",
@@ -28,7 +28,7 @@ LIMIT_PHRASES = {"identity is not attestation": r"not (?:an )?attest|does not at
 
 def macros():
     vals = {}
-    for f in ("numbers.tex", "agent_numbers.tex", "numbers_206.tex", "numbers_207.tex", "numbers_208.tex"):
+    for f in ("numbers.tex", "agent_numbers.tex", "numbers_206.tex", "numbers_207.tex", "numbers_208.tex", "numbers_209.tex"):
         p = RES / "generated/tex" / f
         if p.exists():
             for k, v in re.findall(r"\\csname pbea@([^\\]+)\\endcsname\{(.*)\}$", p.read_text(), re.M):
@@ -86,6 +86,23 @@ def body_text(files):
         t = re.sub(r"(?m)%.*$", "", t)
         out.append(t)
     return "\n".join(out)
+
+
+NUM_EN = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7}
+NUM_KO = {"두": 2, "세": 3, "네": 4, "다섯": 5, "여섯": 6, "일곱": 7}
+
+
+def rq_count_check() -> dict:
+    """Declared count ('We ask five research questions' / '연구 질문은 다섯 가지') vs. distinct RQn defined after it."""
+    out = {}
+    for ed, path, pat, words in (("en", PAPER / "shared/sections/introduction.tex", r"We ask (\w+) research questions", NUM_EN),
+                                 ("ko", PAPER / "korean/sections/introduction.tex", r"연구 질문은 (\S+?) 가지", NUM_KO)):
+        t = path.read_text()
+        m = re.search(pat, t)
+        declared = words.get(m.group(1).lower() if ed == "en" else m.group(1)) if m else None
+        listed = len(set(re.findall(r"RQ(\d+):", t[m.end():] if m else t)))
+        out[ed] = {"declared": declared, "listed": listed, "ok": declared is not None and declared == listed}
+    return out
 
 
 def main():
@@ -164,6 +181,12 @@ def main():
         fails.append(f"forbidden claims: {res['forbidden_claims_found']}")
     if res["internal_terms_found"]:
         fails.append(f"internal terms: {res['internal_terms_found']}")
+    # Task 209 W01.1: the declared number of research questions must match the RQs listed (EN and KO)
+    rq = rq_count_check()
+    res["rq_count"] = rq
+    for ed, r in rq.items():
+        if not r["ok"]:
+            fails.append(f"{ed}: research questions declared {r['declared']} but listed {r['listed']}")
     res["failures"] = fails
     res["ok"] = not fails
     (RES / "qa").mkdir(parents=True, exist_ok=True)
