@@ -1,0 +1,54 @@
+{
+  "campaign": "P209-combined-nb",
+  "family": "combined-nb-ops",
+  "source_commit": "9d3c938ff2d3af6638be27f4aa3881f5ce51637a",
+  "platform": "linux-6.18.33.2-microsoft-standard-WSL2",
+  "spec_sha256": "c337a0ed477270290ad7c48f2954b20c2a8e0ca53f2047c45322601f65551a22",
+  "blame_spec_sha256": "02e6a4b7218210ed06b9da9a1a3322759ac174ca7781e0ba61e52195b5cf47d3",
+  "openbsd_spec_sha256": null,
+  "remote": null,
+  "stale_receivers_killed": 0,
+  "receiver_listeners": null,
+  "base_spec_sha256": "f89609ef6e47cbba6ca6b333f629b93cb2e2979b0e62fcf4bc564c888393ab34",
+  "spec207_sha256": "e0fdaa03c55ea0b617e382008a439aacc3e586c7ed0146f290a1a682fa052383",
+  "identities": {
+    "v1": {
+      "policy_id": "sha256:589ae80c27838f7d1ba28173629a1039e26e36710f3917ffb9f900481dc707fe",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:18badb5cfef0e87468ca29a014bc6ffba775a101530a650ad7640a5fddfe367a",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v2": {
+      "policy_id": "sha256:f2cea5a144f3464db64ec45736b39d10f3df1857183a20fe7cb3febed568bd5e",
+      "epoch": "2.0.0",
+      "runtime_plan_id": "sha256:1e2587667b874a8de85558d737de90b057583834663e733f629213f5cff78ee8",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    },
+    "v1p": {
+      "policy_id": "sha256:913b8a9af22bc018fde667527ed9047153e513d820e3ebe66e12959c3c4c2b23",
+      "epoch": "1.0.0",
+      "runtime_plan_id": "sha256:18badb5cfef0e87468ca29a014bc6ffba775a101530a650ad7640a5fddfe367a",
+      "backend": "linux-landlock-v5-seccomp-v1"
+    }
+  },
+  "staged": {
+    "pbea205_worker": {
+      "sha256": "0a3851a9393ed6ab13852d054e6ba420b40b43f8180ec0811c94298d16289a56",
+      "matches_built": true
+    }
+  },
+  "host_cpu": {},
+  "modes": [
+    "pheal-nb+b5t-100",
+    "pheal-nb+b5t-1000",
+    "pheal-nb",
+    "pheal+b5t-100",
+    "b5t-100"
+  ],
+  "profile_variants": null,
+  "profile_training_sha256": null,
+  "runner": "evaluation/p209/run_p209.py (reuses evaluation/p208/run_p208.trial)",
+  "spec209_sha256": "30c8fb708214f7d3f310629bcd89bb5d78a79d95a23d50c683d9795ea8fb5e93",
+  "spec208_sha256": "c337a0ed477270290ad7c48f2954b20c2a8e0ca53f2047c45322601f65551a22",
+  "note_spec_sha256": "spec_sha256 above is the 208 campaign spec, whose mode definitions are reused"
+}
