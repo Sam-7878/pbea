@@ -20,13 +20,13 @@
  "author_todo_count": 1,
  "missing_value_macros": [],
  "hedges_new": {
-  "\\bnot\\b": 173,
-  "\\bno\\b": 78,
+  "\\bnot\\b": 172,
+  "\\bno\\b": 79,
   "\\bdoes not\\b": 41,
   "\\bcannot\\b": 28,
   "\\bnever\\b": 22
  },
- "hedges_new_per_1000_words": 16.6,
+ "hedges_new_per_1000_words": 16.5,
  "hedges_204": {
   "\\bnot\\b": 74,
   "\\bno\\b": 13,
@@ -35,7 +35,7 @@
   "\\bnever\\b": 0
  },
  "hedges_204_per_1000_words": 29.2,
- "words_body_new": 20562,
+ "words_body_new": 20688,
  "words_body_204": 3733,
  "limitation_phrase_repeats": {
   "identity is not attestation": 1,
@@ -46,7 +46,7 @@
  },
  "limitation_repeats_ok": false,
  "table_guides": {
-  "tables": 48,
+  "tables": 49,
   "missing": []
  },
  "table_guides_ok": true,
@@ -626,8 +626,12 @@
    "context": "ombined}). P-heal with a B5t poll every 0.1~s cut the revoked reads "
   },
   {
+   "value": "0.1",
+   "context": "ble~\\Sref{tab:s-combined-nb}). With the 0.1~s poll, P-heal-nb cut th"
+  },
+  {
    "value": "1",
-   "context": "id not measure the two together. With a 1~s poll, the revoked read"
+   "context": "lose to P-heal-nb (D7:   and  ). With a 1~s poll, the revoked read"
   },
   {
    "value": "0.1",

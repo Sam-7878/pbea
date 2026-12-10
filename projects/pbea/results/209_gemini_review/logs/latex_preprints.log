@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  9 DEC 2026 20:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  11 DEC 2026 03:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1114,13 +1114,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: F392005277DAF307509A69CAAAECCE99;11627.
  ) 
 Here is how much of TeX's memory you used:
- 43674 strings out of 469438
- 942554 string characters out of 5468411
- 1035828 words of memory out of 5000000
- 70981 multiletter control sequences out of 15000+600000
+ 44178 strings out of 469438
+ 956800 string characters out of 5468411
+ 1038426 words of memory out of 5000000
+ 71485 multiletter control sequences out of 15000+600000
  739838 words of font info for 508 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 88i,15n,97p,2549b,1013s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,15n,97p,2633b,1013s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texli
@@ -1129,7 +1129,7 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist
 /symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/t
 exlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 306037 bytes).
+Output written on main.pdf (41 pages, 306507 bytes).
 PDF statistics:
  1057 PDF objects out of 1200 (max. 8388607)
  876 compressed objects within 9 object streams

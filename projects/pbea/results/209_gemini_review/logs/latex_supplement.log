@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  9 DEC 2026 20:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  11 DEC 2026 03:33
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1035,11 +1035,12 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
 (../../results/209_gemini_review/generated/tex/blame_full.tex)
 (../../results/209_gemini_review/generated/tex/fairness_full.tex)
 (../../results/209_gemini_review/generated/tex/combined.tex)
+(../../results/209_gemini_review/generated/tex/combined_nb.tex)
 (../../results/209_gemini_review/generated/tex/sensitivity.tex) [4] [5]
-(../../results/209_gemini_review/generated/tex/openbsd.tex))
+[6] (../../results/209_gemini_review/generated/tex/openbsd.tex))
 (../shared/supplement/s_obsd.tex
 (../../results/209_gemini_review/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
+(../../results/204_Astra_review/generated/historical_security.tex) [7]
 (../../results/209_gemini_review/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 (../../results/209_gemini_review/generated/tex/heal_drift_openbsd.tex)
@@ -1054,9 +1055,9 @@ line 24.
 
 (../../results/209_gemini_review/generated/tex/selftest_flap.tex)
 (../../results/209_gemini_review/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
-[9] [10] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex
-) (../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
+(../shared/supplement/s_perf.tex [8] [9] [10 <../shared/figures/fig_ops_timelin
+e.pdf>] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex)
+(../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_workloads_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_startup_linux.tex) [11]
 (../../results/209_gemini_review/generated/tex/perf_profiles_openbsd.tex)
@@ -1085,13 +1086,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 59DDBB766DBEA9EACEDF51EF6F293A75;1814.
  ) 
 Here is how much of TeX's memory you used:
- 43785 strings out of 469438
- 944696 string characters out of 5468411
- 1143572 words of memory out of 5000000
- 71317 multiletter control sequences out of 15000+600000
+ 44296 strings out of 469438
+ 959297 string characters out of 5468411
+ 1146148 words of memory out of 5000000
+ 71824 multiletter control sequences out of 15000+600000
  719918 words of font info for 394 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 88i,13n,97p,1982b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 88i,15n,97p,1982b,1365s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texli
@@ -1102,10 +1103,10 @@ type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol
 /usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (19 pages, 196418 bytes).
+Output written on main.pdf (19 pages, 197639 bytes).
 PDF statistics:
- 345 PDF objects out of 1000 (max. 8388607)
- 293 compressed objects within 3 object streams
- 113 named destinations out of 1000 (max. 500000)
+ 346 PDF objects out of 1000 (max. 8388607)
+ 294 compressed objects within 3 object streams
+ 114 named destinations out of 1000 (max. 500000)
  98906 words of extra memory for PDF output out of 106986 (max. 10000000)
 

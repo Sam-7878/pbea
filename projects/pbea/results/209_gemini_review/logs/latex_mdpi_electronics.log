@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  9 DEC 2026 20:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.9.7)  11 DEC 2026 03:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1784,8 +1784,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[29] (../../results/209_gemini_review/generated/tex/fairness.tex)))
-(../shared/sections/discussion.tex
+[29] (../../results/209_gemini_review/generated/tex/fairness.tex))
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1793,7 +1792,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-12.18796pt}.
 
-[30]
+[30]) (../shared/sections/discussion.tex
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 24.18796pt, for example:
@@ -1900,13 +1899,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 4AA0C141AE961987ED7DF416B0DD1FA6;11663.
  ) 
 Here is how much of TeX's memory you used:
- 53087 strings out of 469438
- 1124374 string characters out of 5468411
- 1270288 words of memory out of 5000000
- 80085 multiletter control sequences out of 15000+600000
+ 53591 strings out of 469438
+ 1138620 string characters out of 5468411
+ 1272886 words of memory out of 5000000
+ 80589 multiletter control sequences out of 15000+600000
  720817 words of font info for 592 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 127i,17n,124p,2549b,1034s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 127i,17n,124p,2633b,1034s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt0900.600pk
 > </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk>
  </home/sam/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss0800.375pk><
@@ -1918,7 +1917,7 @@ texmf-dist/fonts/type1/public/mathpazo/fplmr.pfb></usr/share/texlive/texmf-dist
 pe1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/pala
 tino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a
 .pfb>
-Output written on main.pdf (42 pages, 365521 bytes).
+Output written on main.pdf (42 pages, 366118 bytes).
 PDF statistics:
  1149 PDF objects out of 1200 (max. 8388607)
  927 compressed objects within 10 object streams

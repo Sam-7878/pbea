@@ -665,11 +665,10 @@ LaTeX Warning: Reference `sec:res-cost' on page 28 undefined on input line 24.
 LaTeX Warning: Reference `sec:self-attacks' on page 28 undefined on input line 
 71.
 
-) (../shared/sections/discussion.tex
+) (../shared/sections/discussion.tex [28]
 
-LaTeX Warning: Reference `sec:forensics' on page 28 undefined on input line 4.
+LaTeX Warning: Reference `sec:forensics' on page 29 undefined on input line 4.
 
-[28]
 
 LaTeX Warning: Reference `tab:resilience' on page 29 undefined on input line 6.
 
@@ -739,10 +738,10 @@ LaTeX Warning: Reference `sec:self-attacks' on page 30 undefined on input line
 
 LaTeX Warning: Reference `sec:related' on page 32 undefined on input line 69.
 
-
-LaTeX Warning: Reference `tab:compare' on page 32 undefined on input line 79.
-
 [32]
+
+LaTeX Warning: Reference `tab:compare' on page 33 undefined on input line 79.
+
 
 Package natbib Warning: Citation `schear2016keylime' on page 33 undefined on in
 put line 82.
@@ -776,19 +775,18 @@ LaTeX Warning: Reference `sec:res-agent' on page 33 undefined on input line 89.
 
 LaTeX Warning: Reference `sec:model' on page 33 undefined on input line 89.
 
-) (../shared/sections/conclusion.tex
+) (../shared/sections/conclusion.tex [33]
 
-LaTeX Warning: Reference `sec:renewal' on page 33 undefined on input line 2.
+LaTeX Warning: Reference `sec:renewal' on page 34 undefined on input line 2.
 
 
-LaTeX Warning: Reference `sec:future-orchestration' on page 33 undefined on inp
+LaTeX Warning: Reference `sec:future-orchestration' on page 34 undefined on inp
 ut line 2.
 
-)) [33]
+)) [34]
 
-LaTeX Warning: Reference `sec:method' on page 34 undefined on input line 57.
+LaTeX Warning: Reference `sec:method' on page 35 undefined on input line 57.
 
-[34]
 No file main.bbl.
 
 Package natbib Warning: There were undefined citations.
@@ -815,7 +813,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (35 pages, 262897 bytes).
+Output written on main.pdf (35 pages, 263442 bytes).
 Transcript written on main.log.
 
 
@@ -1535,7 +1533,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 298575 bytes).
+Output written on main.pdf (41 pages, 299046 bytes).
 Transcript written on main.log.
 
 
@@ -1846,7 +1844,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 306037 bytes).
+Output written on main.pdf (41 pages, 306507 bytes).
 Transcript written on main.log.
 
 
@@ -2153,7 +2151,7 @@ pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1
 /urw/times/utmri8a.pfb>
-Output written on main.pdf (41 pages, 306037 bytes).
+Output written on main.pdf (41 pages, 306507 bytes).
 Transcript written on main.log.
 
 

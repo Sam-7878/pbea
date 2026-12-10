@@ -262,29 +262,30 @@ LaTeX Warning: Reference `tab:s-blame-full' on page 4 undefined on input line 4
 4.
 
 (../../results/209_gemini_review/generated/tex/combined.tex)
+(../../results/209_gemini_review/generated/tex/combined_nb.tex)
 (../../results/209_gemini_review/generated/tex/sensitivity.tex)
 
-LaTeX Warning: Reference `tab:s-openbsd' on page 4 undefined on input line 54.
+LaTeX Warning: Reference `tab:s-openbsd' on page 4 undefined on input line 59.
 
-[4] [5] (../../results/209_gemini_review/generated/tex/openbsd.tex))
+[4] [5] [6] (../../results/209_gemini_review/generated/tex/openbsd.tex))
 (../shared/supplement/s_obsd.tex
 
-LaTeX Warning: Reference `tab:effects-obsd' on page 6 undefined on input line 2
+LaTeX Warning: Reference `tab:effects-obsd' on page 7 undefined on input line 2
 .
 
 
-LaTeX Warning: Reference `tab:mapping' on page 6 undefined on input line 2.
+LaTeX Warning: Reference `tab:mapping' on page 7 undefined on input line 2.
 
 (../../results/209_gemini_review/generated/tex/effects_openbsd.tex)
 
-LaTeX Warning: Reference `tab:hist' on page 6 undefined on input line 9.
+LaTeX Warning: Reference `tab:hist' on page 7 undefined on input line 9.
 
-(../../results/204_Astra_review/generated/historical_security.tex)
+(../../results/204_Astra_review/generated/historical_security.tex) [7]
 
-LaTeX Warning: Reference `tab:binding-obsd' on page 6 undefined on input line 1
+LaTeX Warning: Reference `tab:binding-obsd' on page 8 undefined on input line 1
 7.
 
-[6] [7] (../../results/209_gemini_review/generated/tex/binding_openbsd.tex))
+(../../results/209_gemini_review/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 
 LaTeX Warning: Reference `tab:heal-obsd' on page 8 undefined on input line 2.
@@ -314,7 +315,7 @@ ine 35.
 
 LaTeX Warning: Reference `tab:profiles' on page 8 undefined on input line 2.
 
-[8 <../shared/figures/fig_ops_timeline.pdf>] [9] [10]
+[8] [9] [10 <../shared/figures/fig_ops_timeline.pdf>]
 (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
 
@@ -417,7 +418,7 @@ type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/symbol
 /usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (18 pages, 192846 bytes).
+Output written on main.pdf (18 pages, 194058 bytes).
 Transcript written on main.log.
 
 
@@ -665,11 +666,12 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
 (../../results/209_gemini_review/generated/tex/blame_full.tex)
 (../../results/209_gemini_review/generated/tex/fairness_full.tex)
 (../../results/209_gemini_review/generated/tex/combined.tex)
+(../../results/209_gemini_review/generated/tex/combined_nb.tex)
 (../../results/209_gemini_review/generated/tex/sensitivity.tex) [4] [5]
-(../../results/209_gemini_review/generated/tex/openbsd.tex))
+[6] (../../results/209_gemini_review/generated/tex/openbsd.tex))
 (../shared/supplement/s_obsd.tex
 (../../results/209_gemini_review/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
+(../../results/204_Astra_review/generated/historical_security.tex) [7]
 (../../results/209_gemini_review/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 (../../results/209_gemini_review/generated/tex/heal_drift_openbsd.tex)
@@ -677,9 +679,9 @@ Package natbib Warning: Citation `debenedetti2024agentdojo' on page 4 undefined
 (../../results/209_gemini_review/generated/tex/drift_linux.tex)
 (../../results/209_gemini_review/generated/tex/selftest_flap.tex)
 (../../results/209_gemini_review/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
-[9] [10] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex
-) (../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
+(../shared/supplement/s_perf.tex [8] [9] [10 <../shared/figures/fig_ops_timelin
+e.pdf>] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex)
+(../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_workloads_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_startup_linux.tex)
 
@@ -730,7 +732,7 @@ mf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts
 l/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (19 pages, 196703 bytes).
+Output written on main.pdf (19 pages, 198003 bytes).
 Transcript written on main.log.
 
 
@@ -966,11 +968,12 @@ base/8r.enc}]
 (../../results/209_gemini_review/generated/tex/blame_full.tex)
 (../../results/209_gemini_review/generated/tex/fairness_full.tex)
 (../../results/209_gemini_review/generated/tex/combined.tex)
+(../../results/209_gemini_review/generated/tex/combined_nb.tex)
 (../../results/209_gemini_review/generated/tex/sensitivity.tex) [4] [5]
-(../../results/209_gemini_review/generated/tex/openbsd.tex))
+[6] (../../results/209_gemini_review/generated/tex/openbsd.tex))
 (../shared/supplement/s_obsd.tex
 (../../results/209_gemini_review/generated/tex/effects_openbsd.tex)
-(../../results/204_Astra_review/generated/historical_security.tex) [6] [7]
+(../../results/204_Astra_review/generated/historical_security.tex) [7]
 (../../results/209_gemini_review/generated/tex/binding_openbsd.tex))
 (../shared/supplement/s_heal.tex
 (../../results/209_gemini_review/generated/tex/heal_drift_openbsd.tex)
@@ -978,9 +981,9 @@ base/8r.enc}]
 (../../results/209_gemini_review/generated/tex/drift_linux.tex)
 (../../results/209_gemini_review/generated/tex/selftest_flap.tex)
 (../../results/209_gemini_review/generated/tex/flap_transition.tex))
-(../shared/supplement/s_perf.tex [8 <../shared/figures/fig_ops_timeline.pdf>]
-[9] [10] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex
-) (../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
+(../shared/supplement/s_perf.tex [8] [9] [10 <../shared/figures/fig_ops_timelin
+e.pdf>] (../../results/209_gemini_review/generated/tex/perf_profiles_linux.tex)
+(../../results/209_gemini_review/generated/tex/perf_stages_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_workloads_linux.tex)
 (../../results/209_gemini_review/generated/tex/perf_startup_linux.tex) [11]
 (../../results/209_gemini_review/generated/tex/perf_profiles_openbsd.tex)
@@ -1011,7 +1014,7 @@ e/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fon
 ts/type1/urw/times/utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/ti
 mes/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb
 >
-Output written on main.pdf (19 pages, 196418 bytes).
+Output written on main.pdf (19 pages, 197639 bytes).
 Transcript written on main.log.
 
 
